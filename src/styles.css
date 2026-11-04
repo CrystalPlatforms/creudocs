@@ -1,0 +1,326 @@
+@import './components/BranchedMenu.css';
+
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #f5f5f5;
+  background: #121212;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --page-bg: #121212;
+  --sidebar-bg: #0d0d0d;
+  --foreground: #f5f5f5;
+  --muted: #a0a0a0;
+  --border: #292929;
+  --focus: #63e392;
+  --accent: #f5f5f5;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  color: #252629;
+  background: #fff;
+
+  --page-bg: #fff;
+  --sidebar-bg: #f7f7f8;
+  --foreground: #252629;
+  --muted: #74767b;
+  --border: #e9e9eb;
+  --focus: #4f5fbf;
+  --accent: #4f5fbf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--foreground);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--focus) 75%, transparent);
+  outline-offset: 3px;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 282px minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--page-bg);
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+  background: var(--sidebar-bg);
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+.sidebar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 78px;
+  min-height: 0;
+  padding-right: 14px;
+}
+
+.sidebar__brand {
+  display: block;
+  width: 160px;
+  height: 64px;
+  margin: 8px 0 2px 20px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.sidebar__brand img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.sidebar__navigation {
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 20px 24px;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--foreground) 18%, transparent) transparent;
+}
+
+.main-content {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 100vh;
+  place-items: center;
+  padding: clamp(24px, 6vw, 72px);
+  background: var(--page-bg);
+}
+
+.introduction-logo {
+  width: min(100%, 500px);
+}
+
+/* Zabezpieczenie: logo w intro nigdy nie przekroczy kontenera,
+   nawet gdyby CSS komponentu BlurLens nie doładował się w karcie. */
+.introduction-logo img {
+  max-width: 100%;
+  height: auto;
+}
+
+.not-built {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 120ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--border);
+}
+
+.theme-toggle:active {
+  box-shadow: inset 1px 1px 3px color-mix(in srgb, var(--foreground) 18%, transparent);
+}
+
+.theme-toggle svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 680px) {
+  .app-shell {
+    grid-template-columns: minmax(220px, 282px) minmax(0, 1fr);
+  }
+
+  .sidebar__navigation {
+    padding-right: 12px;
+    padding-left: 14px;
+  }
+
+  .sidebar__brand {
+    margin-left: 12px;
+  }
+
+  .main-content {
+    padding: 18px;
+  }
+
+  .theme-toggle {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+/* Strona dokumentacji komponentu */
+
+.main-content--docs {
+  display: block;
+  padding: 44px clamp(24px, 5vw, 64px) 80px;
+}
+
+.docs-page {
+  max-width: 760px;
+}
+
+.docs-header h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.docs-section {
+  margin-top: 48px;
+}
+
+.docs-section h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.docs-canvas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.docs-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+@media (max-width: 680px) {
+  .main-content--docs {
+    padding: 24px 16px 64px;
+  }
+}
+
+/* Zwijanie sidebaru */
+
+.app-shell {
+  transition: grid-template-columns 220ms ease;
+}
+
+.app-shell--collapsed {
+  grid-template-columns: 56px minmax(0, 1fr);
+}
+
+.sidebar--collapsed {
+  background: transparent;
+  border-right-color: transparent;
+}
+
+.sidebar--collapsed .sidebar__header {
+  justify-content: center;
+  padding-right: 0;
+}
+
+.sidebar--collapsed .sidebar__brand,
+.sidebar--collapsed .sidebar__navigation {
+  display: none;
+}
+
+.sidebar-toggle {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  padding: 7px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 120ms ease;
+}
+
+.sidebar-toggle:hover {
+  border-color: var(--border);
+}
+
+.sidebar-toggle:active {
+  box-shadow: inset 1px 1px 3px color-mix(in srgb, var(--foreground) 18%, transparent);
+}
+
+.sidebar-toggle svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

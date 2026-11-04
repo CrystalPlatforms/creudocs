@@ -1,0 +1,91 @@
+/*
+ * Creu Design System — tokens "Creumorphism"
+ * Lekki neumorfizm na neutralnych powierzchniach + zielony akcent Creu.
+ * Ciemny motyw jest domyślny; jasny włącza się przez <html data-theme="light">.
+ */
+
+:root {
+  /* Powierzchnie */
+  --creu-bg: #121212;
+  --creu-surface: #121212;
+  --creu-surface-raised: #1a1a1a;
+  --creu-surface-inset: #0d0d0d;
+
+  /* Tekst */
+  --creu-fg: #f5f5f5;
+  --creu-fg-muted: #a0a0a0;
+
+  /* Linie */
+  --creu-border: #292929;
+  --creu-border-strong: #3f3f46;
+
+  /* Akcent Creu (zieleń) */
+  --creu-accent: #167c51;
+  --creu-accent-hover: #1a905e;
+  --creu-accent-fg: #ffffff;
+  --creu-accent-soft: rgba(99, 227, 146, 0.12);
+  --creu-ring: #63e392;
+
+  /* Stany krytyczne */
+  --creu-destructive: #e60000;
+  --creu-destructive-fg: #ffffff;
+
+  /* Neumorfizm — cień wciśnięcia */
+  --creu-inset: inset 4px 4px 10px rgba(0, 0, 0, 0.75), inset -2px -2px 6px rgba(255, 255, 255, 0.08);
+  --creu-inset-soft: inset 2px 2px 6px rgba(0, 0, 0, 0.55), inset -1px -1px 3px rgba(255, 255, 255, 0.06);
+  --creu-inset-accent: inset 0 3px 8px rgba(0, 0, 0, 0.45);
+  --creu-raise: 0 1px 2px rgba(0, 0, 0, 0.35);
+
+  /* Promienie */
+  --creu-radius-sm: 8px;
+  --creu-radius-md: 12px;
+  --creu-radius-lg: 16px;
+  --creu-radius-pill: 999px;
+
+  /* Typografia */
+  --creu-font-sans: "ABeeZee", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --creu-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --creu-text-xs: 12px;
+  --creu-text-sm: 13px;
+  --creu-text-md: 14px;
+  --creu-text-lg: 15px;
+
+  /* Ruch */
+  --creu-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --creu-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --creu-duration: 160ms;
+  --creu-duration-fast: 100ms;
+}
+
+:root[data-theme="light"] {
+  /* Powierzchnie */
+  --creu-bg: #ffffff;
+  --creu-surface: #ffffff;
+  --creu-surface-raised: #f7f7f8;
+  --creu-surface-inset: #ededf0;
+
+  /* Tekst */
+  --creu-fg: #252629;
+  --creu-fg-muted: #74767b;
+
+  /* Linie */
+  --creu-border: #e9e9eb;
+  --creu-border-strong: #d4d4d8;
+
+  /* Akcent Creu (zieleń) */
+  --creu-accent: #2bc585;
+  --creu-accent-hover: #24b478;
+  --creu-accent-fg: #212b27;
+  --creu-accent-soft: rgba(43, 197, 133, 0.12);
+  --creu-ring: #2bc585;
+
+  /* Stany krytyczne */
+  --creu-destructive: #de3716;
+  --creu-destructive-fg: #ffffff;
+
+  /* Neumorfizm — cień wciśnięcia */
+  --creu-inset: inset 4px 4px 10px rgba(0, 0, 0, 0.22), inset -3px -3px 6px rgba(255, 255, 255, 0.95);
+  --creu-inset-soft: inset 2px 2px 6px rgba(0, 0, 0, 0.16), inset -2px -2px 4px rgba(255, 255, 255, 0.85);
+  --creu-inset-accent: inset 0 3px 8px rgba(0, 0, 0, 0.3);
+  --creu-raise: 0 1px 2px rgba(0, 0, 0, 0.08);
+}

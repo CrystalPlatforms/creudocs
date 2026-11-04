@@ -1,0 +1,49 @@
+.blur-lens {
+  position: relative;
+}
+
+.blur-lens__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Warstwa rozmyta — wystaje 60 px poza kontener, żeby halo rozmycia
+   nie było ścinane prostą krawędzią, gdy soczewka dociska się do brzegu logo */
+.blur-lens__blur-layer {
+  position: absolute;
+  inset: -60px;
+  opacity: 0;
+  pointer-events: none;
+  --lens-x: 50%;
+  --lens-y: 50%;
+  --lens-r: 120px;
+  -webkit-mask-image: radial-gradient(
+    circle var(--lens-r) at var(--lens-x) var(--lens-y),
+    #000 55%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--lens-r) at var(--lens-x) var(--lens-y),
+    #000 55%,
+    transparent 100%
+  );
+}
+
+.blur-lens__blur-layer .blur-lens__img {
+  position: absolute;
+  left: 60px;
+  top: 60px;
+  width: calc(100% - 120px);
+  height: calc(100% - 120px);
+  object-fit: contain;
+  filter: blur(var(--lens-blur, 14px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blur-lens__blur-layer {
+    transition: none;
+  }
+}

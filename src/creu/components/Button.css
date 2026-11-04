@@ -1,0 +1,208 @@
+/* Creu Button — lekki neumorfizm:
+   spoczynek bez cienia → hover z obramowaniem → klik wciśnięty do środka. */
+
+.creu-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease),
+    color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-button--sm {
+  height: 32px;
+  padding: 0 12px;
+  font-size: var(--creu-text-sm);
+  border-radius: var(--creu-radius-sm);
+  --creu-loader-size: 16px;
+  --creu-loader-dot: 2.8px;
+}
+
+.creu-button--md {
+  height: 38px;
+  padding: 0 16px;
+  font-size: var(--creu-text-md);
+  --creu-loader-size: 20px;
+  --creu-loader-dot: 3.4px;
+}
+
+.creu-button--lg {
+  height: 46px;
+  padding: 0 22px;
+  font-size: var(--creu-text-lg);
+  border-radius: var(--creu-radius-lg);
+  --creu-loader-size: 24px;
+  --creu-loader-dot: 4.1px;
+}
+
+/* bordered — przycisk domyślny */
+.creu-button--bordered:hover {
+  border-color: var(--creu-border-strong);
+}
+
+.creu-button--bordered:active:not(:disabled) {
+  border-color: var(--creu-border-strong);
+  box-shadow: var(--creu-inset);
+}
+
+/* plain — sam tekst, bez ramki */
+.creu-button--plain {
+  background: transparent;
+}
+
+.creu-button--plain:hover {
+  background: var(--creu-accent-soft);
+}
+
+.creu-button--plain:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+/* accent — główna akcja, wypełniona zielenią Creu */
+.creu-button--accent {
+  background: var(--creu-accent);
+  color: var(--creu-accent-fg);
+}
+
+.creu-button--accent:hover {
+  background: var(--creu-accent-hover);
+}
+
+.creu-button--accent:active:not(:disabled) {
+  box-shadow: var(--creu-inset-accent);
+}
+
+/* destructive — akcja krytyczna */
+.creu-button--destructive {
+  background: var(--creu-surface);
+  color: var(--creu-destructive);
+}
+
+.creu-button--destructive:hover {
+  border-color: color-mix(in srgb, var(--creu-destructive) 45%, transparent);
+}
+
+.creu-button--destructive:active:not(:disabled) {
+  box-shadow: var(--creu-inset);
+}
+
+.creu-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.creu-button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 3px;
+}
+
+.creu-button__label,
+.creu-button__icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.creu-button__icon > svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Loader — kropki z crs-assets/loader.tsx; na zielonym przycisku szare, poza nim zielone Creu */
+.creu-button__loader {
+  position: relative;
+  display: inline-flex;
+  width: var(--creu-loader-size, 20px);
+  height: var(--creu-loader-size, 20px);
+  animation: creu-loader-turn 1.8s linear infinite;
+}
+
+.creu-button__loader > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  animation: creu-loader-spin 1s ease-in-out infinite;
+}
+
+.creu-button__loader > span::before {
+  content: "";
+  width: var(--creu-loader-dot, 3.4px);
+  height: var(--creu-loader-dot, 3.4px);
+  border-radius: 50%;
+  background-color: #167c51;
+}
+
+.creu-button--accent .creu-button__loader > span::before {
+  background-color: #d4d4d8;
+}
+
+.creu-button__loader > span:nth-child(2) {
+  animation-delay: -0.417s;
+}
+
+.creu-button__loader > span:nth-child(3) {
+  animation-delay: -0.334s;
+}
+
+.creu-button__loader > span:nth-child(4) {
+  animation-delay: -0.251s;
+}
+
+.creu-button__loader > span:nth-child(5) {
+  animation-delay: -0.167s;
+}
+
+.creu-button__loader > span:nth-child(6) {
+  animation-delay: -0.084s;
+}
+
+@keyframes creu-loader-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  65%,
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes creu-loader-turn {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-button {
+    transition-duration: 0.01ms;
+  }
+
+  .creu-button__loader,
+  .creu-button__loader > span {
+    animation: none;
+  }
+}
