@@ -1,9 +1,16 @@
-import { forwardRef } from 'react';
+import { createContext, forwardRef, useContext } from 'react';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import './Button.css';
 
 export type ButtonVariant = 'bordered' | 'accent' | 'plain' | 'destructive';
 export type ButtonSize = 'sm' | 'md' | 'lg';
+
+export interface ButtonGroupContextValue {
+  /** Rozmiar przekazywany Buttonom wewnątrz grupy. */
+  size?: ButtonSize;
+}
+
+export const ButtonGroupContext = createContext<ButtonGroupContextValue>({});
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Styl przycisku. Domyślnie "bordered". */
@@ -34,7 +41,7 @@ const sizeClass: Record<ButtonSize, string> = {
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   {
     variant = 'bordered',
-    size = 'md',
+    size,
     loading = false,
     leading,
     trailing,
@@ -46,7 +53,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   },
   ref,
 ) {
-  const classes = ['creu-button', variantClass[variant], sizeClass[size]];
+  // Rozmiar: własny props > kontekst grupy > "md".
+  const group = useContext(ButtonGroupContext);
+  const resolvedSize = size ?? group.size ?? 'md';
+
+  const classes = ['creu-button', variantClass[variant], sizeClass[resolvedSize]];
   if (className) classes.push(className);
 
   return (

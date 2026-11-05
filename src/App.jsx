@@ -7,6 +7,8 @@ import { componentPages, getGroupIndex, menuItems } from './data/catalog.js';
 import { IconButton } from './creu';
 import ButtonPage from './demo-pages/ButtonPage';
 import IconButtonPage from './demo-pages/IconButtonPage';
+import LinkPage from './demo-pages/LinkPage';
+import ButtonGroupPage from './demo-pages/ButtonGroupPage';
 
 const readTheme = () => {
   try {
@@ -107,6 +109,10 @@ export default function App() {
           <ButtonPage />
         ) : activeValue === 'icon-button' ? (
           <IconButtonPage />
+        ) : activeValue === 'link' ? (
+          <LinkPage />
+        ) : activeValue === 'button-group' ? (
+          <ButtonGroupPage />
         ) : (
           <p className="not-built">Not built yet.</p>
         )}

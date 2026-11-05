@@ -1,0 +1,44 @@
+/* Creu Link — link tekstowy:
+   spoczynek bez podkreślenia → hover odsłania podkreślenie → klik przyciemnia. */
+
+.creu-link {
+  color: var(--creu-accent);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--creu-duration) var(--creu-ease),
+    text-decoration-color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-link--accent:hover {
+  color: var(--creu-accent-hover);
+  text-decoration-color: currentColor;
+}
+
+.creu-link--accent:active {
+  color: var(--creu-accent-hover);
+}
+
+/* quiet — link wtrącony w tekst, kolor treści */
+.creu-link--quiet {
+  color: inherit;
+}
+
+.creu-link--quiet:hover {
+  color: var(--creu-accent);
+  text-decoration-color: currentColor;
+}
+
+.creu-link--quiet:active {
+  color: var(--creu-accent-hover);
+}
+
+.creu-link:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
