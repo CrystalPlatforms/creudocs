@@ -1,0 +1,244 @@
+/* Creu Icon Button — przycisk tylko z ikoną (kwadratowy lub okrągły).
+   Wzorzec jak w Button: spoczynek bez cienia → hover z obramowaniem → klik wciśnięty do środka. */
+
+.creu-icon-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease),
+    color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-icon-button--sm {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--creu-radius-sm);
+  --creu-loader-size: 16px;
+  --creu-loader-dot: 2.8px;
+}
+
+.creu-icon-button--md {
+  width: 38px;
+  height: 38px;
+  --creu-loader-size: 20px;
+  --creu-loader-dot: 3.4px;
+}
+
+.creu-icon-button--lg {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--creu-radius-lg);
+  --creu-loader-size: 24px;
+  --creu-loader-dot: 4.1px;
+}
+
+.creu-icon-button--circle {
+  border-radius: var(--creu-radius-pill);
+}
+
+/* bordered — przycisk domyślny */
+.creu-icon-button--bordered:hover {
+  border-color: var(--creu-border-strong);
+}
+
+.creu-icon-button--bordered:active:not(:disabled) {
+  border-color: var(--creu-border-strong);
+  box-shadow: var(--creu-inset);
+}
+
+/* plain — sama ikona, bez ramki */
+.creu-icon-button--plain {
+  background: transparent;
+}
+
+.creu-icon-button--plain:hover {
+  background: var(--creu-accent-soft);
+}
+
+.creu-icon-button--plain:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+/* accent — główna akcja, wypełniona zielenią Creu */
+.creu-icon-button--accent {
+  background: var(--creu-accent);
+  color: var(--creu-accent-fg);
+}
+
+.creu-icon-button--accent:hover {
+  background: var(--creu-accent-hover);
+}
+
+.creu-icon-button--accent:active:not(:disabled) {
+  box-shadow: var(--creu-inset-accent);
+}
+
+/* destructive — akcja krytyczna */
+.creu-icon-button--destructive {
+  background: var(--creu-surface);
+  color: var(--creu-destructive);
+}
+
+.creu-icon-button--destructive:hover {
+  border-color: color-mix(in srgb, var(--creu-destructive) 45%, transparent);
+}
+
+.creu-icon-button--destructive:active:not(:disabled) {
+  box-shadow: var(--creu-inset);
+}
+
+.creu-icon-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.creu-icon-button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 3px;
+}
+
+.creu-icon-button__icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.creu-icon-button--sm .creu-icon-button__icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.creu-icon-button--md .creu-icon-button__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.creu-icon-button--lg .creu-icon-button__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Zmiana ikony — sekwencyjny blur bez przemieszczania:
+   stara ikona rozmywa się i znika (--swap--out), a po jej czasie
+   nowa pojawia się z rozmycia (--swap--in, opóźniona o fazę out).
+   Ikony muszą różnić się typem albo key-em — patrz iconId w IconButton.tsx. */
+.creu-icon-button__swap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.creu-icon-button__swap--out {
+  position: absolute;
+  inset: 0;
+  animation: creu-icon-out var(--creu-duration-fast) var(--creu-ease) forwards;
+}
+
+.creu-icon-button__swap--in {
+  animation: creu-icon-in var(--creu-duration) var(--creu-ease) var(--creu-duration-fast) backwards;
+}
+
+@keyframes creu-icon-in {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes creu-icon-out {
+  from {
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  to {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+
+/* Loader — te same kropki co w Button (nazwy keyframes współdzielone, definicje identyczne). */
+.creu-icon-button__loader {
+  position: relative;
+  display: inline-flex;
+  width: var(--creu-loader-size, 20px);
+  height: var(--creu-loader-size, 20px);
+  animation: creu-loader-turn 1.8s linear infinite;
+}
+
+.creu-icon-button__loader > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  animation: creu-loader-spin 1s ease-in-out infinite;
+}
+
+.creu-icon-button__loader > span::before {
+  content: "";
+  width: var(--creu-loader-dot, 3.4px);
+  height: var(--creu-loader-dot, 3.4px);
+  border-radius: 50%;
+  background-color: #167c51;
+}
+
+.creu-icon-button--accent .creu-icon-button__loader > span::before {
+  background-color: #d4d4d8;
+}
+
+.creu-icon-button__loader > span:nth-child(2) {
+  animation-delay: -0.417s;
+}
+
+.creu-icon-button__loader > span:nth-child(3) {
+  animation-delay: -0.334s;
+}
+
+.creu-icon-button__loader > span:nth-child(4) {
+  animation-delay: -0.251s;
+}
+
+.creu-icon-button__loader > span:nth-child(5) {
+  animation-delay: -0.167s;
+}
+
+.creu-icon-button__loader > span:nth-child(6) {
+  animation-delay: -0.084s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-icon-button {
+    transition-duration: 0.01ms;
+  }
+
+  .creu-icon-button__loader,
+  .creu-icon-button__loader > span {
+    animation: none;
+  }
+
+  .creu-icon-button__swap--out,
+  .creu-icon-button__swap--in {
+    animation: none;
+  }
+}

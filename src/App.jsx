@@ -2,8 +2,11 @@ import { useEffect, useState } from 'react';
 import { IconLayoutSidebarLeftCollapse, IconLayoutSidebarLeftExpand } from '@tabler/icons-react';
 import BranchedMenu from './components/BranchedMenu.jsx';
 import BlurLens from './components/BlurLens.jsx';
+import { MoonIcon, SunIcon } from './components/ThemeIcons';
 import { componentPages, getGroupIndex, menuItems } from './data/catalog.js';
+import { IconButton } from './creu';
 import ButtonPage from './demo-pages/ButtonPage';
+import IconButtonPage from './demo-pages/IconButtonPage';
 
 const readTheme = () => {
   try {
@@ -61,21 +64,20 @@ export default function App() {
           <a className="sidebar__brand" href="#/" aria-label="CreuDocs">
             <img src={logoSrc} alt="Creu" />
           </a>
-          <button
-            className="sidebar-toggle"
-            type="button"
+          <IconButton
+            size="sm"
+            label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             aria-expanded={!sidebarCollapsed}
             aria-controls="sidebar-navigation"
-            aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             onClick={() => setSidebarCollapsed((current) => !current)}
           >
             {sidebarCollapsed ? (
-              <IconLayoutSidebarLeftExpand size={18} stroke={1.6} />
+              <IconLayoutSidebarLeftExpand key="expand" size={16} stroke={1.6} />
             ) : (
-              <IconLayoutSidebarLeftCollapse size={18} stroke={1.6} />
+              <IconLayoutSidebarLeftCollapse key="collapse" size={16} stroke={1.6} />
             )}
-          </button>
+          </IconButton>
         </div>
         <div className="sidebar__navigation" id="sidebar-navigation">
           <BranchedMenu
@@ -89,30 +91,22 @@ export default function App() {
       </aside>
 
       <main className={activeValue === 'introduction' ? 'main-content' : 'main-content main-content--docs'}>
-        <button
+        <IconButton
           className="theme-toggle"
-          type="button"
-          aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           onClick={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
         >
-          {theme === 'dark' ? (
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="3.5" />
-              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z" />
-            </svg>
-          )}
-        </button>
+          {theme === 'dark' ? <SunIcon key="sun" /> : <MoonIcon key="moon" />}
+        </IconButton>
         {activeValue === 'introduction' ? (
           <div className="introduction-logo">
             <BlurLens src={logoSrc} alt="Creu" blur={50} lensSize={0.3} />
           </div>
         ) : activeValue === 'button' ? (
           <ButtonPage />
+        ) : activeValue === 'icon-button' ? (
+          <IconButtonPage />
         ) : (
           <p className="not-built">Not built yet.</p>
         )}

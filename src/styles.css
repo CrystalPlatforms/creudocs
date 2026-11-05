@@ -147,40 +147,11 @@ a:focus-visible {
   text-align: center;
 }
 
+/* Pozycja przełącznika motywu; wygląd pochodzi z komponentu IconButton (src/creu). */
 .theme-toggle {
   position: absolute;
   top: 22px;
   right: 24px;
-  display: grid;
-  width: 36px;
-  height: 36px;
-  padding: 8px;
-  place-items: center;
-  border: 1px solid transparent;
-  border-radius: 9px;
-  background: transparent;
-  color: var(--foreground);
-  cursor: pointer;
-  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 120ms ease;
-}
-
-.theme-toggle:hover {
-  border-color: var(--border);
-}
-
-.theme-toggle:active {
-  box-shadow: inset 1px 1px 3px color-mix(in srgb, var(--foreground) 18%, transparent);
-}
-
-.theme-toggle svg {
-  display: block;
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 @media (max-width: 680px) {
@@ -281,39 +252,6 @@ a:focus-visible {
 .sidebar--collapsed .sidebar__brand,
 .sidebar--collapsed .sidebar__navigation {
   display: none;
-}
-
-.sidebar-toggle {
-  display: grid;
-  width: 32px;
-  height: 32px;
-  padding: 7px;
-  place-items: center;
-  border: 1px solid transparent;
-  border-radius: 9px;
-  background: transparent;
-  color: var(--foreground);
-  cursor: pointer;
-  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 120ms ease;
-}
-
-.sidebar-toggle:hover {
-  border-color: var(--border);
-}
-
-.sidebar-toggle:active {
-  box-shadow: inset 1px 1px 3px color-mix(in srgb, var(--foreground) 18%, transparent);
-}
-
-.sidebar-toggle svg {
-  display: block;
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 @media (prefers-reduced-motion: reduce) {
