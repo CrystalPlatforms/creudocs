@@ -1,0 +1,63 @@
+/* Creu Badge — płaska, mała etykieta statusu.
+   Bez cieni i bez interakcji: informuje, nie zaprasza do klikania. */
+
+.creu-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-sm);
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-sm);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.creu-badge--sm {
+  height: 18px;
+  padding: 0 6px;
+  gap: 5px;
+  font-size: var(--creu-text-xs);
+}
+
+.creu-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.creu-badge--sm .creu-badge__dot {
+  width: 5px;
+  height: 5px;
+}
+
+/* neutral — domyślny */
+.creu-badge--neutral {
+  border-color: var(--creu-border);
+  background: var(--creu-surface);
+  color: var(--creu-fg-muted);
+}
+
+.creu-badge--neutral .creu-badge__dot {
+  background: var(--creu-fg-muted);
+}
+
+/* accent — miękka zieleń Creu */
+.creu-badge--accent {
+  border-color: color-mix(in srgb, var(--creu-accent) 35%, transparent);
+  background: var(--creu-accent-soft);
+  color: var(--creu-accent);
+}
+
+/* destructive */
+.creu-badge--destructive {
+  border-color: color-mix(in srgb, var(--creu-destructive) 35%, transparent);
+  background: color-mix(in srgb, var(--creu-destructive) 10%, transparent);
+  color: var(--creu-destructive);
+}

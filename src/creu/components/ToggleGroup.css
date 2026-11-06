@@ -1,0 +1,42 @@
+/* Creu Toggle Group — sklejony rząd Toggle'ów (segment),
+   jak Button Group: zaokrąglone tylko końce. */
+
+.creu-toggle-group {
+  display: inline-flex;
+  vertical-align: middle;
+  max-width: 100%;
+}
+
+.creu-toggle-group > .creu-toggle {
+  border-radius: 0;
+}
+
+.creu-toggle-group > .creu-toggle:first-child {
+  border-top-left-radius: var(--creu-radius-md);
+  border-bottom-left-radius: var(--creu-radius-md);
+}
+
+.creu-toggle-group > .creu-toggle:last-child {
+  border-top-right-radius: var(--creu-radius-md);
+  border-bottom-right-radius: var(--creu-radius-md);
+}
+
+.creu-toggle-group > .creu-toggle--sm:first-child {
+  border-top-left-radius: var(--creu-radius-sm);
+  border-bottom-left-radius: var(--creu-radius-sm);
+}
+
+.creu-toggle-group > .creu-toggle--sm:last-child {
+  border-top-right-radius: var(--creu-radius-sm);
+  border-bottom-right-radius: var(--creu-radius-sm);
+}
+
+.creu-toggle-group > .creu-toggle--lg:first-child {
+  border-top-left-radius: var(--creu-radius-lg);
+  border-bottom-left-radius: var(--creu-radius-lg);
+}
+
+.creu-toggle-group > .creu-toggle--lg:last-child {
+  border-top-right-radius: var(--creu-radius-lg);
+  border-bottom-right-radius: var(--creu-radius-lg);
+}

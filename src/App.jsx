@@ -10,6 +10,12 @@ import IconButtonPage from './demo-pages/IconButtonPage';
 import LinkPage from './demo-pages/LinkPage';
 import ButtonGroupPage from './demo-pages/ButtonGroupPage';
 import SplitButtonPage from './demo-pages/SplitButtonPage';
+import DropdownMenuPage from './demo-pages/DropdownMenuPage';
+import FloatingActionButtonPage from './demo-pages/FloatingActionButtonPage';
+import TogglePage from './demo-pages/TogglePage';
+import ToggleGroupPage from './demo-pages/ToggleGroupPage';
+import BadgePage from './demo-pages/BadgePage';
+import ChipPage from './demo-pages/ChipPage';
 
 const readTheme = () => {
   try {
@@ -116,6 +122,18 @@ export default function App() {
           <ButtonGroupPage />
         ) : activeValue === 'split-button' ? (
           <SplitButtonPage />
+        ) : activeValue === 'dropdown-menu' ? (
+          <DropdownMenuPage />
+        ) : activeValue === 'floating-action-button' ? (
+          <FloatingActionButtonPage />
+        ) : activeValue === 'toggle' ? (
+          <TogglePage />
+        ) : activeValue === 'toggle-group' ? (
+          <ToggleGroupPage />
+        ) : activeValue === 'badge' ? (
+          <BadgePage />
+        ) : activeValue === 'chip' ? (
+          <ChipPage />
         ) : (
           <p className="not-built">Not built yet.</p>
         )}

@@ -1,0 +1,186 @@
+/* Creu Toggle — przycisk z trwałym stanem wciśnięcia:
+   spoczynek bez cienia → hover z obramowaniem → klik wciska do środka,
+   stan ON zostaje wciśnięty (inset + miękkie tło akcentu). */
+
+.creu-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease),
+    color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-toggle--sm {
+  height: 32px;
+  padding: 0 12px;
+  font-size: var(--creu-text-sm);
+  border-radius: var(--creu-radius-sm);
+}
+
+.creu-toggle--md {
+  height: 38px;
+  padding: 0 16px;
+  font-size: var(--creu-text-md);
+}
+
+.creu-toggle--lg {
+  height: 46px;
+  padding: 0 22px;
+  font-size: var(--creu-text-lg);
+  border-radius: var(--creu-radius-lg);
+}
+
+/* bordered — wariant domyślny */
+.creu-toggle--bordered:hover:not(:disabled) {
+  border-color: var(--creu-border-strong);
+}
+
+.creu-toggle--bordered:active:not(:disabled) {
+  border-color: var(--creu-border-strong);
+  box-shadow: var(--creu-inset);
+}
+
+/* ON — trwale wciśnięty, miękkie tło akcentu, zielony tekst */
+.creu-toggle--bordered[data-pressed] {
+  border-color: color-mix(in srgb, var(--creu-accent) 45%, transparent);
+  background: var(--creu-accent-soft);
+  box-shadow: var(--creu-inset-soft);
+  color: var(--creu-accent);
+}
+
+.creu-toggle--bordered[data-pressed]:hover:not(:disabled) {
+  border-color: var(--creu-accent);
+}
+
+.creu-toggle--bordered[data-pressed]:active:not(:disabled) {
+  box-shadow: var(--creu-inset);
+}
+
+/* plain — sam tekst */
+.creu-toggle--plain {
+  background: transparent;
+}
+
+.creu-toggle--plain:hover:not(:disabled) {
+  background: var(--creu-accent-soft);
+}
+
+.creu-toggle--plain:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-toggle--plain[data-pressed] {
+  background: var(--creu-accent-soft);
+  box-shadow: var(--creu-inset-soft);
+  color: var(--creu-accent);
+}
+
+.creu-toggle--plain[data-pressed]:active:not(:disabled) {
+  box-shadow: var(--creu-inset);
+}
+
+/* tone neutral — wciśnięty bez zieleni: sama ramka i wgłębienie */
+.creu-toggle--bordered.creu-toggle--tone-neutral[data-pressed] {
+  border-color: var(--creu-border-strong);
+  background: var(--creu-surface);
+  box-shadow: var(--creu-inset);
+  color: inherit;
+}
+
+.creu-toggle--bordered.creu-toggle--tone-neutral[data-pressed]:hover:not(:disabled) {
+  border-color: var(--creu-border-strong);
+}
+
+.creu-toggle--plain.creu-toggle--tone-neutral[data-pressed] {
+  background: var(--creu-surface-inset);
+  box-shadow: var(--creu-inset);
+  color: inherit;
+}
+
+/* accent — główna akcja; ON mocniej wciśnięty na zielonym */
+.creu-toggle--accent {
+  background: var(--creu-accent);
+  color: var(--creu-accent-fg);
+}
+
+.creu-toggle--accent:hover:not(:disabled) {
+  background: var(--creu-accent-hover);
+}
+
+.creu-toggle--accent:active:not(:disabled) {
+  box-shadow: var(--creu-inset-accent);
+}
+
+.creu-toggle--accent[data-pressed] {
+  background: var(--creu-accent-hover);
+  box-shadow: var(--creu-inset-accent);
+}
+
+/* destructive — akcja krytyczna */
+.creu-toggle--destructive {
+  color: var(--creu-destructive);
+}
+
+.creu-toggle--destructive:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--creu-destructive) 45%, transparent);
+}
+
+.creu-toggle--destructive:active:not(:disabled) {
+  box-shadow: var(--creu-inset);
+}
+
+.creu-toggle--destructive[data-pressed] {
+  border-color: color-mix(in srgb, var(--creu-destructive) 45%, transparent);
+  background: color-mix(in srgb, var(--creu-destructive) 10%, transparent);
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-toggle--destructive[data-pressed]:active:not(:disabled) {
+  box-shadow: var(--creu-inset);
+}
+
+.creu-toggle:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.creu-toggle:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 3px;
+}
+
+.creu-toggle__label,
+.creu-toggle__icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.creu-toggle__icon > svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-toggle {
+    transition-duration: 0.01ms;
+  }
+}

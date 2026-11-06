@@ -1,0 +1,265 @@
+/* Creu Dropdown Menu — wyzwalacz + rozwijana lista opcji.
+   Wzorzec stanów jak w Button: spoczynek bez cienia → hover z obramowaniem → klik wciśnięty. */
+
+.creu-dropdown {
+  position: relative;
+  display: inline-flex;
+  box-sizing: border-box;
+  touch-action: manipulation;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease),
+    color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-dropdown--sm {
+  height: 32px;
+  border-radius: var(--creu-radius-sm);
+  font-size: var(--creu-text-sm);
+}
+
+.creu-dropdown--md {
+  height: 38px;
+  font-size: var(--creu-text-md);
+}
+
+.creu-dropdown--lg {
+  height: 46px;
+  border-radius: var(--creu-radius-lg);
+  font-size: var(--creu-text-lg);
+}
+
+/* bordered — wariant domyślny */
+.creu-dropdown--bordered:hover,
+.creu-dropdown--open {
+  border-color: var(--creu-border-strong);
+}
+
+/* plain — sam tekst, reaguje jak plain w Button */
+.creu-dropdown--plain {
+  background: transparent;
+}
+
+.creu-dropdown--plain:hover,
+.creu-dropdown--open.creu-dropdown--plain {
+  background: var(--creu-accent-soft);
+}
+
+/* accent — główna akcja wypełniona zielenią Creu */
+.creu-dropdown--accent {
+  background: var(--creu-accent);
+  color: var(--creu-accent-fg);
+}
+
+.creu-dropdown--accent:hover,
+.creu-dropdown--open.creu-dropdown--accent {
+  background: var(--creu-accent-hover);
+}
+
+/* destructive — akcja krytyczna */
+.creu-dropdown--destructive {
+  color: var(--creu-destructive);
+}
+
+.creu-dropdown--destructive:hover,
+.creu-dropdown--destructive.creu-dropdown--open {
+  border-color: color-mix(in srgb, var(--creu-destructive) 45%, transparent);
+}
+
+/* Wyzwalacz */
+.creu-dropdown__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: inherit;
+  transition: box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-dropdown--sm .creu-dropdown__trigger {
+  padding: 0 10px;
+}
+
+.creu-dropdown--lg .creu-dropdown__trigger {
+  padding: 0 18px;
+}
+
+.creu-dropdown__trigger:active:not(:disabled) {
+  box-shadow: var(--creu-inset);
+}
+
+.creu-dropdown--accent .creu-dropdown__trigger:active:not(:disabled) {
+  box-shadow: var(--creu-inset-accent);
+}
+
+.creu-dropdown--plain .creu-dropdown__trigger:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-dropdown__trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.creu-dropdown__trigger:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -3px;
+  border-radius: inherit;
+}
+
+.creu-dropdown__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.creu-dropdown__label > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.creu-dropdown__chevron {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--creu-duration) var(--creu-ease);
+}
+
+.creu-dropdown--open .creu-dropdown__chevron {
+  transform: rotate(180deg);
+}
+
+/* Menu */
+.creu-dropdown__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  min-width: calc(100% + 48px);
+  max-height: 280px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface-raised);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  transform-origin: top;
+  animation: creu-dropdown-menu-in var(--creu-duration-fast) var(--creu-ease-out);
+}
+
+.creu-dropdown__menu--start {
+  left: 0;
+}
+
+.creu-dropdown__menu--end {
+  right: 0;
+}
+
+.creu-dropdown__menu--top {
+  top: auto;
+  bottom: calc(100% + 6px);
+  transform-origin: bottom;
+}
+
+/* Pozycje — pełne pasy wypełniające menu od krawędzi do krawędzi */
+.creu-dropdown__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--creu-fg);
+  font: inherit;
+  line-height: 1;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-dropdown__item:hover:not(:disabled) {
+  background: var(--creu-accent-soft);
+}
+
+.creu-dropdown__item:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-dropdown__item:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -2px;
+}
+
+.creu-dropdown__item--destructive {
+  color: var(--creu-destructive);
+}
+
+.creu-dropdown__item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.creu-dropdown__item-label,
+.creu-dropdown__icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.creu-dropdown__icon > svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Separator — pozioma linia nad pozycją z flagą divider */
+.creu-dropdown__separator {
+  height: 1px;
+  background: color-mix(in srgb, currentColor 20%, transparent);
+}
+
+@keyframes creu-dropdown-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+[data-theme="light"] .creu-dropdown__menu {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-dropdown,
+  .creu-dropdown__trigger,
+  .creu-dropdown__chevron,
+  .creu-dropdown__item {
+    transition-duration: 0.01ms;
+  }
+
+  .creu-dropdown__menu {
+    animation: none;
+  }
+}

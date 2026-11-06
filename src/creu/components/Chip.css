@@ -1,0 +1,204 @@
+/* Creu Chip — interaktywna etykieta: klikalna, z zaznaczeniem i usuwaniem.
+   Spoczynek bez cienia → hover z obramowaniem → klik wciska; zaznaczony trwale wciśnięty. */
+
+.creu-chip {
+  display: inline-flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  height: 28px;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-sm);
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-sm);
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease),
+    color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-chip--sm {
+  height: 24px;
+  font-size: var(--creu-text-xs);
+}
+
+/* bordered — domyślny */
+.creu-chip--bordered:hover:not(:has(.creu-chip__main:disabled)) {
+  border-color: var(--creu-border-strong);
+}
+
+/* zaznaczony — trwale wciśnięty w miękkiej zieleni */
+.creu-chip--selected {
+  border-color: color-mix(in srgb, var(--creu-accent) 35%, transparent);
+  background: var(--creu-accent-soft);
+  color: var(--creu-accent);
+}
+
+/* plain */
+.creu-chip--plain {
+  background: transparent;
+}
+
+.creu-chip--plain:hover:not(:has(.creu-chip__main:disabled)) {
+  background: var(--creu-accent-soft);
+}
+
+/* accent */
+.creu-chip--accent {
+  background: var(--creu-accent);
+  color: var(--creu-accent-fg);
+}
+
+.creu-chip--accent:hover:not(:has(.creu-chip__main:disabled)) {
+  background: var(--creu-accent-hover);
+}
+
+.creu-chip--accent.creu-chip--selected {
+  background: var(--creu-accent-hover);
+}
+
+/* destructive — jak Button destructive: klik neutralnie wciska, bez czerwonego tła */
+.creu-chip--destructive {
+  color: var(--creu-destructive);
+}
+
+.creu-chip--destructive:hover:not(:has(.creu-chip__main:disabled)) {
+  border-color: color-mix(in srgb, var(--creu-destructive) 45%, transparent);
+}
+
+.creu-chip--destructive.creu-chip--selected {
+  border-color: transparent;
+  background: var(--creu-surface);
+  box-shadow: var(--creu-inset);
+}
+
+/* Główna część (etykieta) i przycisk usuwania */
+.creu-chip__main {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  border-radius: inherit;
+}
+
+.creu-chip--sm .creu-chip__main {
+  padding: 0 8px;
+  gap: 5px;
+}
+
+/* Efekt kliknięcia — tylko na wewnętrznym przycisku, jak w Button */
+button.creu-chip__main:active:not(:disabled) {
+  box-shadow: var(--creu-inset);
+  border-radius: inherit;
+}
+
+.creu-chip--plain button.creu-chip__main:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-chip--accent button.creu-chip__main:active:not(:disabled) {
+  box-shadow: var(--creu-inset-accent);
+}
+
+.creu-chip--selected button.creu-chip__main:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-chip--accent.creu-chip--selected button.creu-chip__main:active:not(:disabled) {
+  box-shadow: var(--creu-inset-accent);
+}
+
+.creu-chip__main:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -2px;
+}
+
+.creu-chip__main:disabled {
+  cursor: not-allowed;
+}
+
+.creu-chip:has(.creu-chip__main:disabled) {
+  opacity: 0.45;
+}
+
+.creu-chip__label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.creu-chip__icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.creu-chip__icon > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.creu-chip__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  margin: 0 3px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  align-self: center;
+  height: 20px;
+  transition: background-color var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-chip--sm .creu-chip__remove {
+  width: 18px;
+  height: 18px;
+  margin-right: 2px;
+}
+
+.creu-chip__remove:hover:not(:disabled) {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.creu-chip__remove:active:not(:disabled) {
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.creu-chip__remove:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 1px;
+}
+
+.creu-chip__remove:disabled {
+  cursor: not-allowed;
+}
+
+.creu-chip__remove svg {
+  width: 12px;
+  height: 12px;
+}
+
+.creu-chip--sm .creu-chip__remove svg {
+  width: 11px;
+  height: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-chip,
+  .creu-chip__remove {
+    transition-duration: 0.01ms;
+  }
+}

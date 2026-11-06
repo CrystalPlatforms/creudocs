@@ -1,0 +1,156 @@
+/* Creu Floating Action Button — okrągła akcja główna unosząca się nad treścią.
+   Jedyny komponent z cieniem w spoczynku: unosi się, hover podnosi wyżej,
+   klik wciska do środka. */
+
+.creu-fab {
+  --creu-fab-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  --creu-fab-shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.4);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: var(--creu-fab-shadow);
+  transition:
+    transform var(--creu-duration) var(--creu-ease),
+    border-color var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration) var(--creu-ease),
+    color var(--creu-duration) var(--creu-ease);
+}
+
+[data-theme="light"] .creu-fab {
+  --creu-fab-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  --creu-fab-shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.creu-fab--sm {
+  width: 40px;
+  height: 40px;
+  --creu-fab-icon-size: 18px;
+}
+
+.creu-fab--md {
+  width: 48px;
+  height: 48px;
+  --creu-fab-icon-size: 20px;
+}
+
+.creu-fab--lg {
+  width: 56px;
+  height: 56px;
+  --creu-fab-icon-size: 24px;
+}
+
+.creu-fab > svg {
+  width: var(--creu-fab-icon-size, 20px);
+  height: var(--creu-fab-icon-size, 20px);
+}
+
+/* accent — akcja główna wypełniona zielenią Creu */
+.creu-fab--accent {
+  background: var(--creu-accent);
+  color: var(--creu-accent-fg);
+}
+
+.creu-fab--accent:hover:not(:disabled) {
+  background: var(--creu-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--creu-fab-shadow-hover);
+}
+
+.creu-fab--accent:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: var(--creu-inset-accent);
+}
+
+/* bordered — powierzchnia neutralna */
+.creu-fab--bordered:hover:not(:disabled) {
+  border-color: var(--creu-border-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--creu-fab-shadow-hover);
+}
+
+.creu-fab--bordered:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: var(--creu-inset);
+}
+
+/* plain — sama ikona, bez uniesienia */
+.creu-fab--plain {
+  background: transparent;
+  box-shadow: none;
+}
+
+.creu-fab--plain:hover:not(:disabled) {
+  background: var(--creu-accent-soft);
+}
+
+.creu-fab--plain:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+/* destructive — akcja krytyczna */
+.creu-fab--destructive {
+  color: var(--creu-destructive);
+}
+
+.creu-fab--destructive:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--creu-destructive) 45%, transparent);
+  transform: translateY(-1px);
+  box-shadow: var(--creu-fab-shadow-hover);
+}
+
+.creu-fab--destructive:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: var(--creu-inset);
+}
+
+.creu-fab:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.creu-fab:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 3px;
+}
+
+/* fixed — przyklejony do prawego dolnego rogu okna */
+.creu-fab--fixed {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 50;
+}
+
+@media (max-width: 680px) {
+  .creu-fab--fixed {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-fab {
+    transition-duration: 0.01ms;
+  }
+
+  .creu-fab--accent:hover:not(:disabled),
+  .creu-fab--bordered:hover:not(:disabled),
+  .creu-fab--destructive:hover:not(:disabled) {
+    transform: none;
+  }
+}
