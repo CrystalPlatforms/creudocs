@@ -9,6 +9,7 @@ import ButtonPage from './demo-pages/ButtonPage';
 import IconButtonPage from './demo-pages/IconButtonPage';
 import LinkPage from './demo-pages/LinkPage';
 import ButtonGroupPage from './demo-pages/ButtonGroupPage';
+import SplitButtonPage from './demo-pages/SplitButtonPage';
 
 const readTheme = () => {
   try {
@@ -113,6 +114,8 @@ export default function App() {
           <LinkPage />
         ) : activeValue === 'button-group' ? (
           <ButtonGroupPage />
+        ) : activeValue === 'split-button' ? (
+          <SplitButtonPage />
         ) : (
           <p className="not-built">Not built yet.</p>
         )}

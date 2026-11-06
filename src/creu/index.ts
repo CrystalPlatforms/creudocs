@@ -18,3 +18,5 @@ export type {
 } from './components/IconButton';
 export { Link } from './components/Link';
 export type { LinkProps, LinkVariant } from './components/Link';
+export { SplitButton } from './components/SplitButton';
+export type { SplitButtonProps, SplitButtonOption } from './components/SplitButton';

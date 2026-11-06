@@ -1,0 +1,401 @@
+/* Creu Split Button — dwa segmenty w jednej obudowie:
+   spoczynek bez cienia → hover z obramowaniem → klik wciśnięty do środka. */
+
+.creu-split-button {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  touch-action: manipulation;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease),
+    color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-split-button--sm {
+  height: 32px;
+  border-radius: var(--creu-radius-sm);
+  font-size: var(--creu-text-sm);
+  --creu-split-toggle-width: 28px;
+  --creu-loader-size: 16px;
+  --creu-loader-dot: 2.8px;
+}
+
+.creu-split-button--md {
+  height: 38px;
+  font-size: var(--creu-text-md);
+  --creu-split-toggle-width: 32px;
+  --creu-loader-size: 20px;
+  --creu-loader-dot: 3.4px;
+}
+
+.creu-split-button--lg {
+  height: 46px;
+  border-radius: var(--creu-radius-lg);
+  font-size: var(--creu-text-lg);
+  --creu-split-toggle-width: 38px;
+  --creu-loader-size: 24px;
+  --creu-loader-dot: 4.1px;
+}
+
+/* bordered — wariant domyślny */
+.creu-split-button--bordered:hover,
+.creu-split-button--open {
+  border-color: var(--creu-border-strong);
+}
+
+/* plain — bez tła obudowy; akcja główna reaguje jak plain w Button,
+   strzałka zostaje neutralna */
+.creu-split-button--plain {
+  background: transparent;
+}
+
+.creu-split-button--plain .creu-split-button__action:hover:not(:disabled) {
+  background: var(--creu-accent-soft);
+}
+
+.creu-split-button--plain .creu-split-button__action:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+/* accent — główna akcja wypełniona zielenią Creu */
+.creu-split-button--accent {
+  background: var(--creu-accent);
+  color: var(--creu-accent-fg);
+}
+
+.creu-split-button--accent:hover,
+.creu-split-button--accent.creu-split-button--open {
+  background: var(--creu-accent-hover);
+}
+
+/* destructive — akcja krytyczna */
+.creu-split-button--destructive {
+  color: var(--creu-destructive);
+}
+
+.creu-split-button--destructive:hover,
+.creu-split-button--destructive.creu-split-button--open {
+  border-color: color-mix(in srgb, var(--creu-destructive) 45%, transparent);
+}
+
+/* Segmenty */
+.creu-split-button__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  border-top-left-radius: inherit;
+  border-bottom-left-radius: inherit;
+  transition: box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-split-button--sm .creu-split-button__action {
+  padding: 0 10px;
+}
+
+.creu-split-button--lg .creu-split-button__action {
+  padding: 0 18px;
+}
+
+.creu-split-button__action:active:not(:disabled) {
+  box-shadow: var(--creu-inset);
+}
+
+.creu-split-button--accent .creu-split-button__action:active:not(:disabled) {
+  box-shadow: var(--creu-inset-accent);
+}
+
+.creu-split-button__action:disabled {
+  cursor: not-allowed;
+}
+
+.creu-split-button__divider {
+  width: 1px;
+  align-self: stretch;
+  margin: 6px 0;
+  background: color-mix(in srgb, currentColor 22%, transparent);
+  pointer-events: none;
+  transition: background-color var(--creu-duration) var(--creu-ease);
+}
+
+/* plain — separator znika ze spoczynku, pojawia się na hover i przy otwartym menu */
+.creu-split-button--plain .creu-split-button__divider {
+  background: transparent;
+}
+
+.creu-split-button--plain:hover .creu-split-button__divider,
+.creu-split-button--plain.creu-split-button--open .creu-split-button__divider {
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.creu-split-button__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--creu-split-toggle-width, 32px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  border-top-right-radius: inherit;
+  border-bottom-right-radius: inherit;
+  transition:
+    background-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+/* bordered i destructive — efekt hover daje ramka obudowy;
+   plain reaguje na strzałce tak samo jak plain Button */
+.creu-split-button--plain .creu-split-button__toggle:hover:not(:disabled) {
+  background: var(--creu-accent-soft);
+}
+
+.creu-split-button--plain .creu-split-button__toggle:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-split-button__toggle:active:not(:disabled) {
+  box-shadow: var(--creu-inset);
+}
+
+.creu-split-button--accent .creu-split-button__toggle:active:not(:disabled) {
+  box-shadow: var(--creu-inset-accent);
+}
+
+.creu-split-button__toggle:disabled {
+  cursor: not-allowed;
+}
+
+.creu-split-button__chevron {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--creu-duration) var(--creu-ease);
+}
+
+.creu-split-button--open .creu-split-button__chevron {
+  transform: rotate(180deg);
+}
+
+.creu-split-button__label,
+.creu-split-button__icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.creu-split-button__icon > svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Loader — kropki jak w Button; na zielonym segmentcie szare, poza nim zielone Creu */
+.creu-split-button__loader {
+  position: relative;
+  display: inline-flex;
+  width: var(--creu-loader-size, 20px);
+  height: var(--creu-loader-size, 20px);
+  animation: creu-loader-turn 1.8s linear infinite;
+}
+
+.creu-split-button__loader > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  animation: creu-loader-spin 1s ease-in-out infinite;
+}
+
+.creu-split-button__loader > span::before {
+  content: "";
+  width: var(--creu-loader-dot, 3.4px);
+  height: var(--creu-loader-dot, 3.4px);
+  border-radius: 50%;
+  background-color: #167c51;
+}
+
+.creu-split-button--accent .creu-split-button__loader > span::before {
+  background-color: #d4d4d8;
+}
+
+.creu-split-button__loader > span:nth-child(2) {
+  animation-delay: -0.417s;
+}
+
+.creu-split-button__loader > span:nth-child(3) {
+  animation-delay: -0.334s;
+}
+
+.creu-split-button__loader > span:nth-child(4) {
+  animation-delay: -0.251s;
+}
+
+.creu-split-button__loader > span:nth-child(5) {
+  animation-delay: -0.167s;
+}
+
+.creu-split-button__loader > span:nth-child(6) {
+  animation-delay: -0.084s;
+}
+
+@keyframes creu-loader-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  65%,
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes creu-loader-turn {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Fokus — wewnątrz obudowy, żeby outline nie uciął się jej krawędzią */
+.creu-split-button__action:focus-visible,
+.creu-split-button__toggle:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -3px;
+  border-radius: inherit;
+}
+
+/* Menu */
+.creu-split-button__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  min-width: calc(100% + 48px);
+  max-height: 280px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  box-sizing: border-box;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface-raised);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  transform-origin: top;
+  animation: creu-split-menu-in var(--creu-duration-fast) var(--creu-ease-out);
+}
+
+.creu-split-button__menu--start {
+  left: 0;
+}
+
+.creu-split-button__menu--end {
+  right: 0;
+}
+
+.creu-split-button__menu--top {
+  top: auto;
+  bottom: calc(100% + 6px);
+  transform-origin: bottom;
+}
+
+.creu-split-button__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--creu-radius-sm);
+  background: transparent;
+  color: var(--creu-fg);
+  font: inherit;
+  line-height: 1;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-split-button__item:hover:not(:disabled) {
+  background: var(--creu-accent-soft);
+}
+
+.creu-split-button__item:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -2px;
+}
+
+.creu-split-button__item--destructive {
+  color: var(--creu-destructive);
+}
+
+.creu-split-button__item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.creu-split-button__item-label {
+  display: inline-flex;
+  align-items: center;
+}
+
+@keyframes creu-split-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+[data-theme="light"] .creu-split-button__menu {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+
+.creu-split-button__action:disabled,
+.creu-split-button__toggle:disabled {
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-split-button,
+  .creu-split-button__action,
+  .creu-split-button__toggle,
+  .creu-split-button__chevron,
+  .creu-split-button__item {
+    transition-duration: 0.01ms;
+  }
+
+  .creu-split-button__menu {
+    animation: none;
+  }
+
+  .creu-split-button__loader,
+  .creu-split-button__loader > span {
+    animation: none;
+  }
+}
