@@ -1,0 +1,58 @@
+/* Creu Show More — zwijanie długiej treści.
+   Treść jest przycinana wysokością, a przy krawędzi miękko przechodzi
+   w tło strony; przycisk to cichy, tekstowy link w zielieni Creu. */
+
+.creu-show-more__content {
+  position: relative;
+  overflow: hidden;
+  transition: max-height var(--creu-duration) var(--creu-ease);
+}
+
+.creu-show-more__content[data-clipped]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 32px;
+  background: linear-gradient(to bottom, transparent, var(--creu-surface));
+  pointer-events: none;
+}
+
+.creu-show-more__toggle {
+  margin-top: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--creu-accent);
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-sm);
+  line-height: 1.4;
+  letter-spacing: var(--creu-tracking);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-show-more__toggle:hover {
+  color: var(--creu-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.creu-show-more__toggle:active {
+  color: var(--creu-accent-hover);
+}
+
+.creu-show-more__toggle:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-show-more__content {
+    transition: none;
+  }
+}

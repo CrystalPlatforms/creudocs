@@ -1,0 +1,92 @@
+/* Creu Typography — bazowy prymityw tekstowy.
+   Mapuje rozmiar na skalę --creu-text-* i nadaje spójny rytm linii;
+  Heading/Text/Label/Description mogą później być semantycznymi aliasami na nim. */
+
+.creu-typography {
+  margin: 0;
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-md);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: var(--creu-tracking);
+}
+
+/* Skala */
+.creu-typography--xs {
+  font-size: var(--creu-text-xs);
+}
+
+.creu-typography--sm {
+  font-size: var(--creu-text-sm);
+}
+
+.creu-typography--md {
+  font-size: var(--creu-text-md);
+}
+
+.creu-typography--lg {
+  font-size: var(--creu-text-lg);
+}
+
+.creu-typography--xl {
+  font-size: var(--creu-text-xl);
+  line-height: 1.45;
+}
+
+.creu-typography--2xl {
+  font-size: var(--creu-text-2xl);
+  line-height: 1.35;
+}
+
+.creu-typography--3xl {
+  font-size: var(--creu-text-3xl);
+  line-height: 1.25;
+}
+
+.creu-typography--4xl {
+  font-size: var(--creu-text-4xl);
+  line-height: 1.2;
+}
+
+/* Ton */
+.creu-typography--default {
+  color: inherit;
+}
+
+.creu-typography--muted {
+  color: var(--creu-fg-muted);
+}
+
+.creu-typography--accent {
+  color: var(--creu-accent);
+}
+
+.creu-typography--destructive {
+  color: var(--creu-destructive);
+}
+
+/* Odmiany */
+.creu-typography--weight-500 {
+  font-weight: 500;
+}
+
+.creu-typography--sans {
+  font-family: var(--creu-font-sans);
+}
+
+.creu-typography--serif {
+  font-family: var(--creu-font-serif);
+}
+
+.creu-typography--mono {
+  font-family: var(--creu-font-mono);
+}
+
+.creu-typography--truncate {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}

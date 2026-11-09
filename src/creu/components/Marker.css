@@ -1,0 +1,29 @@
+/* Creu Marker — zakreślenie tekstu.
+   Resetuje domyślne żółte tło <mark>; tło to miękka, zmieszana z przezroczystością
+   barwa, bez obramowania i bez cieni. box-decoration-break: clone sprawia,
+   że zakreślenie łamiące się między wierszami dostaje pełne narożniki w każdej linii. */
+
+.creu-marker {
+  box-sizing: border-box;
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  background-clip: padding-box;
+  color: var(--creu-fg);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* neutral — domyślny */
+.creu-marker--neutral {
+  background: color-mix(in srgb, var(--creu-fg-muted) 20%, transparent);
+}
+
+/* accent — miękka zieleń Creu */
+.creu-marker--accent {
+  background: color-mix(in srgb, var(--creu-accent) 22%, transparent);
+}
+
+/* destructive */
+.creu-marker--destructive {
+  background: color-mix(in srgb, var(--creu-destructive) 18%, transparent);
+}

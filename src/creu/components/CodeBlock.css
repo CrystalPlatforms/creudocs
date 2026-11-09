@@ -1,0 +1,38 @@
+/* Creu Code Block — blok kodu.
+   Studnio: powierzchnia inset z miękkim wciśnięciem neumorficznym,
+   obramowaniem i poziomym przewijaniem dla długich linii. */
+
+.creu-code-block {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface-inset);
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-code-block__label {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--creu-border);
+  color: var(--creu-fg-muted);
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-xs);
+  line-height: 1;
+  letter-spacing: var(--creu-tracking);
+}
+
+.creu-code-block__pre {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-family: var(--creu-font-mono);
+  font-size: var(--creu-text-sm);
+  line-height: 1.6;
+  color: var(--creu-fg);
+}
+
+.creu-code-block__pre code {
+  font-family: inherit;
+  white-space: pre;
+}

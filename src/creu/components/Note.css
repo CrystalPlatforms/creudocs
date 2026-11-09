@@ -1,0 +1,60 @@
+/* Creu Note — notka obok treści.
+   Płaska obudowa z miękkim tłem wariantu; bez cieni i bez interakcji.
+   Treść jest muted, nagłówek koloruje się na wariant. */
+
+.creu-note {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-md);
+  font-family: var(--creu-font-sans);
+}
+
+.creu-note__title {
+  font-size: var(--creu-text-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--creu-tracking);
+}
+
+.creu-note__body {
+  margin-top: 4px;
+  font-size: var(--creu-text-sm);
+  line-height: 1.55;
+  color: var(--creu-fg-muted);
+}
+
+.creu-note__body:first-child {
+  margin-top: 0;
+}
+
+/* neutral — domyślny */
+.creu-note--neutral {
+  border-color: var(--creu-border);
+  background: var(--creu-surface);
+}
+
+.creu-note--neutral .creu-note__title {
+  color: var(--creu-fg);
+}
+
+/* accent */
+.creu-note--accent {
+  border-color: color-mix(in srgb, var(--creu-accent) 35%, transparent);
+  background: var(--creu-accent-soft);
+}
+
+.creu-note--accent .creu-note__title {
+  color: var(--creu-accent);
+}
+
+/* destructive */
+.creu-note--destructive {
+  border-color: color-mix(in srgb, var(--creu-destructive) 35%, transparent);
+  background: color-mix(in srgb, var(--creu-destructive) 10%, transparent);
+}
+
+.creu-note--destructive .creu-note__title {
+  color: var(--creu-destructive);
+}

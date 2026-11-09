@@ -1,0 +1,65 @@
+/* Creu Book — karta wpisu dokumentacji (link).
+   Wzorzec Button: spoczynek z delikatnym obramowaniem → hover wzmacnia
+   border i unosi kartę → klik opuszcza. Ikona na hover przechodzi w zieleń. */
+
+.creu-book {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-sizing: border-box;
+  max-width: 420px;
+  padding: 14px 16px;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration) var(--creu-ease);
+}
+
+.creu-book:hover {
+  border-color: var(--creu-border-strong);
+  box-shadow: var(--creu-raise);
+}
+
+.creu-book:active {
+  box-shadow: none;
+}
+
+.creu-book:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 3px;
+}
+
+.creu-book__leading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  margin-top: 1px;
+  color: var(--creu-fg-muted);
+  transition: color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-book:hover .creu-book__leading {
+  color: var(--creu-accent);
+}
+
+.creu-book__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.creu-book__title {
+  color: inherit;
+}
+
+.creu-book__description {
+  display: block;
+}

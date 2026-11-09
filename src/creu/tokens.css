@@ -42,13 +42,19 @@
   --creu-radius-lg: 16px;
   --creu-radius-pill: 999px;
 
-  /* Typografia */
-  --creu-font-sans: "ABeeZee", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --creu-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Typografia — kroje i rytm zgodne z CRS-Theme (tweakcn) */
+  --creu-font-sans: "ABeeZee", ui-sans-serif, sans-serif, system-ui;
+  --creu-font-serif: "Source Serif 4", ui-serif, serif;
+  --creu-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --creu-tracking: 0.025em;
   --creu-text-xs: 12px;
   --creu-text-sm: 13px;
   --creu-text-md: 14px;
   --creu-text-lg: 15px;
+  --creu-text-xl: 17px;
+  --creu-text-2xl: 20px;
+  --creu-text-3xl: 24px;
+  --creu-text-4xl: 30px;
 
   /* Ruch */
   --creu-ease: cubic-bezier(0.4, 0, 0.2, 1);

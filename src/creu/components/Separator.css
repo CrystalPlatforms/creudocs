@@ -1,0 +1,21 @@
+/* Creu Separator — linia oddzielająca treść.
+   Płaski, 1px w kolorze --creu-border; wersja pionowa rozciąga się
+   wzdłuż osi elementu nadrzędnego (align-self: stretch). */
+
+.creu-separator {
+  box-sizing: border-box;
+  flex: none;
+  border: none;
+  background: var(--creu-border);
+}
+
+.creu-separator--horizontal {
+  width: 100%;
+  height: 1px;
+}
+
+.creu-separator--vertical {
+  width: 1px;
+  height: auto;
+  align-self: stretch;
+}

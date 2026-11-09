@@ -16,6 +16,25 @@ import TogglePage from './demo-pages/TogglePage';
 import ToggleGroupPage from './demo-pages/ToggleGroupPage';
 import BadgePage from './demo-pages/BadgePage';
 import ChipPage from './demo-pages/ChipPage';
+import PillPage from './demo-pages/PillPage';
+import StatusDotPage from './demo-pages/StatusDotPage';
+import MarkerPage from './demo-pages/MarkerPage';
+import IconsPage from './demo-pages/IconsPage';
+import TypographyPage from './demo-pages/TypographyPage';
+import HeadingPage from './demo-pages/HeadingPage';
+import TextPage from './demo-pages/TextPage';
+import LabelPage from './demo-pages/LabelPage';
+import DescriptionPage from './demo-pages/DescriptionPage';
+import SeparatorPage from './demo-pages/SeparatorPage';
+import KbdPage from './demo-pages/KbdPage';
+import CodeBlockPage from './demo-pages/CodeBlockPage';
+import SnippetPage from './demo-pages/SnippetPage';
+import CopyButtonPage from './demo-pages/CopyButtonPage';
+import BookPage from './demo-pages/BookPage';
+import NotePage from './demo-pages/NotePage';
+import ShowMorePage from './demo-pages/ShowMorePage';
+import MiddleTruncatePage from './demo-pages/MiddleTruncatePage';
+import RelativeTimePage from './demo-pages/RelativeTimePage';
 
 const readTheme = () => {
   try {
@@ -134,6 +153,44 @@ export default function App() {
           <BadgePage />
         ) : activeValue === 'chip' ? (
           <ChipPage />
+        ) : activeValue === 'pill' ? (
+          <PillPage />
+        ) : activeValue === 'status-dot' ? (
+          <StatusDotPage />
+        ) : activeValue === 'marker' ? (
+          <MarkerPage />
+        ) : activeValue === 'icons' ? (
+          <IconsPage />
+        ) : activeValue === 'typography' ? (
+          <TypographyPage />
+        ) : activeValue === 'heading' ? (
+          <HeadingPage />
+        ) : activeValue === 'text' ? (
+          <TextPage />
+        ) : activeValue === 'label' ? (
+          <LabelPage />
+        ) : activeValue === 'description' ? (
+          <DescriptionPage />
+        ) : activeValue === 'separator-divider' ? (
+          <SeparatorPage />
+        ) : activeValue === 'kbd-keyboard-input' ? (
+          <KbdPage />
+        ) : activeValue === 'code-block' ? (
+          <CodeBlockPage />
+        ) : activeValue === 'snippet' ? (
+          <SnippetPage />
+        ) : activeValue === 'copy-button' ? (
+          <CopyButtonPage />
+        ) : activeValue === 'book' ? (
+          <BookPage />
+        ) : activeValue === 'note' ? (
+          <NotePage />
+        ) : activeValue === 'show-more' ? (
+          <ShowMorePage />
+        ) : activeValue === 'middle-truncate' ? (
+          <MiddleTruncatePage />
+        ) : activeValue === 'relative-time' ? (
+          <RelativeTimePage />
         ) : (
           <p className="not-built">Not built yet.</p>
         )}
