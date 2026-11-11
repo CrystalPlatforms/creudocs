@@ -175,6 +175,7 @@ button.creu-chip__main:active:not(:disabled) {
 
 .creu-chip__remove:active:not(:disabled) {
   background: color-mix(in srgb, currentColor 22%, transparent);
+  box-shadow: var(--creu-inset-soft);
 }
 
 .creu-chip__remove:focus-visible {

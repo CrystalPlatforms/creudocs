@@ -1,0 +1,128 @@
+/* Creu RadioGroup — płaskie kółka z obramowaniem, bez neumorfizmu.
+   Wybór zalewa kółko akcentem, a kropka w środku się pojawia. */
+
+.creu-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.creu-radio-group--horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.creu-radio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-md);
+  color: var(--creu-fg);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.creu-radio--sm {
+  font-size: var(--creu-text-sm);
+  gap: 7px;
+}
+
+.creu-radio[data-disabled] {
+  cursor: not-allowed;
+}
+
+.creu-radio__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.creu-radio__input:disabled {
+  cursor: inherit;
+}
+
+/* Kółko — flat + ramka, bez cieni */
+.creu-radio__circle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--creu-border-strong);
+  border-radius: 50%;
+  background: var(--creu-surface);
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-radio--sm .creu-radio__circle {
+  width: 16px;
+  height: 16px;
+}
+
+.creu-radio--md .creu-radio__circle {
+  width: 18px;
+  height: 18px;
+}
+
+.creu-radio__input:focus-visible + .creu-radio__circle {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 2px;
+}
+
+/* Zaznaczone — akcent bez cieni */
+.creu-radio__input:checked + .creu-radio__circle {
+  border-color: var(--creu-accent);
+  background: var(--creu-accent);
+}
+
+/* Kropka */
+.creu-radio__dot {
+  display: block;
+  border-radius: 50%;
+  background: var(--creu-accent-fg);
+  transform: scale(0);
+  transition: transform var(--creu-duration) var(--creu-ease-out);
+}
+
+.creu-radio--md .creu-radio__dot {
+  width: 7px;
+  height: 7px;
+}
+
+.creu-radio--sm .creu-radio__dot {
+  width: 6px;
+  height: 6px;
+}
+
+.creu-radio__input:checked + .creu-radio__circle .creu-radio__dot {
+  transform: scale(1);
+}
+
+.creu-radio__input:disabled + .creu-radio__circle {
+  opacity: 0.45;
+}
+
+.creu-radio[data-disabled] .creu-radio__text {
+  opacity: 0.45;
+}
+
+.creu-radio__text {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-radio__circle,
+  .creu-radio__dot {
+    transition-duration: 0.01ms;
+  }
+}

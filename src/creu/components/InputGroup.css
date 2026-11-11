@@ -1,0 +1,148 @@
+/* Creu InputGroup — płaski kontener z obramowaniem wokół "gołego" Inputa:
+   bez efektów w spoczynku → klik/fokus wciska cały kontener do środka
+   i zalewa ramkę akcentem. */
+
+.creu-input-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--creu-border-strong);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface);
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration) var(--creu-ease);
+}
+
+.creu-input-group--sm {
+  min-height: 32px;
+  padding-inline: 8px;
+  border-radius: var(--creu-radius-sm);
+}
+
+.creu-input-group--md {
+  min-height: 38px;
+  padding-inline: 10px;
+}
+
+.creu-input-group--lg {
+  min-height: 46px;
+  padding-inline: 12px;
+  border-radius: var(--creu-radius-lg);
+}
+
+.creu-input-group:focus-within {
+  border-color: var(--creu-accent);
+  box-shadow: var(--creu-inset), 0 0 0 1px var(--creu-accent);
+}
+
+/* Input w środku traci własną ramkę i tło — wszystko przejmuje grupa */
+.creu-input-group .creu-input {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.creu-input-group .creu-input--sm,
+.creu-input-group .creu-input--md,
+.creu-input-group .creu-input--lg {
+  padding-inline: 0;
+  /* Karet na samym brzegu pola bywa przycinany — dajemy mu 3px oddechu */
+  padding-inline-start: 3px;
+}
+
+.creu-input-group .creu-input:focus {
+  outline: none;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Dodatki — ikony i krótkie teksty */
+.creu-input-group__adornment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-shrink: 0;
+  color: var(--creu-fg-muted);
+  font-size: var(--creu-text-sm);
+}
+
+.creu-input-group__adornment--leading {
+  order: -1;
+}
+
+.creu-input-group__adornment > svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Mały kwadratowy przycisk akcji w polu (np. wyczyść, pokaż hasło, ± ) */
+.creu-input-group__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-sm);
+  background: transparent;
+  color: var(--creu-fg-muted);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease),
+    color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-input-group__action:hover:not(:disabled) {
+  border-color: var(--creu-border-strong);
+  color: var(--creu-fg);
+}
+
+.creu-input-group__action:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-input-group__action:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 2px;
+}
+
+.creu-input-group__action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.creu-input-group__action > svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* invalid — czerwona ramka, fokus wciska kontener i pogrubia ją na czerwono */
+.creu-input-group[data-invalid] {
+  border-color: var(--creu-destructive);
+}
+
+.creu-input-group[data-invalid]:focus-within {
+  border-color: var(--creu-destructive);
+  box-shadow: var(--creu-inset), 0 0 0 1px var(--creu-destructive);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-input-group,
+  .creu-input-group__action {
+    transition-duration: 0.01ms;
+  }
+}

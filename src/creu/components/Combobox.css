@@ -1,0 +1,131 @@
+/* Creu Combobox — Input z listą podpowiedzi (wspólne klasy również
+   dla Autocomplete). Lista uniesiona (raise), filtr na żywo w TSX. */
+
+.creu-combobox {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+}
+
+.creu-combobox__list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  min-width: calc(100% + 48px);
+  max-height: 280px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 0;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface-raised);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  transform-origin: top;
+  animation: creu-combobox-list-in var(--creu-duration-fast) var(--creu-ease-out);
+}
+
+.creu-combobox__list--top {
+  top: auto;
+  bottom: calc(100% + 6px);
+  transform-origin: bottom;
+}
+
+.creu-combobox__option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 0;
+  font-size: var(--creu-text-md);
+  /* normal zamiast 1 — line-height 1 obcina ogonki liter (g, j, p) przy ellipsis */
+  line-height: normal;
+  color: var(--creu-fg);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    background-color var(--creu-duration-fast) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-combobox__option:active:not(.creu-combobox__option--disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-combobox__option--active {
+  background: var(--creu-accent-soft);
+}
+
+.creu-combobox__option--disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Wejście listy — jak w DropdownMenu */
+@keyframes creu-combobox-list-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+[data-theme="light"] .creu-combobox__list {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+
+.creu-combobox__icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--creu-fg-muted);
+}
+
+.creu-combobox__icon > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.creu-combobox__option-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.creu-combobox__check {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--creu-accent);
+}
+
+.creu-combobox__check > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.creu-combobox__empty {
+  padding: 10px 14px;
+  color: var(--creu-fg-muted);
+  font-size: var(--creu-text-sm);
+  text-align: center;
+}
+
+/* Autocomplete — podświetlenie trafienia we wpisanym tekście */
+.creu-autocomplete__match {
+  color: var(--creu-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-combobox__list {
+    animation: none;
+  }
+}

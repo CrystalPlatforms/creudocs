@@ -1,5 +1,4 @@
 import { Marker } from '../creu';
-import CollapsibleSection from '../components/CollapsibleSection';
 
 export default function MarkerPage() {
   return (
@@ -8,12 +7,19 @@ export default function MarkerPage() {
         <h1>Marker</h1>
       </header>
 
-      <CollapsibleSection title="Variant 1">
         <section className="docs-section">
           <h2>Variants</h2>
           <div className="docs-canvas">
             <p style={{ margin: 0 }}>
               Reply to the <Marker>review comment</Marker> before Friday.
+            </p>
+          </div>
+          <div className="docs-canvas">
+            <p style={{ margin: 0 }}>
+              The release is <Marker variant="accent">on track variant 2</Marker>.
+            </p>
+            <p style={{ margin: 0 }}>
+              The invoice is <Marker variant="destructive">overdue variant 2</Marker>.
             </p>
           </div>
         </section>
@@ -37,20 +43,6 @@ export default function MarkerPage() {
             </p>
           </div>
         </section>
-      </CollapsibleSection>
-
-      <CollapsibleSection title="Variant 2">
-        <section className="docs-section">
-          <h2>Variants</h2>
-          <div className="docs-canvas">
-            <p style={{ margin: 0 }}>
-              The release is <Marker variant="accent">on track variant 2</Marker>.
-            </p>
-            <p style={{ margin: 0 }}>
-              The invoice is <Marker variant="destructive">overdue variant 2</Marker>.
-            </p>
-          </div>
-        </section>
 
         <section className="docs-section">
           <h2>In paragraph</h2>
@@ -61,7 +53,6 @@ export default function MarkerPage() {
             </p>
           </div>
         </section>
-      </CollapsibleSection>
     </article>
   );
 }

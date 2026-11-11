@@ -19,7 +19,7 @@ export const catalogGroups = [
     components: [
       'Form', 'Form Field', 'Input / Text Field', 'Input Group', 'Textarea', 'Number Field',
       'Search Field', 'Checkbox', 'Radio Group', 'Switch', 'Select', 'Native Select',
-      'Combobox', 'Autocomplete', 'Multi Select', 'Transfer List', 'Slider', 'Rating',
+      'Combobox', 'Autocomplete', 'Multi Select', 'Slider', 'Rating',
       'Choicebox', 'Input OTP', 'Calendar', 'Date Picker', 'Date Range Picker', 'Time Picker',
       'Date Time Picker', 'File Upload', 'Attachment',
     ],

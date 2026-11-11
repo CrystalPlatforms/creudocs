@@ -1,0 +1,36 @@
+/* Creu Form — kolumna pól z równym odstępem.
+   Fieldset tylko porządkuje strukturę i daje natywne blokowanie pól
+   (disabled) — sam nie ma żadnej stylizacji poza resetem. */
+
+.creu-form {
+  display: block;
+  margin: 0;
+}
+
+.creu-form--sm .creu-form__fieldset {
+  gap: 12px;
+}
+
+.creu-form--md .creu-form__fieldset {
+  gap: 20px;
+}
+
+.creu-form--lg .creu-form__fieldset {
+  gap: 28px;
+}
+
+.creu-form__fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.creu-form__fieldset:disabled .creu-form-field__label,
+.creu-form__fieldset:disabled .creu-form-field__description {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

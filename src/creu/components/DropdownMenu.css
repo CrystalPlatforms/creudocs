@@ -189,7 +189,8 @@
   background: transparent;
   color: var(--creu-fg);
   font: inherit;
-  line-height: 1;
+  /* normal zamiast 1 — line-height 1 obcina ogonki liter (g, j, p) */
+  line-height: normal;
   text-align: left;
   white-space: nowrap;
   cursor: pointer;

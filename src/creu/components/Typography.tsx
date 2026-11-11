@@ -67,7 +67,6 @@ export function Typography({
   ];
   if (weight === 500) classes.push('creu-typography--weight-500');
   if (truncate) classes.push('creu-typography--truncate');
-  if (truncate) classes.push('creu-typography--truncate');
   if (className) classes.push(className);
 
   return (

@@ -1,0 +1,72 @@
+/* Creu InputOTP — rząd płaskich kwadracików z ramką (jak Input):
+   fokus wciska kostkę i zalewa ramkę akcentem. */
+
+.creu-input-otp {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.creu-input-otp--sm {
+  gap: 6px;
+}
+
+.creu-input-otp--lg {
+  gap: 10px;
+}
+
+.creu-input-otp__box {
+  display: block;
+  width: 38px;
+  height: 38px;
+  box-sizing: border-box;
+  padding: 0;
+  border: 1px solid var(--creu-border-strong);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+  caret-color: var(--creu-fg);
+  font-family: var(--creu-font-mono);
+  font-size: var(--creu-text-2xl);
+  line-height: 1;
+  text-align: center;
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration) var(--creu-ease);
+}
+
+.creu-input-otp--sm .creu-input-otp__box {
+  width: 30px;
+  height: 30px;
+  font-size: var(--creu-text-lg);
+  border-radius: var(--creu-radius-sm);
+}
+
+.creu-input-otp--lg .creu-input-otp__box {
+  width: 46px;
+  height: 46px;
+  font-size: var(--creu-text-3xl);
+  border-radius: var(--creu-radius-lg);
+}
+
+.creu-input-otp__box:focus {
+  outline: none;
+  border-color: var(--creu-accent);
+  box-shadow: var(--creu-inset), 0 0 0 1px var(--creu-accent);
+}
+
+.creu-input-otp[data-invalid] .creu-input-otp__box {
+  border-color: var(--creu-destructive);
+}
+
+.creu-input-otp[data-invalid] .creu-input-otp__box:focus {
+  border-color: var(--creu-destructive);
+  box-shadow: var(--creu-inset), 0 0 0 1px var(--creu-destructive);
+}
+
+.creu-input-otp[data-disabled] {
+  opacity: 0.45;
+}
+
+.creu-input-otp[data-disabled] .creu-input-otp__box {
+  cursor: not-allowed;
+}

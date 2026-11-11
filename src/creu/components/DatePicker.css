@@ -1,0 +1,122 @@
+/* Creu DatePicker — trigger jako InputGroup (flat + ramka, fokus wciska),
+   popup w stylu DropdownMenu. Klasy .creu-picker* współdzielą też
+   DateRangePicker i DateTimePicker. */
+
+.creu-picker {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+}
+
+.creu-date-picker__trigger {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.creu-date-picker__anchor {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.creu-date-picker__trigger .creu-input {
+  cursor: pointer;
+}
+
+.creu-date-picker__trigger:focus-within {
+  border-color: var(--creu-accent);
+  box-shadow: var(--creu-inset), 0 0 0 1px var(--creu-accent);
+}
+
+.creu-date-picker__icon-slot {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--creu-fg-muted);
+}
+
+.creu-date-picker__chevron {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  color: var(--creu-fg-muted);
+  transition: transform var(--creu-duration) var(--creu-ease);
+}
+
+.creu-picker--open .creu-date-picker__chevron {
+  transform: rotate(180deg);
+}
+
+.creu-picker .creu-picker__popup {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 100;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 10px;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface-raised);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  transform-origin: top;
+  animation: creu-picker-popup-in var(--creu-duration-fast) var(--creu-ease-out);
+}
+
+.creu-picker__popup--top {
+  top: auto;
+  bottom: calc(100% + 6px);
+  transform-origin: bottom;
+}
+
+@keyframes creu-picker-popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+[data-theme="light"] .creu-picker__popup {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+
+/* Rząd godziny w DateTimePicker — separator + tarcza zegara */
+.creu-date-time__divider {
+  height: 1px;
+  margin: 10px -10px;
+  background: var(--creu-border);
+}
+
+.creu-date-time__time-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.creu-date-time__time-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--creu-fg-muted);
+}
+
+/* invalid */
+.creu-picker[data-invalid] .creu-date-picker__trigger {
+  border-color: var(--creu-destructive);
+}
+
+.creu-picker[data-invalid] .creu-date-picker__trigger:focus-within {
+  border-color: var(--creu-destructive);
+  box-shadow: var(--creu-inset), 0 0 0 1px var(--creu-destructive);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-picker__popup {
+    animation: none;
+  }
+}

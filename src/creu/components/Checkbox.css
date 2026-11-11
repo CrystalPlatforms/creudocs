@@ -1,0 +1,128 @@
+/* Creu Checkbox — płaski kwadratik z obramowaniem, bez neumorfizmu.
+   Zaznaczenie zalewa go akcentem. Natywny input jest przezroczysty
+   i leży na wierzchu, więc kliknięcie i klawiatura zostają natywne. */
+
+.creu-checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-md);
+  color: var(--creu-fg);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.creu-checkbox--sm {
+  font-size: var(--creu-text-sm);
+  gap: 7px;
+}
+
+.creu-checkbox[data-disabled] {
+  cursor: not-allowed;
+}
+
+/* Input jest wszędzie, ale niewidoczny — klik w label trafia w niego */
+.creu-checkbox__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.creu-checkbox__input:disabled {
+  cursor: inherit;
+}
+
+/* Kwadracik — flat + ramka, bez cieni */
+.creu-checkbox__box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--creu-border-strong);
+  border-radius: var(--creu-radius-sm);
+  background: var(--creu-surface);
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-checkbox--sm .creu-checkbox__box {
+  width: 16px;
+  height: 16px;
+}
+
+.creu-checkbox--md .creu-checkbox__box {
+  width: 18px;
+  height: 18px;
+}
+
+.creu-checkbox__input:focus-visible + .creu-checkbox__box {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 2px;
+}
+
+/* Zaznaczony — akcent bez cieni */
+.creu-checkbox__input:checked + .creu-checkbox__box {
+  border-color: var(--creu-accent);
+  background: var(--creu-accent);
+}
+
+/* Znak — ptaszek z dwóch odcinków ramki, obrócony o 45° */
+.creu-checkbox__mark {
+  display: block;
+  box-sizing: border-box;
+  width: 40%;
+  height: 55%;
+  margin-top: -8%;
+  border: 0 solid var(--creu-accent-fg);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  opacity: 0;
+}
+
+.creu-checkbox__input:checked + .creu-checkbox__box .creu-checkbox__mark {
+  opacity: 1;
+}
+
+/* Nieokreślony — pozioma kreska zamiast ptaszka */
+.creu-checkbox__box[data-indeterminate] .creu-checkbox__mark {
+  width: 60%;
+  height: 1.5px;
+  margin-top: 0;
+  border: 0;
+  border-radius: 1px;
+  background: var(--creu-accent-fg);
+  transform: none;
+  opacity: 1;
+}
+
+.creu-checkbox__box[data-indeterminate] {
+  border-color: var(--creu-accent);
+  background: var(--creu-accent);
+}
+
+.creu-checkbox__input:disabled + .creu-checkbox__box {
+  opacity: 0.45;
+}
+
+.creu-checkbox[data-disabled] .creu-checkbox__text {
+  opacity: 0.45;
+}
+
+.creu-checkbox__text {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-checkbox__box {
+    transition-duration: 0.01ms;
+  }
+}

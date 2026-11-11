@@ -1,0 +1,26 @@
+/* Creu FormField — etykieta nad polem, opis i błąd pod nim,
+   wszystko w jednym pionowym rytmie. */
+
+.creu-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-inline-size: 0;
+}
+
+.creu-form-field__label {
+  padding-inline-start: 2px;
+}
+
+.creu-form-field__required {
+  color: var(--creu-accent);
+}
+
+.creu-form-field__description {
+  padding-inline-start: 2px;
+}
+
+.creu-form-field__error {
+  margin: 0;
+  padding-inline-start: 2px;
+}

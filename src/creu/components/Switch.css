@@ -1,0 +1,127 @@
+/* Creu Switch — płaski tor z obramowaniem, bez neumorfizmu;
+   ON zalewa go akcentem. Gałka lekko unosi się nad tor (cień raise),
+   klika natywnie i przeciąga się za kursorem (pointer capture w TSX). */
+
+.creu-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-md);
+  color: var(--creu-fg);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.creu-switch--sm {
+  font-size: var(--creu-text-sm);
+  gap: 8px;
+}
+
+.creu-switch[data-disabled] {
+  cursor: not-allowed;
+}
+
+.creu-switch__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  cursor: inherit;
+}
+
+/* Tor — flat + ramka, bez cieni; touch-action none, żeby przeciąganie
+   na dotyku nie scrollowało strony */
+.creu-switch__track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--creu-border-strong);
+  border-radius: var(--creu-radius-pill);
+  background: var(--creu-surface);
+  touch-action: none;
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-switch--md .creu-switch__track {
+  width: 40px;
+  height: 22px;
+  padding: 3px;
+}
+
+.creu-switch--sm .creu-switch__track {
+  width: 32px;
+  height: 18px;
+  padding: 2px;
+}
+
+.creu-switch__input:focus-visible + .creu-switch__track {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 2px;
+}
+
+/* ON — akcent bez cieni */
+.creu-switch__input:checked + .creu-switch__track {
+  border-color: var(--creu-accent);
+  background: var(--creu-accent);
+}
+
+/* Gałka */
+.creu-switch__knob {
+  display: block;
+  border-radius: 50%;
+  background: var(--creu-fg);
+  box-shadow: var(--creu-raise);
+  transition: transform var(--creu-duration) var(--creu-ease-out);
+}
+
+.creu-switch--md .creu-switch__knob {
+  width: 14px;
+  height: 14px;
+}
+
+.creu-switch--sm .creu-switch__knob {
+  width: 12px;
+  height: 12px;
+}
+
+.creu-switch__input:checked + .creu-switch__track .creu-switch__knob {
+  transform: translateX(18px);
+  background: var(--creu-accent-fg);
+}
+
+.creu-switch--sm .creu-switch__input:checked + .creu-switch__track .creu-switch__knob {
+  transform: translateX(14px);
+}
+
+/* Podczas przeciągania gałka leci 1:1 za kursorem — bez animacji */
+.creu-switch__track[data-dragging] .creu-switch__knob {
+  transition: none;
+}
+
+.creu-switch__input:disabled + .creu-switch__track {
+  opacity: 0.45;
+}
+
+.creu-switch[data-disabled] .creu-switch__text {
+  opacity: 0.45;
+}
+
+.creu-switch__text {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-switch__track,
+  .creu-switch__knob {
+    transition-duration: 0.01ms;
+  }
+}

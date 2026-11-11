@@ -1,0 +1,100 @@
+/* Creu Slider — płaski tor z ramką, wypełnienie akcentem.
+   Gałka flat z ramką; wciśnięcie toru (fokus/drag) pogrubia ramkę
+   i zalewa ją akcentem, gałka leci 1:1 za kursorem. */
+
+.creu-slider {
+  display: inline-flex;
+  width: 100%;
+}
+
+.creu-slider[data-disabled] {
+  opacity: 0.45;
+}
+
+.creu-slider__track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 20px;
+  box-sizing: border-box;
+  touch-action: none;
+  cursor: pointer;
+}
+
+/* Sama szyna */
+.creu-slider__track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border: 1px solid var(--creu-border-strong);
+  border-radius: var(--creu-radius-pill);
+  background: var(--creu-surface);
+  box-sizing: border-box;
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration) var(--creu-ease);
+}
+
+.creu-slider__track[data-dragging]::before {
+  border-color: var(--creu-accent);
+  box-shadow: 0 0 0 1px var(--creu-accent);
+}
+
+.creu-slider__fill {
+  position: absolute;
+  left: 0;
+  height: 4px;
+  border-radius: var(--creu-radius-pill);
+  background: var(--creu-accent);
+  pointer-events: none;
+}
+
+.creu-slider__thumb {
+  position: absolute;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--creu-border-strong);
+  border-radius: 50%;
+  background: var(--creu-surface);
+  box-shadow: var(--creu-raise);
+  cursor: grab;
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-slider__thumb:hover:not(:disabled) {
+  border-color: var(--creu-accent);
+  background: var(--creu-accent);
+}
+
+.creu-slider__thumb:active:not(:disabled) {
+  cursor: grabbing;
+  border-color: var(--creu-accent);
+  background: var(--creu-accent);
+  /* neumorficzne wciśnięcie gałki w chwili kliknięcia */
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-slider__thumb:focus-visible {
+  outline: none;
+  border-color: var(--creu-accent);
+  box-shadow: 0 0 0 1px var(--creu-accent);
+}
+
+.creu-slider__thumb:disabled {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-slider__track::before,
+  .creu-slider__thumb {
+    transition-duration: 0.01ms;
+  }
+}

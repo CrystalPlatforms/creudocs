@@ -1,0 +1,172 @@
+/* Creu Choicebox — karta do zaznaczania: flat + ramka; zaznaczenie
+   zalewa ramkę akcentem i dokłada miękkie tło akcentu.
+   Wskaźnik: kółko (single) albo kwadracik z ptaszkiem (multiple). */
+
+.creu-choicebox-group {
+  display: grid;
+  gap: 10px;
+}
+
+.creu-choicebox-group--horizontal {
+  /* flex zamiast gridu — auto-fit w grido nie działa przy nieokreślonej
+     szerokości i karty stawały w pionie; width 100% eliminuje wąski
+     rozmiar grupy jako elementu kanwy */
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.creu-choicebox-group--horizontal .creu-choicebox {
+  flex: 1 1 200px;
+}
+
+.creu-choicebox {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid var(--creu-border-strong);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration) var(--creu-ease);
+}
+
+.creu-choicebox--sm {
+  padding: 9px 12px;
+  gap: 8px;
+}
+
+.creu-choicebox:hover .creu-choicebox__input:not(:disabled) {
+  cursor: pointer;
+}
+
+.creu-choicebox__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.creu-choicebox__input:disabled {
+  cursor: inherit;
+}
+
+.creu-choicebox__input:focus-visible ~ .creu-choicebox__content {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 2px;
+}
+
+/* Zaznaczona karta */
+.creu-choicebox--selected {
+  border-color: var(--creu-accent);
+  background: var(--creu-accent-soft);
+  box-shadow: 0 0 0 1px var(--creu-accent);
+}
+
+/* Wskaźnik — w każdym wariancie kropka: single = kółko, multiple = kwadracik */
+.creu-choicebox__indicator {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--creu-border-strong);
+  background: var(--creu-surface);
+  margin-top: 1px;
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-choicebox--sm .creu-choicebox__indicator {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--creu-radius-sm);
+}
+
+.creu-choicebox--md .creu-choicebox__indicator {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--creu-radius-sm);
+}
+
+/* single — kółko */
+.creu-choicebox-group[role="radiogroup"] .creu-choicebox__indicator {
+  border-radius: 50%;
+}
+
+.creu-choicebox__mark {
+  display: block;
+  border-radius: 50%;
+  background: var(--creu-accent);
+  transform: scale(0);
+  transition: transform var(--creu-duration) var(--creu-ease-out);
+}
+
+.creu-choicebox--sm .creu-choicebox__mark {
+  width: 6px;
+  height: 6px;
+}
+
+.creu-choicebox--md .creu-choicebox__mark {
+  width: 7px;
+  height: 7px;
+}
+
+.creu-choicebox--selected .creu-choicebox__indicator {
+  border-color: var(--creu-accent);
+}
+
+.creu-choicebox--selected .creu-choicebox__mark {
+  transform: scale(1);
+}
+
+/* Treść karty */
+.creu-choicebox__content {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  border-radius: var(--creu-radius-sm);
+}
+
+.creu-choicebox__title {
+  font-size: var(--creu-text-md);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.creu-choicebox--sm .creu-choicebox__title {
+  font-size: var(--creu-text-sm);
+}
+
+.creu-choicebox__description {
+  font-size: var(--creu-text-sm);
+  line-height: 1.4;
+  color: var(--creu-fg-muted);
+}
+
+.creu-choicebox[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-choicebox,
+  .creu-choicebox__indicator,
+  .creu-choicebox__mark {
+    transition-duration: 0.01ms;
+  }
+}

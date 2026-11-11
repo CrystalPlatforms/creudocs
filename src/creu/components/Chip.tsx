@@ -18,8 +18,9 @@ export interface ChipProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>,
   onSelectedChange?: (selected: boolean) => void;
   /** Element przed tekstem, np. ikona. */
   leading?: ReactNode;
-  /** Pokazuje przycisk usuwania (✕) i wywołuje go po kliknięciu. */
-  onRemove?: () => void;
+  /** Pokazuje przycisk usuwania (✕) i wywołuje go po kliknięciu
+   *  (handler dostaje zdarzenie, więc można zrobić stopPropagation). */
+  onRemove?: MouseEventHandler<HTMLButtonElement>;
   /** Etykieta przycisku usuwania dla czytników ekranu. Domyślnie "Remove". */
   removeLabel?: string;
   /** Akcja kliknięcia chipa (bez niej chip jest nieklikalny, chyba że selekcjonuje). */

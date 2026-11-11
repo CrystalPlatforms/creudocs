@@ -1,0 +1,210 @@
+/* Creu Calendar — płaska siatka miesiąca: dni bez tła z ramką na hover,
+   klik wciska (inset), wybrany zalewa akcentem, środek zakresu dostaje
+   miękką zieleń, dziś zielony kontur. Nawigacja to płaskie kwadraciki. */
+
+.creu-calendar {
+  width: 280px;
+  box-sizing: border-box;
+  font-family: var(--creu-font-sans);
+  user-select: none;
+}
+
+.creu-calendar[data-disabled] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.creu-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.creu-calendar__label {
+  font-size: var(--creu-text-md);
+  font-weight: 500;
+  color: var(--creu-fg);
+}
+
+/* Nazwa miesiąca jako przycisk — otwiera wybór miesiąca i roku */
+.creu-calendar__title {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.creu-calendar__label--button {
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-sm);
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-calendar__label--button:hover:not(:disabled) {
+  border-color: var(--creu-border-strong);
+  color: var(--creu-fg);
+}
+
+.creu-calendar__label--button:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-calendar__label--button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 2px;
+}
+
+.creu-calendar__label--button:disabled {
+  cursor: not-allowed;
+}
+
+.creu-calendar__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--creu-border-strong);
+  border-radius: var(--creu-radius-sm);
+  background: var(--creu-surface);
+  color: var(--creu-fg-muted);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease),
+    color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-calendar__nav:hover:not(:disabled) {
+  border-color: var(--creu-accent);
+  color: var(--creu-accent);
+}
+
+.creu-calendar__nav:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-calendar__nav:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 2px;
+}
+
+.creu-calendar__nav:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.creu-calendar__nav > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.creu-calendar__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 4px;
+}
+
+.creu-calendar__weekday {
+  padding: 4px 0;
+  font-size: var(--creu-text-xs);
+  color: var(--creu-fg-muted);
+  text-align: center;
+}
+
+.creu-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+/* Siatka miesięcy — widok po kliknięciu nazwy miesiąca w nagłówku */
+.creu-calendar__months {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.creu-calendar__months .creu-calendar__day {
+  height: 40px;
+  font-size: var(--creu-text-md);
+}
+
+.creu-calendar__day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-sm);
+  background: transparent;
+  color: var(--creu-fg);
+  font-family: inherit;
+  font-size: var(--creu-text-sm);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease),
+    color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-calendar__day:hover:not(:disabled) {
+  border-color: var(--creu-border-strong);
+}
+
+.creu-calendar__day:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-calendar__day:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 1px;
+}
+
+.creu-calendar__day--today {
+  border-color: var(--creu-accent);
+}
+
+.creu-calendar__day--highlighted {
+  border-color: transparent;
+  background: var(--creu-accent-soft);
+}
+
+.creu-calendar__day--selected,
+.creu-calendar__day--selected:hover:not(:disabled) {
+  border-color: var(--creu-accent);
+  background: var(--creu-accent);
+  color: var(--creu-accent-fg);
+}
+
+.creu-calendar__day:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.creu-calendar__day--empty {
+  visibility: hidden;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-calendar__day,
+  .creu-calendar__nav {
+    transition-duration: 0.01ms;
+  }
+}

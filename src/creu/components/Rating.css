@@ -1,0 +1,111 @@
+/* Creu Rating — czyste kontury gwiazdek, bez kresek i rysowania.
+   Hover z żółci kontur, kliknięcie robi "yippee": gwiazdka znika
+   i wskakuje wypełniona złotem. Kontur z tokenu Creu, złoto klasyczne. */
+
+.creu-rating {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 5px;
+  --creu-rating-stroke: var(--creu-border-strong);
+  --creu-rating-fill: #ffc73a;
+}
+
+.creu-rating[data-disabled] {
+  opacity: 0.45;
+}
+
+.creu-rating__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.creu-rating__star {
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.creu-rating__star--static {
+  cursor: default;
+}
+
+.creu-rating__star svg {
+  overflow: visible;
+  fill: transparent;
+  stroke: var(--creu-rating-stroke);
+  stroke-linejoin: bevel;
+  transition: stroke 0.2s, fill 0.5s;
+}
+
+.creu-rating--sm .creu-rating__star svg {
+  width: 18px;
+  height: 18px;
+}
+
+.creu-rating--md .creu-rating__star svg {
+  width: 24px;
+  height: 24px;
+}
+
+.creu-rating--lg .creu-rating__star svg {
+  width: 30px;
+  height: 30px;
+}
+
+.creu-rating__input:focus-visible + .creu-rating__star {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Hover — kontur staje się złoty */
+.creu-rating__star:hover svg {
+  stroke: var(--creu-rating-fill);
+}
+
+/* Zaznaczona gwiazdka i wszystkie od lewej — złote wypełnienie z popem */
+.creu-rating__input:checked + .creu-rating__star svg,
+.creu-rating__input:checked ~ .creu-rating__star svg,
+.creu-rating__star--checked svg {
+  transition: 0s;
+  animation: creu-rating-yippee 0.75s backwards;
+  fill: var(--creu-rating-fill);
+  stroke: var(--creu-rating-fill);
+}
+
+@keyframes creu-rating-yippee {
+  0% {
+    transform: scale(1);
+    fill-opacity: 0;
+  }
+
+  30% {
+    transform: scale(0);
+    fill-opacity: 0;
+  }
+
+  30.1% {
+    fill-opacity: 1;
+  }
+
+  60% {
+    transform: scale(1.2);
+    fill-opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    fill-opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-rating__input:checked + .creu-rating__star svg,
+  .creu-rating__input:checked ~ .creu-rating__star svg,
+  .creu-rating__star--checked svg {
+    animation: none;
+  }
+}

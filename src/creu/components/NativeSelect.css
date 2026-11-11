@@ -1,0 +1,92 @@
+/* Creu NativeSelect — natywny <select> bez domyślnej skórki:
+   flat + ramka, fokus wciska pole i zalewa ramkę akcentem,
+   strzałka chevron narysowana inline. */
+
+.creu-native-select {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+}
+
+.creu-native-select__control {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  border: 1px solid var(--creu-border-strong);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+  letter-spacing: var(--creu-tracking);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration) var(--creu-ease);
+}
+
+.creu-native-select--sm .creu-native-select__control {
+  height: 32px;
+  padding: 0 26px 0 10px;
+  font-size: var(--creu-text-sm);
+  border-radius: var(--creu-radius-sm);
+}
+
+.creu-native-select--md .creu-native-select__control {
+  height: 38px;
+  padding: 0 30px 0 12px;
+  font-size: var(--creu-text-md);
+}
+
+.creu-native-select--lg .creu-native-select__control {
+  height: 46px;
+  padding: 0 34px 0 14px;
+  font-size: var(--creu-text-lg);
+  border-radius: var(--creu-radius-lg);
+}
+
+.creu-native-select__control:focus {
+  outline: none;
+  border-color: var(--creu-accent);
+  box-shadow: var(--creu-inset), 0 0 0 1px var(--creu-accent);
+}
+
+.creu-native-select__control:hover:not(:disabled) {
+  border-color: var(--creu-border-strong);
+}
+
+.creu-native-select__control:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.creu-native-select__chevron {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  color: var(--creu-fg-muted);
+  pointer-events: none;
+}
+
+.creu-native-select--sm .creu-native-select__chevron {
+  right: 8px;
+}
+
+.creu-native-select--lg .creu-native-select__chevron {
+  right: 12px;
+}
+
+.creu-native-select[data-invalid] .creu-native-select__control {
+  border-color: var(--creu-destructive);
+}
+
+.creu-native-select[data-invalid] .creu-native-select__control:focus {
+  border-color: var(--creu-destructive);
+  box-shadow: var(--creu-inset), 0 0 0 1px var(--creu-destructive);
+}

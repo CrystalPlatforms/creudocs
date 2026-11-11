@@ -2,6 +2,7 @@ import { Fragment, useCallback, useContext, useEffect, useId, useLayoutEffect, u
 import type { HTMLAttributes, KeyboardEvent, MouseEvent, ReactNode } from 'react';
 import { ButtonGroupContext } from './Button';
 import type { ButtonSize, ButtonVariant } from './Button';
+import { IconChevronDown } from './icons';
 import './DropdownMenu.css';
 
 /** Jedna pozycja w menu rozwijanym. */
@@ -198,20 +199,7 @@ export const DropdownMenu = function DropdownMenu({
     </div>
   ) : null;
 
-  const chevron = (
-    <svg
-      className="creu-dropdown__chevron"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M4 6l4 4 4-4" />
-    </svg>
-  );
+  const chevron = <IconChevronDown size={14} className="creu-dropdown__chevron" />;
 
   return (
     <div ref={rootRef} className={classes.join(' ')} {...rest}>

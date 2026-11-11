@@ -1,0 +1,93 @@
+/* Creu Attachment — płaski wiersz załącznika z ramką: dokument, nazwa,
+   rozmiar i krzyżyk z neumorficznym kliknięciem. */
+
+.creu-attachment {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--creu-border-strong);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface);
+  font-family: var(--creu-font-sans);
+}
+
+.creu-attachment[data-disabled] {
+  opacity: 0.45;
+}
+
+/* Dokument — ikona Tabler w przygaszonym kolorze */
+.creu-attachment__doc {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--creu-fg-muted);
+}
+
+.creu-attachment__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--creu-text-md);
+  color: var(--creu-fg);
+}
+
+.creu-attachment__size {
+  flex-shrink: 0;
+  font-size: var(--creu-text-sm);
+  color: var(--creu-fg-muted);
+}
+
+.creu-attachment__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-sm);
+  background: transparent;
+  color: var(--creu-fg-muted);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease),
+    color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-attachment__remove:hover:not(:disabled) {
+  border-color: var(--creu-border-strong);
+  color: var(--creu-fg);
+}
+
+.creu-attachment__remove:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-attachment__remove:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 2px;
+}
+
+.creu-attachment__remove:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.creu-attachment__remove > svg {
+  width: 12px;
+  height: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-attachment__remove {
+    transition-duration: 0.01ms;
+  }
+}

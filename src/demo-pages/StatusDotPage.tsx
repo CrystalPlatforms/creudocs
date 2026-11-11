@@ -1,5 +1,4 @@
 import { StatusDot } from '../creu';
-import CollapsibleSection from '../components/CollapsibleSection';
 
 const row = { display: 'inline-flex', alignItems: 'center', gap: '8px' } as const;
 
@@ -10,7 +9,6 @@ export default function StatusDotPage() {
         <h1>Status Dot</h1>
       </header>
 
-      <CollapsibleSection title="Variant 1">
         <section className="docs-section">
           <h2>Variants</h2>
           <div className="docs-canvas">
@@ -19,44 +17,6 @@ export default function StatusDotPage() {
               <span>Idle</span>
             </span>
           </div>
-        </section>
-
-        <section className="docs-section">
-          <h2>Sizes</h2>
-          <div className="docs-canvas">
-            <StatusDot size="sm" />
-            <StatusDot size="md" />
-            <StatusDot size="lg" />
-          </div>
-        </section>
-
-        <section className="docs-section">
-          <h2>Pulse</h2>
-          <div className="docs-canvas">
-            <StatusDot pulse />
-            <StatusDot pulse size="lg" />
-          </div>
-          <p className="docs-note">The pulse ring turns off under reduced motion.</p>
-        </section>
-
-        <section className="docs-section">
-          <h2>With text</h2>
-          <div className="docs-canvas">
-            <span style={row}>
-              <StatusDot />
-              <span>Draft saved</span>
-            </span>
-            <span style={row}>
-              <StatusDot size="lg" />
-              <span>Sync paused</span>
-            </span>
-          </div>
-        </section>
-      </CollapsibleSection>
-
-      <CollapsibleSection title="Variant 2">
-        <section className="docs-section">
-          <h2>Variants</h2>
           <div className="docs-canvas">
             <span style={row}>
               <StatusDot variant="accent" />
@@ -72,6 +32,11 @@ export default function StatusDotPage() {
         <section className="docs-section">
           <h2>Sizes</h2>
           <div className="docs-canvas">
+            <StatusDot size="sm" />
+            <StatusDot size="md" />
+            <StatusDot size="lg" />
+          </div>
+          <div className="docs-canvas">
             <StatusDot variant="accent" size="sm" />
             <StatusDot variant="accent" size="md" />
             <StatusDot variant="accent" size="lg" />
@@ -80,6 +45,11 @@ export default function StatusDotPage() {
 
         <section className="docs-section">
           <h2>Pulse</h2>
+          <div className="docs-canvas">
+            <StatusDot pulse />
+            <StatusDot pulse size="lg" />
+          </div>
+          <p className="docs-note">The pulse ring turns off under reduced motion.</p>
           <div className="docs-canvas">
             <StatusDot variant="accent" pulse />
             <StatusDot variant="destructive" pulse size="lg" />
@@ -91,6 +61,16 @@ export default function StatusDotPage() {
           <h2>With text</h2>
           <div className="docs-canvas">
             <span style={row}>
+              <StatusDot />
+              <span>Draft saved</span>
+            </span>
+            <span style={row}>
+              <StatusDot size="lg" />
+              <span>Sync paused</span>
+            </span>
+          </div>
+          <div className="docs-canvas">
+            <span style={row}>
               <StatusDot variant="accent" pulse />
               <span>Connected variant 2</span>
             </span>
@@ -100,7 +80,6 @@ export default function StatusDotPage() {
             </span>
           </div>
         </section>
-      </CollapsibleSection>
     </article>
   );
 }

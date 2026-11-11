@@ -1,0 +1,66 @@
+/* Creu Input — płaskie pole z obramowaniem:
+   spoczynek bez żadnych efektów → klik/fokus wciska pole do środka
+   (inset) i pogrubia ramkę, zalewając ją akcentem. */
+
+.creu-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  border: 1px solid var(--creu-border-strong);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+  caret-color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+  letter-spacing: var(--creu-tracking);
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration) var(--creu-ease);
+}
+
+.creu-input::placeholder {
+  color: var(--creu-fg-muted);
+  opacity: 1;
+}
+
+.creu-input--sm {
+  height: 32px;
+  padding: 0 10px;
+  font-size: var(--creu-text-sm);
+  border-radius: var(--creu-radius-sm);
+}
+
+.creu-input--md {
+  height: 38px;
+  padding: 0 12px;
+  font-size: var(--creu-text-md);
+}
+
+.creu-input--lg {
+  height: 46px;
+  padding: 0 14px;
+  font-size: var(--creu-text-lg);
+  border-radius: var(--creu-radius-lg);
+}
+
+.creu-input:focus {
+  outline: none;
+  border-color: var(--creu-accent);
+  box-shadow: var(--creu-inset), 0 0 0 1px var(--creu-accent);
+}
+
+/* invalid — czerwona ramka, fokus wciska pole i pogrubia ją na czerwono */
+.creu-input[data-invalid] {
+  border-color: var(--creu-destructive);
+}
+
+.creu-input[data-invalid]:focus:not(:disabled) {
+  border-color: var(--creu-destructive);
+  box-shadow: var(--creu-inset), 0 0 0 1px var(--creu-destructive);
+}
+
+.creu-input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

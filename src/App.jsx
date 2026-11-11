@@ -35,6 +35,32 @@ import NotePage from './demo-pages/NotePage';
 import ShowMorePage from './demo-pages/ShowMorePage';
 import MiddleTruncatePage from './demo-pages/MiddleTruncatePage';
 import RelativeTimePage from './demo-pages/RelativeTimePage';
+import FormPage from './demo-pages/FormPage';
+import FormFieldPage from './demo-pages/FormFieldPage';
+import InputPage from './demo-pages/InputPage';
+import InputGroupPage from './demo-pages/InputGroupPage';
+import TextareaPage from './demo-pages/TextareaPage';
+import NumberFieldPage from './demo-pages/NumberFieldPage';
+import SearchFieldPage from './demo-pages/SearchFieldPage';
+import CheckboxPage from './demo-pages/CheckboxPage';
+import RadioGroupPage from './demo-pages/RadioGroupPage';
+import SwitchPage from './demo-pages/SwitchPage';
+import SelectPage from './demo-pages/SelectPage';
+import NativeSelectPage from './demo-pages/NativeSelectPage';
+import ComboboxPage from './demo-pages/ComboboxPage';
+import AutocompletePage from './demo-pages/AutocompletePage';
+import MultiSelectPage from './demo-pages/MultiSelectPage';
+import SliderPage from './demo-pages/SliderPage';
+import RatingPage from './demo-pages/RatingPage';
+import ChoiceboxPage from './demo-pages/ChoiceboxPage';
+import InputOTPPage from './demo-pages/InputOTPPage';
+import CalendarPage from './demo-pages/CalendarPage';
+import DatePickerPage from './demo-pages/DatePickerPage';
+import DateRangePickerPage from './demo-pages/DateRangePickerPage';
+import TimePickerPage from './demo-pages/TimePickerPage';
+import DateTimePickerPage from './demo-pages/DateTimePickerPage';
+import FileUploadPage from './demo-pages/FileUploadPage';
+import AttachmentPage from './demo-pages/AttachmentPage';
 
 const readTheme = () => {
   try {
@@ -191,6 +217,58 @@ export default function App() {
           <MiddleTruncatePage />
         ) : activeValue === 'relative-time' ? (
           <RelativeTimePage />
+        ) : activeValue === 'form' ? (
+          <FormPage />
+        ) : activeValue === 'form-field' ? (
+          <FormFieldPage />
+        ) : activeValue === 'input-text-field' ? (
+          <InputPage />
+        ) : activeValue === 'input-group' ? (
+          <InputGroupPage />
+        ) : activeValue === 'textarea' ? (
+          <TextareaPage />
+        ) : activeValue === 'number-field' ? (
+          <NumberFieldPage />
+        ) : activeValue === 'search-field' ? (
+          <SearchFieldPage />
+        ) : activeValue === 'checkbox' ? (
+          <CheckboxPage />
+        ) : activeValue === 'radio-group' ? (
+          <RadioGroupPage />
+        ) : activeValue === 'switch' ? (
+          <SwitchPage />
+        ) : activeValue === 'select' ? (
+          <SelectPage />
+        ) : activeValue === 'native-select' ? (
+          <NativeSelectPage />
+        ) : activeValue === 'combobox' ? (
+          <ComboboxPage />
+        ) : activeValue === 'autocomplete' ? (
+          <AutocompletePage />
+        ) : activeValue === 'multi-select' ? (
+          <MultiSelectPage />
+        ) : activeValue === 'slider' ? (
+          <SliderPage />
+        ) : activeValue === 'rating' ? (
+          <RatingPage />
+        ) : activeValue === 'choicebox' ? (
+          <ChoiceboxPage />
+        ) : activeValue === 'input-otp' ? (
+          <InputOTPPage />
+        ) : activeValue === 'calendar' ? (
+          <CalendarPage />
+        ) : activeValue === 'date-picker' ? (
+          <DatePickerPage />
+        ) : activeValue === 'date-range-picker' ? (
+          <DateRangePickerPage />
+        ) : activeValue === 'time-picker' ? (
+          <TimePickerPage />
+        ) : activeValue === 'date-time-picker' ? (
+          <DateTimePickerPage />
+        ) : activeValue === 'file-upload' ? (
+          <FileUploadPage />
+        ) : activeValue === 'attachment' ? (
+          <AttachmentPage />
         ) : (
           <p className="not-built">Not built yet.</p>
         )}

@@ -1,0 +1,124 @@
+/** Ikony w stylu Tabler Icons (24×24, stroke 2, zaokrąglone końce) —
+ *  biblioteka dalej nie zależy od żadnego zestawu ikon, tylko rysuje
+ *  je sama w identycznym języku wizualnym. */
+
+export interface IconProps {
+  size?: number;
+  className?: string;
+}
+
+const base = {
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 2,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': true,
+} as const;
+
+export function IconChevronDown({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base} width={size} height={size} className={className}>
+      <path d="M6 9l6 6l6-6" />
+    </svg>
+  );
+}
+
+export function IconChevronLeft({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base} width={size} height={size} className={className}>
+      <path d="M15 6l-6 6l6 6" />
+    </svg>
+  );
+}
+
+export function IconChevronRight({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base} width={size} height={size} className={className}>
+      <path d="M9 6l6 6l-6 6" />
+    </svg>
+  );
+}
+
+export function IconX({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base} width={size} height={size} className={className}>
+      <path d="M18 6l-6 6l6 6" />
+      <path d="M6 6l6 6l-6 6" />
+    </svg>
+  );
+}
+
+export function IconCheck({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base} width={size} height={size} className={className}>
+      <path d="M5 12l5 5l10-11" />
+    </svg>
+  );
+}
+
+export function IconCalendar({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base} width={size} height={size} className={className}>
+      <rect x="4" y="5" width="16" height="16" rx="2" />
+      <path d="M8 3v4" />
+      <path d="M16 3v4" />
+      <path d="M4 11h16" />
+    </svg>
+  );
+}
+
+export function IconClock({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base} width={size} height={size} className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 3" />
+    </svg>
+  );
+}
+
+export function IconFile({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base} width={size} height={size} className={className}>
+      <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+      <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+    </svg>
+  );
+}
+
+export function IconUpload({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base} width={size} height={size} className={className}>
+      <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />
+      <path d="M7 9l5 -5l5 5" />
+      <path d="M12 4l0 12" />
+    </svg>
+  );
+}
+
+export function IconSearch({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base} width={size} height={size} className={className}>
+      <circle cx="10" cy="10" r="7" />
+      <path d="M21 21l-6 -6" />
+    </svg>
+  );
+}
+
+export function IconMinus({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base} width={size} height={size} className={className}>
+      <path d="M5 12l14 0" />
+    </svg>
+  );
+}
+
+export function IconPlus({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base} width={size} height={size} className={className}>
+      <path d="M12 5l0 14" />
+      <path d="M5 12l14 0" />
+    </svg>
+  );
+}

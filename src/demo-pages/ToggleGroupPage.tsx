@@ -1,6 +1,5 @@
 import { IconAlignLeft, IconAlignCenter, IconAlignRight } from '@tabler/icons-react';
 import { Toggle, ToggleGroup } from '../creu';
-import CollapsibleSection from '../components/CollapsibleSection';
 
 const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
 
@@ -11,7 +10,6 @@ export default function ToggleGroupPage() {
         <h1>Toggle Group</h1>
       </header>
 
-      <CollapsibleSection title="Variant 1">
         <section className="docs-section">
           <h2>Variants</h2>
           <div className="docs-canvas">
@@ -27,15 +25,16 @@ export default function ToggleGroupPage() {
             </ToggleGroup>
           </div>
           <p className="docs-note">Clicking the pressed item releases it.</p>
-        </section>
-
-        <section className="docs-section">
-          <h2>Multiple</h2>
           <div className="docs-canvas">
-            <ToggleGroup type="multiple" tone="neutral" defaultValue={['left']}>
-              <Toggle value="left" aria-label="Align left" leading={<IconAlignLeft {...iconProps} />} />
-              <Toggle value="center" aria-label="Align center" leading={<IconAlignCenter {...iconProps} />} />
-              <Toggle value="right" aria-label="Align right" leading={<IconAlignRight {...iconProps} />} />
+            <ToggleGroup defaultValue="week">
+              <Toggle value="day">Day</Toggle>
+              <Toggle value="week">Week</Toggle>
+              <Toggle value="month">Month</Toggle>
+            </ToggleGroup>
+            <ToggleGroup>
+              <Toggle value="day">Day</Toggle>
+              <Toggle value="week">Week</Toggle>
+              <Toggle value="month">Month</Toggle>
             </ToggleGroup>
           </div>
         </section>
@@ -56,39 +55,6 @@ export default function ToggleGroupPage() {
               <Toggle value="lg-b">Group</Toggle>
             </ToggleGroup>
           </div>
-        </section>
-      </CollapsibleSection>
-
-      <CollapsibleSection title="Variant 2">
-        <section className="docs-section">
-          <h2>Variants</h2>
-          <div className="docs-canvas">
-            <ToggleGroup defaultValue="week">
-              <Toggle value="day">Day</Toggle>
-              <Toggle value="week">Week</Toggle>
-              <Toggle value="month">Month</Toggle>
-            </ToggleGroup>
-            <ToggleGroup>
-              <Toggle value="day">Day</Toggle>
-              <Toggle value="week">Week</Toggle>
-              <Toggle value="month">Month</Toggle>
-            </ToggleGroup>
-          </div>
-        </section>
-
-        <section className="docs-section">
-          <h2>Multiple</h2>
-          <div className="docs-canvas">
-            <ToggleGroup type="multiple" defaultValue={['bold']}>
-              <Toggle value="bold">Bold</Toggle>
-              <Toggle value="italic">Italic</Toggle>
-              <Toggle value="underline">Underline</Toggle>
-            </ToggleGroup>
-          </div>
-        </section>
-
-        <section className="docs-section">
-          <h2>Sizes</h2>
           <div className="docs-canvas">
             <ToggleGroup size="sm">
               <Toggle value="sm2-a">Small variant 2</Toggle>
@@ -105,7 +71,24 @@ export default function ToggleGroupPage() {
           </div>
           <p className="docs-note">Toggles inherit size and tone from the group.</p>
         </section>
-      </CollapsibleSection>
+
+        <section className="docs-section">
+          <h2>Multiple</h2>
+          <div className="docs-canvas">
+            <ToggleGroup type="multiple" tone="neutral" defaultValue={['left']}>
+              <Toggle value="left" aria-label="Align left" leading={<IconAlignLeft {...iconProps} />} />
+              <Toggle value="center" aria-label="Align center" leading={<IconAlignCenter {...iconProps} />} />
+              <Toggle value="right" aria-label="Align right" leading={<IconAlignRight {...iconProps} />} />
+            </ToggleGroup>
+          </div>
+          <div className="docs-canvas">
+            <ToggleGroup type="multiple" defaultValue={['bold']}>
+              <Toggle value="bold">Bold</Toggle>
+              <Toggle value="italic">Italic</Toggle>
+              <Toggle value="underline">Underline</Toggle>
+            </ToggleGroup>
+          </div>
+        </section>
     </article>
   );
 }

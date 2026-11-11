@@ -209,6 +209,16 @@ a:focus-visible {
   font-weight: 500;
 }
 
+.docs-section h3 {
+  margin: 24px 0 12px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.docs-section h3:first-of-type {
+  margin-top: 0;
+}
+
 .docs-canvas {
   display: flex;
   flex-wrap: wrap;
@@ -217,6 +227,67 @@ a:focus-visible {
   padding: 24px;
   border: 1px solid var(--border);
   border-radius: 14px;
+}
+
+.docs-field {
+  width: 260px;
+  max-width: 100%;
+}
+
+.docs-field--wide {
+  width: 360px;
+}
+
+/* Auto-check w demo Input OTP — zwinięte pole zamienia się w dużą ikonę
+   z animacją wskoczenia */
+.docs-otp-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: docs-otp-pop 380ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.docs-otp-result--success {
+  color: var(--creu-accent);
+}
+
+.docs-otp-result--error {
+  color: var(--creu-destructive);
+}
+
+@keyframes docs-otp-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Auto-check — dwie kolumny (Valid / Invalid) z pionowym dividerem */
+.docs-otp-autocheck {
+  align-items: stretch;
+}
+
+.docs-otp-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.docs-otp-divider {
+  width: 1px;
+  align-self: stretch;
+  background: var(--border);
 }
 
 .docs-note {

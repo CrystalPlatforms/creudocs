@@ -1,0 +1,67 @@
+/* Creu Textarea — płaskie pole wielolinijkowe z obramowaniem:
+   spoczynek bez efektów → klik/fokus wciska pole do środka i zalewa
+   ramkę akcentem. */
+
+.creu-textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  border: 1px solid var(--creu-border-strong);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+  caret-color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+  letter-spacing: var(--creu-tracking);
+  line-height: 1.55;
+  resize: vertical;
+  min-height: 76px;
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration) var(--creu-ease);
+}
+
+.creu-textarea::placeholder {
+  color: var(--creu-fg-muted);
+  opacity: 1;
+}
+
+.creu-textarea--sm {
+  padding: 8px 10px;
+  font-size: var(--creu-text-sm);
+  border-radius: var(--creu-radius-sm);
+  min-height: 66px;
+}
+
+.creu-textarea--md {
+  padding: 9px 12px;
+  font-size: var(--creu-text-md);
+}
+
+.creu-textarea--lg {
+  padding: 11px 14px;
+  font-size: var(--creu-text-lg);
+  border-radius: var(--creu-radius-lg);
+  min-height: 90px;
+}
+
+.creu-textarea:focus {
+  outline: none;
+  border-color: var(--creu-accent);
+  box-shadow: var(--creu-inset), 0 0 0 1px var(--creu-accent);
+}
+
+.creu-textarea[data-invalid] {
+  border-color: var(--creu-destructive);
+}
+
+.creu-textarea[data-invalid]:focus:not(:disabled) {
+  border-color: var(--creu-destructive);
+  box-shadow: var(--creu-inset), 0 0 0 1px var(--creu-destructive);
+}
+
+.creu-textarea:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

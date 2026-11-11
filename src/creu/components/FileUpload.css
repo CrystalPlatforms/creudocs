@@ -1,0 +1,165 @@
+/* Creu FileUpload — kropkowana strefa upuszczania (flat):
+   hover z ramką, klik wciska, przeciągnięcie zalewa miękką zielenią.
+   Pliki poniżej jako płaskie wiersze z dokumentem i krzyżykiem. */
+
+.creu-file-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  font-family: var(--creu-font-sans);
+}
+
+.creu-file-upload__dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 28px 16px;
+  border: 1px dashed var(--creu-border-strong);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface);
+  color: var(--creu-fg-muted);
+  font-size: var(--creu-text-md);
+  cursor: pointer;
+  user-select: none;
+  text-align: center;
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-file-upload__dropzone:hover:not([data-disabled]) {
+  border-color: var(--creu-accent);
+}
+
+.creu-file-upload__dropzone:active:not([data-disabled]) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-file-upload__dropzone:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 2px;
+}
+
+.creu-file-upload__dropzone--dragging {
+  border-color: var(--creu-accent);
+  background: var(--creu-accent-soft);
+  color: var(--creu-accent);
+}
+
+.creu-file-upload__icon {
+  color: inherit;
+}
+
+.creu-file-upload__label {
+  line-height: 1.4;
+}
+
+.creu-file-upload[data-disabled] {
+  opacity: 0.45;
+}
+
+.creu-file-upload__dropzone[aria-disabled="true"],
+.creu-file-upload[data-disabled] .creu-file-upload__dropzone {
+  cursor: not-allowed;
+}
+
+/* Lista plików */
+.creu-file-upload__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.creu-file-upload__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border: 1px solid var(--creu-border-strong);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface);
+}
+
+/* Dokument — ikona Tabler w przygaszonym kolorze */
+.creu-file-upload__doc {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--creu-fg-muted);
+}
+
+.creu-file-upload__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--creu-text-md);
+  color: var(--creu-fg);
+}
+
+.creu-file-upload__size {
+  flex-shrink: 0;
+  font-size: var(--creu-text-sm);
+  color: var(--creu-fg-muted);
+}
+
+.creu-file-upload__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-sm);
+  background: transparent;
+  color: var(--creu-fg-muted);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease),
+    color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-file-upload__remove:hover:not(:disabled) {
+  border-color: var(--creu-border-strong);
+  color: var(--creu-fg);
+}
+
+.creu-file-upload__remove:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-file-upload__remove:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 2px;
+}
+
+.creu-file-upload__remove:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.creu-file-upload__remove > svg {
+  width: 12px;
+  height: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-file-upload__dropzone,
+  .creu-file-upload__remove {
+    transition-duration: 0.01ms;
+  }
+}
