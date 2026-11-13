@@ -1,0 +1,110 @@
+/* Creu Menu — pionowa lista pozycji (role="menu"), gotowa do osadzenia
+   w popoverze, dropdownie czy menubarze. Pozycje to pełne pasy od krawędzi
+   do krawędzi; hover podświetla akcentem, klik wciska pozycję do środka. */
+
+.creu-menu {
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+  max-height: 320px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface-raised);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-md);
+  color: var(--creu-fg);
+  animation: creu-menu-in var(--creu-duration-fast) var(--creu-ease-out);
+}
+
+.creu-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 14px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--creu-fg);
+  font: inherit;
+  /* normal zamiast 1 — line-height 1 obcina ogonki liter (g, j, p) */
+  line-height: normal;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-menu__item:hover:not(:disabled) {
+  background: var(--creu-accent-soft);
+}
+
+.creu-menu__item:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-menu__item:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -2px;
+}
+
+.creu-menu__item--destructive {
+  color: var(--creu-destructive);
+}
+
+.creu-menu__item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.creu-menu__icon,
+.creu-menu__item-label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.creu-menu__icon > svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Skrót klawiszowy — komponent Kbd dociągnięty do prawej krawędzi */
+.creu-menu__shortcut {
+  margin-left: auto;
+}
+
+.creu-menu__separator {
+  height: 1px;
+  background: color-mix(in srgb, currentColor 20%, transparent);
+}
+
+@keyframes creu-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+[data-theme="light"] .creu-menu {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-menu__item {
+    transition-duration: 0.01ms;
+  }
+
+  .creu-menu {
+    animation: none;
+  }
+}

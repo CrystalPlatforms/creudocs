@@ -1,0 +1,137 @@
+/* Creu Speed Dial — Floating Action Button rozwijający pionową kolumnę akcji
+   (domyślnie do góry, opcjonalnie w dół). Akcje wjeżdżają od strony przycisku
+   z zanikiem; etykiety stoją z wybranej strony ikon (labelSide). Ikona przycisku
+   zmienia się plus ↔ krzyżyk zamianą, bez przekręcania — jak w przełączniku motywu. */
+
+.creu-speed-dial {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  font-family: var(--creu-font-sans);
+  color: var(--creu-fg);
+}
+
+.creu-speed-dial__trigger {
+  flex-shrink: 0;
+  order: 2;
+}
+
+/* Akcje — pionowa kolumna nad przyciskiem głównym */
+.creu-speed-dial__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  order: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.creu-speed-dial--down .creu-speed-dial__actions {
+  order: 3;
+}
+
+.creu-speed-dial--down .creu-speed-dial__trigger {
+  order: 1;
+}
+
+/* Slot: ikona akcji stoi dokładnie na osi przycisku głównego,
+   etykieta wisi absolutnie z wybranej strony ikony. */
+.creu-speed-dial__slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(8px) scale(0.9);
+  pointer-events: none;
+  transition:
+    opacity var(--creu-duration) var(--creu-ease),
+    transform var(--creu-duration) var(--creu-ease);
+}
+
+.creu-speed-dial--down .creu-speed-dial__slot {
+  transform: translateY(-8px) scale(0.9);
+}
+
+.creu-speed-dial__actions--open .creu-speed-dial__slot {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Etykieta akcji — capka przy przycisku, po prawej lub lewej stronie ikony */
+.creu-speed-dial__tag {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 4px 10px;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-pill);
+  background: var(--creu-surface-raised);
+  color: var(--creu-fg);
+  font-size: var(--creu-text-xs);
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.creu-speed-dial__slot--right .creu-speed-dial__tag {
+  left: calc(50% + 36px);
+}
+
+.creu-speed-dial__slot--left .creu-speed-dial__tag {
+  right: calc(50% + 36px);
+}
+
+/* Akcja — duży okrągły przycisk w stylu bordered */
+.creu-speed-dial__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-pill);
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color var(--creu-duration-fast) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-speed-dial__action > svg {
+  width: 22px;
+  height: 22px;
+}
+
+.creu-speed-dial__action:hover:not(:disabled) {
+  border-color: var(--creu-border-strong);
+}
+
+.creu-speed-dial__action:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-speed-dial__action:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 2px;
+}
+
+.creu-speed-dial__action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-speed-dial__slot {
+    transition-duration: 0.01ms;
+  }
+}

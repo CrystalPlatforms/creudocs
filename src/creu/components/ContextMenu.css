@@ -1,0 +1,12 @@
+/* Creu Context Menu — obszar z prawym kliknięciem otwierającym komponent Menu
+   przy kursorze. Panel jest przypięty do viewportu (position: fixed) i zsuwa
+   się od kursora o mały offset, jak w natywnych menu systemowych. */
+
+.creu-context-menu {
+  display: inline-block;
+}
+
+.creu-context-menu__panel {
+  position: fixed;
+  z-index: 200;
+}

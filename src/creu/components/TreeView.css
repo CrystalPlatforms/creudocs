@@ -1,0 +1,128 @@
+/* Creu Tree View — drzewo z rozwijanymi gałęziami. Węzeł aktywny dostaje
+   miękkie tło akcentu, hover pokazuje obramowanie (wzorzec bordered),
+   chevron gałęzi obraca się przy rozwinięciu. */
+
+.creu-tree {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 220px;
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-md);
+  color: var(--creu-fg);
+}
+
+.creu-tree__group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.creu-tree__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  padding-inline-start: 10px; /* nadpisywane inline wg głębokości zagnieżdżenia */
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-sm);
+  background: var(--creu-surface);
+  color: var(--creu-fg-muted);
+  font: inherit;
+  line-height: normal;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--creu-duration) var(--creu-ease),
+    border-color var(--creu-duration-fast) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-tree__item:hover:not(:disabled) {
+  color: var(--creu-fg);
+  border-color: var(--creu-border-strong);
+}
+
+.creu-tree__item:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-tree__item:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -2px;
+}
+
+.creu-tree__item--active {
+  background: var(--creu-accent-soft);
+  color: var(--creu-fg);
+  font-weight: 500;
+}
+
+.creu-tree__item--active .creu-tree__icon {
+  color: var(--creu-accent);
+}
+
+.creu-tree__item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.creu-tree__chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--creu-fg-muted);
+}
+
+.creu-tree__chevron > svg {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--creu-duration) var(--creu-ease);
+}
+
+.creu-tree__chevron--open > svg {
+  transform: rotate(90deg);
+}
+
+.creu-tree__chevron-spacer {
+  width: 14px;
+  flex-shrink: 0;
+}
+
+.creu-tree__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.creu-tree__icon > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.creu-tree__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-tree__item {
+    transition-duration: 0.01ms;
+  }
+
+  .creu-tree__chevron > svg {
+    transition-duration: 0.01ms;
+  }
+}

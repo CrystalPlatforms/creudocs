@@ -1,0 +1,124 @@
+/* Creu Bottom Navigation — mobilny pasek nawigacji z ikonami.
+   Aktywny element przyjmuje kolor akcentu, klik wciska element do środka. */
+
+.creu-bottom-nav {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-lg);
+  background: var(--creu-surface-raised);
+  font-family: var(--creu-font-sans);
+  overflow: hidden;
+}
+
+.creu-bottom-nav--fixed {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  border: 0;
+  border-top: 1px solid var(--creu-border);
+  border-radius: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.creu-bottom-nav__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 9px 4px 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--creu-fg-muted);
+  font: inherit;
+  font-size: var(--creu-text-xs);
+  line-height: normal;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration-fast) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-bottom-nav__item:hover:not(:disabled) {
+  color: var(--creu-fg);
+  background: var(--creu-accent-soft);
+}
+
+.creu-bottom-nav__item:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-bottom-nav__item:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -2px;
+}
+
+.creu-bottom-nav__item--active {
+  color: var(--creu-accent);
+}
+
+.creu-bottom-nav__item--active:hover {
+  color: var(--creu-accent);
+}
+
+.creu-bottom-nav__item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.creu-bottom-nav__icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.creu-bottom-nav__icon > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.creu-bottom-nav__badge {
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  display: inline-flex;
+  align-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: var(--creu-radius-pill);
+  background: var(--creu-destructive);
+  color: var(--creu-destructive-fg);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+}
+
+.creu-bottom-nav__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-bottom-nav__item {
+    transition-duration: 0.01ms;
+  }
+}

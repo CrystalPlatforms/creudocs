@@ -1,0 +1,112 @@
+/* Creu Tabs — segmenty wciśnięte w tło (inset), aktywny segment uniesiony.
+   Wzorzec stanów jak w Button bordered: hover z obramowaniem, klik wciśnięty
+   neumorficznie do środka. */
+
+.creu-tabs {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  font-family: var(--creu-font-sans);
+  color: var(--creu-fg);
+}
+
+.creu-tabs__list {
+  display: inline-flex;
+  align-self: flex-start;
+  max-width: 100%;
+  overflow-x: auto;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface-inset);
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-tabs__list--sm {
+  border-radius: var(--creu-radius-sm);
+}
+
+/* Wspólny wygląd taba */
+.creu-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: calc(var(--creu-radius-md) - 3px);
+  background: transparent;
+  color: var(--creu-fg-muted);
+  font: inherit;
+  font-size: var(--creu-text-md);
+  line-height: normal;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--creu-duration) var(--creu-ease),
+    border-color var(--creu-duration-fast) var(--creu-ease),
+    background-color var(--creu-duration-fast) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-tabs__list--sm .creu-tabs__tab {
+  border-radius: calc(var(--creu-radius-sm) - 2px);
+  font-size: var(--creu-text-sm);
+}
+
+.creu-tabs__tab:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.creu-tabs__tab:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -2px;
+}
+
+.creu-tabs__icon {
+  display: inline-flex;
+}
+
+.creu-tabs__icon > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.creu-tabs__tab--sm {
+  padding: 4px 10px;
+}
+
+.creu-tabs__tab--md {
+  padding: 6px 14px;
+}
+
+.creu-tabs__tab:hover:not(:disabled) {
+  color: var(--creu-fg);
+  border-color: var(--creu-border-strong);
+}
+
+/* Klik — wciśnięcie neumorficzne jak w Button bordered */
+.creu-tabs__tab:active:not(:disabled) {
+  box-shadow: var(--creu-inset);
+}
+
+.creu-tabs__tab--active {
+  border-color: var(--creu-border);
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+  font-weight: 500;
+  box-shadow: var(--creu-raise);
+}
+
+/* Panel */
+.creu-tabs__panel {
+  margin-top: 14px;
+  color: var(--creu-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-tabs__tab {
+    transition-duration: 0.01ms;
+  }
+}

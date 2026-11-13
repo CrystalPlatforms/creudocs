@@ -1,0 +1,242 @@
+/* Creu Stepper — kroki procesu: ukończone (akcent + ptaszek), bieżący
+   (wciśnięty, obwódka akcentem), nadchodzące (wygaszone). Linia między
+   markerami przejmuje kolor ukończonego odcinka. */
+
+.creu-stepper {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  list-style: none;
+  font-family: var(--creu-font-sans);
+  color: var(--creu-fg);
+}
+
+.creu-stepper__step {
+  display: flex;
+}
+
+.creu-stepper__marker {
+  display: flex;
+  align-items: center;
+}
+
+.creu-stepper__circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-pill);
+  background: var(--creu-surface);
+  color: var(--creu-fg-muted);
+  font: inherit;
+  font-size: var(--creu-text-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: default;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration) var(--creu-ease),
+    border-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-stepper--md .creu-stepper__circle {
+  width: 28px;
+  height: 28px;
+}
+
+.creu-stepper--sm .creu-stepper__circle {
+  width: 22px;
+  height: 22px;
+  font-size: var(--creu-text-xs);
+}
+
+.creu-stepper--clickable .creu-stepper__circle {
+  cursor: pointer;
+}
+
+.creu-stepper--clickable .creu-stepper__circle:hover:not(:disabled) {
+  border-color: var(--creu-border-strong);
+}
+
+/* Ukończone kółko podświetla się jak przycisk Accent — jaśniejsza zieleń */
+.creu-stepper__step--done .creu-stepper__circle:hover:not(:disabled) {
+  border-color: var(--creu-accent-hover);
+  background: var(--creu-accent-hover);
+}
+
+.creu-stepper--clickable .creu-stepper__circle:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-stepper__circle:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 2px;
+}
+
+/* Ukończony — wypełniony akcentem z ptaszkiem */
+.creu-stepper__step--done .creu-stepper__circle {
+  border-color: var(--creu-accent);
+  background: var(--creu-accent);
+  color: var(--creu-accent-fg);
+}
+
+/* Bieżący — obwódka akcentem i wciśnięcie */
+.creu-stepper__step--current .creu-stepper__circle {
+  border-color: var(--creu-accent);
+  color: var(--creu-accent);
+  font-weight: 600;
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-stepper__step--upcoming .creu-stepper__circle {
+  border-style: dashed;
+  background: transparent;
+}
+
+/* Łącznik między krokami — szara baza + akcentowa nakładka, która
+   animuje się przy zmianie kroku: rośnie przy przejściu naprzód,
+   chowa się przy powrocie (klik na ukończony krok). */
+.creu-stepper__line {
+  position: relative;
+  background: var(--creu-border);
+}
+
+.creu-stepper__line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--creu-accent) 55%, var(--creu-border));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 280ms var(--creu-ease);
+}
+
+.creu-stepper--vertical .creu-stepper__line::after {
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+/* Ukończony krok koloruje linię prowadzącą do następnego */
+.creu-stepper__step--done .creu-stepper__line::after {
+  transform: scaleX(1);
+}
+
+.creu-stepper--vertical .creu-stepper__step--done .creu-stepper__line::after {
+  transform: scaleY(1);
+}
+
+/* Opisy kroków */
+.creu-stepper__label {
+  font-size: var(--creu-text-sm);
+  line-height: normal;
+  color: var(--creu-fg-muted);
+  transition: color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-stepper__step--current .creu-stepper__label {
+  color: var(--creu-fg);
+  font-weight: 500;
+}
+
+.creu-stepper__step--done .creu-stepper__label {
+  color: var(--creu-fg);
+}
+
+.creu-stepper__description {
+  font-size: var(--creu-text-xs);
+  line-height: normal;
+  color: var(--creu-fg-muted);
+}
+
+/* Poziomo — marker nad opisem, linia biegnie między krokami */
+.creu-stepper--horizontal {
+  flex-direction: row;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.creu-stepper--horizontal .creu-stepper__step {
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.creu-stepper--horizontal .creu-stepper__marker {
+  width: 100%;
+}
+
+.creu-stepper--horizontal .creu-stepper__line {
+  flex: 1;
+  height: 1px;
+  margin: 0 8px;
+}
+
+.creu-stepper--horizontal .creu-stepper__step:last-child .creu-stepper__line {
+  display: none;
+}
+
+.creu-stepper--horizontal .creu-stepper__body {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 8px;
+}
+
+/* Pionowo — marker w lewej szynie, opis obok, linia domyka krok */
+.creu-stepper--vertical {
+  flex-direction: column;
+}
+
+.creu-stepper--vertical .creu-stepper__step {
+  min-height: 56px;
+}
+
+.creu-stepper--vertical .creu-stepper__marker {
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.creu-stepper--vertical .creu-stepper__line {
+  flex: 1;
+  width: 1px;
+  margin: 4px 0;
+}
+
+.creu-stepper--vertical .creu-stepper__step:last-child {
+  min-height: 0;
+}
+
+.creu-stepper--vertical .creu-stepper__step:last-child .creu-stepper__line {
+  display: none;
+}
+
+.creu-stepper--vertical .creu-stepper__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 0 20px 12px;
+}
+
+.creu-stepper--vertical.creu-stepper--sm .creu-stepper__body {
+  padding-left: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-stepper__circle,
+  .creu-stepper__line,
+  .creu-stepper__label {
+    transition-duration: 0.01ms;
+  }
+
+  .creu-stepper__line::after {
+    transition: none;
+  }
+}

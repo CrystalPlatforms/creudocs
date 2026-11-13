@@ -1,0 +1,212 @@
+/* Creu Sidebar — boczna nawigacja aplikacji z sekcjami, slotami header/footer
+   i trybem zwiniętym do samej kolumny ikon. Aktywny element dostaje miękkie
+   tło akcentu; klik wciska element do środka. */
+
+.creu-sidebar {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 240px;
+  min-width: 240px;
+  height: 100%;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-lg);
+  background: var(--creu-surface);
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-md);
+  color: var(--creu-fg);
+  transition: width var(--creu-duration) var(--creu-ease);
+}
+
+.creu-sidebar--collapsed {
+  width: 56px;
+  min-width: 56px;
+}
+
+.creu-sidebar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 12px 8px;
+  min-height: 40px;
+}
+
+.creu-sidebar--collapsed .creu-sidebar__header {
+  justify-content: center;
+  padding: 12px 8px 8px;
+}
+
+.creu-sidebar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 500;
+}
+
+.creu-sidebar__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-sm);
+  background: var(--creu-surface);
+  color: var(--creu-fg-muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--creu-duration) var(--creu-ease),
+    border-color var(--creu-duration-fast) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-sidebar__toggle:hover {
+  color: var(--creu-fg);
+  border-color: var(--creu-border-strong);
+}
+
+.creu-sidebar__toggle:active {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-sidebar__toggle:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -2px;
+}
+
+.creu-sidebar__navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 8px;
+}
+
+.creu-sidebar__heading {
+  margin-bottom: 4px;
+  padding: 0 8px;
+  color: var(--creu-fg-muted);
+  font-size: var(--creu-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.creu-sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.creu-sidebar__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-sm);
+  background: var(--creu-surface);
+  color: var(--creu-fg-muted);
+  font: inherit;
+  line-height: normal;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--creu-duration) var(--creu-ease),
+    border-color var(--creu-duration-fast) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-sidebar--collapsed .creu-sidebar__item {
+  justify-content: center;
+  padding: 7px 0;
+}
+
+/* Wzorzec bordered: hover z obramowaniem, aktywny element zostaje z miękkim akcentem */
+.creu-sidebar__item:hover:not(:disabled) {
+  color: var(--creu-fg);
+  border-color: var(--creu-border-strong);
+}
+
+.creu-sidebar__item:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-sidebar__item:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -2px;
+}
+
+.creu-sidebar__item--active {
+  background: var(--creu-accent-soft);
+  color: var(--creu-fg);
+  font-weight: 500;
+}
+
+.creu-sidebar__item--active .creu-sidebar__icon {
+  color: var(--creu-accent);
+}
+
+.creu-sidebar__item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.creu-sidebar__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.creu-sidebar__icon > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.creu-sidebar__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.creu-sidebar__badge {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--creu-fg-muted);
+  font-size: var(--creu-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.creu-sidebar__footer {
+  border-top: 1px solid var(--creu-border);
+  padding: 10px 12px;
+  font-size: var(--creu-text-sm);
+  color: var(--creu-fg-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-sidebar,
+  .creu-sidebar__item,
+  .creu-sidebar__toggle {
+    transition-duration: 0.01ms;
+  }
+}

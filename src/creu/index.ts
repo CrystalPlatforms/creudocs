@@ -132,3 +132,35 @@ export { FileUpload, formatFileSize } from './components/FileUpload';
 export type { FileUploadProps } from './components/FileUpload';
 export { Attachment } from './components/Attachment';
 export type { AttachmentProps } from './components/Attachment';
+export { Breadcrumbs } from './components/Breadcrumbs';
+export type { BreadcrumbsProps, BreadcrumbItem } from './components/Breadcrumbs';
+export { Tabs, TabsContent } from './components/Tabs';
+export type { TabsProps, TabsContentProps, TabItem } from './components/Tabs';
+export { Pagination } from './components/Pagination';
+export type { PaginationProps } from './components/Pagination';
+export { Stepper } from './components/Stepper';
+export type { StepperProps, StepItem } from './components/Stepper';
+export { BottomNavigation } from './components/BottomNavigation';
+export type { BottomNavigationProps, BottomNavItem } from './components/BottomNavigation';
+export { NavigationMenu } from './components/NavigationMenu';
+export type { NavigationMenuProps, NavMenuItem, NavMenuSection } from './components/NavigationMenu';
+export { Menu } from './components/Menu';
+export type { MenuProps, MenuOption } from './components/Menu';
+export { Menubar } from './components/Menubar';
+export type { MenubarProps, MenubarMenu } from './components/Menubar';
+export { AppBar } from './components/AppBar';
+export type { AppBarProps } from './components/AppBar';
+export { Sidebar } from './components/Sidebar';
+export type {
+  SidebarProps,
+  SidebarItem,
+  SidebarSection,
+} from './components/Sidebar';
+export { ContextMenu } from './components/ContextMenu';
+export type { ContextMenuProps } from './components/ContextMenu';
+export { CommandMenu } from './components/CommandMenu';
+export type { CommandMenuProps, CommandItem } from './components/CommandMenu';
+export { TreeView } from './components/TreeView';
+export type { TreeViewProps, TreeNode } from './components/TreeView';
+export { SpeedDial } from './components/SpeedDial';
+export type { SpeedDialProps, SpeedDialAction } from './components/SpeedDial';

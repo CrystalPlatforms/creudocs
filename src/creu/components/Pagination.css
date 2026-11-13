@@ -1,0 +1,98 @@
+/* Creu Pagination — pasek stron ze strzałkami i wielokropkiem.
+   Bieżąca strona jest wciśnięta (inset) i podświetlona akcentem. */
+
+.creu-pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-sm);
+  color: var(--creu-fg);
+}
+
+.creu-pagination__page,
+.creu-pagination__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-sm);
+  background: var(--creu-surface);
+  color: var(--creu-fg-muted);
+  font: inherit;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--creu-duration) var(--creu-ease),
+    border-color var(--creu-duration-fast) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+/* Wzorzec bordered: hover z obramowaniem */
+.creu-pagination__page:hover:not(:disabled) {
+  color: var(--creu-fg);
+  border-color: var(--creu-border-strong);
+}
+
+.creu-pagination__page:active:not(:disabled),
+.creu-pagination__nav:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-pagination__page:focus-visible,
+.creu-pagination__nav:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -2px;
+}
+
+/* Bieżąca strona — wciśnięta, akcent */
+.creu-pagination__page--current {
+  border-color: var(--creu-border);
+  background: var(--creu-surface-raised);
+  color: var(--creu-accent);
+  font-weight: 500;
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-pagination__page--current:hover:not(:disabled) {
+  color: var(--creu-accent);
+}
+
+.creu-pagination__nav {
+  color: var(--creu-fg-muted);
+}
+
+.creu-pagination__nav:hover:not(:disabled) {
+  color: var(--creu-fg);
+  border-color: var(--creu-border-strong);
+}
+
+.creu-pagination__nav:disabled,
+.creu-pagination__nav--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.creu-pagination__page:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Wielokropek ma tę samą szerokość slotu co przycisk strony — dzięki temu
+   pasek nie zmienia szerokości między układami i strzałki nie skaczą. */
+.creu-pagination__dots {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  color: var(--creu-fg-muted);
+}

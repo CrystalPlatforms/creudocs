@@ -106,6 +106,25 @@ export function IconSearch({ size = 16, className }: IconProps) {
   );
 }
 
+export function IconDots({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base} width={size} height={size} className={className}>
+      <circle cx="5" cy="12" r="1" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
+      <circle cx="19" cy="12" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function IconPanel({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base} width={size} height={size} className={className}>
+      <rect x="4" y="4" width="16" height="16" rx="2" />
+      <path d="M9 4v16" />
+    </svg>
+  );
+}
+
 export function IconMinus({ size = 16, className }: IconProps) {
   return (
     <svg {...base} width={size} height={size} className={className}>

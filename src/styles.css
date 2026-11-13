@@ -336,3 +336,54 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Demo helpers — tylko strony dokumentacji komponentów */
+.docs-hint {
+  margin: 10px 4px 0;
+  color: var(--creu-fg-muted);
+  font-size: 13px;
+}
+
+.context-demo-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 320px;
+  min-height: 120px;
+  border: 1px dashed var(--creu-border-strong);
+  border-radius: 12px;
+  padding: 16px;
+  color: var(--creu-fg-muted);
+  font-size: 13px;
+  user-select: none;
+}
+
+.command-demo-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid var(--creu-border);
+  border-radius: 12px;
+  background: var(--creu-surface-raised);
+  color: var(--creu-fg);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 100ms ease;
+}
+
+.command-demo-open:hover {
+  border-color: var(--creu-border-strong);
+}
+
+.command-demo-kbd {
+  padding: 2px 7px;
+  border: 1px solid var(--creu-border);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--creu-surface);
+  font-family: var(--creu-font-mono);
+  font-size: 12px;
+}

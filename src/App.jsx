@@ -61,6 +61,20 @@ import TimePickerPage from './demo-pages/TimePickerPage';
 import DateTimePickerPage from './demo-pages/DateTimePickerPage';
 import FileUploadPage from './demo-pages/FileUploadPage';
 import AttachmentPage from './demo-pages/AttachmentPage';
+import SidebarPage from './demo-pages/SidebarPage';
+import AppBarPage from './demo-pages/AppBarPage';
+import NavigationMenuPage from './demo-pages/NavigationMenuPage';
+import BreadcrumbsPage from './demo-pages/BreadcrumbsPage';
+import TabsPage from './demo-pages/TabsPage';
+import PaginationPage from './demo-pages/PaginationPage';
+import StepperPage from './demo-pages/StepperPage';
+import BottomNavigationPage from './demo-pages/BottomNavigationPage';
+import MenuPage from './demo-pages/MenuPage';
+import MenubarPage from './demo-pages/MenubarPage';
+import ContextMenuPage from './demo-pages/ContextMenuPage';
+import CommandMenuPage from './demo-pages/CommandMenuPage';
+import TreeViewPage from './demo-pages/TreeViewPage';
+import SpeedDialPage from './demo-pages/SpeedDialPage';
 
 const readTheme = () => {
   try {
@@ -269,6 +283,34 @@ export default function App() {
           <FileUploadPage />
         ) : activeValue === 'attachment' ? (
           <AttachmentPage />
+        ) : activeValue === 'sidebar' ? (
+          <SidebarPage />
+        ) : activeValue === 'app-bar-header' ? (
+          <AppBarPage />
+        ) : activeValue === 'navigation-menu' ? (
+          <NavigationMenuPage />
+        ) : activeValue === 'breadcrumbs' ? (
+          <BreadcrumbsPage />
+        ) : activeValue === 'tabs' ? (
+          <TabsPage />
+        ) : activeValue === 'pagination' ? (
+          <PaginationPage />
+        ) : activeValue === 'stepper' ? (
+          <StepperPage />
+        ) : activeValue === 'bottom-navigation' ? (
+          <BottomNavigationPage />
+        ) : activeValue === 'menu' ? (
+          <MenuPage />
+        ) : activeValue === 'menubar' ? (
+          <MenubarPage />
+        ) : activeValue === 'context-menu' ? (
+          <ContextMenuPage />
+        ) : activeValue === 'command-menu-palette' ? (
+          <CommandMenuPage />
+        ) : activeValue === 'tree-view' ? (
+          <TreeViewPage />
+        ) : activeValue === 'speed-dial' ? (
+          <SpeedDialPage />
         ) : (
           <p className="not-built">Not built yet.</p>
         )}

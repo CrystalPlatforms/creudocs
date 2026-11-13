@@ -1,0 +1,50 @@
+/* Creu App Bar — górny pasek aplikacji (leading / tytuł / actions).
+   Delikatnie uniesiona powierzchnia z linią na dole. */
+
+.creu-appbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface-raised);
+  font-family: var(--creu-font-sans);
+  color: var(--creu-fg);
+}
+
+.creu-appbar--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border: 0;
+  border-bottom: 1px solid var(--creu-border);
+  border-radius: 0;
+}
+
+.creu-appbar__leading,
+.creu-appbar__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Ikony w pasku dziedziczą jego tło — bordered hover przychodzi z IconButton */
+.creu-appbar__leading .creu-icon-button,
+.creu-appbar__actions .creu-icon-button {
+  background: transparent;
+}
+
+.creu-appbar__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--creu-text-lg);
+  font-weight: 500;
+}

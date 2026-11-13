@@ -1,0 +1,80 @@
+/* Creu Menubar — poziomy pasek etykiet menu (File, Edit, View…).
+   Dropdown pozycji reużywa komponentu Menu. Gdy jedno menu jest otwarte,
+   najechanie na inną etykietę je przełącza. */
+
+.creu-menubar {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 2px;
+  box-sizing: border-box;
+  padding: 4px;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface);
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-md);
+  color: var(--creu-fg);
+}
+
+.creu-menubar__slot {
+  position: relative;
+  display: inline-flex;
+}
+
+.creu-menubar__label {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: var(--creu-radius-sm);
+  background: transparent;
+  color: var(--creu-fg-muted);
+  font: inherit;
+  line-height: normal;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration-fast) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-menubar__label:hover:not(:disabled),
+.creu-menubar__label--open {
+  color: var(--creu-fg);
+  background: var(--creu-accent-soft);
+}
+
+.creu-menubar__label:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-menubar__label:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -2px;
+}
+
+.creu-menubar__label:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.creu-menubar__dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 100;
+}
+
+.creu-menubar__dropdown--top {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-menubar__label {
+    transition-duration: 0.01ms;
+  }
+}

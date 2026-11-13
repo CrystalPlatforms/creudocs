@@ -1,0 +1,120 @@
+/* Creu Breadcrumbs — ścieżka okruszków z separatorami; ostatni okruszek
+   to bieżąca strona (aria-current="page") i nie reaguje na kursor. */
+
+.creu-breadcrumbs {
+  display: inline-flex;
+  box-sizing: border-box;
+  max-width: 100%;
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-sm);
+  color: var(--creu-fg-muted);
+}
+
+.creu-breadcrumbs__list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.creu-breadcrumbs__item {
+  display: inline-flex;
+  min-width: 0;
+}
+
+.creu-breadcrumbs__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-sm);
+  background: var(--creu-surface);
+  color: var(--creu-fg-muted);
+  line-height: normal;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color var(--creu-duration) var(--creu-ease),
+    border-color var(--creu-duration-fast) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+/* Wzorzec bordered: hover pokazuje obramowanie; bieżąca strona (aria-current) jest statyczna. */
+a.creu-breadcrumbs__link:hover {
+  color: var(--creu-fg);
+  border-color: var(--creu-border-strong);
+}
+
+a.creu-breadcrumbs__link:active {
+  box-shadow: var(--creu-inset-soft);
+}
+
+a.creu-breadcrumbs__link:focus-visible,
+.creu-breadcrumbs__ellipsis:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -1px;
+}
+
+.creu-breadcrumbs__link[aria-current="page"] {
+  color: var(--creu-fg);
+  font-weight: 500;
+}
+
+.creu-breadcrumbs__icon {
+  display: inline-flex;
+}
+
+.creu-breadcrumbs__icon > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.creu-breadcrumbs__separator {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 2px;
+  color: color-mix(in srgb, var(--creu-fg-muted) 60%, transparent);
+}
+
+.creu-breadcrumbs__separator > svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Zwinięte okruszki — przycisk "…" rozwijający środek ścieżki */
+.creu-breadcrumbs__ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-sm);
+  background: var(--creu-surface);
+  color: var(--creu-fg-muted);
+  line-height: normal;
+  cursor: pointer;
+  transition:
+    color var(--creu-duration) var(--creu-ease),
+    border-color var(--creu-duration-fast) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-breadcrumbs__ellipsis:hover {
+  color: var(--creu-fg);
+  border-color: var(--creu-border-strong);
+}
+
+.creu-breadcrumbs__ellipsis:active {
+  box-shadow: var(--creu-inset-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-breadcrumbs__link,
+  .creu-breadcrumbs__ellipsis {
+    transition-duration: 0.01ms;
+  }
+}
