@@ -1,0 +1,33 @@
+/* Creu Empty Field — krótki wpis o braku wartości; dyskretny, nie koliduje z treścią. */
+
+.creu-empty-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  font-family: var(--creu-font-sans);
+  color: var(--creu-fg-muted);
+}
+
+.creu-empty-field__icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.creu-empty-field__icon > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.creu-empty-field__text {
+  font-size: var(--creu-text-md);
+  font-style: italic;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.creu-empty-field--sm .creu-empty-field__text {
+  font-size: var(--creu-text-sm);
+}

@@ -1,0 +1,205 @@
+/* Creu Popover — wyzwalacz + pływający panel z dowolną treścią.
+   Wyzwalacz w tych samych wariantach i rozmiarach co Button. */
+
+.creu-popover {
+  position: relative;
+  display: inline-flex;
+  box-sizing: border-box;
+  touch-action: manipulation;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease),
+    color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-popover--sm {
+  height: 32px;
+  border-radius: var(--creu-radius-sm);
+  font-size: var(--creu-text-sm);
+}
+
+.creu-popover--md {
+  height: 38px;
+  font-size: var(--creu-text-md);
+}
+
+.creu-popover--lg {
+  height: 46px;
+  border-radius: var(--creu-radius-lg);
+  font-size: var(--creu-text-lg);
+}
+
+.creu-popover--bordered:hover,
+.creu-popover--open {
+  border-color: var(--creu-border-strong);
+}
+
+.creu-popover--plain {
+  background: transparent;
+}
+
+.creu-popover--plain:hover,
+.creu-popover--open.creu-popover--plain {
+  background: var(--creu-accent-soft);
+}
+
+.creu-popover--accent {
+  background: var(--creu-accent);
+  color: var(--creu-accent-fg);
+}
+
+.creu-popover--accent:hover,
+.creu-popover--open.creu-popover--accent {
+  background: var(--creu-accent-hover);
+}
+
+.creu-popover--destructive {
+  color: var(--creu-destructive);
+}
+
+.creu-popover--destructive:hover,
+.creu-popover--destructive.creu-popover--open {
+  border-color: color-mix(in srgb, var(--creu-destructive) 45%, transparent);
+}
+
+/* Wyzwalacz */
+.creu-popover__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: inherit;
+  transition: box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-popover--sm .creu-popover__trigger {
+  padding: 0 10px;
+}
+
+.creu-popover--lg .creu-popover__trigger {
+  padding: 0 18px;
+}
+
+.creu-popover__trigger:active:not(:disabled) {
+  box-shadow: var(--creu-inset);
+}
+
+.creu-popover--accent .creu-popover__trigger:active:not(:disabled) {
+  box-shadow: var(--creu-inset-accent);
+}
+
+.creu-popover--plain .creu-popover__trigger:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-popover__trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.creu-popover__trigger:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -3px;
+  border-radius: inherit;
+}
+
+.creu-popover__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.creu-popover__label > svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Panel */
+.creu-popover__panel {
+  position: absolute;
+  z-index: 120;
+  min-width: 220px;
+  max-width: min(360px, calc(100vw - 32px));
+  max-height: min(420px, calc(100vh - 32px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface-raised);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  font-size: var(--creu-text-md);
+  line-height: 1.5;
+  transform-origin: top;
+  animation: creu-popover-panel-in var(--creu-duration-fast) var(--creu-ease-out);
+}
+
+.creu-popover__panel--bottom-start {
+  top: calc(100% + 6px);
+  left: 0;
+}
+
+.creu-popover__panel--bottom-end {
+  top: calc(100% + 6px);
+  right: 0;
+}
+
+.creu-popover__panel--top-start {
+  bottom: calc(100% + 6px);
+  left: 0;
+  transform-origin: bottom;
+}
+
+.creu-popover__panel--top-end {
+  bottom: calc(100% + 6px);
+  right: 0;
+  transform-origin: bottom;
+}
+
+/* Przyciski i pola w panelu dziedziczą tło powierzchni; accent pozostaje zielony. */
+.creu-popover__panel :is(.creu-button:not(.creu-button--accent):not(.creu-button--plain), .creu-icon-button:not(.creu-icon-button--accent):not(.creu-icon-button--plain), .creu-input) {
+  background: transparent;
+}
+
+@keyframes creu-popover-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+:root[data-theme="light"] .creu-popover__panel {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-popover,
+  .creu-popover__trigger {
+    transition-duration: 0.01ms;
+  }
+
+  .creu-popover__panel {
+    animation: none;
+  }
+}

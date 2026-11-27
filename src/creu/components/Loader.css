@@ -1,0 +1,96 @@
+/* Creu Loader — kropki z crs-assets; obieg kontenera + pojedynczych kropek
+   daje ruch "wirowania" bez pełnego koła. Ten sam wzór co loader w Button. */
+
+.creu-loader {
+  position: relative;
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  animation: creu-loader-turn 1.8s linear infinite;
+}
+
+.creu-loader--sm {
+  width: 16px;
+  height: 16px;
+}
+
+.creu-loader--lg {
+  width: 24px;
+  height: 24px;
+}
+
+.creu-loader > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  animation: creu-loader-spin 1s ease-in-out infinite;
+}
+
+.creu-loader > span::before {
+  content: "";
+  width: 3.4px;
+  height: 3.4px;
+  border-radius: 50%;
+  background-color: var(--creu-accent);
+}
+
+.creu-loader--sm > span::before {
+  width: 2.8px;
+  height: 2.8px;
+}
+
+.creu-loader--lg > span::before {
+  width: 4.1px;
+  height: 4.1px;
+}
+
+.creu-loader > span:nth-child(2) {
+  animation-delay: -0.417s;
+}
+
+.creu-loader > span:nth-child(3) {
+  animation-delay: -0.334s;
+}
+
+.creu-loader > span:nth-child(4) {
+  animation-delay: -0.251s;
+}
+
+.creu-loader > span:nth-child(5) {
+  animation-delay: -0.167s;
+}
+
+.creu-loader > span:nth-child(6) {
+  animation-delay: -0.084s;
+}
+
+/* Współdzielone z Button.css — definicje identyczne. */
+@keyframes creu-loader-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  65%,
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes creu-loader-turn {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-loader,
+  .creu-loader > span {
+    animation: none;
+  }
+}

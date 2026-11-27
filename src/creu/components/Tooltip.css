@@ -1,0 +1,76 @@
+/* Creu Tooltip — ciemna (wbudowana) etykieta nad treścią.
+   W ogonie kapsuły nie ma strzałki — język Creu trzyma się prostych kształtów. */
+
+.creu-tooltip {
+  position: relative;
+  display: inline-flex;
+  font-family: var(--creu-font-sans);
+}
+
+.creu-tooltip__bubble {
+  position: absolute;
+  z-index: 130;
+  box-sizing: border-box;
+  /* max-content trzyma krótkie etykiety w jednej linii,
+     max-width łamie długie zamiast wypychać tekst poza dymek */
+  width: max-content;
+  max-width: 240px;
+  padding: 6px 10px;
+  border: 1px solid var(--creu-border-strong);
+  border-radius: var(--creu-radius-sm);
+  background: var(--creu-surface-inset);
+  box-shadow: var(--creu-raise), 0 8px 20px rgba(0, 0, 0, 0.35);
+  color: var(--creu-fg);
+  font-size: var(--creu-text-xs);
+  line-height: 1.45;
+  letter-spacing: var(--creu-tracking);
+  pointer-events: none;
+  animation: creu-tooltip-in var(--creu-duration-fast) var(--creu-ease-out);
+}
+
+/* Umiejscowienia — odsunięte 8px od wyzwalacza */
+.creu-tooltip__bubble--top {
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.creu-tooltip__bubble--bottom {
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.creu-tooltip__bubble--left {
+  right: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.creu-tooltip__bubble--right {
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+:root[data-theme="light"] .creu-tooltip__bubble {
+  box-shadow: var(--creu-raise), 0 8px 20px rgba(0, 0, 0, 0.14);
+}
+
+@keyframes creu-tooltip-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-tooltip__bubble {
+    animation: none;
+  }
+}

@@ -1,0 +1,87 @@
+/* Creu Empty State — wyśrodkowany komunikat o braku treści.
+   Ikona w miękkim kółku; wariant destructive koloruje kółko na czerwono. */
+
+.creu-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+  max-width: 420px;
+  padding: 32px 24px;
+  border: 1px dashed var(--creu-border-strong);
+  border-radius: var(--creu-radius-lg);
+  background: var(--creu-surface);
+  font-family: var(--creu-font-sans);
+  text-align: center;
+}
+
+.creu-empty-state__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 6px;
+  box-sizing: border-box;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-pill);
+  background: var(--creu-accent-soft);
+  color: var(--creu-accent);
+}
+
+.creu-empty-state__icon > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.creu-empty-state--destructive .creu-empty-state__icon {
+  border-color: color-mix(in srgb, var(--creu-destructive) 35%, transparent);
+  background: color-mix(in srgb, var(--creu-destructive) 10%, transparent);
+  color: var(--creu-destructive);
+}
+
+.creu-empty-state__title {
+  font-size: var(--creu-text-lg);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: var(--creu-tracking);
+  color: var(--creu-fg);
+}
+
+.creu-empty-state__description {
+  font-size: var(--creu-text-sm);
+  line-height: 1.55;
+  color: var(--creu-fg-muted);
+}
+
+.creu-empty-state__action {
+  display: inline-flex;
+  margin-top: 12px;
+}
+
+/* Kompaktowy — do kart i paneli */
+.creu-empty-state--sm {
+  padding: 20px 16px;
+  gap: 3px;
+}
+
+.creu-empty-state--sm .creu-empty-state__icon {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 4px;
+}
+
+.creu-empty-state--sm .creu-empty-state__icon > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.creu-empty-state--sm .creu-empty-state__title {
+  font-size: var(--creu-text-md);
+}
+
+.creu-empty-state--sm .creu-empty-state__action {
+  margin-top: 8px;
+}

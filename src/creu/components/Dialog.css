@@ -1,0 +1,164 @@
+/* Creu Dialog — modalne okno nad zaciemnionym tłem.
+   Panel na powierzchni raised z mocnym cieniem; treść i stopka oddzielone linią. */
+
+.creu-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  background: rgba(0, 0, 0, 0.6);
+  animation: creu-dialog-fade var(--creu-duration) var(--creu-ease);
+}
+
+:root[data-theme="light"] .creu-dialog {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.creu-dialog__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-lg);
+  background: var(--creu-surface-raised);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  font-family: var(--creu-font-sans);
+  color: var(--creu-fg);
+  outline: none;
+  animation: creu-dialog-panel-in var(--creu-duration-fast) var(--creu-ease-out);
+}
+
+.creu-dialog__panel--sm {
+  max-width: 360px;
+}
+
+.creu-dialog__panel--md {
+  max-width: 460px;
+}
+
+.creu-dialog__panel--lg {
+  max-width: 640px;
+}
+
+:root[data-theme="light"] .creu-dialog__panel {
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
+}
+
+/* Nagłówek */
+.creu-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 0;
+}
+
+.creu-dialog__title {
+  margin: 0;
+  font-size: var(--creu-text-2xl);
+  font-weight: 500;
+  letter-spacing: var(--creu-tracking);
+  line-height: 1.3;
+}
+
+.creu-dialog__close--floating {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+/* Przyciski i pola na podniesionej powierzchni okna dziedziczą jej tło;
+   accent pozostaje wypełniony zielenią. */
+.creu-dialog__panel :is(.creu-button:not(.creu-button--accent):not(.creu-button--plain), .creu-icon-button:not(.creu-icon-button--accent):not(.creu-icon-button--plain), .creu-input) {
+  background: transparent;
+}
+
+.creu-dialog__description {
+  margin: 6px 20px 0;
+  font-size: var(--creu-text-md);
+  line-height: 1.55;
+  color: var(--creu-fg-muted);
+}
+
+/* Treść */
+.creu-dialog__body {
+  padding: 16px 20px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: var(--creu-text-md);
+  line-height: 1.55;
+}
+
+.creu-dialog__body:first-child {
+  padding-top: 20px;
+}
+
+/* Stopka z akcjami */
+.creu-dialog__footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--creu-border);
+}
+
+@keyframes creu-dialog-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes creu-dialog-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Wyjście — odwrotność wejścia; forwards trzyma koniec do odmontowania. */
+.creu-dialog--closing {
+  pointer-events: none;
+  animation: creu-dialog-fade-out var(--creu-duration) var(--creu-ease) forwards;
+}
+
+.creu-dialog--closing .creu-dialog__panel {
+  animation: creu-dialog-panel-out var(--creu-duration) var(--creu-ease) forwards;
+}
+
+@keyframes creu-dialog-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes creu-dialog-panel-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-dialog,
+  .creu-dialog--closing,
+  .creu-dialog__panel,
+  .creu-dialog--closing .creu-dialog__panel {
+    animation: none;
+  }
+}

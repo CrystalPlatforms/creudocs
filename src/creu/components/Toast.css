@@ -1,0 +1,148 @@
+/* Creu Toast — ulotne powiadomienie.
+   Wszystkie toasty trafiają do jednej sterty w prawym dolnym rogu;
+   nowe dochodzą pod spód, znikające zostają w flow do końca animacji. */
+
+.creu-toast-stack {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 230;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.creu-toast-stack > .creu-toast {
+  pointer-events: auto;
+}
+
+.creu-toast {
+  --toast-fg: var(--creu-accent);
+
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(400px, calc(100vw - 32px));
+  padding: 12px 12px 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--toast-fg) 35%, transparent);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface-raised);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  font-family: var(--creu-font-sans);
+  color: var(--creu-fg);
+  animation: creu-toast-in var(--creu-duration) var(--creu-ease-out);
+}
+
+.creu-toast--info {
+  --toast-fg: #6db6f2;
+}
+
+.creu-toast--success {
+  --toast-fg: #63e392;
+}
+
+.creu-toast--warning {
+  --toast-fg: #e8b34b;
+}
+
+.creu-toast--destructive {
+  --toast-fg: var(--creu-destructive);
+}
+
+:root[data-theme="light"] .creu-toast {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+
+:root[data-theme="light"] .creu-toast--info {
+  --toast-fg: #2b7cc4;
+}
+
+:root[data-theme="light"] .creu-toast--success {
+  --toast-fg: #1a905e;
+}
+
+:root[data-theme="light"] .creu-toast--warning {
+  --toast-fg: #a5770e;
+}
+
+.creu-toast__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1px;
+  color: var(--toast-fg);
+}
+
+.creu-toast__content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.creu-toast__title {
+  font-size: var(--creu-text-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--creu-tracking);
+  color: var(--toast-fg);
+}
+
+.creu-toast__body {
+  font-size: var(--creu-text-sm);
+  line-height: 1.5;
+  color: var(--creu-fg-muted);
+}
+
+.creu-toast__action {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  margin: -2px 0;
+}
+
+.creu-toast__close {
+  flex: none;
+  margin: -4px -6px 0 0;
+}
+
+.creu-toast .creu-icon-button:not(.creu-icon-button--accent):not(.creu-icon-button--plain) {
+  background: transparent;
+}
+
+/* Wyjście — fade w miejscu; reguła na końcu, wygrywa z animacją wejścia */
+.creu-toast.creu-toast--closing {
+  pointer-events: none;
+  animation: creu-toast-out var(--creu-duration) var(--creu-ease) forwards;
+}
+
+@keyframes creu-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes creu-toast-out {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-toast,
+  .creu-toast.creu-toast--closing {
+    animation: none;
+  }
+}

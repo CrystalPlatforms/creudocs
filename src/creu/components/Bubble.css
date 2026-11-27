@@ -1,0 +1,20 @@
+/* Creu Bubble — bąbelek rozmowy; ogonek sugerowany ściętym górnym rogiem.
+   Flat: bez obramowania, tło wpuszczone (inset) jak wciśnięta powierzchnia. */
+
+.creu-bubble {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface-inset);
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-md);
+  line-height: 1.55;
+  color: var(--creu-fg);
+  overflow-wrap: break-word;
+}
+
+.creu-bubble--own {
+  background: var(--creu-accent-soft);
+}

@@ -1,0 +1,67 @@
+/* Creu Feedback — karta mini-ankiety: gwiazdki, komentarz, wysyłka.
+   Po wysłaniu zostaje podziękowanie zamiast formularza. */
+
+.creu-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  max-width: 420px;
+  padding: 18px;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface-raised);
+  font-family: var(--creu-font-sans);
+}
+
+.creu-feedback__title {
+  font-size: var(--creu-text-lg);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: var(--creu-tracking);
+  color: var(--creu-fg);
+}
+
+.creu-feedback__body {
+  font-size: var(--creu-text-md);
+  line-height: 1.55;
+  color: var(--creu-fg-muted);
+}
+
+.creu-feedback__body:first-of-type {
+  margin-top: -6px;
+}
+
+.creu-feedback__rating {
+  display: inline-flex;
+}
+
+.creu-feedback__footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.creu-feedback__sent {
+  font-size: var(--creu-text-md);
+  line-height: 1.55;
+  color: var(--creu-accent);
+  animation: creu-feedback-in var(--creu-duration) var(--creu-ease-out);
+}
+
+@keyframes creu-feedback-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-feedback__sent {
+    animation: none;
+  }
+}

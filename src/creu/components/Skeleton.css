@@ -1,0 +1,53 @@
+/* Creu Skeleton — blok-zmiasteczko.
+   Po bloku szybko przesuwa się wąska jaśniejsza kreska
+   (w ciemnym motywie jaśniejsza, w jasnym ciemniejsza). */
+
+.creu-skeleton {
+  position: relative;
+  box-sizing: border-box;
+  border-radius: var(--creu-radius-sm);
+  background: var(--creu-surface-inset);
+  box-shadow: var(--creu-inset-soft);
+  overflow: hidden;
+}
+
+/* Kreska — wąski pas przebiegający od lewej do prawej.
+   Ta sama prędkość w obu motywach (jeden komponent); różny tylko kontrast kreski. */
+.creu-skeleton::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: creu-skeleton-sweep 1.2s linear infinite;
+}
+
+:root[data-theme="light"] .creu-skeleton::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 0, 0, 0.16) 50%,
+    transparent
+  );
+}
+
+@keyframes creu-skeleton-sweep {
+  to {
+    transform: translateX(323%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-skeleton::after {
+    animation: none;
+    opacity: 0;
+  }
+}

@@ -120,6 +120,11 @@
   align-items: center;
 }
 
+/* Ikona i tekst wrzucone razem w label nie mogą się skleić. */
+.creu-button__label {
+  gap: 8px;
+}
+
 .creu-button__icon > svg {
   width: 16px;
   height: 16px;

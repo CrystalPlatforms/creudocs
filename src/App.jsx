@@ -75,6 +75,32 @@ import ContextMenuPage from './demo-pages/ContextMenuPage';
 import CommandMenuPage from './demo-pages/CommandMenuPage';
 import TreeViewPage from './demo-pages/TreeViewPage';
 import SpeedDialPage from './demo-pages/SpeedDialPage';
+import DialogPage from './demo-pages/DialogPage';
+import AlertDialogPage from './demo-pages/AlertDialogPage';
+import DrawerPage from './demo-pages/DrawerPage';
+import SheetPage from './demo-pages/SheetPage';
+import PopoverPage from './demo-pages/PopoverPage';
+import TooltipPage from './demo-pages/TooltipPage';
+import HoverCardPage from './demo-pages/HoverCardPage';
+import ContextCardPage from './demo-pages/ContextCardPage';
+import BackdropPage from './demo-pages/BackdropPage';
+import AlertPage from './demo-pages/AlertPage';
+import BannerPage from './demo-pages/BannerPage';
+import ToastPage from './demo-pages/ToastPage';
+import ProgressPage from './demo-pages/ProgressPage';
+import CircularProgressPage from './demo-pages/CircularProgressPage';
+import GaugeMeterPage from './demo-pages/GaugeMeterPage';
+import LoaderPage from './demo-pages/LoaderPage';
+import LoadingDotsPage from './demo-pages/LoadingDotsPage';
+import SkeletonPage from './demo-pages/SkeletonPage';
+import EmptyStatePage from './demo-pages/EmptyStatePage';
+import EmptyFieldPage from './demo-pages/EmptyFieldPage';
+import ErrorStatePage from './demo-pages/ErrorStatePage';
+import FeedbackPage from './demo-pages/FeedbackPage';
+import MessagePage from './demo-pages/MessagePage';
+import BubblePage from './demo-pages/BubblePage';
+import TracePage from './demo-pages/TracePage';
+import QuestionnairePage from './demo-pages/QuestionnairePage';
 
 const readTheme = () => {
   try {
@@ -311,6 +337,58 @@ export default function App() {
           <TreeViewPage />
         ) : activeValue === 'speed-dial' ? (
           <SpeedDialPage />
+        ) : activeValue === 'dialog-modal' ? (
+          <DialogPage />
+        ) : activeValue === 'alert-dialog' ? (
+          <AlertDialogPage />
+        ) : activeValue === 'drawer' ? (
+          <DrawerPage />
+        ) : activeValue === 'sheet' ? (
+          <SheetPage />
+        ) : activeValue === 'popover' ? (
+          <PopoverPage />
+        ) : activeValue === 'tooltip' ? (
+          <TooltipPage />
+        ) : activeValue === 'hover-card' ? (
+          <HoverCardPage />
+        ) : activeValue === 'context-card' ? (
+          <ContextCardPage />
+        ) : activeValue === 'backdrop' ? (
+          <BackdropPage />
+        ) : activeValue === 'alert' ? (
+          <AlertPage />
+        ) : activeValue === 'banner' ? (
+          <BannerPage />
+        ) : activeValue === 'toast-snackbar' ? (
+          <ToastPage />
+        ) : activeValue === 'progress' ? (
+          <ProgressPage />
+        ) : activeValue === 'circular-progress' ? (
+          <CircularProgressPage />
+        ) : activeValue === 'gauge-meter' ? (
+          <GaugeMeterPage />
+        ) : activeValue === 'loader' ? (
+          <LoaderPage />
+        ) : activeValue === 'loading-dots' ? (
+          <LoadingDotsPage />
+        ) : activeValue === 'skeleton' ? (
+          <SkeletonPage />
+        ) : activeValue === 'empty-state' ? (
+          <EmptyStatePage />
+        ) : activeValue === 'empty-field' ? (
+          <EmptyFieldPage />
+        ) : activeValue === 'error-state' ? (
+          <ErrorStatePage />
+        ) : activeValue === 'feedback' ? (
+          <FeedbackPage />
+        ) : activeValue === 'message' ? (
+          <MessagePage />
+        ) : activeValue === 'bubble' ? (
+          <BubblePage />
+        ) : activeValue === 'trace' ? (
+          <TracePage />
+        ) : activeValue === 'questionnaire' ? (
+          <QuestionnairePage />
         ) : (
           <p className="not-built">Not built yet.</p>
         )}

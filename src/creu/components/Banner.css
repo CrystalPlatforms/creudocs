@@ -1,0 +1,95 @@
+/* Creu Banner — pasek ogłoszenia na całą szerokość.
+   Miękkie tło wariantu + kolorowa ikona; treść muted, akcja po prawej. */
+
+.creu-banner {
+  --banner-fg: var(--creu-accent);
+
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 12px 16px;
+  border: 1px solid color-mix(in srgb, var(--banner-fg) 35%, transparent);
+  border-radius: var(--creu-radius-md);
+  background: color-mix(in srgb, var(--banner-fg) 10%, transparent);
+  font-family: var(--creu-font-sans);
+}
+
+.creu-banner--neutral {
+  --banner-fg: var(--creu-fg-muted);
+
+  border-color: var(--creu-border);
+  background: var(--creu-surface);
+}
+
+.creu-banner--info {
+  --banner-fg: #6db6f2;
+}
+
+.creu-banner--warning {
+  --banner-fg: #e8b34b;
+}
+
+.creu-banner--destructive {
+  --banner-fg: var(--creu-destructive);
+}
+
+:root[data-theme="light"] .creu-banner--info {
+  --banner-fg: #2b7cc4;
+}
+
+:root[data-theme="light"] .creu-banner--warning {
+  --banner-fg: #a5770e;
+}
+
+.creu-banner__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1px;
+  color: var(--banner-fg);
+}
+
+.creu-banner__content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.creu-banner__title {
+  font-size: var(--creu-text-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--creu-tracking);
+  color: var(--banner-fg);
+}
+
+.creu-banner__body {
+  font-size: var(--creu-text-sm);
+  line-height: 1.55;
+  color: var(--creu-fg-muted);
+}
+
+.creu-banner__body:first-child {
+  margin-top: 3px;
+}
+
+.creu-banner__action {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  margin: -2px 0;
+}
+
+/* Zamknięcie — Icon Button jak przy przełączniku motywu; tło dziedziczy z baneru */
+.creu-banner__close {
+  flex: none;
+  margin: -4px -6px 0 0;
+}
+
+.creu-banner .creu-icon-button:not(.creu-icon-button--accent):not(.creu-icon-button--plain) {
+  background: transparent;
+}

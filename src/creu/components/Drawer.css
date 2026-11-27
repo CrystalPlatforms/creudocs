@@ -1,0 +1,251 @@
+/* Creu Drawer — panel wysuwany z krawędzi ekranu.
+   Panel przyklejony do wybranej krawędzi; animacja wjazdu od tej strony. */
+
+.creu-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  display: flex;
+  background: rgba(0, 0, 0, 0.6);
+  animation: creu-drawer-fade var(--creu-duration) var(--creu-ease);
+}
+
+:root[data-theme="light"] .creu-drawer {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.creu-drawer--left {
+  justify-content: flex-start;
+}
+
+.creu-drawer--right {
+  justify-content: flex-end;
+}
+
+.creu-drawer--top {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.creu-drawer--bottom {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+}
+
+.creu-drawer__panel {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border: 1px solid var(--creu-border);
+  background: var(--creu-surface-raised);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  font-family: var(--creu-font-sans);
+  color: var(--creu-fg);
+  outline: none;
+}
+
+:root[data-theme="light"] .creu-drawer__panel {
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
+}
+
+/* Krawędzie i wymiary paneli pionowych (left / right) */
+.creu-drawer__panel--left,
+.creu-drawer__panel--right {
+  width: 100%;
+  height: 100%;
+  max-height: 100vh;
+}
+
+.creu-drawer__panel--left {
+  border-right: 0;
+  border-radius: 0 var(--creu-radius-lg) var(--creu-radius-lg) 0;
+  animation: creu-drawer-in-left var(--creu-duration) var(--creu-ease-out);
+}
+
+.creu-drawer__panel--right {
+  border-left: 0;
+  border-radius: var(--creu-radius-lg) 0 0 var(--creu-radius-lg);
+  animation: creu-drawer-in-right var(--creu-duration) var(--creu-ease-out);
+}
+
+.creu-drawer__panel--left.creu-drawer__panel--sm { max-width: 300px; }
+.creu-drawer__panel--left.creu-drawer__panel--md,
+.creu-drawer__panel--right.creu-drawer__panel--sm { max-width: 380px; }
+.creu-drawer__panel--right.creu-drawer__panel--md { max-width: 460px; }
+.creu-drawer__panel--left.creu-drawer__panel--lg,
+.creu-drawer__panel--right.creu-drawer__panel--lg { max-width: 560px; }
+
+/* Krawędzie i wymiary paneli poziomych (top / bottom) */
+.creu-drawer__panel--top,
+.creu-drawer__panel--bottom {
+  width: 100%;
+}
+
+.creu-drawer__panel--top {
+  border-bottom: 0;
+  border-radius: 0 0 var(--creu-radius-lg) var(--creu-radius-lg);
+  animation: creu-drawer-in-top var(--creu-duration) var(--creu-ease-out);
+}
+
+.creu-drawer__panel--bottom {
+  border-top: 0;
+  border-radius: var(--creu-radius-lg) var(--creu-radius-lg) 0 0;
+  animation: creu-drawer-in-bottom var(--creu-duration) var(--creu-ease-out);
+}
+
+.creu-drawer__panel--top.creu-drawer__panel--sm,
+.creu-drawer__panel--bottom.creu-drawer__panel--sm { max-height: 240px; }
+.creu-drawer__panel--top.creu-drawer__panel--md,
+.creu-drawer__panel--bottom.creu-drawer__panel--md { max-height: 340px; }
+.creu-drawer__panel--top.creu-drawer__panel--lg,
+.creu-drawer__panel--bottom.creu-drawer__panel--lg { max-height: 440px; }
+
+/* Nagłówek */
+.creu-drawer__header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+}
+
+.creu-drawer__title {
+  margin: 0;
+  font-size: var(--creu-text-xl);
+  font-weight: 500;
+  letter-spacing: var(--creu-tracking);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Przyciski i pola na podniesionej powierzchni panelu dziedziczą jej tło;
+   accent pozostaje wypełniony zielenią. */
+.creu-drawer__panel :is(.creu-button:not(.creu-button--accent):not(.creu-button--plain), .creu-icon-button:not(.creu-icon-button--accent):not(.creu-icon-button--plain), .creu-input) {
+  background: transparent;
+}
+
+/* Treść */
+.creu-drawer__body {
+  flex: 1;
+  min-height: 0;
+  padding: 0 18px 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: var(--creu-text-md);
+  line-height: 1.55;
+}
+
+/* Stopka z akcjami */
+.creu-drawer__footer {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--creu-border);
+}
+
+@keyframes creu-drawer-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes creu-drawer-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes creu-drawer-in-right {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes creu-drawer-in-top {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes creu-drawer-in-bottom {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Wyjście — panel wraca w stronę swojej krawędzi */
+.creu-drawer--closing {
+  pointer-events: none;
+  animation: creu-drawer-fade-out var(--creu-duration) var(--creu-ease) forwards;
+}
+
+.creu-drawer--closing.creu-drawer--left .creu-drawer__panel { animation: creu-drawer-out-left var(--creu-duration) var(--creu-ease) forwards; }
+.creu-drawer--closing.creu-drawer--right .creu-drawer__panel { animation: creu-drawer-out-right var(--creu-duration) var(--creu-ease) forwards; }
+.creu-drawer--closing.creu-drawer--top .creu-drawer__panel { animation: creu-drawer-out-top var(--creu-duration) var(--creu-ease) forwards; }
+.creu-drawer--closing.creu-drawer--bottom .creu-drawer__panel { animation: creu-drawer-out-bottom var(--creu-duration) var(--creu-ease) forwards; }
+
+@keyframes creu-drawer-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes creu-drawer-out-left {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes creu-drawer-out-right {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes creu-drawer-out-top {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes creu-drawer-out-bottom {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-drawer,
+  .creu-drawer--closing,
+  .creu-drawer__panel,
+  .creu-drawer--closing .creu-drawer__panel {
+    animation: none;
+  }
+}

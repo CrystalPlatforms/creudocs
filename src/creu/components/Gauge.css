@@ -1,0 +1,81 @@
+/* Creu Gauge — półokrągły wskaźnik poziomu.
+   Track na powierzchni inset, łuk wypełnienia zielenią Creu; odczyt pod łukiem. */
+
+.creu-gauge {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  font-family: var(--creu-font-sans);
+}
+
+.creu-gauge__svg {
+  width: 100%;
+  height: auto;
+  fill: none;
+}
+
+.creu-gauge__track {
+  stroke: var(--creu-border);
+  stroke-width: 8;
+}
+
+.creu-gauge__fill {
+  stroke: var(--creu-accent);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--creu-duration) var(--creu-ease);
+}
+
+.creu-gauge--sm {
+  width: 120px;
+}
+
+.creu-gauge--md {
+  width: 160px;
+}
+
+.creu-gauge--lg {
+  width: 200px;
+}
+
+.creu-gauge__reading {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding-top: 26px;
+}
+
+.creu-gauge__value {
+  font-size: var(--creu-text-2xl);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--creu-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.creu-gauge__label {
+  font-size: var(--creu-text-sm);
+  line-height: 1.3;
+  color: var(--creu-fg-muted);
+}
+
+.creu-gauge--sm .creu-gauge__value {
+  font-size: var(--creu-text-lg);
+}
+
+.creu-gauge--lg .creu-gauge__value {
+  font-size: var(--creu-text-3xl);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-gauge__fill {
+    transition-duration: 0.01ms;
+  }
+}

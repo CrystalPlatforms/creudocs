@@ -1,0 +1,96 @@
+/* Creu Alert — komunikat stanu w treści strony.
+   Miękkie tło wariantu + kolorowa ikona; nagłówek koloruje się na wariant,
+   treść pozostaje muted — jak w Note. */
+
+.creu-alert {
+  --alert-fg: var(--creu-accent);
+
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--alert-fg) 35%, transparent);
+  border-radius: var(--creu-radius-md);
+  background: color-mix(in srgb, var(--alert-fg) 10%, transparent);
+  font-family: var(--creu-font-sans);
+}
+
+.creu-alert--info {
+  --alert-fg: #6db6f2;
+}
+
+.creu-alert--success {
+  --alert-fg: #63e392;
+}
+
+.creu-alert--warning {
+  --alert-fg: #e8b34b;
+}
+
+.creu-alert--destructive {
+  --alert-fg: var(--creu-destructive);
+}
+
+:root[data-theme="light"] .creu-alert--info {
+  --alert-fg: #2b7cc4;
+}
+
+:root[data-theme="light"] .creu-alert--success {
+  --alert-fg: #1a905e;
+}
+
+:root[data-theme="light"] .creu-alert--warning {
+  --alert-fg: #a5770e;
+}
+
+.creu-alert__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1px;
+  color: var(--alert-fg);
+}
+
+.creu-alert__content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.creu-alert__title {
+  font-size: var(--creu-text-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--creu-tracking);
+  color: var(--alert-fg);
+}
+
+.creu-alert__body {
+  font-size: var(--creu-text-sm);
+  line-height: 1.55;
+  color: var(--creu-fg-muted);
+}
+
+.creu-alert__body:first-child {
+  margin-top: 3px;
+}
+
+/* Zamknięcie — Icon Button jak przy przełączniku motywu; tło dziedziczy z alertu */
+.creu-alert__close {
+  flex: none;
+  margin: -4px -4px 0 0;
+}
+
+.creu-alert .creu-icon-button:not(.creu-icon-button--accent):not(.creu-icon-button--plain) {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-alert__close {
+    transition-duration: 0.01ms;
+  }
+}

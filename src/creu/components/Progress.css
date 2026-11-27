@@ -1,0 +1,69 @@
+/* Creu Progress — pasek postępu.
+   Row track z insetem, zielone wypełnienie Creu.
+   Tryb nieokreślony renderuje Loader (kropki) zamiast paska. */
+
+.creu-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--creu-font-sans);
+}
+
+.creu-progress__track {
+  flex: 1;
+  min-width: 0;
+  height: 8px;
+  box-sizing: border-box;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-pill);
+  background: var(--creu-surface-inset);
+  box-shadow: var(--creu-inset-soft);
+  overflow: hidden;
+}
+
+.creu-progress--sm .creu-progress__track {
+  height: 6px;
+}
+
+.creu-progress__fill {
+  height: 100%;
+  min-width: 0;
+  border-radius: var(--creu-radius-pill);
+  background: var(--creu-accent);
+  transition: width var(--creu-duration) var(--creu-ease);
+}
+
+/* Tryb nieokreślony — pasek płynie w kółko */
+.creu-progress__fill--indeterminate {
+  width: 40%;
+  animation: creu-progress-slide 1.4s var(--creu-ease) infinite;
+}
+
+.creu-progress__value {
+  flex: none;
+  font-size: var(--creu-text-sm);
+  line-height: 1;
+  color: var(--creu-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes creu-progress-slide {
+  from {
+    margin-left: -40%;
+  }
+
+  to {
+    margin-left: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-progress__fill--indeterminate {
+    animation: none;
+    margin-left: 30%;
+  }
+
+  .creu-progress__fill {
+    transition-duration: 0.01ms;
+  }
+}

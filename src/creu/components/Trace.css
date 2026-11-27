@@ -1,0 +1,132 @@
+/* Creu Trace — ślad wykonania w stylu agentów AI.
+   Dyskretne ikony statusów, muted etykiety, monospace szczegóły i czasy;
+   piszący krok pokazuje kropki Loading Dots. */
+
+.creu-trace {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 16px;
+  box-sizing: border-box;
+  list-style: none;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface);
+  font-family: var(--creu-font-sans);
+}
+
+.creu-trace__step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 14px;
+}
+
+.creu-trace__step:last-child {
+  padding-bottom: 0;
+}
+
+/* Szyna łącząca kroki */
+.creu-trace__step::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 20px;
+  bottom: 2px;
+  width: 1px;
+  background: var(--creu-border);
+}
+
+.creu-trace__step:last-child::before {
+  display: none;
+}
+
+.creu-trace__marker {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+
+.creu-trace__icon--ok {
+  color: var(--creu-fg-muted);
+}
+
+.creu-trace__step--error .creu-trace__icon--error {
+  color: var(--creu-destructive);
+}
+
+.creu-trace__running {
+  color: var(--creu-fg-muted);
+}
+
+.creu-trace__pending-dot {
+  width: 6px;
+  height: 6px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--creu-border-strong);
+  border-radius: var(--creu-radius-pill);
+}
+
+.creu-trace__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.creu-trace__row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.creu-trace__label {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--creu-text-sm);
+  line-height: 1.4;
+  color: var(--creu-fg-muted);
+  overflow-wrap: break-word;
+}
+
+.creu-trace__step--running .creu-trace__label,
+.creu-trace__step--error .creu-trace__label {
+  color: var(--creu-fg);
+}
+
+.creu-trace__step--error .creu-trace__label {
+  color: var(--creu-destructive);
+}
+
+.creu-trace__detail {
+  font-family: var(--creu-font-mono);
+  font-size: var(--creu-text-xs);
+  line-height: 1.5;
+  color: var(--creu-fg-muted);
+  opacity: 0.8;
+  overflow-wrap: break-word;
+}
+
+.creu-trace__duration {
+  flex: none;
+  font-family: var(--creu-font-mono);
+  font-size: var(--creu-text-xs);
+  line-height: 1.4;
+  color: var(--creu-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-trace__running,
+  .creu-trace__running > span {
+    animation: none;
+  }
+}

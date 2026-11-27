@@ -43,7 +43,7 @@ export const catalogGroups = [
     label: 'States',
     components: [
       'Alert', 'Banner', 'Toast / Snackbar', 'Progress', 'Circular Progress', 'Gauge / Meter',
-      'Loader', 'Spinner', 'Loading Dots', 'Skeleton', 'Empty State', 'Empty Field', 'Error State',
+      'Loader', 'Loading Dots', 'Skeleton', 'Empty State', 'Empty Field', 'Error State',
       'Feedback', 'Message', 'Bubble', 'Trace', 'Questionnaire',
     ],
   },

@@ -1,0 +1,52 @@
+/* Creu Circular Progress — okrągły pasek postępu.
+   Track na powierzchni inset, wypełnienie zielenią Creu; start od góry (12:00). */
+
+.creu-circle-progress {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font-family: var(--creu-font-sans);
+}
+
+.creu-circle-progress__svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  transform: rotate(-90deg);
+}
+
+.creu-circle-progress__track {
+  stroke: var(--creu-border);
+  stroke-width: 3;
+}
+
+.creu-circle-progress__fill {
+  stroke: var(--creu-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--creu-duration) var(--creu-ease);
+  transform-origin: center;
+}
+
+.creu-circle-progress__text {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--creu-text-xs);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--creu-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tryb nieokreślony renderuje Loader (kropki) — patrz CircularProgress.tsx. */
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-circle-progress__fill {
+    transition-duration: 0.01ms;
+  }
+}

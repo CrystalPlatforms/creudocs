@@ -141,3 +141,42 @@ export function IconPlus({ size = 16, className }: IconProps) {
     </svg>
   );
 }
+
+export function IconInfoCircle({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base} width={size} height={size} className={className}>
+      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+      <path d="M12 8l0 .01" />
+      <path d="M11 12l1 0l0 4l1 0" />
+    </svg>
+  );
+}
+
+export function IconCircleCheck({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base} width={size} height={size} className={className}>
+      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+      <path d="M9 12l2 2l4 -4" />
+    </svg>
+  );
+}
+
+export function IconAlertTriangle({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base} width={size} height={size} className={className}>
+      <path d="M10.36 3.3l-7.4 12.75a2 2 0 0 0 1.73 3l14.62 0a2 2 0 0 0 1.73 -3l-7.4 -12.75a2 2 0 0 0 -3.28 0z" />
+      <path d="M12 9.5l0 3.5" />
+      <path d="M12 16.5l0 .01" />
+    </svg>
+  );
+}
+
+export function IconCircleX({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base} width={size} height={size} className={className}>
+      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+      <path d="M9 9l6 6" />
+      <path d="M15 9l-6 6" />
+    </svg>
+  );
+}

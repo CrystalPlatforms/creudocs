@@ -1,0 +1,134 @@
+/* Creu Alert Dialog — wąskie okno potwierdzenia.
+   Uproszczona wersja Dialog: tytuł, opis, dwie akcje; bez przycisku zamknięcia
+   i bez zamykania klikiem w tło. */
+
+.creu-alertdialog {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  background: rgba(0, 0, 0, 0.6);
+  animation: creu-alertdialog-fade var(--creu-duration) var(--creu-ease);
+}
+
+:root[data-theme="light"] .creu-alertdialog {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.creu-alertdialog__panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-lg);
+  background: var(--creu-surface-raised);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  font-family: var(--creu-font-sans);
+  color: var(--creu-fg);
+  outline: none;
+  animation: creu-alertdialog-panel-in var(--creu-duration-fast) var(--creu-ease-out);
+}
+
+.creu-alertdialog__panel--sm {
+  max-width: 360px;
+}
+
+.creu-alertdialog__panel--md {
+  max-width: 440px;
+}
+
+.creu-alertdialog__panel--lg {
+  max-width: 560px;
+}
+
+:root[data-theme="light"] .creu-alertdialog__panel {
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
+}
+
+.creu-alertdialog__title {
+  margin: 20px 20px 0;
+  font-size: var(--creu-text-xl);
+  font-weight: 500;
+  letter-spacing: var(--creu-tracking);
+  line-height: 1.35;
+}
+
+.creu-alertdialog__description {
+  margin: 8px 20px 0;
+  font-size: var(--creu-text-md);
+  line-height: 1.55;
+  color: var(--creu-fg-muted);
+}
+
+.creu-alertdialog__footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--creu-border);
+}
+
+/* Przyciski na podniesionej powierzchni okna dziedziczą jej tło; accent zostaje zielony. */
+.creu-alertdialog__panel :is(.creu-button:not(.creu-button--accent):not(.creu-button--plain), .creu-icon-button:not(.creu-icon-button--accent):not(.creu-icon-button--plain), .creu-input) {
+  background: transparent;
+}
+
+@keyframes creu-alertdialog-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes creu-alertdialog-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Wyjście */
+.creu-alertdialog--closing {
+  pointer-events: none;
+  animation: creu-alertdialog-fade-out var(--creu-duration) var(--creu-ease) forwards;
+}
+
+.creu-alertdialog--closing .creu-alertdialog__panel {
+  animation: creu-alertdialog-panel-out var(--creu-duration) var(--creu-ease) forwards;
+}
+
+@keyframes creu-alertdialog-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes creu-alertdialog-panel-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-alertdialog,
+  .creu-alertdialog--closing,
+  .creu-alertdialog__panel,
+  .creu-alertdialog--closing .creu-alertdialog__panel {
+    animation: none;
+  }
+}
