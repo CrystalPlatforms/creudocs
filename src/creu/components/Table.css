@@ -1,0 +1,220 @@
+/* Creu Table — natywna tabela w obudowie: ramka i zaokrąglenie są na divie
+   (tabela z border-radius nie przycina komórek), separatory i hover na wierszach.
+   Liczby wyrównane do prawej dostają tabular-nums, więc kolumny się pokrywają. */
+
+.creu-table {
+  --creu-table-pad-y: 10px;
+  --creu-table-pad-x: 14px;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-md);
+  line-height: 1.45;
+  text-align: left;
+}
+
+.creu-table--sm {
+  --creu-table-pad-y: 6px;
+  --creu-table-pad-x: 10px;
+
+  font-size: var(--creu-text-sm);
+}
+
+.creu-table--lg {
+  --creu-table-pad-y: 14px;
+  --creu-table-pad-x: 18px;
+
+  font-size: var(--creu-text-lg);
+}
+
+/* Obudowa — promień w zmiennej, bo komórki w narożnikach (nagłówek, stopka, hover
+   ostatniego wiersza) muszą go powtórzyć; overflow: hidden odpada, bo psuje sticky header. */
+.creu-table__frame {
+  --creu-table-radius: var(--creu-radius-lg);
+
+  box-sizing: border-box;
+  max-width: 100%;
+  border-radius: var(--creu-table-radius);
+}
+
+.creu-table__frame--bordered .creu-table__head-cell:first-child {
+  border-start-start-radius: calc(var(--creu-table-radius) - 1px);
+}
+
+.creu-table__frame--bordered .creu-table__head-cell:last-child {
+  border-start-end-radius: calc(var(--creu-table-radius) - 1px);
+}
+
+.creu-table__frame--bordered .creu-table__foot tr:last-child :is(.creu-table__cell, .creu-table__head-cell):first-child {
+  border-end-start-radius: calc(var(--creu-table-radius) - 1px);
+}
+
+.creu-table__frame--bordered .creu-table__foot tr:last-child :is(.creu-table__cell, .creu-table__head-cell):last-child {
+  border-end-end-radius: calc(var(--creu-table-radius) - 1px);
+}
+
+/* Bez stopy ostatni wiersz treści dotyka dolnej krawędzi — jego hover i zaznaczenie też zaokrąglamy. */
+.creu-table__frame--bordered .creu-table:not(:has(tfoot)) .creu-table__body tr:last-child .creu-table__cell:first-child {
+  border-end-start-radius: calc(var(--creu-table-radius) - 1px);
+}
+
+.creu-table__frame--bordered .creu-table:not(:has(tfoot)) .creu-table__body tr:last-child .creu-table__cell:last-child {
+  border-end-end-radius: calc(var(--creu-table-radius) - 1px);
+}
+
+.creu-table__frame--bordered {
+  border: 1px solid var(--creu-border);
+  background: var(--creu-surface);
+}
+
+.creu-table__frame--scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.creu-table__caption {
+  caption-side: top;
+  padding: var(--creu-table-pad-y) var(--creu-table-pad-x);
+  color: var(--creu-fg-muted);
+  font-size: var(--creu-text-sm);
+  text-align: left;
+}
+
+/* Komórki */
+.creu-table__cell,
+.creu-table__head-cell {
+  box-sizing: border-box;
+  padding: var(--creu-table-pad-y) var(--creu-table-pad-x);
+  text-align: inherit;
+  vertical-align: middle;
+  overflow-wrap: break-word;
+}
+
+.creu-table__head-cell {
+  font-size: var(--creu-text-sm);
+  font-weight: 500;
+  letter-spacing: var(--creu-tracking);
+  color: var(--creu-fg);
+  white-space: nowrap;
+}
+
+.creu-table__cell--center,
+.creu-table__head-cell.creu-table__cell--center {
+  text-align: center;
+}
+
+.creu-table__cell--end,
+.creu-table__head-cell.creu-table__cell--end {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.creu-table__cell--nowrap {
+  white-space: nowrap;
+}
+
+/* Separatory poziome — nagłówek zawsze ma linię, wiersze zależnie od wariantu */
+.creu-table__head-cell {
+  background: var(--creu-surface-raised);
+  border-bottom: 1px solid var(--creu-border);
+}
+
+.creu-table--dividers-horizontal .creu-table__cell,
+.creu-table--dividers-both .creu-table__cell {
+  border-bottom: 1px solid var(--creu-border);
+}
+
+.creu-table__frame--bordered .creu-table__body tr:last-child .creu-table__cell {
+  border-bottom: 0;
+}
+
+/* Separatory pionowe */
+.creu-table--dividers-vertical .creu-table__cell + .creu-table__cell,
+.creu-table--dividers-vertical .creu-table__head-cell + .creu-table__head-cell,
+.creu-table--dividers-both .creu-table__cell + .creu-table__cell,
+.creu-table--dividers-both .creu-table__head-cell + .creu-table__head-cell {
+  border-left: 1px solid var(--creu-border);
+}
+
+/* Stopka */
+.creu-table__foot .creu-table__cell {
+  font-weight: 500;
+  border-top: 1px solid var(--creu-border);
+  background: var(--creu-surface-raised);
+}
+
+/* Hover i zaznaczenie wierszy */
+.creu-table--hoverable .creu-table__body tr:hover {
+  background: var(--creu-surface-raised);
+}
+
+.creu-table__row[data-selected],
+.creu-table--hoverable .creu-table__body tr[data-selected]:hover {
+  background: var(--creu-accent-soft);
+}
+
+/* Pasek akcentu zaznaczonego wiersza — prosty pasek o prostych końcach w pierwszej komórce
+   (nie cień inset, który uginał się w zaokrąglonym rogu tabeli) i biegnie pełną wysokość;
+   w ramce łuk rogu pierwszego i ostatniego wiersza zasłania jego koniec. */
+.creu-table__row[data-selected] > .creu-table__cell:first-child {
+  position: relative;
+}
+
+.creu-table__row[data-selected] > .creu-table__cell:first-child::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: var(--creu-accent);
+  pointer-events: none;
+}
+
+/* Skrajne wiersze: komórka jest przycięta do swojego rzeczywistego zaokrąglonego kształtu,
+   więc łuk rogu tabeli zasłania koniec paska. */
+/* Wewnętrzna strona skrajnego wiersza może wystawać o 1 px (ujemny inset), żeby pasek
+   sąsiedujących zaznaczonych wierszy tworzył jedną linię przez linię podziału. */
+.creu-table__frame--bordered .creu-table:not(:has(thead)) .creu-table__body tr:first-child[data-selected] > .creu-table__cell:first-child {
+  clip-path: inset(0 0 -1px 0 round calc(var(--creu-table-radius) - 1px) 0 0 0);
+}
+
+.creu-table__frame--bordered .creu-table:not(:has(tfoot)) .creu-table__body tr:last-child[data-selected] > .creu-table__cell:first-child {
+  clip-path: inset(-1px 0 0 0 round 0 0 0 calc(var(--creu-table-radius) - 1px));
+}
+
+/* Sąsiedujące zaznaczone wiersze: pasek każdego z nich przedłuża się o 1 px pod linię
+   podziału (zwinięte obramowanie leży poza polem komórki), więc razem tworzą jedną linię. */
+.creu-table__body tr[data-selected] + tr[data-selected] > .creu-table__cell:first-child::before {
+  top: -1px;
+}
+
+.creu-table__body tr[data-selected]:has(+ tr[data-selected]) > .creu-table__cell:first-child::before {
+  bottom: -1px;
+}
+
+.creu-table__frame--bordered .creu-table:not(:has(thead)):not(:has(tfoot)) .creu-table__body tr:only-child[data-selected] > .creu-table__cell:first-child {
+  clip-path: inset(0 round calc(var(--creu-table-radius) - 1px) 0 0 calc(var(--creu-table-radius) - 1px));
+}
+
+.creu-table__row[tabindex] {
+  cursor: pointer;
+}
+
+.creu-table__row[tabindex]:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -2px;
+}
+
+/* Przyklejony nagłówek — tło nieprzezroczyste, żeby treść nie prześwitywała */
+.creu-table--sticky .creu-table__head-cell {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}

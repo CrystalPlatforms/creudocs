@@ -1,0 +1,332 @@
+/* Creu Data Grid — wirtualizowana siatka. Nagłówek i przypięte kolumny trzymają
+   position: sticky w kontenerze przewijanym (nagłówek: top, kolumny: left/right),
+   wiersze są pozycjonowane absolutnie w odstępie rowHeight, więc wysokość
+   dokumentu nie zależy od liczby wierszy. Tło komórek jest nieprzezroczyste,
+   żeby przypięte kolumny zakrywały przewijaną treść. */
+
+.creu-datagrid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-lg);
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-md);
+}
+
+.creu-datagrid[data-resizing],
+.creu-datagrid[data-reordering] {
+  user-select: none;
+}
+
+.creu-datagrid[data-resizing] {
+  cursor: col-resize;
+}
+
+.creu-datagrid__scroll {
+  position: relative;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* Nagłówek */
+.creu-datagrid__header-row {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--creu-border);
+  background: var(--creu-surface-raised);
+}
+
+.creu-datagrid__header {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0 12px;
+  background: var(--creu-surface-raised);
+  color: var(--creu-fg);
+  font-size: var(--creu-text-sm);
+  font-weight: 500;
+  letter-spacing: var(--creu-tracking);
+  white-space: nowrap;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.creu-datagrid__header--sortable {
+  cursor: pointer;
+}
+
+.creu-datagrid__header--center {
+  justify-content: center;
+}
+
+.creu-datagrid__header--end {
+  justify-content: flex-end;
+}
+
+.creu-datagrid__header--pin-left,
+.creu-datagrid__header--pin-right {
+  position: sticky;
+  z-index: 4;
+}
+
+.creu-datagrid__header-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.creu-datagrid__sort-icon {
+  display: inline-flex;
+  flex: none;
+  opacity: 0.45;
+  transition: transform var(--creu-duration) var(--creu-ease), opacity var(--creu-duration) var(--creu-ease);
+}
+
+.creu-datagrid__sort-icon > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.creu-datagrid__sort-icon[data-state="asc"] {
+  opacity: 1;
+  transform: rotate(180deg);
+}
+
+.creu-datagrid__sort-icon[data-state="desc"] {
+  opacity: 1;
+}
+
+/* Uchwyt szerokości — niewidoczny pas na prawej krawędzi nagłówka */
+.creu-datagrid__resizer {
+  position: absolute;
+  top: 0;
+  right: -5px;
+  z-index: 5;
+  width: 10px;
+  height: 100%;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.creu-datagrid__resizer::after {
+  content: "";
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  left: 4px;
+  width: 2px;
+  border-radius: var(--creu-radius-pill);
+  background: transparent;
+  transition: background-color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-datagrid__resizer:hover::after,
+.creu-datagrid__resizer[data-active]::after {
+  background: var(--creu-accent);
+}
+
+.creu-datagrid__header--drop-target {
+  box-shadow: inset 2px 0 0 var(--creu-accent);
+}
+
+/* Krawędź obszaru przypiętego — linia zawsze, cień tylko gdy treść jest przewinięta */
+.creu-datagrid__cell--pin-shadow-right::before,
+.creu-datagrid__header--pin-shadow-right::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 1px;
+  background: var(--creu-border);
+}
+
+.creu-datagrid__cell--pin-shadow-right::after,
+.creu-datagrid__header--pin-shadow-right::after,
+.creu-datagrid__cell--pin-shadow-left::after,
+.creu-datagrid__header--pin-shadow-left::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 10px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--creu-duration) var(--creu-ease);
+}
+
+.creu-datagrid__cell--pin-shadow-right::after,
+.creu-datagrid__header--pin-shadow-right::after {
+  right: -10px;
+  background: linear-gradient(to right, color-mix(in srgb, var(--creu-bg) 45%, transparent), transparent);
+}
+
+.creu-datagrid__cell--pin-shadow-left::after,
+.creu-datagrid__header--pin-shadow-left::after {
+  left: -10px;
+  background: linear-gradient(to left, color-mix(in srgb, var(--creu-bg) 45%, transparent), transparent);
+}
+
+.creu-datagrid__scroll[data-scroll-left] .creu-datagrid__cell--pin-shadow-right::after,
+.creu-datagrid__scroll[data-scroll-left] .creu-datagrid__header--pin-shadow-right::after,
+.creu-datagrid__scroll[data-scroll-right] .creu-datagrid__cell--pin-shadow-left::after,
+.creu-datagrid__scroll[data-scroll-right] .creu-datagrid__header--pin-shadow-left::after {
+  opacity: 1;
+}
+
+/* Wiersze i komórki */
+.creu-datagrid__body {
+  position: relative;
+}
+
+.creu-datagrid__row {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  border-bottom: 1px solid var(--creu-border);
+  background: var(--creu-surface);
+}
+
+.creu-datagrid__row:hover {
+  background: var(--creu-surface-raised);
+}
+
+.creu-datagrid__row[data-selected],
+.creu-datagrid__row[data-selected]:hover {
+  background: var(--creu-accent-soft);
+}
+
+.creu-datagrid__cell {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0 12px;
+  background: inherit;
+  white-space: nowrap;
+}
+
+/* Ucinanie tekstu jest na wewnętrznym spanie — komórka musi zostawiać widoczne
+   cień przypiętej krawędzi, który wystaje poza jej pole. */
+.creu-datagrid__cell-content {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.creu-datagrid__cell--center {
+  justify-content: center;
+}
+
+.creu-datagrid__cell--end {
+  justify-content: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+
+.creu-datagrid__cell--select,
+.creu-datagrid__header.creu-datagrid__cell--select {
+  justify-content: center;
+  padding: 0 0 0 12px;
+}
+
+.creu-datagrid__cell--pin-left,
+.creu-datagrid__cell--pin-right {
+  position: sticky;
+  z-index: 2;
+}
+
+/* Wyróżnienie zaznaczenia jest półprzezroczyste i zwykle składa się z tła wiersza
+   i dziedziczonego tła komórki. Przypięta komórka leży nad przewijaną treścią,
+   więc dostaje ten sam efekt na nieprzezroczystym podkładzie — inaczej tekst
+   spod niej prześwituje. */
+.creu-datagrid__row[data-selected] .creu-datagrid__cell--pin-left,
+.creu-datagrid__row[data-selected] .creu-datagrid__cell--pin-right {
+  background-color: var(--creu-surface);
+  background-image:
+    linear-gradient(var(--creu-accent-soft), var(--creu-accent-soft)),
+    linear-gradient(var(--creu-accent-soft), var(--creu-accent-soft));
+}
+
+/* Fokus komórki — pierścień do środka, nie jest przycinany przez przewijanie */
+.creu-datagrid__cell[data-grid-focus]:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -2px;
+}
+
+.creu-datagrid__header:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -2px;
+}
+
+/* Stany */
+.creu-datagrid__loading {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  background: var(--creu-surface);
+}
+
+.creu-datagrid__skeleton-row {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  border-bottom: 1px solid var(--creu-border);
+}
+
+.creu-datagrid__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* Instrukcja klawiatury — tylko dla czytników ekranu */
+.creu-datagrid__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-datagrid__sort-icon,
+  .creu-datagrid__resizer::after,
+  .creu-datagrid__cell--pin-shadow-right::after,
+  .creu-datagrid__cell--pin-shadow-left::after,
+  .creu-datagrid__header--pin-shadow-right::after,
+  .creu-datagrid__header--pin-shadow-left::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,7 @@
+/* Creu Line / Area Chart — linie i znaczniki rysowane inline (kolor serii),
+   etykiety końcowe w kolorze tekstu, nigdy w kolorze serii. */
+
+.creu-chart__end-label {
+  fill: var(--creu-fg);
+  font-weight: 500;
+}

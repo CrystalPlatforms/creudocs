@@ -1,0 +1,184 @@
+/* Creu Avatar — obrazek, inicjały lub ikona w wciśniętym kółku (powierzchnia inset).
+   Obrazek wchodzi delikatnym rozzciem; inicjały są zawsze pod spodem,
+   więc widać je w trakcie ładowania i po błędzie. Kropka statusu ma obwódkę
+   w kolorze powierzchni, żeby "wycinała się" z avatara. */
+
+.creu-avatar {
+  --creu-avatar-size: 32px;
+  --creu-avatar-font: var(--creu-text-sm);
+  --creu-avatar-dot: 10px;
+  --creu-avatar-radius: var(--creu-radius-pill);
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: var(--creu-avatar-size);
+  height: var(--creu-avatar-size);
+  font-family: var(--creu-font-sans);
+  vertical-align: middle;
+}
+
+.creu-avatar--xs {
+  --creu-avatar-size: 20px;
+  --creu-avatar-font: var(--creu-text-xs);
+  --creu-avatar-dot: 6px;
+}
+
+.creu-avatar--sm {
+  --creu-avatar-size: 24px;
+  --creu-avatar-font: var(--creu-text-xs);
+  --creu-avatar-dot: 8px;
+}
+
+.creu-avatar--lg {
+  --creu-avatar-size: 40px;
+  --creu-avatar-font: var(--creu-text-md);
+  --creu-avatar-dot: 12px;
+}
+
+.creu-avatar--xl {
+  --creu-avatar-size: 56px;
+  --creu-avatar-font: var(--creu-text-xl);
+  --creu-avatar-dot: 14px;
+}
+
+.creu-avatar--rounded {
+  --creu-avatar-radius: var(--creu-radius-md);
+}
+
+.creu-avatar--square {
+  --creu-avatar-radius: var(--creu-radius-sm);
+}
+
+.creu-avatar__media {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: var(--creu-avatar-radius);
+  /* Zieleń Creu wmieszana w powierzchnię — nieprzezroczyste tło pod cieniem wciśnięcia. */
+  background: color-mix(in srgb, var(--creu-accent) 14%, var(--creu-surface));
+  box-shadow: var(--creu-inset-soft);
+  color: var(--creu-fg);
+  font-size: var(--creu-avatar-font);
+  font-weight: 500;
+  letter-spacing: var(--creu-tracking);
+  line-height: 1;
+  user-select: none;
+}
+
+/* accent — mocniejsza zieleń, ten sam cień wciśnięcia; inicjały w fg (akcent jako tekst
+   nie trzyma 4,5:1 w jasnym motywie) */
+.creu-avatar--accent .creu-avatar__media {
+  background: color-mix(in srgb, var(--creu-accent) 30%, var(--creu-surface));
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-avatar__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--creu-duration) var(--creu-ease);
+}
+
+.creu-avatar__img[data-loaded] {
+  opacity: 1;
+}
+
+.creu-avatar__glyph {
+  /* Pełne pole mediów — procenty ikony liczą się z avatara, nie z rozmiaru SVG. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* Ikona skaluje się z avatarem, nie z rozmiarem SVG podanym przez aplikację. */
+.creu-avatar__glyph > svg {
+  width: 52%;
+  height: 52%;
+}
+
+/* Kropka statusu */
+.creu-avatar__status {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  width: var(--creu-avatar-dot);
+  height: var(--creu-avatar-dot);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--creu-surface);
+}
+
+.creu-avatar__status--neutral {
+  background: var(--creu-fg-muted);
+}
+
+.creu-avatar__status--accent {
+  background: var(--creu-accent);
+}
+
+.creu-avatar__status--destructive {
+  background: var(--creu-destructive);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-avatar__img {
+    transition: none;
+  }
+}
+
+/* Grupa — avatary nachodzą na siebie i mają obwódkę w kolorze powierzchni */
+.creu-avatar-group {
+  --creu-avatar-group-overlap: 8px;
+
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--creu-font-sans);
+  vertical-align: middle;
+}
+
+.creu-avatar-group--xs {
+  --creu-avatar-group-overlap: 6px;
+}
+
+.creu-avatar-group--sm {
+  --creu-avatar-group-overlap: 7px;
+}
+
+.creu-avatar-group--lg {
+  --creu-avatar-group-overlap: 12px;
+}
+
+.creu-avatar-group--xl {
+  --creu-avatar-group-overlap: 16px;
+}
+
+.creu-avatar-group__item {
+  display: inline-flex;
+}
+
+.creu-avatar-group__item + .creu-avatar-group__item {
+  margin-left: calc(var(--creu-avatar-group-overlap) * -1);
+}
+
+.creu-avatar-group__item > .creu-avatar .creu-avatar__media {
+  /* Obwódka w kolorze powierzchni oddziela nakładające się avatary, cień wciśnięcia zostaje. */
+  box-shadow: 0 0 0 2px var(--creu-surface), var(--creu-inset-soft);
+}
+
+/* Kafelek "+N" — ten sam wciśnięty wygląd co inicjały */
+.creu-avatar--more .creu-avatar__media {
+  background: color-mix(in srgb, var(--creu-accent) 14%, var(--creu-surface-raised));
+  color: var(--creu-fg);
+  font-size: var(--creu-text-xs);
+}

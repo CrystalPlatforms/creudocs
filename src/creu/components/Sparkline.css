@@ -1,0 +1,12 @@
+/* Creu Sparkline — linia trendu w linii tekstu; rozciąga się z kontenerem. */
+
+.creu-sparkline {
+  display: inline-block;
+  /* Pełna szerokość kontenera (w rzędzie flex zabiera wolne miejsce); stały rozmiar przez style.width. */
+  width: 100%;
+  vertical-align: middle;
+}
+
+.creu-sparkline__svg {
+  display: block;
+}

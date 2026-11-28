@@ -20,6 +20,11 @@
   gap: 8px;
 }
 
+.creu-switch--lg {
+  font-size: var(--creu-text-lg);
+  gap: 12px;
+}
+
 .creu-switch[data-disabled] {
   cursor: not-allowed;
 }
@@ -62,6 +67,13 @@
   padding: 2px;
 }
 
+/* lg — tor 48×26, padding 4, gałka 16: 38 px wewnątrz minus 16 gałki = 22 px drogi */
+.creu-switch--lg .creu-switch__track {
+  width: 48px;
+  height: 26px;
+  padding: 4px;
+}
+
 .creu-switch__input:focus-visible + .creu-switch__track {
   outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
   outline-offset: 2px;
@@ -92,6 +104,11 @@
   height: 12px;
 }
 
+.creu-switch--lg .creu-switch__knob {
+  width: 16px;
+  height: 16px;
+}
+
 .creu-switch__input:checked + .creu-switch__track .creu-switch__knob {
   transform: translateX(18px);
   background: var(--creu-accent-fg);
@@ -99,6 +116,10 @@
 
 .creu-switch--sm .creu-switch__input:checked + .creu-switch__track .creu-switch__knob {
   transform: translateX(14px);
+}
+
+.creu-switch--lg .creu-switch__input:checked + .creu-switch__track .creu-switch__knob {
+  transform: translateX(22px);
 }
 
 /* Podczas przeciągania gałka leci 1:1 za kursorem — bez animacji */

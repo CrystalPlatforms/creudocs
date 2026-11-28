@@ -1,0 +1,104 @@
+/* Creu Resizable Panels — grupa flex z panelami o udziale w procentach i uchwytami
+   między nimi. Uchwyt ma 14 px (wygodny dla dotyku), a rysuje tylko cienki pasek;
+   touch-action: none oddaje cały gest uchwytowi, więc strona nie scrolluje. */
+
+.creu-resizable {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  font-family: var(--creu-font-sans);
+  color: var(--creu-fg);
+}
+
+.creu-resizable--vertical {
+  flex-direction: column;
+}
+
+.creu-resizable__panel {
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* Skrajne panele powtarzają zaokrąglenie grupy, żeby przewijana treść nie ucinała się kwadratowo. */
+.creu-resizable > .creu-resizable__panel:first-child {
+  border-start-start-radius: inherit;
+  border-end-start-radius: inherit;
+}
+
+.creu-resizable > .creu-resizable__panel:last-child {
+  border-start-end-radius: inherit;
+  border-end-end-radius: inherit;
+}
+
+/* Uchwyt */
+.creu-resizable__handle {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 14px;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.creu-resizable__handle--horizontal {
+  cursor: col-resize;
+}
+
+.creu-resizable__handle--vertical {
+  cursor: row-resize;
+}
+
+.creu-resizable__bar {
+  border-radius: var(--creu-radius-pill);
+  background: var(--creu-border-strong);
+  transition: background-color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-resizable__handle--horizontal .creu-resizable__bar {
+  width: 2px;
+  height: 24px;
+}
+
+.creu-resizable__handle--vertical .creu-resizable__bar {
+  width: 24px;
+  height: 2px;
+}
+
+.creu-resizable__handle:hover .creu-resizable__bar {
+  background: var(--creu-fg-muted);
+}
+
+.creu-resizable__handle--active .creu-resizable__bar {
+  background: var(--creu-accent);
+}
+
+/* Focus pokazuje się na pasku — obrys całego uchwytu byłby szerszy niż to, co widać. */
+.creu-resizable__handle:focus-visible {
+  outline: none;
+}
+
+.creu-resizable__handle:focus-visible .creu-resizable__bar {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--creu-ring) 75%, transparent);
+}
+
+.creu-resizable__handle[aria-disabled="true"] {
+  cursor: default;
+}
+
+.creu-resizable__handle[aria-disabled="true"] .creu-resizable__bar {
+  background: var(--creu-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-resizable__bar {
+    transition: none;
+  }
+}

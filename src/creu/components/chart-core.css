@@ -1,0 +1,263 @@
+/* Creu Chart — wspólny chrome wykresów: tekst osi w kolorze muted, siatka
+   i osie jako cienkie linie pełne (nigdy kreskowane), tooltip, legenda,
+   ukryta tabela z danymi i animacja wejścia (tylko transform i opacity,
+   wyłączona przy prefers-reduced-motion). Tekst nigdy nie nosi koloru serii. */
+
+/* Korzeń wykresu (kontener pomiaru) — pozycjonowany, bo tooltip jest jego dzieckiem. */
+.creu-chart-root {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+}
+
+.creu-chart {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+}
+
+.creu-chart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  user-select: none;
+}
+
+.creu-chart__svg text {
+  fill: var(--creu-fg-muted);
+  font-family: var(--creu-font-sans);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.creu-chart__grid line {
+  stroke: var(--creu-chart-grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.creu-chart__axis line {
+  stroke: var(--creu-chart-axis);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.creu-chart__crosshair line {
+  stroke: var(--creu-fg-muted);
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+/* Pole trafienia — przezroczyste, szersze niż znacznik; pierścień focusu w środku */
+.creu-chart__hit {
+  fill: transparent;
+  stroke: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.creu-chart__hit:focus-visible {
+  stroke: var(--creu-ring);
+  stroke-width: 2;
+}
+
+/* Hover — seria (grupa) poza aktywną kategorią przygasa */
+.creu-chart-root[data-hover] .creu-chart__bar-group:not([data-active]) {
+  opacity: 0.55;
+}
+
+.creu-chart__bar-group,
+.creu-chart__series {
+  transition: opacity var(--creu-duration-fast) var(--creu-ease);
+}
+
+/* Tooltip */
+.creu-chart__tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  min-width: 120px;
+  max-width: 260px;
+  padding: 8px 10px;
+  border: 1px solid var(--creu-border-strong);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface-raised);
+  box-shadow: var(--creu-raise);
+  color: var(--creu-fg);
+  font-size: var(--creu-text-xs);
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+  /* Przesuwanie do innej kategorii animuje transform; wejście — łagodne pojawienie się. */
+  transition: transform var(--creu-duration) var(--creu-ease);
+  animation: creu-chart-fade var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-chart__tooltip-title {
+  margin-bottom: 4px;
+  color: var(--creu-fg-muted);
+}
+
+.creu-chart__tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.creu-chart__tooltip-key {
+  flex: none;
+  width: 10px;
+  height: 2px;
+  border-radius: 1px;
+}
+
+.creu-chart__tooltip-value {
+  font-weight: 500;
+  color: var(--creu-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.creu-chart__tooltip-label {
+  overflow: hidden;
+  color: var(--creu-fg-muted);
+  text-overflow: ellipsis;
+}
+
+/* Legenda */
+.creu-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--creu-text-xs);
+  color: var(--creu-fg);
+}
+
+.creu-chart__legend-item[data-hidden] {
+  opacity: 0.5;
+}
+
+.creu-chart__legend-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: -2px -4px;
+  padding: 2px 4px;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+button.creu-chart__legend-button {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button.creu-chart__legend-button:hover {
+  border-color: var(--creu-border-strong);
+}
+
+button.creu-chart__legend-button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 1px;
+}
+
+.creu-chart__swatch {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.creu-chart__swatch--line {
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+}
+
+/* Tekstowa alternatywa — ukryta wizualnie na wrapperze (tabela sama ignoruje overflow i clip-path),
+   dostępna dla czytników ekranu */
+.creu-chart__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.creu-chart__table {
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+}
+
+.creu-chart__table th,
+.creu-chart__table td {
+  padding: 2px 6px;
+  text-align: left;
+}
+
+/* Animacja wejścia — słupki rosną od baseline'u, linie i wycinki łagodnie się włączają */
+.creu-chart--animate .creu-chart__bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: creu-chart-grow calc(var(--creu-duration) * 3) var(--creu-ease-out) backwards;
+}
+
+.creu-chart--animate .creu-chart__line,
+.creu-chart--animate .creu-chart__area,
+.creu-chart--animate .creu-chart__slice,
+.creu-chart--animate .creu-chart__sparkline {
+  animation: creu-chart-fade calc(var(--creu-duration) * 2) var(--creu-ease) backwards;
+}
+
+@keyframes creu-chart-grow {
+  from {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes creu-chart-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-chart__tooltip {
+    transition: none;
+    animation: none;
+  }
+
+  .creu-chart--animate .creu-chart__bar,
+  .creu-chart--animate .creu-chart__line,
+  .creu-chart--animate .creu-chart__area,
+  .creu-chart--animate .creu-chart__slice,
+  .creu-chart--animate .creu-chart__sparkline {
+    animation: none;
+  }
+
+  .creu-chart__bar-group,
+  .creu-chart__series {
+    transition: none;
+  }
+}

@@ -1,0 +1,81 @@
+/* Creu Data Table — nakładka na Table: przycisk sortowania w nagłówku,
+   kolumna checkboxów, komórka stanu pustki i wiersze szkieletu. */
+
+/* Sortowanie — nagłówek jako przycisk w stylu Creu (hover z obramowaniem, klik wciśnięty) */
+.creu-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: -4px -6px;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--creu-duration) var(--creu-ease),
+    border-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-table__sort:hover:not(:disabled) {
+  background: var(--creu-surface);
+  border-color: var(--creu-border-strong);
+}
+
+.creu-table__sort:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-table__sort:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 1px;
+}
+
+.creu-table__sort-icon {
+  display: inline-flex;
+  color: var(--creu-fg);
+  opacity: 0.45;
+  transition: transform var(--creu-duration) var(--creu-ease), opacity var(--creu-duration) var(--creu-ease);
+}
+
+.creu-table__sort-icon > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.creu-table__sort[data-state="asc"] .creu-table__sort-icon {
+  opacity: 1;
+  transform: rotate(180deg);
+}
+
+.creu-table__sort[data-state="desc"] .creu-table__sort-icon {
+  opacity: 1;
+}
+
+/* Kolumna checkboxów — wąska, bez zbędnego odstępu */
+.creu-table__cell.creu-table__select-cell,
+.creu-table__head-cell.creu-table__select-cell {
+  width: 1%;
+  padding-right: 4px;
+  white-space: nowrap;
+}
+
+/* Stan pustki — EmptyState wnosi własny padding i ramkę */
+.creu-table__cell.creu-table__empty-cell {
+  padding: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-table__sort,
+  .creu-table__sort-icon {
+    transition-duration: 0.01ms;
+  }
+}

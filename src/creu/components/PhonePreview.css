@@ -1,0 +1,108 @@
+/* Creu Phone Preview — rama telefonu: korpus (surface-inset) z zaokrągleniem
+   podwojonym z --creu-radius-lg, ekran (surface) z delikatnym notchem,
+   opcjonalnym paskiem statusu i wskaźnikiem home. Treść przewija się w ekranie. */
+
+.creu-phone-preview {
+  --creu-phone-width: 320px;
+  --creu-phone-height: 640px;
+
+  display: inline-flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: calc(var(--creu-phone-width) + 20px);
+  max-width: 100%;
+  padding: 10px;
+  border: 1px solid var(--creu-border-strong);
+  border-radius: calc(var(--creu-radius-lg) * 2);
+  background: var(--creu-surface-inset);
+  box-shadow: var(--creu-raise);
+  font-family: var(--creu-font-sans);
+  /* Ekran ma stałą wysokość — rama nigdy nie rozciąga się do wysokości sąsiadów. */
+  align-self: flex-start;
+  vertical-align: top;
+}
+
+.creu-phone-preview__screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--creu-phone-width);
+  max-width: 100%;
+  height: var(--creu-phone-height);
+  overflow: hidden;
+  /* Promień ekranu = promień ramy minus obramowanie (1 px) i padding (10 px) — współśrodkowe narożniki. */
+  border-radius: calc(var(--creu-radius-lg) * 2 - 11px);
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+}
+
+.creu-phone-preview__notch {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 2;
+  width: 72px;
+  height: 18px;
+  border-radius: var(--creu-radius-pill);
+  background: var(--creu-surface-inset);
+  box-shadow: inset 0 0 0 1px var(--creu-border);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.creu-phone-preview__status {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  padding: 0 18px;
+  font-size: var(--creu-text-xs);
+  font-weight: 500;
+  color: var(--creu-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Okno treści — przewija się w środku i da się go złapać klawiaturą */
+.creu-phone-preview__viewport {
+  flex: 1 1 auto;
+  min-height: 0;
+  /* Strefa bezpieczna nad wskaźnikiem home jak w iPhonie: 34 pt (obszar wskaźnika)
+     plus 16 px odstępu treści — ostatni element kończy się co najmniej 50 px nad dolną krawędzią. */
+  padding-bottom: 50px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.creu-phone-preview__viewport:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -2px;
+}
+
+/* Pasek dolny — poza przewijanym obszarem, nad strefą wskaźnika home (34 pt),
+   więc nic w nim nie dotyka linii. */
+.creu-phone-preview__footer {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  padding: 10px 16px 34px;
+  border-top: 1px solid var(--creu-border);
+  background: var(--creu-surface);
+}
+
+.creu-phone-preview__footer > * {
+  flex: 1 1 auto;
+}
+
+.creu-phone-preview__home {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 96px;
+  height: 4px;
+  border-radius: var(--creu-radius-pill);
+  background: color-mix(in srgb, var(--creu-fg) 35%, transparent);
+  transform: translateX(-50%);
+  pointer-events: none;
+}

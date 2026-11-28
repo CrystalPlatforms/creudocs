@@ -1,0 +1,142 @@
+/* Creu List — kontener wierszy. Powierzchnie jak w Card, separatory pełne albo
+   z wcięciem (od pola leading wiersza). Item dziedziczy gęstość i promień z listy;
+   hover wiersza dobiera kolor, który widać na danej powierzchni. */
+
+.creu-list {
+  --creu-list__pad-y: 10px;
+  --creu-list__pad-x: 14px;
+  --creu-list__inset: 56px;
+  --creu-item-radius: 0px;
+  --creu-item-hover: var(--creu-surface-raised);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--creu-font-sans);
+  color: var(--creu-fg);
+}
+
+.creu-list--sm {
+  --creu-list__pad-y: 6px;
+  --creu-list__pad-x: 12px;
+  --creu-list__inset: 48px;
+}
+
+.creu-list--lg {
+  --creu-list__pad-y: 14px;
+  --creu-list__pad-x: 16px;
+  --creu-list__inset: 68px;
+}
+
+/* Powierzchnie */
+.creu-list--bordered,
+.creu-list--raised,
+.creu-list--inset {
+  overflow: hidden;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-lg);
+}
+
+.creu-list--bordered {
+  background: var(--creu-surface);
+}
+
+.creu-list--raised {
+  background: var(--creu-surface-raised);
+  box-shadow: var(--creu-raise);
+  --creu-item-hover: var(--creu-accent-soft);
+}
+
+.creu-list--inset {
+  background: var(--creu-surface-inset);
+  box-shadow: var(--creu-inset-soft);
+  --creu-item-hover: var(--creu-surface);
+}
+/* Promień skrajnych wierszy = wewnętrzny promień obudowy; plain nie ma obudowy,
+   więc bierze naturalny promień wiersza. */
+.creu-list {
+  --creu-list__radius: calc(var(--creu-radius-lg) - 1px);
+}
+
+.creu-list--plain {
+  --creu-list__radius: var(--creu-radius-md);
+}
+
+/* Skrajne klikalne wiersze mają zaokrąglone rogi na zewnątrz, żeby podświetlenie
+   (hover / wciśnięcie / zaznaczenie) powtarzało promień kontenera — także w plain.
+   Pasek akcentu zaznaczonego wiersza jest prosty i biegnie pełną wysokość; korzeń
+   skrajnego wiersza jest przycięty do zaokrąglonego kształtu, więc łuk kontenera
+   zasłania koniec paska — nie obiega rogu i nie kończy się nagle pod łukiem. */
+.creu-list > .creu-item:first-child > .creu-item__root,
+.creu-list > .creu-item:first-child > .creu-item__root:hover:not(:has(> .creu-hitarea:disabled)),
+.creu-list > .creu-item:first-child > .creu-item__root:has(> .creu-hitarea:active:not(:disabled)),
+.creu-list > .creu-item--selected:first-child > .creu-item__root {
+  border-start-start-radius: var(--creu-list__radius);
+  border-start-end-radius: var(--creu-list__radius);
+}
+
+.creu-list > .creu-item:last-child > .creu-item__root,
+.creu-list > .creu-item:last-child > .creu-item__root:hover:not(:has(> .creu-hitarea:disabled)),
+.creu-list > .creu-item:last-child > .creu-item__root:has(> .creu-hitarea:active:not(:disabled)),
+.creu-list > .creu-item--selected:last-child > .creu-item__root {
+  border-end-start-radius: var(--creu-list__radius);
+  border-end-end-radius: var(--creu-list__radius);
+}
+
+.creu-list > .creu-item--selected:first-child > .creu-item__root {
+  clip-path: inset(0 0 -1px 0 round var(--creu-list__radius) var(--creu-list__radius) 0 0);
+}
+
+.creu-list > .creu-item--selected:last-child > .creu-item__root {
+  clip-path: inset(-1px 0 0 0 round 0 0 var(--creu-list__radius) var(--creu-list__radius));
+}
+
+/* Sąsiedujące zaznaczone wiersze: pasek przedłuża się o 1 px pod separator (obramowanie li
+   leży między korzeniami wierszy), żeby razem stanowić jedną linię. */
+.creu-list > .creu-item--selected + .creu-item--selected > .creu-item__root::before {
+  top: -1px;
+}
+
+.creu-list > .creu-item--selected:has(+ .creu-item--selected) > .creu-item__root::before {
+  bottom: -1px;
+}
+
+.creu-list > .creu-item--selected:only-child > .creu-item__root {
+  clip-path: inset(0 round var(--creu-list__radius));
+}
+
+/* Separatory */
+.creu-list--dividers-full > * + * {
+  border-top: 1px solid var(--creu-border);
+}
+
+.creu-list--dividers-inset > * {
+  position: relative;
+}
+
+.creu-list--dividers-inset > * + *::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: var(--creu-list__inset);
+  height: 1px;
+  background: var(--creu-border);
+}
+
+/* Zwykły wiersz (ListItem) */
+.creu-list__row {
+  padding: var(--creu-list__pad-y) var(--creu-list__pad-x);
+  font-size: var(--creu-text-md);
+  line-height: 1.55;
+}
+
+.creu-list__empty {
+  display: block;
+}

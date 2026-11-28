@@ -93,6 +93,30 @@
   overflow: hidden;
 }
 
+/* Chip ani badge nie kurczą się w wierszu — liczbę chipów dobiera pomiar, nie ucisk. */
+.creu-multi-select__chips > * {
+  flex-shrink: 0;
+}
+
+/* Warstwa pomiarowa — niewidoczna kopia wszystkich wybranych chipów w naturalnej szerokości.
+   Jedyny odczyt układu na zmianę treści, rozmiaru, motywu albo szerokości pola. */
+.creu-multi-select__measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  width: max-content;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.creu-multi-select__measure > * {
+  flex-shrink: 0;
+}
+
 .creu-multi-select__chip-icon {
   display: inline-flex;
   align-items: center;

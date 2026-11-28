@@ -1,0 +1,183 @@
+/* Creu Material — karta pliku / dokumentu. Kaflik z ikoną jest wciśnięty
+   (surface-inset + inset-soft) jak fizyczny dokument na powierzchni; nazwa
+   i meta po prawej, akcje na końcu. Selekcja: obwódka akcentu + znacznik wyboru
+   w prawym górnym rogu. Układ pionowy = kafelek (ikona nad nazwą). */
+
+.creu-material {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  padding: 12px;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-material--vertical {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 16px 12px 12px;
+  text-align: center;
+}
+
+/* Kaflik z ikoną */
+.creu-material__tile {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 48px;
+  box-sizing: border-box;
+  border-radius: var(--creu-radius-sm);
+  background: var(--creu-surface-inset);
+  box-shadow: var(--creu-inset-soft);
+  color: var(--creu-fg-muted);
+}
+
+.creu-material--vertical .creu-material__tile {
+  align-self: center;
+  width: 48px;
+  height: 56px;
+}
+
+.creu-material__tile > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.creu-material--vertical .creu-material__tile > svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Tekst */
+.creu-material__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.creu-material__name {
+  overflow: hidden;
+  font-size: var(--creu-text-md);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: var(--creu-tracking);
+  color: var(--creu-fg);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.creu-material__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: var(--creu-text-xs);
+  line-height: 1.4;
+  color: var(--creu-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.creu-material__type {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-sm);
+  color: var(--creu-fg-muted);
+  font-size: var(--creu-text-xs);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Akcje */
+.creu-material__actions {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: -4px -4px -4px 0;
+}
+
+.creu-material--vertical .creu-material__actions {
+  justify-content: center;
+  margin: 0;
+}
+
+/* Znacznik wyboru */
+.creu-material__check {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--creu-radius-pill);
+  background: var(--creu-accent);
+  color: var(--creu-accent-fg);
+  box-shadow: 0 0 0 2px var(--creu-surface);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity var(--creu-duration-fast) var(--creu-ease),
+    transform var(--creu-duration) var(--creu-ease-out);
+}
+
+.creu-material__check > svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* Selekcja */
+.creu-material--selectable {
+  cursor: pointer;
+}
+
+.creu-material--selectable:hover:not(:has(> .creu-hitarea:disabled)) {
+  border-color: var(--creu-border-strong);
+}
+
+.creu-material--selectable:has(> .creu-hitarea:active:not(:disabled)) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-material--selected {
+  border-color: color-mix(in srgb, var(--creu-accent) 55%, transparent);
+  background: var(--creu-accent-soft);
+}
+
+.creu-material--selected .creu-material__check {
+  opacity: 1;
+  transform: none;
+}
+
+.creu-material--disabled {
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-material,
+  .creu-material__check {
+    transition-duration: 0.01ms;
+  }
+}

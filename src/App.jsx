@@ -101,6 +101,27 @@ import MessagePage from './demo-pages/MessagePage';
 import BubblePage from './demo-pages/BubblePage';
 import TracePage from './demo-pages/TracePage';
 import QuestionnairePage from './demo-pages/QuestionnairePage';
+import AvatarPage from './demo-pages/AvatarPage';
+import CardPage from './demo-pages/CardPage';
+import ItemPage from './demo-pages/ItemPage';
+import ListPage from './demo-pages/ListPage';
+import TablePage from './demo-pages/TablePage';
+import DataGridPage from './demo-pages/DataGridPage';
+import ChartPage from './demo-pages/ChartPage';
+import TimelinePage from './demo-pages/TimelinePage';
+import AccordionPage from './demo-pages/AccordionPage';
+import CollapsiblePage from './demo-pages/CollapsiblePage';
+import CarouselPage from './demo-pages/CarouselPage';
+import ScrollerPage from './demo-pages/ScrollerPage';
+import ResizablePanelsPage from './demo-pages/ResizablePanelsPage';
+import AspectRatioPage from './demo-pages/AspectRatioPage';
+import ImageListPage from './demo-pages/ImageListPage';
+import ImagePage from './demo-pages/ImagePage';
+import BrowserPreviewPage from './demo-pages/BrowserPreviewPage';
+import PhonePreviewPage from './demo-pages/PhonePreviewPage';
+import ProjectBannerPage from './demo-pages/ProjectBannerPage';
+import EntityPage from './demo-pages/EntityPage';
+import MaterialPage from './demo-pages/MaterialPage';
 
 const readTheme = () => {
   try {
@@ -389,6 +410,48 @@ export default function App() {
           <TracePage />
         ) : activeValue === 'questionnaire' ? (
           <QuestionnairePage />
+        ) : activeValue === 'avatar' ? (
+          <AvatarPage />
+        ) : activeValue === 'card' ? (
+          <CardPage />
+        ) : activeValue === 'item' ? (
+          <ItemPage />
+        ) : activeValue === 'list' ? (
+          <ListPage />
+        ) : activeValue === 'table-data-table' ? (
+          <TablePage />
+        ) : activeValue === 'data-grid' ? (
+          <DataGridPage />
+        ) : activeValue === 'chart' ? (
+          <ChartPage />
+        ) : activeValue === 'timeline' ? (
+          <TimelinePage />
+        ) : activeValue === 'accordion' ? (
+          <AccordionPage />
+        ) : activeValue === 'collapsible' ? (
+          <CollapsiblePage />
+        ) : activeValue === 'carousel' ? (
+          <CarouselPage />
+        ) : activeValue === 'scroller-scroll-area' ? (
+          <ScrollerPage />
+        ) : activeValue === 'resizable-panels' ? (
+          <ResizablePanelsPage />
+        ) : activeValue === 'aspect-ratio' ? (
+          <AspectRatioPage />
+        ) : activeValue === 'image-list' ? (
+          <ImageListPage />
+        ) : activeValue === 'image' ? (
+          <ImagePage />
+        ) : activeValue === 'browser-preview' ? (
+          <BrowserPreviewPage />
+        ) : activeValue === 'phone-preview' ? (
+          <PhonePreviewPage />
+        ) : activeValue === 'project-banner' ? (
+          <ProjectBannerPage />
+        ) : activeValue === 'entity' ? (
+          <EntityPage />
+        ) : activeValue === 'material' ? (
+          <MaterialPage />
         ) : (
           <p className="not-built">Not built yet.</p>
         )}

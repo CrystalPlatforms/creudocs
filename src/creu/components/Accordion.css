@@ -1,0 +1,216 @@
+/* Creu Accordion — sekcje w obudowie z separatorami. Nagłówek to przycisk
+   (aria-expanded), panel rozwija się jak w Collapsible: wiersz siatki 0fr → 1fr,
+   widoczność dyskretnie na końcu zwijania. */
+
+.creu-accordion {
+  --creu-accordion-pad-y: 12px;
+  --creu-accordion-pad-x: 14px;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-lg);
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+}
+
+.creu-accordion--bordered {
+  border-color: var(--creu-border);
+  background: var(--creu-surface);
+}
+
+.creu-accordion--sm {
+  --creu-accordion-pad-y: 8px;
+  --creu-accordion-pad-x: 12px;
+}
+
+.creu-accordion--lg {
+  --creu-accordion-pad-y: 16px;
+  --creu-accordion-pad-x: 16px;
+}
+
+.creu-accordion__item + .creu-accordion__item {
+  border-top: 1px solid var(--creu-border);
+}
+
+/* Dwie klasy: reguła strony dokumentacji (.docs-section h3) nadawała by margines nagłówkowi. */
+.creu-accordion .creu-accordion__heading {
+  margin: 0;
+}
+
+/* Nagłówek — przycisk; hover podnosi, klik wciska */
+.creu-accordion__trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--creu-accordion-pad-y) var(--creu-accordion-pad-x);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-md);
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    background-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-accordion--sm .creu-accordion__trigger {
+  gap: 10px;
+  font-size: var(--creu-text-sm);
+}
+
+.creu-accordion--lg .creu-accordion__trigger {
+  font-size: var(--creu-text-lg);
+}
+
+.creu-accordion__trigger:hover:not(:disabled) {
+  background: var(--creu-surface-raised);
+}
+
+/* Wciśnięcie — cień inset na warstwie ::after, wyraźny jak w wyzwalaczu Collapsible.
+   Zaokrąglone rogi ma tylko na zewnątrz pierwszej i ostatniej sekcji (tam, gdzie kontener
+   ma zaokrąglone rogi); sekcje w środku wciskają się prostokątnie. */
+.creu-accordion__trigger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  pointer-events: none;
+  box-shadow: none;
+  transition: box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-accordion__item:first-child .creu-accordion__trigger::after {
+  border-start-start-radius: calc(var(--creu-radius-lg) - 1px);
+  border-start-end-radius: calc(var(--creu-radius-lg) - 1px);
+}
+
+/* Ostatnia sekcja: zaokrąglony dół tylko zamknięta — otwarta sąsiaduje z panelem,
+   więc wciska się prostokątnie jak sekcja w środku. */
+.creu-accordion__item:last-child:not([data-state="open"]) .creu-accordion__trigger::after {
+  border-end-start-radius: calc(var(--creu-radius-lg) - 1px);
+  border-end-end-radius: calc(var(--creu-radius-lg) - 1px);
+}
+
+.creu-accordion__trigger:active:not(:disabled)::after {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-accordion__trigger:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -2px;
+}
+
+.creu-accordion__trigger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.creu-accordion__heading-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.creu-accordion__title {
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--creu-tracking);
+  color: var(--creu-fg);
+}
+
+.creu-accordion__description {
+  font-size: var(--creu-text-sm);
+  line-height: 1.45;
+  color: var(--creu-fg-muted);
+}
+
+.creu-accordion__indicator {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--creu-fg-muted);
+  transition: transform var(--creu-duration) var(--creu-ease);
+}
+
+.creu-accordion__indicator > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.creu-accordion--lg .creu-accordion__indicator > svg {
+  width: 18px;
+  height: 18px;
+}
+
+.creu-accordion__item--open .creu-accordion__indicator {
+  transform: rotate(180deg);
+}
+
+/* Plus obrócony o 45° wygląda jak krzyżyk „zamknij”. */
+.creu-accordion__item--open .creu-accordion__trigger--plus .creu-accordion__indicator {
+  transform: rotate(45deg);
+}
+
+/* Panel — wiersz siatki 0fr → 1fr; widoczność dyskretnie na końcu przejścia */
+.creu-accordion__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--creu-duration) var(--creu-ease),
+    visibility var(--creu-duration);
+}
+
+.creu-accordion__panel[data-state="open"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.creu-accordion__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.creu-accordion__content {
+  padding: 0 var(--creu-accordion-pad-x) var(--creu-accordion-pad-y);
+  font-size: var(--creu-text-md);
+  line-height: 1.55;
+  color: var(--creu-fg);
+}
+
+.creu-accordion--sm .creu-accordion__content {
+  font-size: var(--creu-text-sm);
+}
+
+.creu-accordion__content > :first-child {
+  margin-top: 0;
+}
+
+.creu-accordion__content > :last-child {
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-accordion__trigger,
+  .creu-accordion__indicator {
+    transition-duration: 0.01ms;
+  }
+
+  .creu-accordion__panel {
+    transition: none;
+  }
+}

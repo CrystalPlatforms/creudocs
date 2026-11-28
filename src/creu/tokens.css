@@ -30,6 +30,20 @@
   --creu-destructive: #e60000;
   --creu-destructive-fg: #ffffff;
 
+  /* Wykresy — paleta kategoryczna w stałej kolejności (nigdy cyklicznie),
+     sprawdzona walidatorem dataviz na powierzchni systemu: ≥ 3:1 w obu motywach,
+     kolejność sąsiadów bezpieczna dla zaburzeń widzenia barw */
+  --creu-chart-1: #0aac23;
+  --creu-chart-2: #338ced;
+  --creu-chart-3: #e76624;
+  --creu-chart-4: #00a888;
+  --creu-chart-5: #d28e05;
+  --creu-chart-6: #e24d8b;
+  --creu-chart-7: #9887ef;
+  --creu-chart-8: #eb6263;
+  --creu-chart-grid: #1e1e1e;
+  --creu-chart-axis: #3f3f46;
+
   /* Neumorfizm — cień wciśnięcia */
   --creu-inset: inset 4px 4px 10px rgba(0, 0, 0, 0.75), inset -2px -2px 6px rgba(255, 255, 255, 0.08);
   --creu-inset-soft: inset 2px 2px 6px rgba(0, 0, 0, 0.55), inset -1px -1px 3px rgba(255, 255, 255, 0.06);
@@ -88,6 +102,18 @@
   /* Stany krytyczne */
   --creu-destructive: #de3716;
   --creu-destructive-fg: #ffffff;
+
+  /* Wykresy — te same osiem odcieni, ciemniejsze kroki dla jasnej powierzchni */
+  --creu-chart-1: #008a17;
+  --creu-chart-2: #257de0;
+  --creu-chart-3: #cf5a1a;
+  --creu-chart-4: #0f9b83;
+  --creu-chart-5: #b45309;
+  --creu-chart-6: #db2777;
+  --creu-chart-7: #6a4ce2;
+  --creu-chart-8: #dc2626;
+  --creu-chart-grid: #ececee;
+  --creu-chart-axis: #d4d4d8;
 
   /* Neumorfizm — cień wciśnięcia */
   --creu-inset: inset 4px 4px 10px rgba(0, 0, 0, 0.22), inset -3px -3px 6px rgba(255, 255, 255, 0.95);

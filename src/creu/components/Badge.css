@@ -24,6 +24,13 @@
   font-size: var(--creu-text-xs);
 }
 
+/* lg — 28 px, większy padding i tekst md; ta sama linia 1 i promień */
+.creu-badge--lg {
+  height: 28px;
+  padding: 0 10px;
+  font-size: var(--creu-text-md);
+}
+
 .creu-badge__dot {
   width: 6px;
   height: 6px;
@@ -35,6 +42,11 @@
 .creu-badge--sm .creu-badge__dot {
   width: 5px;
   height: 5px;
+}
+
+.creu-badge--lg .creu-badge__dot {
+  width: 7px;
+  height: 7px;
 }
 
 /* neutral — domyślny */

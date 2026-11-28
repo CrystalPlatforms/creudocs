@@ -1,0 +1,147 @@
+/* Creu Carousel — okno z torem slajdów przesuwanym transformem (jedyna animowana
+   właściwość), przyciski po bokach i wskaźniki pod spodem. Przeciąganie: tor
+   idzie za palcem bez przejścia, po puszczeniu wraca animacja. */
+
+.creu-carousel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  font-family: var(--creu-font-sans);
+  color: var(--creu-fg);
+}
+
+.creu-carousel:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 3px;
+}
+
+/* Okno — przycina slajdy; pan-y zostawia pionowy scroll stronie przy swipie */
+.creu-carousel__viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--creu-radius-lg);
+  background: var(--creu-surface-inset);
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.creu-carousel__viewport[data-dragging] {
+  cursor: grabbing;
+}
+
+.creu-carousel__track {
+  display: flex;
+  will-change: transform;
+  /* Wolniej niż standardowy duration — przejście między slajdami ma być łagodne. */
+  transition: transform calc(var(--creu-duration) * 2) var(--creu-ease);
+}
+
+.creu-carousel__track[data-dragging] {
+  transition: none;
+}
+
+.creu-carousel__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.creu-carousel__slide > * {
+  width: 100%;
+}
+
+/* Przyciski nawigacji — nad slajdami, wyśrodkowane w pionie okna */
+.creu-carousel__nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: inline-flex;
+  transform: translateY(-50%);
+}
+
+.creu-carousel__nav--prev {
+  left: 10px;
+}
+
+.creu-carousel__nav--next {
+  right: 10px;
+}
+
+/* Lekki cień, żeby przycisk czytał się nad zdjęciem */
+.creu-carousel__nav .creu-icon-button {
+  box-shadow: var(--creu-raise);
+}
+
+/* Komunikat o zmianie slajdu — tylko dla czytników ekranu */
+.creu-carousel__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Wskaźniki — kropka, aktywna wydłużona w pigułkę (kształt + kolor); gęsto, jedno obok drugiego */
+.creu-carousel__indicators {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.creu-carousel__indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--creu-radius-pill);
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.creu-carousel__indicator::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--creu-radius-pill);
+  background: var(--creu-border-strong);
+  transition:
+    width var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration) var(--creu-ease);
+}
+
+.creu-carousel__indicator:hover::after {
+  background: var(--creu-fg-muted);
+}
+
+.creu-carousel__indicator[aria-current="true"]::after {
+  width: 20px;
+  background: var(--creu-accent);
+}
+
+.creu-carousel__indicator:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-carousel__track,
+  .creu-carousel__indicator::after {
+    transition: none;
+  }
+}

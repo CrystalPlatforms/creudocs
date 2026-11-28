@@ -1,0 +1,161 @@
+/* Creu Collapsible — wyzwalacz (przycisk w stylu wiersza) i treść rozwijana.
+   Animacja: panel jest siatką o jednym wierszu 0fr → 1fr; wewnętrzny blok ma
+   overflow: hidden, więc nic nie wystaje. Widoczność przechodzi dyskretnie
+   na końcu zwijania, więc zamknięta treść znika też z klawiatury i czytników. */
+
+.creu-collapsible {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-width: 100%;
+  font-family: var(--creu-font-sans);
+  color: var(--creu-fg);
+}
+
+.creu-collapsible--bordered {
+  overflow: hidden;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-lg);
+  background: var(--creu-surface);
+}
+
+/* Wyzwalacz — wzorzec Creu: spoczynek → hover podnosi → klik wciska */
+.creu-collapsible__trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--creu-radius-md);
+  background: transparent;
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-md);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--creu-tracking);
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    background-color var(--creu-duration) var(--creu-ease),
+    border-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-collapsible--bordered .creu-collapsible__trigger {
+  border-radius: 0;
+}
+
+.creu-collapsible__trigger:hover:not(:disabled) {
+  background: var(--creu-surface-raised);
+}
+
+.creu-collapsible__trigger:active:not(:disabled) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-collapsible__trigger:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -2px;
+}
+
+.creu-collapsible__trigger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.creu-collapsible__leading {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--creu-fg-muted);
+}
+
+.creu-collapsible__leading > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.creu-collapsible__label {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.creu-collapsible__indicator {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--creu-fg-muted);
+  transition: transform var(--creu-duration) var(--creu-ease);
+}
+
+.creu-collapsible__indicator > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.creu-collapsible__trigger[data-state="open"] .creu-collapsible__indicator {
+  transform: rotate(180deg);
+}
+
+/* Plus obrócony o 45° wygląda jak krzyżyk „zamknij”. */
+.creu-collapsible__trigger--plus[data-state="open"] .creu-collapsible__indicator {
+  transform: rotate(45deg);
+}
+
+/* Panel — wiersz siatki 0fr → 1fr; widoczność dyskretnie na końcu przejścia */
+.creu-collapsible__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--creu-duration) var(--creu-ease),
+    visibility var(--creu-duration);
+}
+
+.creu-collapsible__panel[data-state="open"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.creu-collapsible__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.creu-collapsible__content {
+  padding: 0 14px 12px;
+  font-size: var(--creu-text-md);
+  line-height: 1.55;
+}
+
+.creu-collapsible--bordered .creu-collapsible__content {
+  padding: 0 14px 14px;
+}
+
+.creu-collapsible__content > :first-child {
+  margin-top: 0;
+}
+
+.creu-collapsible__content > :last-child {
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-collapsible__trigger,
+  .creu-collapsible__indicator {
+    transition-duration: 0.01ms;
+  }
+
+  .creu-collapsible__panel {
+    transition: none;
+  }
+}

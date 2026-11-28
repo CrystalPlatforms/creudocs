@@ -1,8 +1,31 @@
-import { forwardRef, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { HTMLAttributes, KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react';
 import { Chip } from './Chip';
 import { IconCheck, IconChevronDown, IconX } from './icons';
 import './MultiSelect.css';
+
+/** Odstęp między chipami — musi się zgadzać z gap w .creu-multi-select__chips. */
+const CHIP_GAP = 4;
+
+/** Największa liczba chipów, która mieści się w `available` px razem z badge „+N” (gdy coś chowamy).
+ *  Badge musi być widoczny w całości, więc liczymy go zawsze; jeśli nic nie pasuje, zostaje sam badge. */
+function fitChips(
+  widths: number[],
+  available: number,
+  max: number,
+  badgeWidth: (hidden: number) => number,
+): number {
+  const total = widths.length;
+  const limit = Math.min(max, total);
+  // prefix[k] = szerokość k chipów z odstępem po każdym; ostatni odstęp liczy się tylko przy badge.
+  const prefix = [0];
+  for (let i = 0; i < total; i += 1) prefix.push(prefix[i] + widths[i] + CHIP_GAP);
+  const needed = (k: number) => (k < total ? prefix[k] + badgeWidth(total - k) : prefix[k] - CHIP_GAP);
+  for (let k = limit; k >= 1; k -= 1) {
+    if (needed(k) <= available) return k;
+  }
+  return 0;
+}
 
 /** Jedna pozycja w liście wielokrotnego wyboru. */
 export interface MultiSelectOption {
@@ -27,7 +50,8 @@ export interface MultiSelectProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   onValueChange?: (value: string[]) => void;
   /** Tekst, gdy nic nie wybrano. */
   placeholder?: string;
-  /** Ile chipów pokazać wprost, zanim pojawi się "+N". Domyślnie 3. */
+  /** Górny limit chipów pokazanych wprost, zanim pojawi się „+N”. Domyślnie 3.
+      Chipów nigdy nie ma więcej, niż mieści się w polu — nadmiar też zwija się do „+N”. */
   maxVisibleChips?: number;
   /** Rozmiar. Domyślnie "md". */
   size?: 'sm' | 'md' | 'lg';
@@ -72,12 +96,72 @@ export const MultiSelect = forwardRef<HTMLDivElement, MultiSelectProps>(function
   const [activeIndex, setActiveIndex] = useState(-1);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const chipsRef = useRef<HTMLSpanElement>(null);
+  const measureRef = useRef<HTMLDivElement>(null);
   const listId = useId();
+
+  // Zmierzone szerokości chipów i badge'a oraz miejsce w wierszu chipów — patrz measure() niżej.
+  const [measured, setMeasured] = useState<{
+    widths: number[];
+    badgeNarrow: number;
+    badgeWide: number;
+    available: number;
+  } | null>(null);
 
   const current = value !== undefined ? value : internalValue;
   const selectedOptions = current
     .map((item) => options.find((option) => option.value === item))
     .filter((option): option is MultiSelectOption => option != null);
+
+  // Jeden odczyt układu na zmianę: naturalne szerokości chipów z niewidocznej warstwy pomiarowej
+  // (wszystkie wybrane chipy + dwa próbki badge „+8” i „+88”) i miejsce w wierszu chipów.
+  const measure = useCallback(() => {
+    const row = chipsRef.current;
+    const layer = measureRef.current;
+    if (!row || !layer) return;
+    const widths: number[] = [];
+    let badgeNarrow = 0;
+    let badgeWide = 0;
+    for (const node of Array.from(layer.children)) {
+      const element = node as HTMLElement;
+      if (element.dataset.measure === 'narrow') badgeNarrow = element.offsetWidth;
+      else if (element.dataset.measure === 'wide') badgeWide = element.offsetWidth;
+      else widths.push(element.offsetWidth);
+    }
+    setMeasured({ widths, badgeNarrow, badgeWide, available: row.clientWidth });
+  }, []);
+
+  // Pomiar po każdym renderze, w którym zmieniła się treść chipów albo rozmiar pola — przed malowaniem,
+  // żeby pierwsza klatka nie pokazała obciętych chipów.
+  const selectedKey = selectedOptions.map((option) => `${option.value}\u0000${option.label}`).join('\u0001');
+  useLayoutEffect(() => {
+    if (selectedOptions.length > 0) measure();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [measure, selectedKey, size, clearable, disabled]);
+
+  // Zmiana szerokości pola (okno, kontener) — ResizeObserver na opakowaniu, nie okno.
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    if (!wrapper || typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(() => measure());
+    observer.observe(wrapper);
+    return () => observer.disconnect();
+  }, [measure]);
+
+  // Zmiana motywu może zmienić metryki (np. grubość obramowań chipów) — obserwujemy data-theme na <html>.
+  useEffect(() => {
+    if (typeof MutationObserver === 'undefined') return undefined;
+    const observer = new MutationObserver(() => measure());
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => observer.disconnect();
+  }, [measure]);
+
+  // Webfont ładuje się po pierwszym renderze i zmienia szerokości — pomiar po załadowaniu czcionek.
+  useEffect(() => {
+    if (typeof document === 'undefined' || !document.fonts) return undefined;
+    document.fonts.ready.then(measure).catch(() => undefined);
+    return undefined;
+  }, [measure]);
 
   const commit = (next: string[]) => {
     if (value === undefined) setInternalValue(next);
@@ -172,8 +256,21 @@ export const MultiSelect = forwardRef<HTMLDivElement, MultiSelectProps>(function
     }
   };
 
-  const visibleChips = selectedOptions.slice(0, maxVisibleChips);
-  const hiddenCount = selectedOptions.length - visibleChips.length;
+  // Ile chipów pokazać: najpierw limit maxVisibleChips, potem to, co naprawdę mieści się w wierszu
+  // razem z badge „+N”. Bez pomiaru (pierwszy render) pokazujemy limit — layout effect poprawia przed malowaniem.
+  const layout = measured;
+  const visibleCount = layout && layout.widths.length === selectedOptions.length
+    ? fitChips(
+        layout.widths,
+        layout.available,
+        maxVisibleChips,
+        (hidden) => (hidden >= 10 ? layout.badgeWide : layout.badgeNarrow),
+      )
+    : Math.min(maxVisibleChips, selectedOptions.length);
+  const visibleChips = selectedOptions.slice(0, visibleCount);
+  const hiddenOptions = selectedOptions.slice(visibleCount);
+  const hiddenCount = hiddenOptions.length;
+  const hiddenLabel = `${hiddenCount} more: ${hiddenOptions.map((option) => option.label).join(', ')}`;
 
   const classes = ['creu-multi-select', `creu-multi-select--${size}`];
   if (open) classes.push('creu-multi-select--open');
@@ -201,7 +298,7 @@ export const MultiSelect = forwardRef<HTMLDivElement, MultiSelectProps>(function
           {selectedOptions.length === 0 ? (
             <span className="creu-multi-select__placeholder">{placeholder}</span>
           ) : (
-            <span className="creu-multi-select__chips">
+            <span ref={chipsRef} className="creu-multi-select__chips">
               {visibleChips.map((option) => (
                 <Chip
                   key={option.value}
@@ -221,7 +318,12 @@ export const MultiSelect = forwardRef<HTMLDivElement, MultiSelectProps>(function
                   {option.label}
                 </Chip>
               ))}
-              {hiddenCount > 0 ? <span className="creu-multi-select__more">+{hiddenCount}</span> : null}
+              {hiddenCount > 0 ? (
+                // Ukryte pozycje zostają dostępne z klawiatury przez listbox; badge tylko je wymienia.
+                <span className="creu-multi-select__more" aria-label={hiddenLabel} title={hiddenLabel}>
+                  +{hiddenCount}
+                </span>
+              ) : null}
             </span>
           )}
           {clearable && selectedOptions.length > 0 && !disabled ? (
@@ -275,6 +377,21 @@ export const MultiSelect = forwardRef<HTMLDivElement, MultiSelectProps>(function
                 </div>
               );
             })}
+          </div>
+        ) : null}
+
+        {/* Niewidoczna warstwa pomiarowa — wszystkie wybrane chipy w naturalnej szerokości
+            i dwie próbki badge (1- i 2-cyfrowy). Inert: poza fokusowaniem i drzewem dostępności. */}
+        {selectedOptions.length > 0 ? (
+          <div ref={measureRef} className="creu-multi-select__measure" aria-hidden="true" inert>
+            {selectedOptions.map((option) => (
+              <Chip key={option.value} size="sm" tabIndex={-1} onRemove={() => undefined} removeLabel="Remove">
+                {option.icon ? <span className="creu-multi-select__chip-icon">{option.icon}</span> : null}
+                {option.label}
+              </Chip>
+            ))}
+            <span className="creu-multi-select__more" data-measure="narrow">+8</span>
+            <span className="creu-multi-select__more" data-measure="wide">+88</span>
           </div>
         ) : null}
       </div>

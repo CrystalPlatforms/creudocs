@@ -2,7 +2,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import './Badge.css';
 
 export type BadgeVariant = 'neutral' | 'accent' | 'destructive';
-export type BadgeSize = 'sm' | 'md';
+export type BadgeSize = 'sm' | 'md' | 'lg';
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   /** Kolor etykiety. Domyślnie "neutral". */
@@ -24,6 +24,7 @@ const variantClass: Record<BadgeVariant, string> = {
 const sizeClass: Record<BadgeSize, string> = {
   sm: 'creu-badge--sm',
   md: 'creu-badge--md',
+  lg: 'creu-badge--lg',
 };
 
 export function Badge({

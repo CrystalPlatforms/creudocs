@@ -1,0 +1,192 @@
+/* Creu Item — wiersz listy: leading, treść (tytuł, meta, opis), trailing, strzałka.
+   Klikalny wiersz: hover podnosi powierzchnię, klik wciska (inset).
+   Zaznaczenie to dwa sygnały: pasek akcentu od lewej i miękkie wciśnięcie. */
+
+.creu-item {
+  --creu-item-pad-y: 10px;
+  --creu-item-pad-x: 14px;
+  --creu-item-leading: 32px;
+  --creu-item-icon: 18px;
+
+  display: block;
+  min-width: 0;
+}
+
+.creu-item--sm {
+  --creu-item-pad-y: 6px;
+  --creu-item-pad-x: 12px;
+  --creu-item-leading: 28px;
+  --creu-item-icon: 16px;
+}
+
+.creu-item--lg {
+  --creu-item-pad-y: 14px;
+  --creu-item-pad-x: 16px;
+  --creu-item-leading: 40px;
+  --creu-item-icon: 20px;
+}
+
+.creu-item__root {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--creu-item-pad-y) var(--creu-item-pad-x);
+  border: 1px solid transparent;
+  /* Promień i kolor hover ustawia List; poza nią — wartości domyślne. */
+  border-radius: var(--creu-item-radius, var(--creu-radius-md));
+  background: transparent;
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-md);
+  transition:
+    background-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-item--sm .creu-item__root {
+  gap: 8px;
+  font-size: var(--creu-text-sm);
+}
+
+/* Interakcja — hover i wciśnięcie; reguły zaznaczenia mają wyższą specyficzność,
+   żeby klik w zaznaczony wiersz nie odbierał mu na chwilę paska i tinta (migotanie). */
+.creu-item--clickable {
+  cursor: pointer;
+}
+
+.creu-item--clickable:not(.creu-item--selected) .creu-item__root:hover:not(:has(> .creu-hitarea:disabled)) {
+  background: var(--creu-item-hover, var(--creu-surface-raised));
+}
+
+.creu-item--clickable:not(.creu-item--selected) .creu-item__root:has(> .creu-hitarea:active:not(:disabled)) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-item--disabled .creu-item__root {
+  opacity: 0.45;
+}
+
+/* Zaznaczenie — tło i wciśnięcie; rogi tła zostają zaokrąglone. */
+.creu-item--selected .creu-item__root,
+.creu-item--clickable.creu-item--selected .creu-item__root:hover:not(:has(> .creu-hitarea:disabled)),
+.creu-item--clickable.creu-item--selected .creu-item__root:has(> .creu-hitarea:active:not(:disabled)) {
+  background: var(--creu-accent-soft);
+  box-shadow: var(--creu-inset-soft);
+}
+
+/* Pasek akcentu — osobny, prosty pasek na pełną wysokość wiersza, na samej lewej
+   krawędzi (cień inset uginałby się w rogu i wychodził obok avatara). Koniec paska
+   chowa się pod zaokrąglonym rogiem: cały korzeń zaznaczonego wiersza jest przycięty
+   do swojego rzeczywistego kształtu (clip-path z zaokrągleniem), więc pasek nigdy nie
+   obiega rogu — rogowy łuk go tylko zasłania, jak ściana kontenera. Samodzielny wiersz
+   tnie się własnym promieniem; w liście promieniem listy (reguły w List.css). */
+.creu-item--selected .creu-item__root::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  width: 3px;
+  background: var(--creu-accent);
+  pointer-events: none;
+}
+
+.creu-item--selected:not(.creu-item--in-list) > .creu-item__root {
+  clip-path: inset(0 round var(--creu-radius-md));
+}
+
+/* Leading — avatar albo ikona wyśrodkowana w stałym polu */
+.creu-item__leading {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--creu-item-leading);
+  height: var(--creu-item-leading);
+  color: var(--creu-fg-muted);
+}
+
+.creu-item__leading > svg {
+  width: var(--creu-item-icon);
+  height: var(--creu-item-icon);
+}
+
+/* Treść */
+.creu-item__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  text-align: left;
+}
+
+.creu-item__head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.creu-item__title {
+  min-width: 0;
+  overflow: hidden;
+  font-size: inherit;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--creu-tracking);
+  color: var(--creu-fg);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.creu-item__meta {
+  flex: none;
+  margin-left: auto;
+  font-size: var(--creu-text-xs);
+  line-height: 1.4;
+  color: var(--creu-fg-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.creu-item__description {
+  display: block;
+  overflow: hidden;
+  font-size: var(--creu-text-sm);
+  line-height: 1.45;
+  color: var(--creu-fg-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Trailing i strzałka */
+.creu-item__trailing {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  /* Odstęp między elementami trailing (np. badge i przełącznik) — nie mogą się stykać. */
+  gap: 8px;
+  margin: -4px -4px -4px 0;
+}
+
+.creu-item__chevron {
+  flex: none;
+  display: inline-flex;
+  color: var(--creu-fg-muted);
+}
+
+.creu-item__chevron > svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-item__root {
+    transition-duration: 0.01ms;
+  }
+}

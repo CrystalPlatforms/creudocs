@@ -1,0 +1,101 @@
+/* Creu Scroller — kontener przewijany z paskami w barwach systemu.
+   Natywne paski są tylko stylizowane, nigdy chowane, więc dotyk zostaje przy
+   własnych paskach nakładkowych. Dwa silniki, dwie drogi:
+   - WebKit / Blink (::-webkit-scrollbar): klasyczny pasek, który nie chowa się
+     jak nakładkowy — dlatego „always" naprawdę jest zawsze widoczne;
+   - Firefox (bez ::-webkit-scrollbar): scrollbar-color i cienki pasek.
+   W Chromium 121+ ustawienie scrollbar-color wyłącza ::-webkit-scrollbar, więc
+   nie mogą być aktywne jednocześnie. */
+
+.creu-scroller {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overscroll-behavior: contain;
+  /* Treść przycięta do promienia kontenera (pasek przewijania jest częścią pola, więc nie wystaje). */
+  border-radius: var(--creu-radius-lg);
+}
+
+.creu-scroller--horizontal {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.creu-scroller--vertical {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.creu-scroller--both {
+  overflow: auto;
+}
+
+.creu-scroller--scrollbars-always.creu-scroller--horizontal {
+  overflow-x: scroll;
+}
+
+.creu-scroller--scrollbars-always.creu-scroller--vertical {
+  overflow-y: scroll;
+}
+
+.creu-scroller--scrollbars-always.creu-scroller--both {
+  overflow: scroll;
+}
+
+/* WebKit / Blink: tło wciśnięte, zaokrąglony uchwyt z obwódką w kolorze tła (odstęp od krawędzi) */
+.creu-scroller::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.creu-scroller::-webkit-scrollbar-track {
+  background: var(--creu-surface-inset);
+  border-radius: var(--creu-radius-pill);
+}
+
+.creu-scroller::-webkit-scrollbar-thumb {
+  background: var(--creu-border-strong);
+  border: 2px solid var(--creu-surface-inset);
+  border-radius: var(--creu-radius-pill);
+}
+
+.creu-scroller::-webkit-scrollbar-thumb:hover {
+  background: var(--creu-fg-muted);
+}
+
+.creu-scroller::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* hover — uchwyt pokazuje się po najechaniu albo focusie */
+.creu-scroller--scrollbars-hover::-webkit-scrollbar-thumb {
+  background-color: transparent;
+}
+
+.creu-scroller--scrollbars-hover:hover::-webkit-scrollbar-thumb,
+.creu-scroller--scrollbars-hover:focus-visible::-webkit-scrollbar-thumb {
+  background-color: var(--creu-border-strong);
+}
+
+/* Firefox i inne silniki bez ::-webkit-scrollbar */
+@supports not selector(::-webkit-scrollbar) {
+  .creu-scroller {
+    scrollbar-width: thin;
+    scrollbar-color: var(--creu-border-strong) var(--creu-surface-inset);
+  }
+
+  .creu-scroller--scrollbars-hover {
+    scrollbar-color: transparent var(--creu-surface-inset);
+  }
+
+  .creu-scroller--scrollbars-hover:hover,
+  .creu-scroller--scrollbars-hover:focus-visible {
+    scrollbar-color: var(--creu-border-strong) var(--creu-surface-inset);
+  }
+}
+
+.creu-scroller:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -2px;
+}

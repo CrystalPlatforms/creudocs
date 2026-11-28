@@ -184,6 +184,10 @@ a:focus-visible {
 
 .main-content--docs {
   display: block;
+  /* .main-content ma place-items: start; w układzie blokowym Chrome stosuje je też
+     do osi poziomej i zwęża bloki do szerokości treści — strona dokumentacji ma
+     zajmować całą kolumnę (do 760 px), niezależnie od tego, jak szeroka jest treść. */
+  justify-items: stretch;
   padding: 44px clamp(24px, 5vw, 64px) 80px;
 }
 
@@ -386,4 +390,22 @@ a:focus-visible {
   background: var(--creu-surface);
   font-family: var(--creu-font-mono);
   font-size: 12px;
+}
+
+/* Demo Table — wąska kolumna z checkboxem (jak w Data Table) */
+.docs-table-check {
+  width: 1%;
+  padding-right: 4px;
+  white-space: nowrap;
+}
+
+/* Demo Card — wyzwalacz DropdownMenu z samą ikoną (⋮): bez strzałki, kwadratowy */
+.docs-icon-menu .creu-dropdown__chevron {
+  display: none;
+}
+
+.docs-icon-menu .creu-dropdown__trigger {
+  justify-content: center;
+  width: 32px;
+  padding: 0;
 }

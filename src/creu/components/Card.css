@@ -1,0 +1,205 @@
+/* Creu Card — bazowa powierzchnia: nagłówek, media, treść, stopka.
+   Warianty powierzchni (bordered / raised / inset / plain) i jeden odstęp (--creu-card-pad)
+   dzielony przez wszystkie części. Klikalna karta: hover odsłania obramowanie,
+   klik wciska (inset). Obrazek w mediach dostaje zaokrąglenie karty. */
+
+.creu-card {
+  --creu-card-pad: 16px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-lg);
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-card--pad-none {
+  --creu-card-pad: 0px;
+}
+
+.creu-card--pad-sm {
+  --creu-card-pad: 12px;
+}
+
+.creu-card--pad-lg {
+  --creu-card-pad: 24px;
+}
+
+/* Warianty powierzchni */
+.creu-card--plain {
+  border-color: transparent;
+  background: transparent;
+}
+
+.creu-card--raised {
+  background: var(--creu-surface-raised);
+  box-shadow: var(--creu-raise);
+}
+
+.creu-card--inset {
+  background: var(--creu-surface-inset);
+  box-shadow: var(--creu-inset-soft);
+}
+
+/* Hover / klik — wzorzec Creu: spoczynek → obramowanie → wciśnięcie */
+.creu-card--clickable {
+  cursor: pointer;
+}
+
+.creu-card--hoverable:hover {
+  border-color: var(--creu-border-strong);
+}
+
+.creu-card--clickable:has(> .creu-hitarea:active:not(:disabled)) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-card--inset.creu-card--clickable:has(> .creu-hitarea:active:not(:disabled)) {
+  box-shadow: var(--creu-inset);
+}
+
+.creu-card--disabled {
+  opacity: 0.45;
+}
+
+/* Nagłówek */
+.creu-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: var(--creu-card-pad, 16px) var(--creu-card-pad, 16px) 0;
+}
+
+.creu-card__leading {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--creu-fg-muted);
+}
+
+.creu-card__leading > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.creu-card__heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.creu-card .creu-card__title {
+  margin: 0;
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-lg);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: var(--creu-tracking);
+  color: var(--creu-fg);
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.creu-card__description {
+  font-size: var(--creu-text-sm);
+  line-height: 1.5;
+  color: var(--creu-fg-muted);
+}
+
+.creu-card__trailing {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: -6px -6px 0 0;
+}
+
+/* Media — pas obrazka; przy krawędzi karty dostaje jej zaokrąglenie */
+.creu-card__media {
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--creu-border);
+  background: var(--creu-surface-inset);
+}
+
+.creu-card__media:last-child {
+  border-top: 1px solid var(--creu-border);
+  border-bottom: 0;
+}
+
+.creu-card__media:first-child {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+
+.creu-card__media:last-child {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+
+.creu-card__media > .creu-image {
+  width: 100%;
+  height: 100%;
+}
+
+/* Treść */
+.creu-card__body {
+  flex: 1;
+  min-width: 0;
+  padding: var(--creu-card-pad, 16px);
+  font-size: var(--creu-text-md);
+  line-height: 1.55;
+}
+
+.creu-card__header + .creu-card__body {
+  padding-top: 0;
+}
+
+/* Stopka */
+.creu-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 0 var(--creu-card-pad, 16px) var(--creu-card-pad, 16px);
+}
+
+.creu-card__footer--start {
+  justify-content: flex-start;
+}
+
+.creu-card__footer--end {
+  justify-content: flex-end;
+}
+
+.creu-card__footer--between {
+  justify-content: space-between;
+}
+
+/* Przyciski na podniesionej karcie dziedziczą jej tło (jak w Context Card). */
+.creu-card--raised :is(.creu-button, .creu-icon-button):not(.creu-button--accent):not(.creu-button--plain):not(.creu-icon-button--accent):not(.creu-icon-button--plain) {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-card {
+    transition-duration: 0.01ms;
+  }
+}

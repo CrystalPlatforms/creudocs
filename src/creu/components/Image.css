@@ -1,0 +1,126 @@
+/* Creu Image — klatka z rezerwowanym miejscem, shimmer w trakcie ładowania,
+   łagodne wejście po załadowaniu, fallback po błędzie. Klatka (span) jest wyrównana
+   do góry, więc można ją kłaść obok tekstu jak zwykły obrazek. */
+
+.creu-image {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow: hidden;
+  background: var(--creu-surface-inset);
+}
+
+.creu-image--radius-none {
+  border-radius: 0;
+}
+
+.creu-image--radius-sm {
+  border-radius: var(--creu-radius-sm);
+}
+
+.creu-image--radius-md {
+  border-radius: var(--creu-radius-md);
+}
+
+.creu-image--radius-lg {
+  border-radius: var(--creu-radius-lg);
+}
+
+.creu-image--radius-pill {
+  border-radius: var(--creu-radius-pill);
+}
+
+/* Klatka z zarezerwowanym miejscem: obrazek absolutnie, nigdy nie zmienia układu. */
+.creu-image[data-reserved] .creu-image__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Bez rezerwacji obrazek zostaje w przepływie i sam ustala wysokość. */
+.creu-image:not([data-reserved]) .creu-image__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+.creu-image__img {
+  opacity: 0;
+  transition: opacity var(--creu-duration) var(--creu-ease);
+}
+
+.creu-image[data-state="loaded"] .creu-image__img {
+  opacity: 1;
+}
+
+/* Placeholder — jak Skeleton: wciśnięty blok z wąską kreską przebiegającą w poprzek.
+   Kreska z fg przez color-mix działa w obu motywach bez nadpisań. */
+.creu-image__placeholder {
+  position: absolute;
+  inset: 0;
+  background: var(--creu-surface-inset);
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-image__placeholder::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--creu-fg) 10%, transparent) 50%,
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: creu-image-sweep 1.2s linear infinite;
+}
+
+.creu-image:not([data-state="loading"]) .creu-image__placeholder {
+  display: none;
+}
+
+/* Fallback po błędzie — ikona w przygaszonym kolorze, wyśrodkowana w klatce */
+.creu-image__fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: var(--creu-surface-inset);
+  box-shadow: var(--creu-inset-soft);
+  /* fg zamiast muted — własny tekstowy fallback na wciśniętej powierzchni musi trzymać 4,5:1 */
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-sm);
+  text-align: center;
+}
+
+.creu-image:not([data-reserved]) .creu-image__fallback {
+  position: static;
+  min-height: 96px;
+}
+
+@keyframes creu-image-sweep {
+  to {
+    transform: translateX(323%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-image__img {
+    transition: none;
+  }
+
+  .creu-image__placeholder::after {
+    animation: none;
+    opacity: 0;
+  }
+}

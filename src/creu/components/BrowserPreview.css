@@ -1,0 +1,137 @@
+/* Creu Browser Preview — rama okna przeglądarki: pasek z sygnałami i wciśniętym
+   polem adresu, pod nim okno treści. Sygnały mają stałe kolory makOS — to element
+   scenografii, nie kolor systemu, więc nie idą z tokenów. Zielone światełko jest
+   przyciskiem: wygląda jak pozostałe kropki, a klik daje neumorficzne wciśnięcie.
+   Powiększone okno jest nad stroną (fixed) i wypełnia treść swoim polem. */
+
+.creu-browser-preview {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-lg);
+  background: var(--creu-surface);
+  box-shadow: var(--creu-raise);
+  font-family: var(--creu-font-sans);
+}
+
+.creu-browser-preview__bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  height: 38px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--creu-border);
+  background: var(--creu-surface-raised);
+}
+
+.creu-browser-preview__lights {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.creu-browser-preview__light {
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+}
+
+.creu-browser-preview__light--close {
+  background: #ff5f57;
+}
+
+.creu-browser-preview__light--minimize {
+  background: #febc2e;
+}
+
+/* Zielone — przycisk wyglądający jak pozostałe kropki; większe pole trafienia (18 px)
+   i wciśnięcie inset jak każdy klikalny element Creu */
+.creu-browser-preview__light--expand {
+  background: #28c840;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-browser-preview__light--expand::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+}
+
+.creu-browser-preview__light--expand:active {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-browser-preview__light--expand:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 3px;
+}
+
+.creu-browser-preview__address {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 24px;
+  padding: 0 12px;
+  overflow: hidden;
+  border-radius: var(--creu-radius-pill);
+  background: var(--creu-surface-inset);
+  box-shadow: var(--creu-inset-soft);
+  /* fg zamiast muted — na wciśniętym polu (inset) muted nie trzyma 4,5:1 w jasnym motywie */
+  color: var(--creu-fg);
+  font-size: var(--creu-text-xs);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.creu-browser-preview__toolbar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  margin: -4px -4px -4px 0;
+}
+
+/* Okno treści — przewija się w środku i daje się go złapać klawiaturą */
+.creu-browser-preview__viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+}
+
+.creu-browser-preview__viewport:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -2px;
+}
+
+/* Powiększone okno — osobne okno nad rozmytym tłem; cień głębszy, żeby oddzielić się od strony.
+   Animacja powiększenia i powrotu (transform i krycie) prowadzi komponent przez Web Animations. */
+.creu-browser-preview--expanded {
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-browser-preview__light--expand {
+    transition: none;
+  }
+}

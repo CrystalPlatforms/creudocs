@@ -2,7 +2,7 @@ import { forwardRef, useRef, useState } from 'react';
 import type { InputHTMLAttributes, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
 import './Switch.css';
 
-export type SwitchSize = 'sm' | 'md';
+export type SwitchSize = 'sm' | 'md' | 'lg';
 
 export interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'type'> {
   /** Rozmiar. Domyślnie "md". */
@@ -16,11 +16,12 @@ export interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>,
 const sizeClass: Record<SwitchSize, string> = {
   sm: 'creu-switch--sm',
   md: 'creu-switch--md',
+  lg: 'creu-switch--lg',
 };
 
 /** Ile px gałka przelatuje między brzegami — musi zgadzać się z CSS
  *  (szerokość toru minus ramki, padding i gałka). */
-const TRAVEL: Record<SwitchSize, number> = { sm: 14, md: 18 };
+const TRAVEL: Record<SwitchSize, number> = { sm: 14, md: 18, lg: 22 };
 
 /** Switch — płaski tor z obramowaniem; ON zalewa go akcentem.
  *  Klik przełącza natywnie, a przytrzymanie przeciąga gałkę za kursorem:

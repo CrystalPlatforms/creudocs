@@ -1,56 +1,119 @@
-/* Creu Toast — ulotne powiadomienie.
-   Wszystkie toasty trafiają do jednej sterty w prawym dolnym rogu;
-   nowe dochodzą pod spód, znikające zostają w flow do końca animacji. */
+/* Creu Toast — stos powiadomień w prawym dolnym rogu.
+   Najnowszy toast jest z przodu; każdy starszy cofa się o --creu-toast-peek i jest o 10 % mniejszy,
+   więc widać tylko wąski pasek jego krawędzi. Po najechaniu lub fokusie stos rozwija się w listę
+   z odstępem --creu-toast-gap. Cała geometria to transformy (transform-origin: dół środka),
+   więc dodanie, usunięcie, rozwinięcie i gest płyną jednym transitionem i nic nie układa strony na nowo. */
 
 .creu-toast-stack {
+  --creu-toast-inset: 16px;
+  --creu-toast-width: 360px;
+  --creu-toast-peek: 12px;
+  --creu-toast-gap: 10px;
+  --creu-toast-duration: 360ms;
+  --creu-toast-ease: var(--creu-ease-out);
+
   position: fixed;
-  bottom: 16px;
-  right: 16px;
+  right: var(--creu-toast-inset);
+  bottom: var(--creu-toast-inset);
   z-index: 230;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
+  width: min(var(--creu-toast-width), calc(100vw - var(--creu-toast-inset) * 2));
   pointer-events: none;
 }
 
-.creu-toast-stack > .creu-toast {
-  pointer-events: auto;
-}
-
 .creu-toast {
-  --toast-fg: var(--creu-accent);
+  --creu-toast-fg: var(--creu-accent);
+  /* Pozycję w stosie (indeks, wysokości) ustawia komponent inline; reszta liczy się stąd. */
+  --creu-toast-index: 0;
+  --creu-toast-lift: 0px;
+  --creu-toast-front-height: 0px;
+  --creu-toast-scale: max(0, 1 - var(--creu-toast-index) * 0.1);
+  /* Zwinięcie: górna krawędź każdego toastu ma być o index * peek wyżej niż górna przedniego,
+     więc znosimy go w dół o część wysokości, którą „zjadł” scale. */
+  --creu-toast-shift: calc(
+    var(--creu-toast-index) * var(--creu-toast-peek) * -1 +
+      var(--creu-toast-scale) * 100% -
+      var(--creu-toast-front-height)
+  );
+  --creu-toast-drag-x: 0px;
+  --creu-toast-drag-y: 0px;
+  --creu-toast-exit-x: 0px;
+  --creu-toast-exit-y: 0px;
 
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: calc(9999 - var(--creu-toast-index));
   box-sizing: border-box;
-  width: max-content;
-  max-width: min(400px, calc(100vw - 32px));
   padding: 12px 12px 12px 14px;
-  border: 1px solid color-mix(in srgb, var(--toast-fg) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--creu-toast-fg) 35%, transparent);
   border-radius: var(--creu-radius-md);
-  background: var(--creu-surface-raised);
+  /* Im dalej za przednim, tym bliżej tła strony — tylny pasek odstaje od przedniego toastu. */
+  background: color-mix(
+    in srgb,
+    var(--creu-surface-raised),
+    var(--creu-bg) calc(var(--creu-toast-index) * 40%)
+  );
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
   font-family: var(--creu-font-sans);
   color: var(--creu-fg);
-  animation: creu-toast-in var(--creu-duration) var(--creu-ease-out);
+  transform-origin: 50% 100%;
+  transform: translate(var(--creu-toast-exit-x), var(--creu-toast-exit-y))
+    translate(var(--creu-toast-drag-x), var(--creu-toast-drag-y))
+    translateY(var(--creu-toast-shift)) scale(var(--creu-toast-scale));
+  transition:
+    transform var(--creu-toast-duration) var(--creu-toast-ease),
+    opacity var(--creu-toast-duration) var(--creu-toast-ease),
+    background-color var(--creu-toast-duration) var(--creu-toast-ease);
+  pointer-events: auto;
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Wejście i wyjście: toast wyjeżdża spod dolnej krawędzi (100 % wysokości + odstęp). */
+.creu-toast--enter {
+  --creu-toast-exit-y: calc(100% + var(--creu-toast-inset));
+}
+
+.creu-toast--closing {
+  --creu-toast-exit-y: calc(100% + var(--creu-toast-inset));
+  z-index: 10000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Zamknięcie gestem — wyjazd w stronę krawędzi, w którą szedł palec. */
+.creu-toast--closing[data-swipe="right"] {
+  --creu-toast-exit-x: calc(100% + var(--creu-toast-inset));
+  --creu-toast-exit-y: 0px;
+}
+
+.creu-toast--dragging {
+  z-index: 10000;
+  transition: none;
+}
+
+/* Toast czekający za limitem jest w DOM (ma zmierzoną wysokość), ale niewidoczny i inert. */
+.creu-toast--waiting {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .creu-toast--info {
-  --toast-fg: #6db6f2;
+  --creu-toast-fg: #6db6f2;
 }
 
 .creu-toast--success {
-  --toast-fg: #63e392;
+  --creu-toast-fg: #63e392;
 }
 
 .creu-toast--warning {
-  --toast-fg: #e8b34b;
+  --creu-toast-fg: #e8b34b;
 }
 
 .creu-toast--destructive {
-  --toast-fg: var(--creu-destructive);
+  --creu-toast-fg: var(--creu-destructive);
 }
 
 :root[data-theme="light"] .creu-toast {
@@ -58,23 +121,60 @@
 }
 
 :root[data-theme="light"] .creu-toast--info {
-  --toast-fg: #2b7cc4;
+  --creu-toast-fg: #2b7cc4;
 }
 
 :root[data-theme="light"] .creu-toast--success {
-  --toast-fg: #1a905e;
+  --creu-toast-fg: #1a905e;
 }
 
 :root[data-theme="light"] .creu-toast--warning {
-  --toast-fg: #a5770e;
+  --creu-toast-fg: #a5770e;
+}
+
+/* Rozwinięcie: każdy toast wraca do pełnej skali i stoi o wysokości nowszych + gap wyżej. */
+.creu-toast-stack[data-expanded] .creu-toast {
+  --creu-toast-scale: 1;
+  --creu-toast-shift: calc(var(--creu-toast-lift) * -1 - var(--creu-toast-index) * var(--creu-toast-gap));
+  background: var(--creu-surface-raised);
+}
+
+.creu-toast:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 3px;
+}
+
+/* Mostek nad toastem na wysokość odstępu — przejście wskaźnika przez przerwę nie zwija stosu. */
+.creu-toast::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: var(--creu-toast-gap);
+}
+
+.creu-toast__inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  transition: opacity var(--creu-duration) var(--creu-toast-ease);
+}
+
+/* Zwinięty stos: treść tylnych toastów jest ukryta — widać tylko pustą kartę z kolorową krawędzią. */
+.creu-toast-stack:not([data-expanded]) .creu-toast--behind .creu-toast__inner {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .creu-toast__icon {
   flex: none;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  width: 18px;
   margin-top: 1px;
-  color: var(--toast-fg);
+  color: var(--creu-toast-fg);
 }
 
 .creu-toast__content {
@@ -90,7 +190,7 @@
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: var(--creu-tracking);
-  color: var(--toast-fg);
+  color: var(--creu-toast-fg);
 }
 
 .creu-toast__body {
@@ -115,34 +215,14 @@
   background: transparent;
 }
 
-/* Wyjście — fade w miejscu; reguła na końcu, wygrywa z animacją wejścia */
-.creu-toast.creu-toast--closing {
-  pointer-events: none;
-  animation: creu-toast-out var(--creu-duration) var(--creu-ease) forwards;
-}
-
-@keyframes creu-toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.98);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes creu-toast-out {
-  to {
-    opacity: 0;
-    transform: scale(0.98);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .creu-toast,
-  .creu-toast.creu-toast--closing {
-    animation: none;
+  .creu-toast__inner {
+    transition: none;
+  }
+
+  /* Bez animacji zamykany toast znika od razu; component i tak czeka na koniec wyjścia przed zdjęciem. */
+  .creu-toast--closing {
+    visibility: hidden;
   }
 }

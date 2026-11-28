@@ -1,0 +1,139 @@
+/* Creu Project Banner — nagłówek projektu: pas okładki + wiersz z leading, nazwą,
+   opisem, meta i akcjami. Okładka to gradient z tokenów albo własna warstwa;
+   leading (avatar) wystaje na okładkę i ma obwódkę w kolorze powierzchni.
+   Wiersz jest elastyczny: na wąskiej szerokości akcje zawijają się pod tekst. */
+
+.creu-project-banner {
+  --creu-project-banner__overlap: 28px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-lg);
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+}
+
+/* Okładka */
+.creu-project-banner__cover {
+  position: relative;
+  flex: none;
+  height: 140px;
+  background: linear-gradient(135deg, var(--creu-surface-raised), var(--creu-surface-inset));
+}
+
+.creu-project-banner--accent .creu-project-banner__cover {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--creu-accent) 45%, var(--creu-surface)),
+    color-mix(in srgb, var(--creu-accent) 12%, var(--creu-surface))
+  );
+}
+
+/* Własna okładka (Image, gradient) wypełnia pas; pod spodem delikatna linia. */
+.creu-project-banner__cover > * {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.creu-project-banner--has-cover .creu-project-banner__cover {
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--creu-bg) 30%, transparent);
+}
+
+/* Treść */
+.creu-project-banner__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 16px;
+  padding: 20px;
+}
+
+.creu-project-banner__leading {
+  flex: none;
+  display: inline-flex;
+  margin-top: calc(var(--creu-project-banner__overlap) * -1);
+}
+
+.creu-project-banner__leading > .creu-avatar .creu-avatar__media {
+  /* Sama obwódka w kolorze powierzchni — dodany cień wciśnięcia czytał się jako ciemna obwódka na okładce. */
+  box-shadow: 0 0 0 4px var(--creu-surface);
+}
+
+.creu-project-banner__leading > :not(.creu-avatar) {
+  border-radius: var(--creu-radius-md);
+  box-shadow: 0 0 0 4px var(--creu-surface);
+}
+
+.creu-project-banner__text {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.creu-project-banner .creu-project-banner__title {
+  margin: 0;
+  font-family: var(--creu-font-sans);
+  font-size: var(--creu-text-2xl);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: var(--creu-tracking);
+  color: var(--creu-fg);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.creu-project-banner .creu-project-banner__description {
+  margin: 0;
+  font-size: var(--creu-text-md);
+  line-height: 1.55;
+  color: var(--creu-fg-muted);
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.creu-project-banner__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 2px;
+  font-size: var(--creu-text-sm);
+  line-height: 1.5;
+  color: var(--creu-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.creu-project-banner__actions {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+@media (max-width: 680px) {
+  .creu-project-banner__cover {
+    height: 96px;
+  }
+
+  .creu-project-banner__body {
+    padding: 16px;
+  }
+
+  .creu-project-banner__actions {
+    width: 100%;
+  }
+}

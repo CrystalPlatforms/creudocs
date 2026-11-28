@@ -1,0 +1,61 @@
+/* Creu Donut Chart — pierścień z wycinkami w kolorach serii i 2 px odstępem
+   w kolorze powierzchni. Aktywny wycinek lekko rośnie (transform, nie układ). */
+
+.creu-donut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.creu-donut__svg {
+  /* Własna średnica z atrybutów SVG — bez rozciągania do szerokości kontenera. */
+  flex: none;
+  width: auto;
+  height: auto;
+  overflow: visible;
+}
+
+.creu-chart__slice {
+  cursor: pointer;
+  outline: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--creu-duration) var(--creu-ease);
+}
+
+.creu-chart__slice:hover,
+.creu-chart__slice[data-active] {
+  transform: scale(1.03);
+}
+
+.creu-chart__slice:focus-visible {
+  stroke: var(--creu-ring);
+  stroke-width: 2;
+}
+
+.creu-chart__svg .creu-donut__total {
+  fill: var(--creu-fg);
+  font-size: var(--creu-text-xl);
+  font-weight: 500;
+  font-variant-numeric: proportional-nums;
+}
+
+.creu-chart__svg .creu-donut__caption {
+  fill: var(--creu-fg-muted);
+  font-size: var(--creu-text-xs);
+}
+
+.creu-donut .creu-chart__legend {
+  flex: 1 1 140px;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-chart__slice {
+    transition: none;
+    transform: none;
+  }
+}

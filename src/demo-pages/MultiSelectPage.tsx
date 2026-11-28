@@ -10,6 +10,19 @@ const tools: MultiSelectOption[] = [
   { value: 'obsidian', label: 'Obsidian' },
 ];
 
+const projects: MultiSelectOption[] = [
+  { value: 'design-system', label: 'Design System Migration' },
+  { value: 'mobile', label: 'Mobile App Rewrite' },
+  { value: 'docs', label: 'Documentation Portal' },
+  { value: 'infra', label: 'Infrastructure Upgrade' },
+  { value: 'analytics', label: 'Analytics' },
+  { value: 'i18n', label: 'Internationalisation' },
+];
+
+const column = { flexDirection: 'column', alignItems: 'stretch', gap: 18 } as const;
+
+const fourProjects = ['design-system', 'mobile', 'docs', 'infra'];
+
 export default function MultiSelectPage() {
   const [toolsSelected, setToolsSelected] = useState<string[]>(['figma', 'linear']);
 
@@ -26,6 +39,22 @@ export default function MultiSelectPage() {
             <MultiSelect options={tools} defaultValue={['figma', 'blender', 'notion', 'linear', 'slack']} maxVisibleChips={2} aria-label="Tools" />
           </div>
         </div>
+      </section>
+
+      <section className="docs-section">
+        <h2>Sizes</h2>
+        <div className="docs-canvas" style={column}>
+          <div className="docs-field docs-field--wide">
+            <MultiSelect options={projects} defaultValue={fourProjects} size="sm" aria-label="Small multi select" />
+          </div>
+          <div className="docs-field docs-field--wide">
+            <MultiSelect options={projects} defaultValue={fourProjects} size="md" aria-label="Medium multi select" />
+          </div>
+          <div className="docs-field docs-field--wide">
+            <MultiSelect options={projects} defaultValue={fourProjects} size="lg" aria-label="Large multi select" />
+          </div>
+        </div>
+        <p className="docs-note">As many chips are shown as fit the field; the rest collapse into a +N badge that names the hidden items on hover. The count follows the field width, so long names collapse sooner.</p>
       </section>
 
       <section className="docs-section">

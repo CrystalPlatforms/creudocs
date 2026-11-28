@@ -1,0 +1,143 @@
+/* Creu Entity — kompaktowa karta odniesienia: kaflik z ikoną (albo avatar),
+   typ nad nazwą, meta, akcje. Interakcyjna: hover odsłania obramowanie, klik wciska;
+   zaznaczona — trwale wciśnięta w miękkiej zieleni (jak Chip). */
+
+.creu-entity {
+  --creu-entity-gap: 10px;
+  --creu-entity-tile: 36px;
+  --creu-entity-icon: 18px;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--creu-entity-gap);
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 8px;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+  text-align: left;
+  transition:
+    border-color var(--creu-duration) var(--creu-ease),
+    background-color var(--creu-duration) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.creu-entity--sm {
+  --creu-entity-gap: 8px;
+  --creu-entity-tile: 28px;
+  --creu-entity-icon: 16px;
+
+  padding: 5px 8px 5px 5px;
+}
+
+/* Kaflik z ikoną — wciśnięty jak Skeleton / Avatar */
+.creu-entity__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--creu-entity-tile);
+  height: var(--creu-entity-tile);
+  box-sizing: border-box;
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface-inset);
+  box-shadow: var(--creu-inset-soft);
+  color: var(--creu-fg-muted);
+}
+
+.creu-entity--sm .creu-entity__icon {
+  border-radius: var(--creu-radius-sm);
+}
+
+.creu-entity__icon > svg {
+  width: var(--creu-entity-icon);
+  height: var(--creu-entity-icon);
+}
+
+.creu-entity__avatar {
+  flex: none;
+  display: inline-flex;
+}
+
+.creu-entity__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.creu-entity__kicker {
+  overflow: hidden;
+  font-size: var(--creu-text-xs);
+  line-height: 1.3;
+  letter-spacing: var(--creu-tracking);
+  color: var(--creu-fg-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.creu-entity__name {
+  overflow: hidden;
+  font-size: var(--creu-text-md);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: var(--creu-tracking);
+  color: var(--creu-fg);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.creu-entity--sm .creu-entity__name {
+  font-size: var(--creu-text-sm);
+}
+
+.creu-entity__meta {
+  flex: none;
+  font-size: var(--creu-text-xs);
+  line-height: 1.3;
+  color: var(--creu-fg-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.creu-entity__actions {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: -4px -4px -4px 0;
+}
+
+/* Interakcja */
+.creu-entity--clickable {
+  cursor: pointer;
+}
+
+.creu-entity--clickable:hover:not(:has(> .creu-hitarea:disabled)) {
+  border-color: var(--creu-border-strong);
+}
+
+.creu-entity--clickable:has(> .creu-hitarea:active:not(:disabled)) {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-entity--disabled {
+  opacity: 0.45;
+}
+
+/* Zaznaczenie — trwale wciśnięta */
+.creu-entity--selected {
+  border-color: color-mix(in srgb, var(--creu-accent) 45%, transparent);
+  background: var(--creu-accent-soft);
+  box-shadow: var(--creu-inset-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creu-entity {
+    transition-duration: 0.01ms;
+  }
+}

@@ -1,0 +1,139 @@
+/* Creu Image List — siatka obrazków z nakładką tytułu na dole kafelka.
+   Nakładka to czarna zasłona z białym tekstem w obu motywach — to element zdjęcia,
+   nie powierzchnia systemu, więc celowo nie idzie z tokenów (biała zasłona
+   w jasnym motywie przemywałaby zdjęcia). */
+
+.creu-image-list {
+  --creu-image-list-gap: 8px;
+
+  display: grid;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  gap: var(--creu-image-list-gap);
+  list-style: none;
+  font-family: var(--creu-font-sans);
+}
+
+.creu-image-list--gap-sm {
+  --creu-image-list-gap: 4px;
+}
+
+.creu-image-list--gap-lg {
+  --creu-image-list-gap: 14px;
+}
+
+.creu-image-list__item {
+  min-width: 0;
+}
+
+.creu-image-list__tile {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  border-radius: var(--creu-radius-md);
+  overflow: hidden;
+  color: var(--creu-fg);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a.creu-image-list__tile {
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+a.creu-image-list__tile:hover {
+  box-shadow: inset 0 0 0 1px var(--creu-border-strong);
+}
+
+a.creu-image-list__tile:active {
+  box-shadow: inset 0 0 0 1px var(--creu-border-strong), var(--creu-inset-soft);
+}
+
+/* Najechanie: obrazek wyraźnie się zbliża (transform 1.1), kafelek przycina — nic nie wystaje. */
+/* zoomOnHover — obrazek wyraźnie się zbliża (transform 1.1), kafelek przycina; poza tym brak. */
+.creu-image-list--zoom .creu-image-list__tile .creu-image__img {
+  transition:
+    transform var(--creu-duration) var(--creu-ease),
+    opacity var(--creu-duration) var(--creu-ease);
+}
+
+.creu-image-list--zoom .creu-image-list__tile:hover .creu-image__img,
+.creu-image-list--zoom .creu-image-list__tile:focus-visible .creu-image__img {
+  transform: scale(1.1);
+}
+
+.creu-image-list__tile:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: 2px;
+}
+
+.creu-image-list__tile .creu-image {
+  border-radius: 0;
+}
+
+/* Nakładka */
+.creu-image-list__overlay {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 28px 10px 10px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0));
+  color: #fff;
+  transition: opacity var(--creu-duration) var(--creu-ease);
+}
+
+.creu-image-list--overlay-hover .creu-image-list__overlay {
+  opacity: 0;
+}
+
+.creu-image-list--overlay-hover .creu-image-list__tile:hover .creu-image-list__overlay,
+.creu-image-list--overlay-hover .creu-image-list__tile:focus-visible .creu-image-list__overlay {
+  opacity: 1;
+}
+
+.creu-image-list--overlay-none .creu-image-list__overlay {
+  display: none;
+}
+
+.creu-image-list__title {
+  font-size: var(--creu-text-sm);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: var(--creu-tracking);
+  color: inherit;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.creu-image-list__subtitle {
+  font-size: var(--creu-text-xs);
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.88);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.creu-image-list__tile,
+  .creu-image-list--zoom .creu-image-list__tile .creu-image__img,
+  .creu-image-list__overlay {
+    transition-duration: 0.01ms;
+  }
+
+  .creu-image-list--zoom .creu-image-list__tile:hover .creu-image__img,
+  .creu-image-list--zoom .creu-image-list__tile:focus-visible .creu-image__img {
+    transform: none;
+  }
+}
