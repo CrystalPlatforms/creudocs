@@ -239,17 +239,19 @@ async function main() {
   }
 
   const components = readCatalog();
+  const SITE = 'https://creu.pages.dev';
   const routes = [
-    { path: '/', out: ['index.html', '404.html'], marker: null },
-    { path: '/docs', out: ['docs/index.html'], marker: null },
+    { path: '/', out: ['index.html', '404.html'], marker: null, title: 'Creu — Creumorphism Design System' },
+    { path: '/docs', out: ['docs/index.html'], marker: null, title: 'Introduction — Creu Docs' },
     // Guide pages — marker is their <h1> text (the docs shell itself has no h1).
-    { path: '/theming', out: ['theming/index.html'], marker: 'Theming' },
-    { path: '/changelog', out: ['changelog/index.html'], marker: 'Changelog' },
-    { path: '/license', out: ['license/index.html'], marker: 'License' },
+    { path: '/theming', out: ['theming/index.html'], marker: 'Theming', title: 'Theming — Creu Docs' },
+    { path: '/changelog', out: ['changelog/index.html'], marker: 'Changelog', title: 'Changelog — Creu Docs' },
+    { path: '/license', out: ['license/index.html'], marker: 'License', title: 'License — Creu Docs' },
     ...components.map(({ slug, label }) => ({
       path: `/components/${slug}`,
       out: [path.join('components', slug, 'index.html')],
       marker: label,
+      title: `${label} — Creu Docs`,
     })),
   ];
 
@@ -283,6 +285,16 @@ async function main() {
         // run's absolute links too. Normalize every localhost origin away so
         // the pages reference assets relatively.
         html = html.replace(/http:\/\/localhost:\d+/g, '');
+        // Per-route embed tags: every route gets its own og/twitter title,
+        // og:url and canonical (Cloudflare serves directory routes with a
+        // trailing slash, so the canonical carries it).
+        const pageTitle = String(route.title || 'Creu — Creumorphism Design System')
+          .replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+        const routeUrl = SITE + (route.path === '/' ? '/' : route.path + '/');
+        html = html.replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${pageTitle}$2`);
+        html = html.replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${pageTitle}$2`);
+        html = html.replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${routeUrl}$2`);
+        html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${routeUrl}$2`);
         rendered.set(route.path, html);
         process.stdout.write(`  ok ${route.path}\n`);
       } else {
