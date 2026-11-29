@@ -1,5 +1,5 @@
-/* Creu Split Button — dwa segmenty w jednej obudowie:
-   spoczynek bez cienia → hover z obramowaniem → klik wciśnięty do środka. */
+/* Creu Split Button — two segments in one shell:
+   rest with no shadow → hover with a border → click pressed in. */
 
 .creu-split-button {
   position: relative;
@@ -45,14 +45,14 @@
   --creu-loader-dot: 4.1px;
 }
 
-/* bordered — wariant domyślny */
+/* bordered — the default variant */
 .creu-split-button--bordered:hover,
 .creu-split-button--open {
   border-color: var(--creu-border-strong);
 }
 
-/* plain — bez tła obudowy; akcja główna reaguje jak plain w Button,
-   strzałka zostaje neutralna */
+/* plain — no shell background; the main action reacts like plain in Button,
+   the arrow stays neutral */
 .creu-split-button--plain {
   background: transparent;
 }
@@ -65,7 +65,7 @@
   box-shadow: var(--creu-inset-soft);
 }
 
-/* accent — główna akcja wypełniona zielenią Creu */
+/* accent — the main action filled with Creu green */
 .creu-split-button--accent {
   background: var(--creu-accent);
   color: var(--creu-accent-fg);
@@ -76,7 +76,7 @@
   background: var(--creu-accent-hover);
 }
 
-/* destructive — akcja krytyczna */
+/* destructive — critical action */
 .creu-split-button--destructive {
   color: var(--creu-destructive);
 }
@@ -86,7 +86,7 @@
   border-color: color-mix(in srgb, var(--creu-destructive) 45%, transparent);
 }
 
-/* Segmenty */
+/* Segments */
 .creu-split-button__action {
   display: inline-flex;
   align-items: center;
@@ -135,7 +135,7 @@
   transition: background-color var(--creu-duration) var(--creu-ease);
 }
 
-/* plain — separator znika ze spoczynku, pojawia się na hover i przy otwartym menu */
+/* plain — the divider hides at rest and appears on hover or with the menu open */
 .creu-split-button--plain .creu-split-button__divider {
   background: transparent;
 }
@@ -163,8 +163,8 @@
     box-shadow var(--creu-duration-fast) var(--creu-ease);
 }
 
-/* bordered i destructive — efekt hover daje ramka obudowy;
-   plain reaguje na strzałce tak samo jak plain Button */
+/* bordered and destructive — the hover effect comes from the shell's border;
+   plain reacts on the arrow the same way plain Button does */
 .creu-split-button--plain .creu-split-button__toggle:hover:not(:disabled) {
   background: var(--creu-accent-soft);
 }
@@ -206,7 +206,7 @@
   height: 16px;
 }
 
-/* Loader — kropki jak w Button; na zielonym segmentcie szare, poza nim zielone Creu */
+/* Loader — dots as in Button; gray on the green segment, Creu green outside it */
 .creu-split-button__loader {
   position: relative;
   display: inline-flex;
@@ -277,7 +277,7 @@
   }
 }
 
-/* Fokus — wewnątrz obudowy, żeby outline nie uciął się jej krawędzią */
+/* Focus — inside the shell so the outline doesn't get cut off by its edge */
 .creu-split-button__action:focus-visible,
 .creu-split-button__toggle:focus-visible {
   outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);

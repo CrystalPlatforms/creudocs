@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
+import type { ComponentType } from 'react';
 import { IconLayoutSidebarLeftCollapse, IconLayoutSidebarLeftExpand } from '@tabler/icons-react';
-import BranchedMenu from './components/BranchedMenu.jsx';
-import BlurLens from './components/BlurLens.jsx';
+import BranchedMenu from './components/BranchedMenu';
+import BlurLens from './components/BlurLens';
 import { MoonIcon, SunIcon } from './components/ThemeIcons';
-import { componentPages, getGroupIndex, menuItems } from './data/catalog.js';
+import { componentPages, getGroupIndex, menuItems } from './data/catalog';
 import { IconButton, useCreuTheme } from './creu';
 import LandingPage from './landing/LandingPage';
 import ButtonPage from './demo-pages/ButtonPage';
@@ -133,9 +134,12 @@ import AppShellPage from './demo-pages/AppShellPage';
 import DestructiveActionModalPage from './demo-pages/DestructiveActionModalPage';
 import ThemeSwitcherPage from './demo-pages/ThemeSwitcherPage';
 
-// Routing: landing (#/, bez hasha), docs start (#/docs), komponent (#/components/<slug>).
-// "#/introduction" traktujemy jak dokumentację, żeby stare linki dalej działały.
-const readRoute = () => {
+type Route = { view: 'docs' | 'landing'; value: string };
+
+// Routing: landing is the home route (#/ and any unknown hash), the docs shell
+// lives on #/docs, and one component per #/components/<slug>. "#/introduction"
+// maps to the docs start page so old links keep working.
+const readRoute = (): Route => {
   const route = window.location.hash.replace(/^#\/?/, '');
   if (route === 'docs' || route === 'introduction') {
     return { view: 'docs', value: 'introduction' };
@@ -144,14 +148,143 @@ const readRoute = () => {
   if (componentPages[componentRoute]) {
     return { view: 'docs', value: componentRoute };
   }
-  // Pusty hash i nieznane hashe to landing — strona główna jest punktem wejścia.
   return { view: 'landing', value: '' };
+};
+
+// Slug -> demo page, the rendering side of data/catalog.ts. Theme Switcher is
+// the one exception: its demo needs the docs shell's live theme state.
+const demoPages: Record<string, ComponentType> = {
+  'button': ButtonPage,
+  'icon-button': IconButtonPage,
+  'link': LinkPage,
+  'button-group': ButtonGroupPage,
+  'split-button': SplitButtonPage,
+  'dropdown-menu': DropdownMenuPage,
+  'floating-action-button': FloatingActionButtonPage,
+  'toggle': TogglePage,
+  'toggle-group': ToggleGroupPage,
+  'badge': BadgePage,
+  'chip': ChipPage,
+  'pill': PillPage,
+  'status-dot': StatusDotPage,
+  'marker': MarkerPage,
+  'icons': IconsPage,
+  'typography': TypographyPage,
+  'heading': HeadingPage,
+  'text': TextPage,
+  'label': LabelPage,
+  'description': DescriptionPage,
+  'separator-divider': SeparatorPage,
+  'kbd-keyboard-input': KbdPage,
+  'code-block': CodeBlockPage,
+  'snippet': SnippetPage,
+  'copy-button': CopyButtonPage,
+  'book': BookPage,
+  'note': NotePage,
+  'show-more': ShowMorePage,
+  'middle-truncate': MiddleTruncatePage,
+  'relative-time': RelativeTimePage,
+  'form': FormPage,
+  'form-field': FormFieldPage,
+  'input-text-field': InputPage,
+  'input-group': InputGroupPage,
+  'textarea': TextareaPage,
+  'number-field': NumberFieldPage,
+  'search-field': SearchFieldPage,
+  'checkbox': CheckboxPage,
+  'radio-group': RadioGroupPage,
+  'switch': SwitchPage,
+  'select': SelectPage,
+  'native-select': NativeSelectPage,
+  'combobox': ComboboxPage,
+  'autocomplete': AutocompletePage,
+  'multi-select': MultiSelectPage,
+  'slider': SliderPage,
+  'rating': RatingPage,
+  'choicebox': ChoiceboxPage,
+  'input-otp': InputOTPPage,
+  'calendar': CalendarPage,
+  'date-picker': DatePickerPage,
+  'date-range-picker': DateRangePickerPage,
+  'time-picker': TimePickerPage,
+  'date-time-picker': DateTimePickerPage,
+  'file-upload': FileUploadPage,
+  'attachment': AttachmentPage,
+  'sidebar': SidebarPage,
+  'app-bar-header': AppBarPage,
+  'navigation-menu': NavigationMenuPage,
+  'breadcrumbs': BreadcrumbsPage,
+  'tabs': TabsPage,
+  'pagination': PaginationPage,
+  'stepper': StepperPage,
+  'bottom-navigation': BottomNavigationPage,
+  'menu': MenuPage,
+  'menubar': MenubarPage,
+  'context-menu': ContextMenuPage,
+  'command-menu-palette': CommandMenuPage,
+  'tree-view': TreeViewPage,
+  'speed-dial': SpeedDialPage,
+  'dialog-modal': DialogPage,
+  'alert-dialog': AlertDialogPage,
+  'drawer': DrawerPage,
+  'sheet': SheetPage,
+  'popover': PopoverPage,
+  'tooltip': TooltipPage,
+  'hover-card': HoverCardPage,
+  'context-card': ContextCardPage,
+  'backdrop': BackdropPage,
+  'alert': AlertPage,
+  'banner': BannerPage,
+  'toast-snackbar': ToastPage,
+  'progress': ProgressPage,
+  'circular-progress': CircularProgressPage,
+  'gauge-meter': GaugeMeterPage,
+  'loader': LoaderPage,
+  'loading-dots': LoadingDotsPage,
+  'skeleton': SkeletonPage,
+  'empty-state': EmptyStatePage,
+  'empty-field': EmptyFieldPage,
+  'error-state': ErrorStatePage,
+  'feedback': FeedbackPage,
+  'message': MessagePage,
+  'bubble': BubblePage,
+  'trace': TracePage,
+  'questionnaire': QuestionnairePage,
+  'avatar': AvatarPage,
+  'card': CardPage,
+  'item': ItemPage,
+  'list': ListPage,
+  'table-data-table': TablePage,
+  'data-grid': DataGridPage,
+  'chart': ChartPage,
+  'timeline': TimelinePage,
+  'accordion': AccordionPage,
+  'collapsible': CollapsiblePage,
+  'carousel': CarouselPage,
+  'scroller-scroll-area': ScrollerPage,
+  'resizable-panels': ResizablePanelsPage,
+  'aspect-ratio': AspectRatioPage,
+  'image-list': ImageListPage,
+  'image': ImagePage,
+  'browser-preview': BrowserPreviewPage,
+  'phone-preview': PhonePreviewPage,
+  'project-banner': ProjectBannerPage,
+  'entity': EntityPage,
+  'material': MaterialPage,
+  'box': BoxPage,
+  'container': ContainerPage,
+  'grid': GridPage,
+  'stack': StackPage,
+  'masonry': MasonryPage,
+  'stat-card': StatCardPage,
+  'app-shell': AppShellPage,
+  'destructive-action-modal': DestructiveActionModalPage,
 };
 
 export default function App() {
   const [route, setRoute] = useState(readRoute);
-  // Tryb motywu prowadzi useCreuTheme (zapis w localStorage: creudocs-theme); tę samą prawdę
-  // dostaje przełącznik w rogu i demo Theme Switcher.
+  // useCreuTheme owns the mode (persisted in localStorage under creudocs-theme);
+  // the corner toggle and the Theme Switcher demo both read the same truth.
   const { mode: themeMode, resolvedTheme: theme, setMode: setThemeMode } = useCreuTheme({
     storageKey: 'creudocs-theme',
     defaultValue: 'dark',
@@ -173,12 +306,12 @@ export default function App() {
     );
   }, [theme]);
 
-  const navigate = (value) => {
+  const navigate = (value: string) => {
     window.location.hash = value === 'introduction' ? '/docs' : `/components/${value}`;
   };
 
-  // Landing renderuje się bez powłoki dokumentacji (własny pełnoszerokościowy układ);
-  // motyw jest wspólny, bo useCreuTheme żyje tutaj, w App.
+  // Landing renders without the docs shell (its own full-width layout); the
+  // theme is shared, because useCreuTheme lives here in App.
   if (route.view === 'landing') {
     return <LandingPage theme={theme} logoSrc={logoSrc} onToggleTheme={() => setThemeMode(theme === 'dark' ? 'light' : 'dark')} />;
   }
@@ -189,6 +322,7 @@ export default function App() {
   const menuColors = theme === 'dark'
     ? { color: '#f5f5f5', accentColor: '#f5f5f5', lineColor: '#3f3f46' }
     : { color: '#27272a', accentColor: '#4f5fbf', lineColor: '#d4d4d8' };
+  const Page = demoPages[activeValue];
 
   return (
     <div className={sidebarCollapsed ? 'app-shell app-shell--collapsed' : 'app-shell'}>
@@ -236,258 +370,10 @@ export default function App() {
           <div className="introduction-logo">
             <BlurLens src={logoSrc} alt="Creu" blur={50} lensSize={0.3} />
           </div>
-        ) : activeValue === 'button' ? (
-          <ButtonPage />
-        ) : activeValue === 'icon-button' ? (
-          <IconButtonPage />
-        ) : activeValue === 'link' ? (
-          <LinkPage />
-        ) : activeValue === 'button-group' ? (
-          <ButtonGroupPage />
-        ) : activeValue === 'split-button' ? (
-          <SplitButtonPage />
-        ) : activeValue === 'dropdown-menu' ? (
-          <DropdownMenuPage />
-        ) : activeValue === 'floating-action-button' ? (
-          <FloatingActionButtonPage />
-        ) : activeValue === 'toggle' ? (
-          <TogglePage />
-        ) : activeValue === 'toggle-group' ? (
-          <ToggleGroupPage />
-        ) : activeValue === 'badge' ? (
-          <BadgePage />
-        ) : activeValue === 'chip' ? (
-          <ChipPage />
-        ) : activeValue === 'pill' ? (
-          <PillPage />
-        ) : activeValue === 'status-dot' ? (
-          <StatusDotPage />
-        ) : activeValue === 'marker' ? (
-          <MarkerPage />
-        ) : activeValue === 'icons' ? (
-          <IconsPage />
-        ) : activeValue === 'typography' ? (
-          <TypographyPage />
-        ) : activeValue === 'heading' ? (
-          <HeadingPage />
-        ) : activeValue === 'text' ? (
-          <TextPage />
-        ) : activeValue === 'label' ? (
-          <LabelPage />
-        ) : activeValue === 'description' ? (
-          <DescriptionPage />
-        ) : activeValue === 'separator-divider' ? (
-          <SeparatorPage />
-        ) : activeValue === 'kbd-keyboard-input' ? (
-          <KbdPage />
-        ) : activeValue === 'code-block' ? (
-          <CodeBlockPage />
-        ) : activeValue === 'snippet' ? (
-          <SnippetPage />
-        ) : activeValue === 'copy-button' ? (
-          <CopyButtonPage />
-        ) : activeValue === 'book' ? (
-          <BookPage />
-        ) : activeValue === 'note' ? (
-          <NotePage />
-        ) : activeValue === 'show-more' ? (
-          <ShowMorePage />
-        ) : activeValue === 'middle-truncate' ? (
-          <MiddleTruncatePage />
-        ) : activeValue === 'relative-time' ? (
-          <RelativeTimePage />
-        ) : activeValue === 'form' ? (
-          <FormPage />
-        ) : activeValue === 'form-field' ? (
-          <FormFieldPage />
-        ) : activeValue === 'input-text-field' ? (
-          <InputPage />
-        ) : activeValue === 'input-group' ? (
-          <InputGroupPage />
-        ) : activeValue === 'textarea' ? (
-          <TextareaPage />
-        ) : activeValue === 'number-field' ? (
-          <NumberFieldPage />
-        ) : activeValue === 'search-field' ? (
-          <SearchFieldPage />
-        ) : activeValue === 'checkbox' ? (
-          <CheckboxPage />
-        ) : activeValue === 'radio-group' ? (
-          <RadioGroupPage />
-        ) : activeValue === 'switch' ? (
-          <SwitchPage />
-        ) : activeValue === 'select' ? (
-          <SelectPage />
-        ) : activeValue === 'native-select' ? (
-          <NativeSelectPage />
-        ) : activeValue === 'combobox' ? (
-          <ComboboxPage />
-        ) : activeValue === 'autocomplete' ? (
-          <AutocompletePage />
-        ) : activeValue === 'multi-select' ? (
-          <MultiSelectPage />
-        ) : activeValue === 'slider' ? (
-          <SliderPage />
-        ) : activeValue === 'rating' ? (
-          <RatingPage />
-        ) : activeValue === 'choicebox' ? (
-          <ChoiceboxPage />
-        ) : activeValue === 'input-otp' ? (
-          <InputOTPPage />
-        ) : activeValue === 'calendar' ? (
-          <CalendarPage />
-        ) : activeValue === 'date-picker' ? (
-          <DatePickerPage />
-        ) : activeValue === 'date-range-picker' ? (
-          <DateRangePickerPage />
-        ) : activeValue === 'time-picker' ? (
-          <TimePickerPage />
-        ) : activeValue === 'date-time-picker' ? (
-          <DateTimePickerPage />
-        ) : activeValue === 'file-upload' ? (
-          <FileUploadPage />
-        ) : activeValue === 'attachment' ? (
-          <AttachmentPage />
-        ) : activeValue === 'sidebar' ? (
-          <SidebarPage />
-        ) : activeValue === 'app-bar-header' ? (
-          <AppBarPage />
-        ) : activeValue === 'navigation-menu' ? (
-          <NavigationMenuPage />
-        ) : activeValue === 'breadcrumbs' ? (
-          <BreadcrumbsPage />
-        ) : activeValue === 'tabs' ? (
-          <TabsPage />
-        ) : activeValue === 'pagination' ? (
-          <PaginationPage />
-        ) : activeValue === 'stepper' ? (
-          <StepperPage />
-        ) : activeValue === 'bottom-navigation' ? (
-          <BottomNavigationPage />
-        ) : activeValue === 'menu' ? (
-          <MenuPage />
-        ) : activeValue === 'menubar' ? (
-          <MenubarPage />
-        ) : activeValue === 'context-menu' ? (
-          <ContextMenuPage />
-        ) : activeValue === 'command-menu-palette' ? (
-          <CommandMenuPage />
-        ) : activeValue === 'tree-view' ? (
-          <TreeViewPage />
-        ) : activeValue === 'speed-dial' ? (
-          <SpeedDialPage />
-        ) : activeValue === 'dialog-modal' ? (
-          <DialogPage />
-        ) : activeValue === 'alert-dialog' ? (
-          <AlertDialogPage />
-        ) : activeValue === 'drawer' ? (
-          <DrawerPage />
-        ) : activeValue === 'sheet' ? (
-          <SheetPage />
-        ) : activeValue === 'popover' ? (
-          <PopoverPage />
-        ) : activeValue === 'tooltip' ? (
-          <TooltipPage />
-        ) : activeValue === 'hover-card' ? (
-          <HoverCardPage />
-        ) : activeValue === 'context-card' ? (
-          <ContextCardPage />
-        ) : activeValue === 'backdrop' ? (
-          <BackdropPage />
-        ) : activeValue === 'alert' ? (
-          <AlertPage />
-        ) : activeValue === 'banner' ? (
-          <BannerPage />
-        ) : activeValue === 'toast-snackbar' ? (
-          <ToastPage />
-        ) : activeValue === 'progress' ? (
-          <ProgressPage />
-        ) : activeValue === 'circular-progress' ? (
-          <CircularProgressPage />
-        ) : activeValue === 'gauge-meter' ? (
-          <GaugeMeterPage />
-        ) : activeValue === 'loader' ? (
-          <LoaderPage />
-        ) : activeValue === 'loading-dots' ? (
-          <LoadingDotsPage />
-        ) : activeValue === 'skeleton' ? (
-          <SkeletonPage />
-        ) : activeValue === 'empty-state' ? (
-          <EmptyStatePage />
-        ) : activeValue === 'empty-field' ? (
-          <EmptyFieldPage />
-        ) : activeValue === 'error-state' ? (
-          <ErrorStatePage />
-        ) : activeValue === 'feedback' ? (
-          <FeedbackPage />
-        ) : activeValue === 'message' ? (
-          <MessagePage />
-        ) : activeValue === 'bubble' ? (
-          <BubblePage />
-        ) : activeValue === 'trace' ? (
-          <TracePage />
-        ) : activeValue === 'questionnaire' ? (
-          <QuestionnairePage />
-        ) : activeValue === 'avatar' ? (
-          <AvatarPage />
-        ) : activeValue === 'card' ? (
-          <CardPage />
-        ) : activeValue === 'item' ? (
-          <ItemPage />
-        ) : activeValue === 'list' ? (
-          <ListPage />
-        ) : activeValue === 'table-data-table' ? (
-          <TablePage />
-        ) : activeValue === 'data-grid' ? (
-          <DataGridPage />
-        ) : activeValue === 'chart' ? (
-          <ChartPage />
-        ) : activeValue === 'timeline' ? (
-          <TimelinePage />
-        ) : activeValue === 'accordion' ? (
-          <AccordionPage />
-        ) : activeValue === 'collapsible' ? (
-          <CollapsiblePage />
-        ) : activeValue === 'carousel' ? (
-          <CarouselPage />
-        ) : activeValue === 'scroller-scroll-area' ? (
-          <ScrollerPage />
-        ) : activeValue === 'resizable-panels' ? (
-          <ResizablePanelsPage />
-        ) : activeValue === 'aspect-ratio' ? (
-          <AspectRatioPage />
-        ) : activeValue === 'image-list' ? (
-          <ImageListPage />
-        ) : activeValue === 'image' ? (
-          <ImagePage />
-        ) : activeValue === 'browser-preview' ? (
-          <BrowserPreviewPage />
-        ) : activeValue === 'phone-preview' ? (
-          <PhonePreviewPage />
-        ) : activeValue === 'project-banner' ? (
-          <ProjectBannerPage />
-        ) : activeValue === 'entity' ? (
-          <EntityPage />
-        ) : activeValue === 'material' ? (
-          <MaterialPage />
-        ) : activeValue === 'box' ? (
-          <BoxPage />
-        ) : activeValue === 'container' ? (
-          <ContainerPage />
-        ) : activeValue === 'grid' ? (
-          <GridPage />
-        ) : activeValue === 'stack' ? (
-          <StackPage />
-        ) : activeValue === 'masonry' ? (
-          <MasonryPage />
-        ) : activeValue === 'stat-card' ? (
-          <StatCardPage />
-        ) : activeValue === 'app-shell' ? (
-          <AppShellPage />
-        ) : activeValue === 'destructive-action-modal' ? (
-          <DestructiveActionModalPage />
         ) : activeValue === 'theme-switcher' ? (
           <ThemeSwitcherPage mode={themeMode} resolvedTheme={theme} onModeChange={setThemeMode} />
+        ) : Page ? (
+          <Page />
         ) : (
           <p className="not-built">Not built yet.</p>
         )}

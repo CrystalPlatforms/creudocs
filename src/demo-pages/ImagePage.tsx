@@ -2,14 +2,12 @@ import { useState } from 'react';
 import { Button, Image } from '../creu';
 import { IconPhoto, IconRefresh } from '@tabler/icons-react';
 import { brokenImage, gradientPhoto, wideStrip } from './demo-media';
+import { column, iconProps } from './demo-helpers';
 
 const meadow = gradientPhoto('#15803d', '#bef264', 640, 480);
 const dusk = gradientPhoto('#4c1d95', '#f472b6', 640, 480);
-// Obrazek 4:1 w klatce 4:3 — każda opcja fit robi z nim coś innego (odcinanie boczów, pasy, rozciągnięcie).
+// A 4:1 image inside a 4:3 frame — every fit option treats it differently (side cropping, bars, stretching).
 const pattern = wideStrip();
-
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
-const column = { flexDirection: 'column', alignItems: 'stretch' } as const;
 
 const fits = ['cover', 'contain', 'fill', 'none', 'scale-down'] as const;
 

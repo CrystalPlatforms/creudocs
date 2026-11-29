@@ -1,6 +1,6 @@
-/* Creu Menu — pionowa lista pozycji (role="menu"), gotowa do osadzenia
-   w popoverze, dropdownie czy menubarze. Pozycje to pełne pasy od krawędzi
-   do krawędzi; hover podświetla akcentem, klik wciska pozycję do środka. */
+/* Creu Menu — vertical list of items (role="menu"), ready to be embedded
+   in a popover, dropdown, or menubar. Items are full-width bands from edge
+   to edge; hover highlights with the accent, click presses the item inward. */
 
 .creu-menu {
   display: flex;
@@ -32,7 +32,7 @@
   background: transparent;
   color: var(--creu-fg);
   font: inherit;
-  /* normal zamiast 1 — line-height 1 obcina ogonki liter (g, j, p) */
+  /* normal instead of 1 — line-height 1 clips letter descenders (g, j, p) */
   line-height: normal;
   text-align: left;
   white-space: nowrap;
@@ -73,7 +73,7 @@
   height: 16px;
 }
 
-/* Skrót klawiszowy — komponent Kbd dociągnięty do prawej krawędzi */
+/* Keyboard shortcut — Kbd component pulled to the right edge */
 .creu-menu__shortcut {
   margin-left: auto;
 }

@@ -1,7 +1,6 @@
 import { IconAlignLeft, IconAlignCenter, IconAlignRight } from '@tabler/icons-react';
 import { Toggle, ToggleGroup } from '../creu';
-
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
+import { iconProps } from './demo-helpers';
 
 export default function ToggleGroupPage() {
   return (

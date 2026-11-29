@@ -6,25 +6,25 @@ import { Typography } from './Typography';
 import './FormField.css';
 
 export interface FormFieldProps {
-  /** Tekst etykiety. */
+  /** Label text. */
   label?: ReactNode;
-  /** Tekst pomocniczy pod polem. */
+  /** Helper text under the field. */
   description?: ReactNode;
-  /** Komunikat błędu — doczepia aria-invalid do kontrolki i pojawia się pod polem. */
+  /** Error message — attaches aria-invalid to the control and shows up under the field. */
   error?: ReactNode;
-  /** Pole wymagane — gwiazdka przy etykiecie i aria-required na kontrolce. */
+  /** Required field — a star next to the label and aria-required on the control. */
   required?: boolean;
-  /** Klasa dokumentacji, np. do szerokości pola w demie. */
+  /** Documentation class, e.g. to size the field in a demo. */
   className?: string;
-  /** Kontrolka pola — pojedynczy element (Input, Textarea, Checkbox…).
-   *  FormField injectuje do niego id i atrybuty aria, żeby etykieta
-   *  i komunikaty były powiązane bez ręcznego klepania id. */
+  /** Field control — a single element (Input, Textarea, Checkbox…).
+   *  FormField injects an id and aria attributes into it, so the label
+   *  and messages are wired up without hand-writing ids. */
   children?: ReactNode;
 }
 
-/** Pole formularza — etykieta, kontrolka, opis i błąd w jednym rytmie.
- *  Gdy treść to pojedynczy element, dostaje od nas id, aria-describedby,
- *  aria-invalid i aria-required (własne propsy kontrolki mają pierwszeństwo). */
+/** Form field — label, control, description and error in one rhythm.
+ *  When the content is a single element, it gets an id, aria-describedby,
+ *  aria-invalid and aria-required from us (the control's own props win). */
 export function FormField({ label, description, error, required, className, children }: FormFieldProps) {
   const descriptionId = useId();
   const errorId = useId();

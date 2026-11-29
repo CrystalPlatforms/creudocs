@@ -4,7 +4,7 @@ import { IconButton } from './IconButton';
 import { IconAlertTriangle, IconCircleX, IconInfoCircle, IconX } from './icons';
 import './Banner.css';
 
-/** Rodzaj baneru — dobiera kolor i ikonę domyślną. */
+/** Banner kind — picks the color and default icon. */
 export type BannerVariant = 'neutral' | 'info' | 'warning' | 'destructive';
 
 const defaultIcons: Record<Exclude<BannerVariant, 'neutral'>, ReactNode> = {
@@ -14,23 +14,23 @@ const defaultIcons: Record<Exclude<BannerVariant, 'neutral'>, ReactNode> = {
 };
 
 export interface BannerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
-  /** Rodzaj baneru. Domyślnie "info". */
+  /** Banner kind. Defaults to "info". */
   variant?: BannerVariant;
-  /** Nagłówek baneru. */
+  /** Banner heading. */
   title?: ReactNode;
-  /** Treść baneru. */
+  /** Banner body. */
   children?: ReactNode;
-  /** Ikona zastępuje domyślną dla wariantu. */
+  /** Icon replaces the variant default. */
   icon?: ReactNode;
-  /** Slot na akcję po prawej stronie, np. przycisk. */
+  /** Slot for an action on the right, e.g. a button. */
   action?: ReactNode;
-  /** Pokazuje przycisk zamknięcia; wymaga onDismiss. Domyślnie false. */
+  /** Shows a dismiss button; requires onDismiss. Defaults to false. */
   dismissible?: boolean;
-  /** Wywoływane po kliknięciu przycisku zamknięcia. */
+  /** Called when the dismiss button is clicked. */
   onDismiss?: () => void;
 }
 
-/** Banner — szeroki pasek ogłoszenia nad treścią strony. */
+/** Banner — wide announcement strip above the page content. */
 export const Banner = function Banner({
   variant = 'info',
   title,

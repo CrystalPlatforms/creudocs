@@ -4,20 +4,20 @@ import { Menu } from './Menu';
 import type { MenuOption } from './Menu';
 import './Menubar.css';
 
-/** Jedno menu paska — etykieta i jej pozycje. */
+/** One bar menu — a label and its items. */
 export interface MenubarMenu {
-  /** Tekst etykiety w pasku, np. "File". */
+  /** Label text in the bar, e.g. "File". */
   label: string;
-  /** Pozycje rozwijanego menu. */
+  /** Items of the dropdown menu. */
   options: MenuOption[];
-  /** Wyłączone menu. */
+  /** Disables the menu. */
   disabled?: boolean;
 }
 
 export interface MenubarProps {
-  /** Menu paska, w kolejności od lewej. */
+  /** Bar menus, in left-to-right order. */
   menus: MenubarMenu[];
-  /** Wywoływane po wybraniu pozycji. */
+  /** Called after an item is selected. */
   onSelect?: (option: MenuOption) => void;
   'aria-label'?: string;
   className?: string;
@@ -42,7 +42,7 @@ export const Menubar = function Menubar({
     }
   };
 
-  // Klik poza paskiem zamyka otwarte menu.
+  // Clicking outside the bar closes the open menu.
   useEffect(() => {
     if (openIndex == null) return;
     const onPointerDown = (event: PointerEvent) => {
@@ -52,7 +52,7 @@ export const Menubar = function Menubar({
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [openIndex]);
 
-  // Dropdown otwiera się w dół; gdy brakuje miejsca, a jest nad — w górę.
+  // The dropdown opens downward; when there is no room below but room above, it flips up.
   useLayoutEffect(() => {
     if (openIndex == null) return;
     const root = rootRef.current;
@@ -63,7 +63,7 @@ export const Menubar = function Menubar({
     setDropUp(spaceBelow < 260 && spaceAbove > spaceBelow);
   }, [openIndex]);
 
-  // Focus pierwszej pozycji przy otwieraniu klawiaturą załatwia autoFocus w Menu.
+  // Focusing the first item on keyboard open is handled by autoFocus in Menu.
   const open = (index: number) => setOpenIndex(index);
 
   const toggle = (index: number) => (openIndex === index ? close(false) : open(index));
@@ -90,7 +90,7 @@ export const Menubar = function Menubar({
   };
 
   const onLabelEnter = (index: number) => {
-    // Gdy jedno menu jest otwarte, najechanie na inną etykietę je przełącza.
+    // When one menu is open, hovering another label switches to it.
     if (openIndex != null && openIndex !== index) open(index);
   };
 

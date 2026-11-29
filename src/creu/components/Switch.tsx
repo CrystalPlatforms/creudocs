@@ -5,11 +5,11 @@ import './Switch.css';
 export type SwitchSize = 'sm' | 'md' | 'lg';
 
 export interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'type'> {
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: SwitchSize;
-  /** Wywoływane po zmianie stanu — z kliknięcia i z przeciągnięcia. */
+  /** Called when the state changes — from clicks and from drags. */
   onCheckedChange?: (checked: boolean) => void;
-  /** Etykieta obok przełącznika. */
+  /** Label next to the switch. */
   children?: ReactNode;
 }
 
@@ -19,14 +19,14 @@ const sizeClass: Record<SwitchSize, string> = {
   lg: 'creu-switch--lg',
 };
 
-/** Ile px gałka przelatuje między brzegami — musi zgadzać się z CSS
- *  (szerokość toru minus ramki, padding i gałka). */
+/** How many px the knob travels between edges — must match the CSS
+ *  (track width minus borders, padding and knob). */
 const TRAVEL: Record<SwitchSize, number> = { sm: 14, md: 18, lg: 22 };
 
-/** Switch — płaski tor z obramowaniem; ON zalewa go akcentem.
- *  Klik przełącza natywnie, a przytrzymanie przeciąga gałkę za kursorem:
- *  pokręcenie ponad połowę drogi zmienia stan, powrót go przywraca.
- *  Pod spodem natywny checkbox, więc klawiatura i formularze zostają same. */
+/** Switch — flat track with a border; ON floods it with the accent.
+ *  A click toggles natively, and holding drags the knob with the pointer:
+ *  dragging it past halfway changes the state, dragging back restores it.
+ *  A native checkbox underneath keeps keyboard and form behavior intact. */
 export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
   { size = 'md', checked, defaultChecked = false, onCheckedChange, disabled, className, children, ...rest },
   ref,
@@ -47,7 +47,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLSpanElement>) => {
     if (disabled) return;
-    // Flagę tłumienia klika czyścimy na nowy gest — nie zje zwykłego kliknięcia.
+    // Reset the click-suppression flag on each new gesture — it must not swallow a plain click.
     suppressClickRef.current = false;
     event.currentTarget.setPointerCapture(event.pointerId);
     dragRef.current = { startX: event.clientX, base: isChecked ? travel : 0, moved: false };
@@ -67,8 +67,8 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
     if (!drag) return;
     dragRef.current = null;
     setDragX(null);
-    if (cancelled || !drag.moved) return; // zwykły klik robi natywny click na label
-    // Po realnym przeciągnięciu klik po puszczeniu nie może przełączyć drugi raz.
+    if (cancelled || !drag.moved) return; // a plain click produces a native click on the label
+    // After a real drag, the click on release must not toggle a second time.
     suppressClickRef.current = true;
     const dx = event.clientX - drag.startX;
     if (Math.abs(dx) >= travel / 2) commit(dx > 0);

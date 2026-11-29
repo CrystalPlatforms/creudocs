@@ -4,19 +4,19 @@ import { IconFile, IconUpload, IconX } from './icons';
 import './FileUpload.css';
 
 export interface FileUploadProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
-  /** Pozwala wybrać kilka plików naraz. */
+  /** Allows picking several files at once. */
   multiple?: boolean;
-  /** Filtr typów plików, np. "image/*" albo ".pdf,.docx". */
+  /** File type filter, e.g. "image/*" or ".pdf,.docx". */
   accept?: string;
-  /** Pliki — tryb kontrolowany. */
+  /** Files — controlled mode. */
   value?: File[];
-  /** Pliki początkowe — tryb niekontrolowany. */
+  /** Initial files — uncontrolled mode. */
   defaultValue?: File[];
-  /** Wywoływane po każdej zmianie listy (drag & drop, wybór, usunięcie). */
+  /** Called on every list change (drag & drop, picking, removal). */
   onValueChange?: (files: File[]) => void;
-  /** Wyłącza strefę. */
+  /** Disables the dropzone. */
   disabled?: boolean;
-  /** Tekst w strefie upuszczania. */
+  /** Text inside the dropzone. */
   label?: ReactNode;
 }
 
@@ -28,9 +28,9 @@ export const formatFileSize = (bytes: number) => {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 };
 
-/** File Upload — strefa upuszczania z kropkowaną ramką: przeciągnięcie
- *  zalewa ją miękką zielenią, klik wciska (inset). Pod spodem lista
- *  plików z krzyżykami. */
+/** File Upload — a dropzone with a dotted border: dragging over
+ *  floods it with soft green, clicking presses it in (inset). Below sits a list
+ *  of files with remove buttons. */
 export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(function FileUpload(
   { multiple, accept, value, defaultValue = [], onValueChange, disabled, label = 'Drop files here or click to browse', className, ...rest },
   ref,

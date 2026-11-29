@@ -12,8 +12,8 @@ import {
   IconTrash,
 } from '@tabler/icons-react';
 import { gradientPhoto } from './demo-media';
+import { iconProps } from './demo-helpers';
 
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
 const column = { flexDirection: 'column', alignItems: 'stretch', gap: 10 } as const;
 const preview = gradientPhoto('#4c1d95', '#f472b6', 320, 240);
 

@@ -10,23 +10,23 @@ import './DatePicker.css';
 import './TimePicker.css';
 
 export interface DateTimePickerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
-  /** Data z godziną — tryb kontrolowany. `null` = puste. */
+  /** Date with time — controlled mode. `null` = empty. */
   value?: globalThis.Date | null;
-  /** Wartość początkowa — tryb niekontrolowany. */
+  /** Initial value — uncontrolled mode. */
   defaultValue?: globalThis.Date | null;
-  /** Wywoływane po każdej zmianie daty albo godziny. */
+  /** Called on every date or time change. */
   onValueChange?: (value: globalThis.Date | null) => void;
-  /** Tekst, gdy nic nie wybrano. */
+  /** Text shown when nothing is selected. */
   placeholder?: string;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: InputSize;
-  /** Stan błędu. */
+  /** Error state. */
   invalid?: boolean;
-  /** Wyłącza pole. */
+  /** Disables the field. */
   disabled?: boolean;
-  /** Pokazuje przycisk czyszczenia. */
+  /** Shows a clear button. */
   clearable?: boolean;
-  /** Etykieta dla czytników ekranu. */
+  /** Label for screen readers. */
   'aria-label'?: string;
 }
 
@@ -36,9 +36,9 @@ const chevronIcon = <IconChevronDown size={14} className="creu-date-picker__chev
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-/** Date Time Picker — popup z Calendarem i polem godziny na dole.
- *  Wybór daty zachowuje ustawioną godzinę, wpisanie godziny zachowuje
- *  datę (bez daty przyjmuje dziś). */
+/** Date Time Picker — popup with a Calendar and a time field at the bottom.
+ *  Picking a date keeps the set time; entering a time keeps the
+ *  date (falls back to today when none is set). */
 export const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(function DateTimePicker(
   {
     value,

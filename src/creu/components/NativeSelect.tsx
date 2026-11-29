@@ -5,11 +5,11 @@ import './NativeSelect.css';
 export type NativeSelectSize = 'sm' | 'md' | 'lg';
 
 export interface NativeSelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: NativeSelectSize;
-  /** Stan błędu. */
+  /** Error state. */
   invalid?: boolean;
-  /** Opcje — elementy option i optgroup. */
+  /** Options — option and optgroup elements. */
   children?: ReactNode;
 }
 
@@ -19,8 +19,8 @@ const sizeClass: Record<NativeSelectSize, string> = {
   lg: 'creu-native-select--lg',
 };
 
-/** Natywny select w stroju Creu — płaskie pole z ramką, strzałka rysowana
- *  w bibliotece. Zachowanie, klawiatura i formularze w 100% natywne. */
+/** Native select in Creu styling — flat bordered field, chevron drawn
+ *  by the library. Behavior, keyboard and form integration 100% native. */
 export const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(function NativeSelect(
   { size = 'md', invalid, className, children, ...rest },
   ref,

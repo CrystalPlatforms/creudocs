@@ -3,28 +3,28 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import type { ItemSize } from './Item';
 import './List.css';
 
-/** Kontekst List — mówi Item, że jest w <li>, i przekazuje gęstość. */
+/** List context — tells Item it is inside an <li> and passes down the density. */
 export const ListContext = createContext<{ size: ItemSize } | null>(null);
 
 export type ListVariant = 'bordered' | 'raised' | 'inset' | 'plain';
 export type ListDivider = 'full' | 'inset' | 'none';
 
 export interface ListProps extends Omit<HTMLAttributes<HTMLUListElement>, 'onChange'> {
-  /** Wygląd powierzchni — jak w Card. Domyślnie "bordered". */
+  /** Surface look — same as Card. Defaults to "bordered". */
   variant?: ListVariant;
-  /** Separatory między wierszami: na całą szerokość, z wcięciem od leading albo brak. Domyślnie "full". */
+  /** Dividers between rows: full width, inset from leading, or none. Defaults to "full". */
   dividers?: ListDivider;
-  /** Gęstość wierszy (Item bez własnego size jej używa). Domyślnie "md". */
+  /** Row density (used by Items without their own size). Defaults to "md". */
   size?: ItemSize;
-  /** Treść, gdy lista nie ma dzieci, np. Empty State. */
+  /** Content when the list has no children, e.g. an Empty State. */
   empty?: ReactNode;
-  /** Wiersze — zwykle Item albo ListItem. */
+  /** Rows — usually Item or ListItem. */
   children?: ReactNode;
 }
 
 /**
- * List — kontener wierszy (<ul>) dla Item, ListItem albo dowolnych <li>.
- * Ustawia separatory, powierzchnię i gęstość; sama w sobie nie jest interaktywna.
+ * List — a row container (<ul>) for Item, ListItem, or any <li>.
+ * Sets dividers, surface, and density; it is not interactive on its own.
  */
 export const List = forwardRef<HTMLUListElement, ListProps>(function List(
   { variant = 'bordered', dividers = 'full', size = 'md', empty, className, children, ...rest },
@@ -50,11 +50,11 @@ export const List = forwardRef<HTMLUListElement, ListProps>(function List(
 });
 
 export interface ListItemProps extends HTMLAttributes<HTMLLIElement> {
-  /** Dowolna treść wiersza. */
+  /** Any row content. */
   children?: ReactNode;
 }
 
-/** ListItem — zwykły wiersz listy z odstępem i separatorem, do własnej treści. */
+/** ListItem — a plain list row with padding and a divider, for custom content. */
 export const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListItem(
   { className, children, ...rest },
   ref,

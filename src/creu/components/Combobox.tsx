@@ -5,45 +5,45 @@ import type { InputSize } from './Input';
 import { IconCheck } from './icons';
 import './Combobox.css';
 
-/** Jedna pozycja podpowiedzi. */
+/** A single suggestion option. */
 export interface ComboboxOption {
-  /** Unikalna wartość. */
+  /** Unique value. */
   value: string;
-  /** Tekst pozycji. */
+  /** Option text. */
   label: string;
-  /** Element przed tekstem, np. ikona. */
+  /** Element before the text, e.g. an icon. */
   icon?: ReactNode;
-  /** Wyłączona pozycja. */
+  /** Disabled option. */
   disabled?: boolean;
 }
 
 export interface ComboboxProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'value' | 'defaultValue' | 'onChange'> {
-  /** Pozycje do wyboru — filtrowane po wpisaniu. */
+  /** Options to choose from — filtered as you type. */
   options: ComboboxOption[];
-  /** Wybrana wartość — tryb kontrolowany. `null` = puste. */
+  /** Selected value — controlled mode. `null` = empty. */
   value?: string | null;
-  /** Wartość początkowa — tryb niekontrolowany. */
+  /** Initial value — uncontrolled mode. */
   defaultValue?: string | null;
-  /** Wywoływane po wyborze lub wyczyszczeniu pola. */
+  /** Called after a selection or when the field is cleared. */
   onValueChange?: (value: string | null) => void;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: InputSize;
-  /** Stan błędu. */
+  /** Error state. */
   invalid?: boolean;
-  /** Wyłącza pole. */
+  /** Disables the field. */
   disabled?: boolean;
-  /** Tekst, gdy nic nie pasuje. Domyślnie "No matches". */
+  /** Text shown when nothing matches. Defaults to "No matches". */
   emptyMessage?: string;
-  /** Etykieta dla czytników ekranu. */
+  /** Label for screen readers. */
   'aria-label'?: string;
 }
 
 const checkIcon = <IconCheck size={14} />;
 
-/** Combobox — Input z listą podpowiedzi filtrowanych po wpisaniu.
- *  Wartością może być tylko pozycja z listy; Enter wybiera podświetloną,
- *  Esc zamyka listę, Backspace do zera czyści wybór. */
+/** Combobox — an Input with a list of suggestions filtered as you type.
+ *  The value can only be an option from the list; Enter picks the highlighted one,
+ *  Esc closes the list, Backspace to empty clears the selection. */
 export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Combobox(
   {
     options,
@@ -74,8 +74,8 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   const selectedOption = options.find((option) => option.value === current) ?? null;
 
   const commit = (next: string | null, nextLabel: string) => {
-    // Tekst w polu to widok wyboru — aktualizujemy go zawsze, niezależnie
-    // od tego, czy wartość jest kontrolowana.
+    // The field text is a view of the selection — we update it regardless of
+    // whether the value is controlled.
     setQuery(nextLabel);
     if (!controlled) setInternalValue(next);
     onValueChange?.(next);
@@ -84,7 +84,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   const close = () => {
     setOpen(false);
     setActiveIndex(-1);
-    // Wychodzimy z połowy wpisanego tekstu — wracamy do etykiety wyboru.
+    // Abandon the half-typed text — back to the selected option's label.
     setQuery(selectedOption?.label ?? '');
   };
 

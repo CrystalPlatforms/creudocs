@@ -5,9 +5,9 @@ import './Input.css';
 export type InputSize = 'sm' | 'md' | 'lg';
 
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: InputSize;
-  /** Stan błędu — czerwona ramka i aria-invalid. */
+  /** Error state — red border and aria-invalid. */
   invalid?: boolean;
 }
 
@@ -17,8 +17,8 @@ const sizeClass: Record<InputSize, string> = {
   lg: 'creu-input--lg',
 };
 
-/** Pole tekstowe — płaska powierzchnia z obramowaniem, bez efektów.
- *  Fokus pogrubia ramkę i zalewa ją akcentem. */
+/** Text field — a flat bordered surface, no effects.
+ *  Focus thickens the border and floods it with the accent. */
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   { size = 'md', invalid, className, ...rest },
   ref,

@@ -5,38 +5,38 @@ import type { ButtonSize, ButtonVariant } from './Button';
 import { IconChevronDown } from './icons';
 import './DropdownMenu.css';
 
-/** Jedna pozycja w menu rozwijanym. */
+/** A single option in the dropdown menu. */
 export interface DropdownMenuOption {
-  /** Unikalna wartość przekazywana do onSelect. */
+  /** Unique value passed to onSelect. */
   value: string;
-  /** Tekst pozycji menu. */
+  /** Menu option text. */
   label: string;
-  /** Element przed tekstem, np. ikona. */
+  /** Element before the text, e.g. an icon. */
   icon?: ReactNode;
-  /** Pozycja krytyczna — czerwony tekst. */
+  /** Destructive option — red text. */
   destructive?: boolean;
-  /** Wyłączona pozycja menu. */
+  /** Disables the menu option. */
   disabled?: boolean;
-  /** Poziomy separator nad tą pozycją. */
+  /** Horizontal separator above this option. */
   divider?: boolean;
 }
 
 export interface DropdownMenuProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onClick' | 'onSelect'> {
-  /** Styl wyzwalacza — jak w Button. Domyślnie "bordered". */
+  /** Trigger style — same as Button. Defaults to "bordered". */
   variant?: ButtonVariant;
-  /** Rozmiar. Domyślnie "md"; nadpisywany przez ButtonGroup. */
+  /** Size. Defaults to "md"; overridden by ButtonGroup. */
   size?: ButtonSize;
-  /** Pozycje menu rozwijanego. */
+  /** Dropdown menu options. */
   options: DropdownMenuOption[];
-  /** Wywoływane po wybraniu pozycji z menu. */
+  /** Called after an option is picked from the menu. */
   onSelect?: (option: DropdownMenuOption) => void;
-  /** Tekst wyzwalacza. */
+  /** Trigger text. */
   children?: ReactNode;
-  /** Wyłącza wyzwalacz. */
+  /** Disables the trigger. */
   disabled?: boolean;
-  /** Etykieta menu dla czytników ekranu. Domyślnie "Open menu". */
+  /** Screen-reader label for the menu. Defaults to "Open menu". */
   menuLabel?: string;
-  /** Wyrównanie menu. Domyślnie "start". */
+  /** Menu alignment. Defaults to "start". */
   menuAlign?: 'start' | 'end';
 }
 
@@ -65,7 +65,7 @@ export const DropdownMenu = function DropdownMenu({
   className,
   ...rest
 }: DropdownMenuProps) {
-  // Rozmiar: własny props > kontekst grupy > "md" — jak w Button.
+  // Size: own prop > group context > "md" — same as Button.
   const group = useContext(ButtonGroupContext);
   const resolvedSize = size ?? group.size ?? 'md';
 
@@ -81,7 +81,7 @@ export const DropdownMenu = function DropdownMenu({
     if (refocus) restoreFocusRef.current?.focus();
   }, []);
 
-  // Klik poza komponentem zamyka menu.
+  // A click outside the component closes the menu.
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
@@ -91,7 +91,7 @@ export const DropdownMenu = function DropdownMenu({
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [open]);
 
-  // Menu otwiera się w dół; gdy brakuje miejsca pod spodem, a jest nad — w górę.
+  // The menu opens downward; when there is no room below but room above, it flips up.
   useLayoutEffect(() => {
     if (!open) return;
     const menu = menuRef.current;
@@ -106,7 +106,7 @@ export const DropdownMenu = function DropdownMenu({
   const openMenu = (focus: 'first' | 'last') => {
     restoreFocusRef.current = document.activeElement as HTMLElement | null;
     setOpen(true);
-    // Focus dopiero po zamontowaniu menu.
+    // Focus only once the menu is mounted.
     requestAnimationFrame(() => {
       const items = menuRef.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not(:disabled)');
       if (!items?.length) return;

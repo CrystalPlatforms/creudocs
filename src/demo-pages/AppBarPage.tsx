@@ -6,8 +6,7 @@ import {
   IconDotsVertical,
 } from '@tabler/icons-react';
 import { AppBar, IconButton } from '../creu';
-
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
+import { iconProps } from './demo-helpers';
 
 export default function AppBarPage() {
   return (

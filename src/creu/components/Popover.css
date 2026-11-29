@@ -1,5 +1,5 @@
-/* Creu Popover — wyzwalacz + pływający panel z dowolną treścią.
-   Wyzwalacz w tych samych wariantach i rozmiarach co Button. */
+/* Creu Popover — trigger + floating panel with arbitrary content.
+   The trigger comes in the same variants and sizes as Button. */
 
 .creu-popover {
   position: relative;
@@ -68,7 +68,7 @@
   border-color: color-mix(in srgb, var(--creu-destructive) 45%, transparent);
 }
 
-/* Wyzwalacz */
+/* Trigger */
 .creu-popover__trigger {
   display: inline-flex;
   align-items: center;
@@ -172,7 +172,7 @@
   transform-origin: bottom;
 }
 
-/* Przyciski i pola w panelu dziedziczą tło powierzchni; accent pozostaje zielony. */
+/* Buttons and fields in the panel inherit the surface background; accent stays green. */
 .creu-popover__panel :is(.creu-button:not(.creu-button--accent):not(.creu-button--plain), .creu-icon-button:not(.creu-icon-button--accent):not(.creu-icon-button--plain), .creu-input) {
   background: transparent;
 }

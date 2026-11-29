@@ -5,13 +5,13 @@ export type StatusDotVariant = 'neutral' | 'accent' | 'destructive';
 export type StatusDotSize = 'sm' | 'md' | 'lg';
 
 export interface StatusDotProps extends HTMLAttributes<HTMLSpanElement> {
-  /** Kolor kropki. Domyślnie "neutral". */
+  /** Dot color. Defaults to "neutral". */
   variant?: StatusDotVariant;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: StatusDotSize;
-  /** Miękko oddychający pierścień wokół kropki (wyłączany przy reduced motion). */
+  /** Softly breathing ring around the dot (turned off under reduced motion). */
   pulse?: boolean;
-  /** Dostępna nazwa statusu dla czytników ekranu. Bez niej kropka jest dekoracyjna. */
+  /** Accessible status name for screen readers. Without it the dot is decorative. */
   label?: string;
 }
 

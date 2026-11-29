@@ -1,6 +1,6 @@
-/* Creu InputGroup — płaski kontener z obramowaniem wokół "gołego" Inputa:
-   bez efektów w spoczynku → klik/fokus wciska cały kontener do środka
-   i zalewa ramkę akcentem. */
+/* Creu InputGroup — flat bordered container around a "bare" Input:
+   no effects at rest → click/focus presses the whole container inward
+   and floods the border with the accent. */
 
 .creu-input-group {
   display: flex;
@@ -38,7 +38,7 @@
   box-shadow: var(--creu-inset), 0 0 0 1px var(--creu-accent);
 }
 
-/* Input w środku traci własną ramkę i tło — wszystko przejmuje grupa */
+/* The Input inside loses its own border and background — the group takes over everything */
 .creu-input-group .creu-input {
   flex: 1;
   min-width: 0;
@@ -53,7 +53,7 @@
 .creu-input-group .creu-input--md,
 .creu-input-group .creu-input--lg {
   padding-inline: 0;
-  /* Karet na samym brzegu pola bywa przycinany — dajemy mu 3px oddechu */
+  /* The caret right at the field's edge can get clipped — give it 3px of breathing room */
   padding-inline-start: 3px;
 }
 
@@ -63,7 +63,7 @@
   box-shadow: none;
 }
 
-/* Dodatki — ikony i krótkie teksty */
+/* Adornments — icons and short texts */
 .creu-input-group__adornment {
   display: inline-flex;
   align-items: center;
@@ -83,7 +83,7 @@
   height: 16px;
 }
 
-/* Mały kwadratowy przycisk akcji w polu (np. wyczyść, pokaż hasło, ± ) */
+/* Small square action button inside the field (e.g. clear, show password, ± ) */
 .creu-input-group__action {
   display: inline-flex;
   align-items: center;
@@ -130,7 +130,7 @@
   height: 14px;
 }
 
-/* invalid — czerwona ramka, fokus wciska kontener i pogrubia ją na czerwono */
+/* invalid — red border, focus presses the container in and thickens it in red */
 .creu-input-group[data-invalid] {
   border-color: var(--creu-destructive);
 }

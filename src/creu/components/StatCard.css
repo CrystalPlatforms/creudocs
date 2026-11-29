@@ -1,7 +1,7 @@
-/* Creu Stat Card — karta miernika na bazie Card. Wartość i zmiana w cyfrach tabularnych,
-   żeby sąsiednie karty w siatce trzymały pion liczb. Kierunek trendu to strzałka + słowo
-   dla czytników ekranu; kolor tła chipu jest tylko drugim sygnałem, a tekst zostaje w fg
-   (akcent jako tekst nie trzyma 4,5:1 w jasnym motywie). */
+/* Creu Stat Card — a metric card built on Card. Value and delta in tabular figures,
+   so neighboring cards in a grid keep their numbers vertically aligned. The trend direction
+   is an arrow + a word for screen readers; the chip's background color is only the second
+   signal, and the text stays in fg (accent as text doesn't hold 4.5:1 in the light theme). */
 
 .creu-stat-card {
   --creu-stat-card-label: var(--creu-text-sm);
@@ -21,7 +21,7 @@
   --creu-stat-card-icon: 22px;
 }
 
-/* Odstęp bierze z Carda (--creu-card-pad), więc rozmiar karty ustawia też gęstość treści. */
+/* Padding comes from Card (--creu-card-pad), so the card size also sets content density. */
 .creu-stat-card__body {
   display: flex;
   flex-direction: column;
@@ -93,10 +93,10 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Kierunek niesie strzałka i słowo; tło chipu to drugi sygnał. Tekst zostaje w fg
-   (≥ 4,5:1 na obu tintach w obu motywach), strzałka „w górę” bierze --creu-chart-1 —
-   jedyny zielony token, który jako grafika trzyma 3:1 w obu motywach (--creu-accent
-   na jasnym tle ma 1,8:1). */
+/* The arrow and the word carry the direction; the chip background is the second signal.
+   Text stays in fg (≥ 4.5:1 on both tints in both themes), the "up" arrow takes
+   --creu-chart-1 — the only green token that holds 3:1 as a graphic in both themes
+   (--creu-accent on a light background is 1.8:1). */
 .creu-stat-card__delta--up {
   background: color-mix(in srgb, var(--creu-accent) 22%, transparent);
 }
@@ -113,7 +113,7 @@
   color: var(--creu-destructive);
 }
 
-/* Bez kierunku — wciśnięta studzienka jak inicjały avatara; strzałka w kolorze muted. */
+/* No direction — a pressed well like an avatar's initials; the arrow in muted color. */
 .creu-stat-card__delta--flat {
   box-shadow: var(--creu-inset-soft);
 }
@@ -131,7 +131,7 @@
   height: 12px;
 }
 
-/* Słowo kierunku tylko dla czytników ekranu. */
+/* Direction word for screen readers only. */
 .creu-stat-card__sr {
   position: absolute;
   width: 1px;
@@ -148,7 +148,7 @@
   width: 100%;
 }
 
-/* Stopka na całą szerokość karty — linia biegnie od krawędzi do krawędzi. */
+/* Footer spanning the full card width — the line runs edge to edge. */
 .creu-stat-card__footer {
   display: flex;
   flex-wrap: wrap;

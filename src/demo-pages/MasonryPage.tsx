@@ -1,18 +1,6 @@
-import type { ReactNode } from 'react';
 import { Card, CardBody, CardHeader, CardMedia, Masonry } from '../creu';
 import { gradientPhoto } from './demo-media';
-
-
-function Labelled({ label, children, width }: { label: string; children: ReactNode; width?: number }) {
-  return (
-    <div style={{ width: width ?? '100%', maxWidth: '100%' }}>
-      <p className="docs-hint" style={{ marginTop: 0, marginBottom: 8 }}>
-        {label}
-      </p>
-      {children}
-    </div>
-  );
-}
+import { Labelled } from './demo-helpers';
 
 const notes = [
   { title: 'Ridge at dawn', text: 'Left the refuge before five; the valley was still under cloud.', photo: gradientPhoto('#0f766e', '#fcd34d', 320, 200), height: 120 },

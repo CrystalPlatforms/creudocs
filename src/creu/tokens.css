@@ -1,38 +1,38 @@
 /*
  * Creu Design System — tokens "Creumorphism"
- * Lekki neumorfizm na neutralnych powierzchniach + zielony akcent Creu.
- * Ciemny motyw jest domyślny; jasny włącza się przez <html data-theme="light">.
+ * Light neumorphism on neutral surfaces + a Creu green accent.
+ * Dark theme is the default; light activates via <html data-theme="light">.
  */
 
 :root {
-  /* Powierzchnie */
+  /* Surfaces */
   --creu-bg: #121212;
   --creu-surface: #121212;
   --creu-surface-raised: #1a1a1a;
   --creu-surface-inset: #0d0d0d;
 
-  /* Tekst */
+  /* Text */
   --creu-fg: #f5f5f5;
   --creu-fg-muted: #a0a0a0;
 
-  /* Linie */
+  /* Lines */
   --creu-border: #292929;
   --creu-border-strong: #3f3f46;
 
-  /* Akcent Creu (zieleń) */
+  /* Creu accent (green) */
   --creu-accent: #167c51;
   --creu-accent-hover: #1a905e;
   --creu-accent-fg: #ffffff;
   --creu-accent-soft: rgba(99, 227, 146, 0.12);
   --creu-ring: #63e392;
 
-  /* Stany krytyczne */
+  /* Critical states */
   --creu-destructive: #e60000;
   --creu-destructive-fg: #ffffff;
 
-  /* Wykresy — paleta kategoryczna w stałej kolejności (nigdy cyklicznie),
-     sprawdzona walidatorem dataviz na powierzchni systemu: ≥ 3:1 w obu motywach,
-     kolejność sąsiadów bezpieczna dla zaburzeń widzenia barw */
+  /* Charts — categorical palette in a fixed order (never cycled),
+     verified with the dataviz validator against the system surface: ≥ 3:1 in both themes,
+     neighbor order safe for color vision deficiencies */
   --creu-chart-1: #0aac23;
   --creu-chart-2: #338ced;
   --creu-chart-3: #e76624;
@@ -44,19 +44,19 @@
   --creu-chart-grid: #1e1e1e;
   --creu-chart-axis: #3f3f46;
 
-  /* Neumorfizm — cień wciśnięcia */
+  /* Neumorphism — pressed-in shadow */
   --creu-inset: inset 4px 4px 10px rgba(0, 0, 0, 0.75), inset -2px -2px 6px rgba(255, 255, 255, 0.08);
   --creu-inset-soft: inset 2px 2px 6px rgba(0, 0, 0, 0.55), inset -1px -1px 3px rgba(255, 255, 255, 0.06);
   --creu-inset-accent: inset 0 3px 8px rgba(0, 0, 0, 0.45);
   --creu-raise: 0 1px 2px rgba(0, 0, 0, 0.35);
 
-  /* Promienie */
+  /* Radii */
   --creu-radius-sm: 8px;
   --creu-radius-md: 12px;
   --creu-radius-lg: 16px;
   --creu-radius-pill: 999px;
 
-  /* Typografia — kroje i rytm zgodne z CRS-Theme (tweakcn) */
+  /* Typography — typefaces and rhythm matching CRS-Theme (tweakcn) */
   --creu-font-sans: "ABeeZee", ui-sans-serif, sans-serif, system-ui;
   --creu-font-serif: "Source Serif 4", ui-serif, serif;
   --creu-font-mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -70,8 +70,8 @@
   --creu-text-3xl: 24px;
   --creu-text-4xl: 30px;
 
-  /* Odstępy — skala dla komponentów układu (Box, Container, Grid, Stack, Masonry).
-     sm / md / lg pokrywają się z paddingiem Card, żeby te same nazwy dawały ten sam px. */
+  /* Spacing — scale for layout components (Box, Container, Grid, Stack, Masonry).
+     sm / md / lg match Card padding so the same names yield the same px. */
   --creu-space-xs: 8px;
   --creu-space-sm: 12px;
   --creu-space-md: 16px;
@@ -79,7 +79,7 @@
   --creu-space-xl: 32px;
   --creu-space-2xl: 48px;
 
-  /* Ruch */
+  /* Motion */
   --creu-ease: cubic-bezier(0.4, 0, 0.2, 1);
   --creu-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --creu-duration: 160ms;
@@ -87,32 +87,32 @@
 }
 
 :root[data-theme="light"] {
-  /* Powierzchnie */
+  /* Surfaces */
   --creu-bg: #ffffff;
   --creu-surface: #ffffff;
   --creu-surface-raised: #f7f7f8;
   --creu-surface-inset: #ededf0;
 
-  /* Tekst */
+  /* Text */
   --creu-fg: #252629;
   --creu-fg-muted: #74767b;
 
-  /* Linie */
+  /* Lines */
   --creu-border: #e9e9eb;
   --creu-border-strong: #d4d4d8;
 
-  /* Akcent Creu (zieleń) */
+  /* Creu accent (green) */
   --creu-accent: #2bc585;
   --creu-accent-hover: #24b478;
   --creu-accent-fg: #212b27;
   --creu-accent-soft: rgba(43, 197, 133, 0.12);
   --creu-ring: #2bc585;
 
-  /* Stany krytyczne */
+  /* Critical states */
   --creu-destructive: #de3716;
   --creu-destructive-fg: #ffffff;
 
-  /* Wykresy — te same osiem odcieni, ciemniejsze kroki dla jasnej powierzchni */
+  /* Charts — same eight hues, darker steps for the light surface */
   --creu-chart-1: #008a17;
   --creu-chart-2: #257de0;
   --creu-chart-3: #cf5a1a;
@@ -124,7 +124,7 @@
   --creu-chart-grid: #ececee;
   --creu-chart-axis: #d4d4d8;
 
-  /* Neumorfizm — cień wciśnięcia */
+  /* Neumorphism — pressed-in shadow */
   --creu-inset: inset 4px 4px 10px rgba(0, 0, 0, 0.22), inset -3px -3px 6px rgba(255, 255, 255, 0.95);
   --creu-inset-soft: inset 2px 2px 6px rgba(0, 0, 0, 0.16), inset -2px -2px 4px rgba(255, 255, 255, 0.85);
   --creu-inset-accent: inset 0 3px 8px rgba(0, 0, 0, 0.3);

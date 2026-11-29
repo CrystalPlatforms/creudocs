@@ -2,13 +2,13 @@ import type { HTMLAttributes } from 'react';
 import './LoadingDots.css';
 
 export interface LoadingDotsProps extends HTMLAttributes<HTMLSpanElement> {
-  /** Rozmiar kropek. Domyślnie "md". */
+  /** Dot size. Defaults to "md". */
   size?: 'sm' | 'md' | 'lg';
-  /** Dostępna nazwa dla czytników ekranu. Domyślnie "Loading". */
+  /** Accessible name for screen readers. Defaults to "Loading". */
   'aria-label'?: string;
 }
 
-/** Loading Dots — trzy kropki „stukające" po kolei do góry, jak wskaźnik pisania na czacie. */
+/** Loading Dots — three dots tapping upward in turn, like a chat typing indicator. */
 export const LoadingDots = function LoadingDots({
   size = 'md',
   'aria-label': ariaLabel = 'Loading',

@@ -1,5 +1,5 @@
-/* Creu Loading Dots — wskaźnik pisania: kropki podskakują kolejno do góry.
-   Kropki dziedziczą kolor tekstu (background: currentColor). */
+/* Creu Loading Dots — typing indicator: dots bounce up one after another.
+   The dots inherit the text color (background: currentColor). */
 
 .creu-loading-dots {
   display: inline-flex;
@@ -48,7 +48,7 @@
 }
 
 .creu-loading-dots--lg .creu-loading-dots__dot {
-  /* wyższy skok dla większych kropek */
+  /* higher hop for larger dots */
   animation-name: creu-loading-dots-typing-lg;
 }
 

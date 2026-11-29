@@ -1,6 +1,6 @@
-/* Creu Skeleton — blok-zmiasteczko.
-   Po bloku szybko przesuwa się wąska jaśniejsza kreska
-   (w ciemnym motywie jaśniejsza, w jasnym ciemniejsza). */
+/* Creu Skeleton — placeholder block.
+   A narrow, lighter streak sweeps quickly across the block
+   (lighter in the dark theme, darker in the light one). */
 
 .creu-skeleton {
   position: relative;
@@ -11,8 +11,8 @@
   overflow: hidden;
 }
 
-/* Kreska — wąski pas przebiegający od lewej do prawej.
-   Ta sama prędkość w obu motywach (jeden komponent); różny tylko kontrast kreski. */
+/* Streak — a narrow band sweeping left to right.
+   The same speed in both themes (one component); only the streak's contrast differs. */
 .creu-skeleton::after {
   content: "";
   position: absolute;

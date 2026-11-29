@@ -6,33 +6,33 @@ import { IconX } from './icons';
 import { lockScroll, unlockScroll, trapTabKey, useDelayedUnmount } from './overlay';
 import './Dialog.css';
 
-/** Rozmiar okna dialogowego. */
+/** Dialog window size. */
 export type DialogSize = 'sm' | 'md' | 'lg';
 
 export interface DialogProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onClose' | 'title'> {
-  /** Czy okno jest otwarte — tryb w pełni kontrolowany. */
+  /** Whether the dialog is open — fully controlled mode. */
   open: boolean;
-  /** Wywoływane przy żądaniu zamknięcia (Escape, klik w tło, przycisk zamknięcia). */
+  /** Called when closing is requested (Escape, backdrop click, close button). */
   onClose: () => void;
-  /** Tytuł okna. */
+  /** Dialog title. */
   title?: ReactNode;
-  /** Tekst pomocniczy pod tytułem. */
+  /** Helper text under the title. */
   description?: ReactNode;
-  /** Treść okna. */
+  /** Dialog content. */
   children?: ReactNode;
-  /** Stopka z akcjami, zwykle przyciski. */
+  /** Footer with actions, usually buttons. */
   footer?: ReactNode;
-  /** Rozmiar okna. Domyślnie "md". */
+  /** Dialog size. Defaults to "md". */
   size?: DialogSize;
-  /** Czy Escape i klik w tło zamykają okno. Domyślnie true. */
+  /** Whether Escape and a backdrop click close the dialog. Defaults to true. */
   dismissible?: boolean;
-  /** Pokazuje przycisk zamknięcia w nagłówku. Domyślnie true. */
+  /** Shows a close button in the header. Defaults to true. */
   showClose?: boolean;
-  /** Etykieta okna dla czytników ekranu, gdy brak tytułu. Domyślnie "Dialog". */
+  /** Screen-reader label for the dialog when there is no title. Defaults to "Dialog". */
   'aria-label'?: string;
 }
 
-/** Okno modalne (Dialog / Modal) — panel nad zaciemnionym tłem strony. */
+/** Modal dialog (Dialog / Modal) — a panel over a dimmed page backdrop. */
 export const Dialog = function Dialog({
   open,
   onClose,
@@ -52,7 +52,7 @@ export const Dialog = function Dialog({
   const titleId = useId();
   const descriptionId = useId();
 
-  // Fokus wchodzi do panelu, strona nie scrolluje; po zamknięciu fokus wraca na wyzwalacz.
+  // Focus moves into the panel and the page stops scrolling; on close, focus returns to the trigger.
   useEffect(() => {
     if (!open) return;
     restoreFocusRef.current = document.activeElement as HTMLElement | null;
@@ -66,8 +66,8 @@ export const Dialog = function Dialog({
   const mounted = useDelayedUnmount(open);
   const closing = mounted && !open;
 
-  // Panel pojawia się w DOM dopiero w kolejnym renderze (useDelayedUnmount), więc fokus
-  // idzie stąd, a nie z efektu [open] — tam rAF trafiał jeszcze na pusty ref.
+  // The panel only enters the DOM on the next render (useDelayedUnmount), so focus
+  // is set from here instead of the [open] effect — there the rAF still hit an empty ref.
   useEffect(() => {
     if (!open || !mounted) return;
     panelRef.current?.focus();

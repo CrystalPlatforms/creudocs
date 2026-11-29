@@ -4,7 +4,7 @@ import { IconChevronDown, IconPlus } from './icons';
 import { inertRef } from './inert';
 import './Collapsible.css';
 
-/** Wskaźnik stanu na wyzwalaczu: strzałka obraca się o 180°, plus zmienia się w krzyżyk. */
+/** State indicator on the trigger: the chevron rotates 180°, the plus turns into a cross. */
 export type CollapsibleIndicator = 'chevron' | 'plus' | 'none';
 
 interface CollapsibleContextValue {
@@ -19,25 +19,25 @@ interface CollapsibleContextValue {
 const CollapsibleContext = createContext<CollapsibleContextValue | null>(null);
 
 export interface CollapsibleProps extends HTMLAttributes<HTMLDivElement> {
-  /** Otwarty — tryb kontrolowany. */
+  /** Open — controlled mode. */
   open?: boolean;
-  /** Stan początkowy — tryb niekontrolowany. Domyślnie false. */
+  /** Initial state — uncontrolled mode. Defaults to false. */
   defaultOpen?: boolean;
-  /** Wywoływane przy każdej zmianie stanu. */
+  /** Called on every state change. */
   onOpenChange?: (open: boolean) => void;
-  /** Wyłącza wyzwalacz. */
+  /** Disables the trigger. */
   disabled?: boolean;
-  /** Obudowa: bez ramki albo z ramką i zaokrągleniem. Domyślnie "plain". */
+  /** Enclosure: no outline, or outlined and rounded. Defaults to "plain". */
   variant?: 'plain' | 'bordered';
-  /** Wskaźnik stanu dla wyzwalacza. Domyślnie "chevron". */
+  /** State indicator for the trigger. Defaults to "chevron". */
   indicator?: CollapsibleIndicator;
 }
 
 /**
- * Collapsible — jeden region rozwijany: wyzwalacz (CollapsibleTrigger) i treść
- * (CollapsibleContent) jako dzieci. Zamknięta treść jest zamieniona w `inert`
- * i chowana przez widoczność, więc nie trafia do czytników ekranu ani pod Tab.
- * Animacja: grid-template-rows 0fr → 1fr, wyłączona przy prefers-reduced-motion.
+ * Collapsible — a single expandable region: a trigger (CollapsibleTrigger) and
+ * content (CollapsibleContent) as children. Closed content is turned `inert`
+ * and hidden via visibility, so it never reaches screen readers or Tab.
+ * Animation: grid-template-rows 0fr → 1fr, disabled under prefers-reduced-motion.
  */
 export const Collapsible = forwardRef<HTMLDivElement, CollapsibleProps>(function Collapsible(
   {
@@ -85,17 +85,17 @@ export const Collapsible = forwardRef<HTMLDivElement, CollapsibleProps>(function
 });
 
 export interface CollapsibleTriggerProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'> {
-  /** Element przed etykietą, np. ikona. */
+  /** Element before the label, e.g. an icon. */
   leading?: ReactNode;
-  /** Wskaźnik stanu. Domyślnie z Collapsible, a bez niego "chevron". */
+  /** State indicator. Defaults to the Collapsible's, or "chevron" without one. */
   indicator?: CollapsibleIndicator;
-  /** Etykieta wyzwalacza. */
+  /** Trigger label. */
   children?: ReactNode;
-  /** Klik — wywoływany przed przełączeniem stanu. */
+  /** Click — called before the state toggles. */
   onClick?: ButtonHTMLAttributes<HTMLButtonElement>['onClick'];
 }
 
-/** Wyzwalacz Collapsible — przycisk z aria-expanded i aria-controls. */
+/** Collapsible trigger — a button with aria-expanded and aria-controls. */
 export const CollapsibleTrigger = forwardRef<HTMLButtonElement, CollapsibleTriggerProps>(
   function CollapsibleTrigger(
     { leading, indicator, className, children, onClick, disabled, type = 'button', ...rest },
@@ -137,11 +137,11 @@ export const CollapsibleTrigger = forwardRef<HTMLButtonElement, CollapsibleTrigg
 );
 
 export interface CollapsibleContentProps extends HTMLAttributes<HTMLDivElement> {
-  /** Treść regionu. */
+  /** Region content. */
   children?: ReactNode;
 }
 
-/** Treść Collapsible — region oznaczony etykietą wyzwalacza; rozwija się i zwija animacją. */
+/** Collapsible content — a region labelled by the trigger; expands and collapses with an animation. */
 export const CollapsibleContent = forwardRef<HTMLDivElement, CollapsibleContentProps>(
   function CollapsibleContent({ className, children, ...rest }, ref) {
     const collapsible = useContext(CollapsibleContext);

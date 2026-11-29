@@ -8,8 +8,7 @@ import {
 } from '@tabler/icons-react';
 import { ContextMenu } from '../creu';
 import type { MenuOption } from '../creu';
-
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
+import { iconProps } from './demo-helpers';
 
 const options: MenuOption[] = [
   { value: 'open', label: 'Open', icon: <IconFileText {...iconProps} /> },

@@ -2,9 +2,7 @@ import { useState } from 'react';
 import { Avatar, Badge, Checkbox, IconButton, Image, Item, List, Switch } from '../creu';
 import { IconBell, IconDots, IconFolder, IconMail, IconStar, IconUsers } from '@tabler/icons-react';
 import { gradientPhoto, portrait } from './demo-media';
-
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
-const column = { flexDirection: 'column', alignItems: 'stretch' } as const;
+import { column, iconProps } from './demo-helpers';
 
 const inbox = [
   { id: '1', from: 'Ava Stone', subject: 'Design review notes', preview: 'The new spacing tokens look great, one thing about the hover state…', time: '09:41', unread: true },

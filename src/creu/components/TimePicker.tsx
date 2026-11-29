@@ -6,30 +6,30 @@ import { IconClock, IconX } from './icons';
 import './TimePicker.css';
 
 export interface TimePickerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
-  /** Godzina "HH:MM" — tryb kontrolowany. `null` = puste. */
+  /** Time "HH:MM" — controlled. `null` = empty. */
   value?: string | null;
-  /** Godzina początkowa — tryb niekontrolowany. */
+  /** Initial time — uncontrolled mode. */
   defaultValue?: string | null;
-  /** Wywoływane po zmianie godziny. */
+  /** Called when the time changes. */
   onValueChange?: (time: string | null) => void;
-  /** Tekst, gdy nic nie wybrano. */
+  /** Text shown when nothing is selected. */
   placeholder?: string;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: InputSize;
-  /** Stan błędu. */
+  /** Error state. */
   invalid?: boolean;
-  /** Wyłącza pole. */
+  /** Disables the field. */
   disabled?: boolean;
-  /** Pokazuje przycisk czyszczenia przy ustawionej godzinie. */
+  /** Shows a clear button when a time is set. */
   clearable?: boolean;
-  /** Etykieta dla czytników ekranu. */
+  /** Label for screen readers. */
   'aria-label'?: string;
 }
 
 const crossIcon = <IconX size={12} />;
 
-/** Time Picker — pole godziny (natywny input type=time w stroju Creu)
- *  z tarczą zegara (ikona w stylu Tabler) z przodu. */
+/** Time Picker — time field (native input type=time in Creu styling)
+ *  with a clock face (Tabler-style icon) in front. */
 export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function TimePicker(
   {
     value,

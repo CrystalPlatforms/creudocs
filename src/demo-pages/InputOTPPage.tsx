@@ -3,7 +3,6 @@ import { IconCheck, IconX } from '@tabler/icons-react';
 import { InputOTP, Button } from '../creu';
 
 interface AutoCheckOtpProps {
-  /** true = poprawny kod (checkmark), false = niepoprawny (xmark). */
   success?: boolean;
   label: string;
 }

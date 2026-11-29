@@ -3,9 +3,7 @@ import type { ReactNode } from 'react';
 import { Button, Card, CardBody, CardFooter, CardHeader, Carousel, Image, Item, List } from '../creu';
 import { IconMapPin, IconStar } from '@tabler/icons-react';
 import { gradientPhoto } from './demo-media';
-
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
-const column = { flexDirection: 'column', alignItems: 'stretch' } as const;
+import { column, iconProps } from './demo-helpers';
 
 const destinations = [
   { title: 'Kyoto', subtitle: 'Temples in autumn', photo: gradientPhoto('#065f46', '#fde68a', 960, 540) },

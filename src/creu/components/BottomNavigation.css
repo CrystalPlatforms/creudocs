@@ -1,5 +1,5 @@
-/* Creu Bottom Navigation — mobilny pasek nawigacji z ikonami.
-   Aktywny element przyjmuje kolor akcentu, klik wciska element do środka. */
+/* Creu Bottom Navigation — a mobile navigation bar with icons.
+   The active item takes the accent color; a click presses the item inward. */
 
 .creu-bottom-nav {
   display: flex;

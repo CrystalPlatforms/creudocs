@@ -3,37 +3,37 @@ import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import { Image } from './Image';
 import './ImageList.css';
 
-/** Jeden kafelek listy obrazków. */
+/** A single tile of an image list. */
 export interface ImageListItem {
-  /** Adres obrazka. */
+  /** Image URL. */
   src: string;
-  /** Tekst alternatywny; pusty string = dekoracyjny (nazwę niesie wtedy tytuł). */
+  /** Alternative text; an empty string = decorative (the title then carries the name). */
   alt: string;
-  /** Tytuł na nakładce. */
+  /** Title on the overlay. */
   title?: ReactNode;
-  /** Podtytuł pod tytułem. */
+  /** Subtitle below the title. */
   subtitle?: ReactNode;
-  /** Proporcje kafelka. Domyślnie 1 (kwadrat). */
+  /** Tile aspect ratio. Defaults to 1 (square). */
   ratio?: number | string;
-  /** Adres — kafelek staje się linkiem. */
+  /** URL — the tile becomes a link. */
   href?: string;
 }
 
-/** Kiedy widoczna jest nakładka z tytułem. */
+/** When the title overlay is visible. */
 export type ImageListOverlay = 'always' | 'hover' | 'none';
 
 export interface ImageListProps extends HTMLAttributes<HTMLUListElement> {
-  /** Kafelki. */
+  /** Tiles. */
   items: ImageListItem[];
-  /** Liczba kolumn albo "auto" — tyle kolumn, ile się zmieści przy minColumnWidth. Domyślnie "auto". */
+  /** Column count, or "auto" — as many columns as fit at minColumnWidth. Defaults to "auto". */
   columns?: number | 'auto';
-  /** Najmniejsza szerokość kolumny dla columns="auto". Domyślnie 160. */
+  /** Minimum column width for columns="auto". Defaults to 160. */
   minColumnWidth?: number | string;
-  /** Odstęp między kafelkami. Domyślnie "md". */
+  /** Gap between tiles. Defaults to "md". */
   gap?: 'sm' | 'md' | 'lg';
-  /** Nakładka z tytułem: zawsze, po najechaniu albo wcale. Domyślnie "always". */
+  /** Title overlay: always, on hover, or never. Defaults to "always". */
   overlay?: ImageListOverlay;
-  /** Powiększenie obrazka (1.1) po najechaniu na kafelek, przycięte w kafelku. Domyślnie false. */
+  /** Image zoom (1.1) on tile hover, clipped inside the tile. Defaults to false. */
   zoomOnHover?: boolean;
 }
 
@@ -43,7 +43,7 @@ const gapClass: Record<'sm' | 'md' | 'lg', string> = {
   lg: 'creu-image-list--gap-lg',
 };
 
-/** Image List — responsywna siatka obrazków z nakładką tytuł / podtytuł. */
+/** Image List — a responsive image grid with a title / subtitle overlay. */
 export const ImageList = forwardRef<HTMLUListElement, ImageListProps>(function ImageList(
   { items, columns = 'auto', minColumnWidth = 160, gap = 'md', overlay = 'always', zoomOnHover = false, className, style, ...rest },
   ref,
@@ -71,7 +71,7 @@ export const ImageList = forwardRef<HTMLUListElement, ImageListProps>(function I
           </span>
         ) : null;
 
-        // Kafelek-link: nazwa z tytułu, a gdy go nie ma — z alt.
+        // Link tile: the name comes from the title, or from alt when there is none.
         const linkLabel = item.title == null && item.alt ? item.alt : undefined;
 
         return (

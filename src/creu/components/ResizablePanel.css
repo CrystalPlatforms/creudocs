@@ -1,6 +1,6 @@
-/* Creu Resizable Panels — grupa flex z panelami o udziale w procentach i uchwytami
-   między nimi. Uchwyt ma 14 px (wygodny dla dotyku), a rysuje tylko cienki pasek;
-   touch-action: none oddaje cały gest uchwytowi, więc strona nie scrolluje. */
+/* Creu Resizable Panels — a flex group of percentage-share panels with handles
+   between them. The handle is 14 px (comfortable for touch) but draws only a thin bar;
+   touch-action: none hands the whole gesture to the handle, so the page doesn't scroll. */
 
 .creu-resizable {
   display: flex;
@@ -24,7 +24,7 @@
   overflow: auto;
 }
 
-/* Skrajne panele powtarzają zaokrąglenie grupy, żeby przewijana treść nie ucinała się kwadratowo. */
+/* The outermost panels repeat the group's rounding so scrolled content doesn't get clipped square. */
 .creu-resizable > .creu-resizable__panel:first-child {
   border-start-start-radius: inherit;
   border-end-start-radius: inherit;
@@ -35,7 +35,7 @@
   border-end-end-radius: inherit;
 }
 
-/* Uchwyt */
+/* Handle */
 .creu-resizable__handle {
   position: relative;
   z-index: 1;
@@ -80,7 +80,7 @@
   background: var(--creu-accent);
 }
 
-/* Focus pokazuje się na pasku — obrys całego uchwytu byłby szerszy niż to, co widać. */
+/* Focus shows on the bar — an outline around the whole handle would be wider than what's visible. */
 .creu-resizable__handle:focus-visible {
   outline: none;
 }

@@ -1,6 +1,6 @@
-/* Creu Phone Preview — rama telefonu: korpus (surface-inset) z zaokrągleniem
-   podwojonym z --creu-radius-lg, ekran (surface) z delikatnym notchem,
-   opcjonalnym paskiem statusu i wskaźnikiem home. Treść przewija się w ekranie. */
+/* Creu Phone Preview — phone frame: body (surface-inset) with a radius
+   doubled from --creu-radius-lg, screen (surface) with a subtle notch,
+   an optional status bar and a home indicator. Content scrolls inside the screen. */
 
 .creu-phone-preview {
   --creu-phone-width: 320px;
@@ -17,7 +17,7 @@
   background: var(--creu-surface-inset);
   box-shadow: var(--creu-raise);
   font-family: var(--creu-font-sans);
-  /* Ekran ma stałą wysokość — rama nigdy nie rozciąga się do wysokości sąsiadów. */
+  /* The screen has a fixed height — the frame never stretches to its siblings' height. */
   align-self: flex-start;
   vertical-align: top;
 }
@@ -31,7 +31,7 @@
   max-width: 100%;
   height: var(--creu-phone-height);
   overflow: hidden;
-  /* Promień ekranu = promień ramy minus obramowanie (1 px) i padding (10 px) — współśrodkowe narożniki. */
+  /* Screen radius = frame radius minus the border (1 px) and padding (10 px) — concentric corners. */
   border-radius: calc(var(--creu-radius-lg) * 2 - 11px);
   background: var(--creu-surface);
   color: var(--creu-fg);
@@ -64,12 +64,12 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Okno treści — przewija się w środku i da się go złapać klawiaturą */
+/* Content viewport — scrolls inside and can be focused with the keyboard */
 .creu-phone-preview__viewport {
   flex: 1 1 auto;
   min-height: 0;
-  /* Strefa bezpieczna nad wskaźnikiem home jak w iPhonie: 34 pt (obszar wskaźnika)
-     plus 16 px odstępu treści — ostatni element kończy się co najmniej 50 px nad dolną krawędzią. */
+  /* Safe area above the home indicator like on an iPhone: 34 pt (indicator area)
+     plus 16 px of content spacing — the last element ends at least 50 px above the bottom edge. */
   padding-bottom: 50px;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -80,8 +80,8 @@
   outline-offset: -2px;
 }
 
-/* Pasek dolny — poza przewijanym obszarem, nad strefą wskaźnika home (34 pt),
-   więc nic w nim nie dotyka linii. */
+/* Footer bar — outside the scrollable area, above the home indicator zone (34 pt),
+   so nothing inside it touches the line. */
 .creu-phone-preview__footer {
   display: flex;
   flex: none;

@@ -8,29 +8,29 @@ import './NumberField.css';
 
 export interface NumberFieldProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'value' | 'defaultValue' | 'onChange'> {
-  /** Wartość — tryb kontrolowany. `null` oznacza puste pole. */
+  /** Value — controlled mode. `null` means an empty field. */
   value?: number | null;
-  /** Wartość początkowa — tryb niekontrolowany. */
+  /** Initial value — uncontrolled mode. */
   defaultValue?: number | null;
-  /** Wywoływane po każdej zmianie wartości (wpisanie lub przycisk ±). */
+  /** Called after every value change (typing or the +/- steppers). */
   onValueChange?: (value: number | null) => void;
-  /** Najmniejsza wartość — blokuje przycisk −. */
+  /** Smallest value — disables the − stepper. */
   min?: number;
-  /** Największa wartość — blokuje przycisk +. */
+  /** Largest value — disables the + stepper. */
   max?: number;
-  /** Krok zmiany przycisków ±. Domyślnie 1. */
+  /** Step applied by the +/- steppers. Defaults to 1. */
   step?: number;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: InputSize;
-  /** Stan błędu. */
+  /** Error state. */
   invalid?: boolean;
-  /** Ukrywa przyciski ± . */
+  /** Hides the +/- steppers. */
   hideSteppers?: boolean;
 }
 
-/** Liczbowe pole tekstowe z przyciskami ±. Wpis z klawiatury zostaje tak,
- *  jak go napisano (można skończyć na "1."), a parsowana liczba leci
- *  do onValueChange; glify ± są rysowane CSS-em — zero zależności od ikon. */
+/** Numeric text field with +/- steppers. Typed input stays exactly as written
+ *  (you can leave it at "1.") while the parsed number is reported
+ *  to onValueChange; the steppers use the library's internal icon set (./icons). */
 export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(function NumberField(
   {
     value,
@@ -77,8 +77,8 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
     let result = next;
     if (min != null) result = Math.max(min, result);
     if (max != null) result = Math.min(max, result);
-    // Krok może mieć ułamki (0.1) — zaokrąglamy do jego precyzji,
-    // żeby 0.1 + 0.2 nie dało 0.30000000000000004.
+    // The step can have fractions (0.1) — round to its precision,
+    // so 0.1 + 0.2 does not produce 0.30000000000000004.
     const decimals = (String(step).split('.')[1] ?? '').length;
     return Number(result.toFixed(decimals));
   };

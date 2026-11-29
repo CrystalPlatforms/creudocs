@@ -2,14 +2,14 @@ import type { HTMLAttributes } from 'react';
 import './MiddleTruncate.css';
 
 export interface MiddleTruncateProps extends HTMLAttributes<HTMLSpanElement> {
-  /** Tekst do skrócenia — ścieżki, identyfikatory, długie wartości. */
+  /** Text to shorten — paths, identifiers, long values. */
   children: string;
-  /** Łączna liczba widocznych znaków razem z wielokropkiem. Domyślnie 24. */
+  /** Total number of visible characters, ellipsis included. Defaults to 24. */
   length?: number;
 }
 
-/** Skraca długi tekst w środku: początek + "…" + koniec.
-    Pełna wartość siedzi w atrybucie title (podpowiedź na hover). */
+/** Shortens long text in the middle: start + "…" + end.
+    The full value sits in the title attribute (hover tooltip). */
 export function MiddleTruncate({
   children,
   length = 24,

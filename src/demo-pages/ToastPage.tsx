@@ -9,7 +9,7 @@ interface DemoToast {
   body: string;
   withAction: boolean;
   limit: number;
-  /** false = toast animuje wyjście; z listy znika dopiero w onExited. */
+  /** false = the toast animates out; it leaves the list only in onExited. */
   open: boolean;
 }
 
@@ -40,7 +40,7 @@ export default function ToastPage() {
   const [toasts, setToasts] = useState<DemoToast[]>([]);
   const timersRef = useRef<number[]>([]);
 
-  // Fałszywe promise i rozłożone w czasie dodawanie — liczniki sprzątamy przy zejściu ze strony.
+  // Fake promises and staggered adds — timers are cleaned up when leaving the page.
   const later = (fn: () => void, ms: number) => {
     timersRef.current.push(window.setTimeout(fn, ms));
   };

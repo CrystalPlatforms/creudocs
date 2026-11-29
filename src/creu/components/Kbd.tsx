@@ -4,9 +4,9 @@ import './Kbd.css';
 export type KbdSize = 'sm' | 'md';
 
 export interface KbdProps extends HTMLAttributes<HTMLElement> {
-  /** Rozmiar klawisza. Domyślnie "md". */
+  /** Key size. Defaults to "md". */
   size?: KbdSize;
-  /** Nazwa klawisza lub znak. */
+  /** Key name or character. */
   children: ReactNode;
 }
 
@@ -15,7 +15,7 @@ const sizeClass: Record<KbdSize, string> = {
   md: 'creu-kbd--md',
 };
 
-/** Klawisz — podsłuchiwany skrót w capce z lekkim uniesieniem neumorficznym. */
+/** Key — a keyboard shortcut in a cap with a slight neumorphic lift. */
 export function Kbd({
   size = 'md',
   className,

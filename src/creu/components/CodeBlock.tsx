@@ -2,13 +2,13 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import './CodeBlock.css';
 
 export interface CodeBlockProps extends HTMLAttributes<HTMLPreElement> {
-  /** Nagłówek bloku — nazwa pliku lub język. */
+  /** Block header — file name or language. */
   label?: string;
-  /** Kod jako tekst. Białe znaki są zachowywane dosłownie. */
+  /** Code as text. Whitespace is preserved literally. */
   children: ReactNode;
 }
 
-/** Blok kodu — studnio w powierzchni inset z opcjonalnym nagłówkiem. */
+/** Code block — a well in an inset surface, with an optional header. */
 export function CodeBlock({
   label,
   className,

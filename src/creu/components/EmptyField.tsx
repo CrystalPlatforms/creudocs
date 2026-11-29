@@ -2,15 +2,15 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import './EmptyField.css';
 
 export interface EmptyFieldProps extends HTMLAttributes<HTMLSpanElement> {
-  /** Tekst zastępczy. Domyślnie "No data". */
+  /** Placeholder text. Defaults to "No data". */
   children?: ReactNode;
-  /** Ikona przed tekstem. */
+  /** Icon before the text. */
   icon?: ReactNode;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: 'sm' | 'md';
 }
 
-/** Empty Field — podpowiedź o braku wartości w polu, komórce tabeli czy liście. */
+/** Empty Field — a hint that a field, table cell or list has no value. */
 export const EmptyField = function EmptyField({
   children = 'No data',
   icon,

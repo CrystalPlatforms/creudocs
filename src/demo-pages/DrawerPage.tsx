@@ -6,8 +6,7 @@ import {
   IconFileText,
   IconSettings,
 } from '@tabler/icons-react';
-
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
+import { iconProps } from './demo-helpers';
 
 const rowStyle = { justifyContent: 'flex-start', width: '100%' } as const;
 
@@ -16,7 +15,7 @@ export default function DrawerPage() {
   const [open, setOpen] = useState(false);
   const [withFooter, setWithFooter] = useState(false);
 
-  // Strona zostaje zapamiętana na czas animacji zamykania — panel wraca tam, skąd wyszedł.
+  // The scroll position is remembered for the closing animation — the panel returns where it came from.
   const openSide = (next: 'left' | 'right' | 'top' | 'bottom') => () => {
     setSide(next);
     setOpen(true);

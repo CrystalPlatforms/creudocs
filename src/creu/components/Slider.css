@@ -1,6 +1,6 @@
-/* Creu Slider — płaski tor z ramką, wypełnienie akcentem.
-   Gałka flat z ramką; wciśnięcie toru (fokus/drag) pogrubia ramkę
-   i zalewa ją akcentem, gałka leci 1:1 za kursorem. */
+/* Creu Slider — flat bordered track with an accent fill.
+   The thumb is flat with a border; pressing the track (focus/drag) thickens
+   the border and floods it with the accent, and the thumb follows the cursor 1:1. */
 
 .creu-slider {
   display: inline-flex;
@@ -22,7 +22,7 @@
   cursor: pointer;
 }
 
-/* Sama szyna */
+/* The rail alone */
 .creu-slider__track::before {
   content: "";
   position: absolute;
@@ -78,7 +78,7 @@
   cursor: grabbing;
   border-color: var(--creu-accent);
   background: var(--creu-accent);
-  /* neumorficzne wciśnięcie gałki w chwili kliknięcia */
+  /* neumorphic press of the thumb at click time */
   box-shadow: var(--creu-inset-soft);
 }
 

@@ -1,6 +1,6 @@
-/* Creu Alert Dialog — wąskie okno potwierdzenia.
-   Uproszczona wersja Dialog: tytuł, opis, dwie akcje; bez przycisku zamknięcia
-   i bez zamykania klikiem w tło. */
+/* Creu Alert Dialog — a narrow confirmation dialog.
+   A stripped-down Dialog: title, description, two actions; no close button
+   and no closing on backdrop click. */
 
 .creu-alertdialog {
   position: fixed;
@@ -74,7 +74,7 @@
   border-top: 1px solid var(--creu-border);
 }
 
-/* Przyciski na podniesionej powierzchni okna dziedziczą jej tło; accent zostaje zielony. */
+/* Buttons on the dialog's raised surface inherit its background; accent stays green. */
 .creu-alertdialog__panel :is(.creu-button:not(.creu-button--accent):not(.creu-button--plain), .creu-icon-button:not(.creu-icon-button--accent):not(.creu-icon-button--plain), .creu-input) {
   background: transparent;
 }
@@ -101,7 +101,7 @@
   }
 }
 
-/* Wyjście */
+/* Exit */
 .creu-alertdialog--closing {
   pointer-events: none;
   animation: creu-alertdialog-fade-out var(--creu-duration) var(--creu-ease) forwards;

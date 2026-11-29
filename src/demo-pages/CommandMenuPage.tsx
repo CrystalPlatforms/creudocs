@@ -10,8 +10,7 @@ import {
 } from '@tabler/icons-react';
 import { CommandMenu } from '../creu';
 import type { CommandItem } from '../creu';
-
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
+import { iconProps } from './demo-helpers';
 
 const commands: CommandItem[] = [
   { value: 'home', label: 'Go to home', icon: <IconHome {...iconProps} />, shortcut: '⌘1', keywords: 'dashboard start' },
@@ -27,7 +26,7 @@ export default function CommandMenuPage() {
   const [open, setOpen] = useState(false);
   const [picked, setPicked] = useState('nothing yet');
 
-  // Cmd+K / Ctrl+K przełącza paletę z dowolnego miejsca strony demo.
+  // Cmd+K / Ctrl+K toggles the palette from anywhere on the demo page.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {

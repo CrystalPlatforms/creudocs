@@ -5,21 +5,21 @@ import './Sparkline.css';
 const PADDING = 3;
 
 export interface SparklineProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'onChange'> {
-  /** Wartości w kolejności od lewej do prawej. */
+  /** Values in left-to-right order. */
   values: number[];
-  /** Wysokość w px. Domyślnie 32. */
+  /** Height in px. Defaults to 32. */
   height?: number;
-  /** Kolor linii — zwykle kolor serii. Domyślnie pierwszy kolor palety. */
+  /** Line color — usually the series color. Defaults to the first palette color. */
   color?: string;
-  /** Delikatne wypełnienie pod linią (~10% krycia). Domyślnie false. */
+  /** Subtle fill under the line (~10% opacity). Defaults to false. */
   fill?: boolean;
-  /** Animacja wejścia; wyłączona przy prefers-reduced-motion. Domyślnie true. */
+  /** Entrance animation; disabled under prefers-reduced-motion. Defaults to true. */
   animate?: boolean;
-  /** Krótki opis dla czytników ekranu; wartości podaje ukryta tabela. */
+  /** Short description for screen readers; the hidden table carries the values. */
   'aria-label': string;
 }
 
-/** Sparkline — miniaturowa linia trendu bez osi; dekoracyjna wizualnie, z tekstem alternatywnym. */
+/** Sparkline — a miniature trend line without axes; visually decorative, with alternative text. */
 export function Sparkline({
   values,
   height = 32,

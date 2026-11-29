@@ -3,26 +3,26 @@ import type { MouseEvent, ReactNode } from 'react';
 import { IconChevronRight, IconDots } from './icons';
 import './Breadcrumbs.css';
 
-/** Jeden okruszek ścieżki. */
+/** A single breadcrumb. */
 export interface BreadcrumbItem {
-  /** Tekst okruszka. */
+  /** Breadcrumb text. */
   label: string;
-  /** Adres — wtedy okruszek renderuje się jako link. */
+  /** URL — the breadcrumb then renders as a link. */
   href?: string;
-  /** Wywoływane po kliknięciu (wtedy okruszek jest przyciskiem). */
+  /** Called on click (the breadcrumb then acts as a button). */
   onSelect?: () => void;
-  /** Element przed tekstem, np. ikona. */
+  /** Element before the text, e.g. an icon. */
   icon?: ReactNode;
 }
 
 export interface BreadcrumbsProps {
-  /** Okruszki w kolejności od katalogu głównego do bieżącej strony. */
+  /** Breadcrumbs in order from the root to the current page. */
   items: BreadcrumbItem[];
-  /** Własny separator między okruszkami. Domyślnie strzałka. */
+  /** Custom separator between breadcrumbs. Defaults to a chevron. */
   separator?: ReactNode;
-  /** Widoczna liczba okruszków; środek zwija się pod "…" i klik go rozwija. */
+  /** Number of visible breadcrumbs; the middle collapses under "…" and a click expands it. */
   maxItems?: number;
-  /** Etykieta nawigacji dla czytników ekranu. Domyślnie "Breadcrumbs". */
+  /** Navigation label for screen readers. Defaults to "Breadcrumbs". */
   'aria-label'?: string;
   className?: string;
 }
@@ -40,7 +40,6 @@ export const Breadcrumbs = function Breadcrumbs({
   const firstCount = collapsible ? Math.ceil((maxItems - 1) / 2) : 0;
   const collapsedSlice = collapsible ? items.slice(firstCount, items.length - (maxItems - firstCount)) : [];
 
-  // Przy zwinięciu pokazujemy pierwszą część, "…" i drugą część okruszków.
   const visible = collapsible
     ? [...items.slice(0, firstCount), ...items.slice(items.length - (maxItems - firstCount))]
     : items;

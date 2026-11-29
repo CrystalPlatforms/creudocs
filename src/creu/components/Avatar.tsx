@@ -9,39 +9,39 @@ export type AvatarVariant = 'neutral' | 'accent';
 export type AvatarStatus = 'neutral' | 'accent' | 'destructive';
 
 export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
-  /** Adres obrazka. Po błędzie ładowania avatar przechodzi na inicjały lub ikonę. */
+  /** Image URL. On a load error the avatar falls back to initials or an icon. */
   src?: string;
-  /** Tekst alternatywny. Bez niego brana jest nazwa; bez obu avatar jest dekoracyjny. */
+  /** Alternative text. Falls back to the name; with neither, the avatar is decorative. */
   alt?: string;
-  /** Nazwa — źródło inicjałów, gdy brak obrazka, i etykiety dla czytników ekranu. */
+  /** Name — source of the initials when there is no image, and of the screen-reader label. */
   name?: string;
-  /** Ikona zamiast domyślnej sylwetki, gdy brak obrazka i nazwy. */
+  /** Icon instead of the default silhouette when there is no image or name. */
   icon?: ReactNode;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: AvatarSize;
-  /** Kształt. Domyślnie "circle". */
+  /** Shape. Defaults to "circle". */
   shape?: AvatarShape;
-  /** Kolor tła pod inicjałami. Domyślnie "neutral". */
+  /** Background color behind the initials. Defaults to "neutral". */
   variant?: AvatarVariant;
-  /** Kropka statusu w prawym dolnym rogu. */
+  /** Status dot in the bottom-right corner. */
   status?: AvatarStatus;
-  /** Dostępna nazwa statusu dla czytników ekranu. Bez niej kropka jest dekoracyjna. */
+  /** Accessible status name for screen readers. Without it the dot is decorative. */
   statusLabel?: string;
 }
 
-/** Inicjały z nazwy: pierwsza litera pierwszego i ostatniego słowa ("Ava Stone" → "AS"). */
+/** Initials from a name: first letter of the first and last word ("Ava Stone" → "AS"). */
 export const getInitials = (name: string): string => {
   const words = name.trim().split(/\s+/).filter(Boolean);
   if (words.length === 0) return '';
-  // Array.from zamiast slice — bezpieczne dla liter spoza BMP (emoji, ligatury).
+  // Array.from instead of slice — safe for non-BMP characters (emoji, ligatures).
   const first = Array.from(words[0])[0] ?? '';
   const last = words.length > 1 ? Array.from(words[words.length - 1])[0] ?? '' : '';
   return (first + last).toUpperCase();
 };
 
 /**
- * Avatar — obrazek, inicjały z nazwy lub ikona jako kolejne fallbacki.
- * Dostępna nazwa: `alt`, potem `name`; bez obu avatar jest dekoracyjny (aria-hidden).
+ * Avatar — image, initials from the name, or icon as successive fallbacks.
+ * Accessible name: `alt`, then `name`; with neither the avatar is decorative (aria-hidden).
  */
 export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
   {
@@ -59,8 +59,8 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
   },
   ref,
 ) {
-  // Stan zapamiętany razem z adresem: zmiana src sama wraca do stanu ładowania,
-  // bez efektu, który musiałby resetować stan.
+  // State stored together with the URL: a src change returns to the loading state on its own,
+  // with no effect needed to reset it.
   const [settledFor, setSettledFor] = useState<{ src: string; state: 'loaded' | 'error' } | null>(null);
   const imgRef = useRef<HTMLImageElement>(null);
 
@@ -69,14 +69,14 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
   const loaded = settled === 'loaded';
   const showImage = src != null && !failed;
 
-  // Obrazek z cache bywa gotowy, zanim React zdąży podpiąć onLoad — sprawdzamy complete.
+  // A cached image can already be ready before React attaches onLoad — check complete.
   useEffect(() => {
     const img = imgRef.current;
     if (!img || !src || !showImage || !img.complete) return;
     setSettledFor({ src, state: img.naturalWidth > 0 ? 'loaded' : 'error' });
   }, [src, showImage]);
 
-  // Etykieta: alt (także pusty = dekoracyjny), potem nazwa; same białe znaki nie liczą się.
+  // Label: alt (empty counts as decorative), then name; whitespace alone doesn't count.
   const label =
     alt !== undefined
       ? alt.trim() || undefined
@@ -118,7 +118,7 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
             onError={() => setSettledFor({ src: src as string, state: 'error' })}
           />
         ) : null}
-        {/* Zawsze pod spodem: widać je w trakcie ładowania i po błędzie obrazka. */}
+        {/* Always underneath: visible while the image loads and after an error. */}
         <span className="creu-avatar__glyph" aria-hidden="true">{glyph}</span>
       </span>
       {status ? (
@@ -134,19 +134,19 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
 });
 
 export interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement> {
-  /** Liczba widocznych avatarów (bez "+N"). Domyślnie 5. */
+  /** Number of visible avatars (excluding "+N"). Defaults to 5. */
   max?: number;
-  /** Całkowita liczba avatarów; bez niej liczba dzieci. Nadwyżka pokazuje się jako "+N". */
+  /** Total number of avatars; defaults to the number of children. Overflow shows as "+N". */
   total?: number;
-  /** Rozmiar kafelka "+N" — zwykle ten sam, co avatarów w grupie. Domyślnie "md". */
+  /** Size of the "+N" tile — usually the same as the avatars in the group. Defaults to "md". */
   size?: AvatarSize;
-  /** Etykieta grupy dla czytników ekranu. */
+  /** Group label for screen readers. */
   label?: string;
-  /** Avatary — zwykle Avatar. */
+  /** Avatars — usually Avatar. */
   children: ReactNode;
 }
 
-/** Avatar Group — nakładające się avatary z kafelkiem "+N" na nadwyżkę. */
+/** Avatar Group — overlapping avatars with a "+N" tile for the overflow. */
 export const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function AvatarGroup(
   { max = 5, total, size = 'md', label, className, children, ...rest },
   ref,

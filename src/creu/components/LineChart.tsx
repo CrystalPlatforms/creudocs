@@ -17,34 +17,34 @@ import type { ChartRow, ChartSeries } from './chart-core';
 import './LineChart.css';
 
 export interface LineChartProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
-  /** Wiersze: etykieta kategorii + wartości po kluczach serii. */
+  /** Rows: a category label plus values keyed by series keys. */
   data: ChartRow[];
-  /** Serie w stałej kolejności — pierwsza dostaje pierwszy kolor palety. */
+  /** Series in a fixed order — the first one gets the first palette color. */
   series: ChartSeries[];
-  /** Klucz etykiety kategorii w wierszu. Domyślnie "label". */
+  /** Key of the category label in a row. Defaults to "label". */
   categoryKey?: string;
-  /** Wysokość wykresu w px. Domyślnie 240. */
+  /** Chart height in px. Defaults to 240. */
   height?: number;
-  /** Legenda; domyślnie widoczna przy dwóch i więcej seriach. */
+  /** Legend; visible by default with two or more series. */
   showLegend?: boolean;
-  /** Bezpośrednie etykiety wartości na końcach linii (do 4 serii, bez kolizji). Domyślnie true. */
+  /** Direct value labels at the line ends (up to 4 series, collision-free). Defaults to true. */
   showEndLabels?: boolean;
-  /** Formatowanie wartości w tooltipie, etykietach i tabeli. */
+  /** Value formatting in the tooltip, labels, and table. */
   formatValue?: (value: number, key: string) => string;
-  /** Animacja wejścia; wyłączona przy prefers-reduced-motion. Domyślnie true. */
+  /** Entry animation; disabled under prefers-reduced-motion. Defaults to true. */
   animate?: boolean;
-  /** Krótki opis wykresu dla czytników ekranu. */
+  /** Short chart description for screen readers. */
   'aria-label': string;
 }
 
 interface CartesianProps extends LineChartProps {
-  /** Rysuje wypełnienie obszaru pod linią (Area Chart). */
+  /** Draws a fill under the line (Area Chart). */
   area?: boolean;
-  /** Oś Y zaczyna się od zera (obszary zawsze, linie nie). */
+  /** Y axis starts at zero (areas always, lines not). */
   zeroBaseline?: boolean;
 }
 
-/** Wspólna implementacja wykresów liniowych i obszarowych (wewnętrzna). */
+/** Shared implementation of line and area charts (internal). */
 export function CartesianChart({
   data,
   series,
@@ -196,7 +196,7 @@ export function CartesianChart({
   );
 }
 
-/** Line Chart — linie 2 px ze znacznikami, celownik i tooltip, etykiety końcowe, legenda. */
+/** Line Chart — 2 px lines with markers, crosshair and tooltip, end labels, legend. */
 export function LineChart(props: LineChartProps) {
   return <CartesianChart {...props} />;
 }

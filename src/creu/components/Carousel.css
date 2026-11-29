@@ -1,6 +1,6 @@
-/* Creu Carousel — okno z torem slajdów przesuwanym transformem (jedyna animowana
-   właściwość), przyciski po bokach i wskaźniki pod spodem. Przeciąganie: tor
-   idzie za palcem bez przejścia, po puszczeniu wraca animacja. */
+/* Creu Carousel — a viewport with a slide track moved by transform (the only animated
+   property), buttons on the sides and indicators underneath. Dragging: the track
+   follows the finger with no transition; on release the animation comes back. */
 
 .creu-carousel {
   position: relative;
@@ -19,7 +19,7 @@
   outline-offset: 3px;
 }
 
-/* Okno — przycina slajdy; pan-y zostawia pionowy scroll stronie przy swipie */
+/* Viewport — clips the slides; pan-y leaves vertical scrolling to the page during a swipe */
 .creu-carousel__viewport {
   position: relative;
   overflow: hidden;
@@ -38,7 +38,7 @@
 .creu-carousel__track {
   display: flex;
   will-change: transform;
-  /* Wolniej niż standardowy duration — przejście między slajdami ma być łagodne. */
+  /* Slower than the standard duration — the transition between slides should feel gentle. */
   transition: transform calc(var(--creu-duration) * 2) var(--creu-ease);
 }
 
@@ -56,7 +56,7 @@
   width: 100%;
 }
 
-/* Przyciski nawigacji — nad slajdami, wyśrodkowane w pionie okna */
+/* Nav buttons — above the slides, vertically centered in the viewport */
 .creu-carousel__nav {
   position: absolute;
   top: 50%;
@@ -73,12 +73,12 @@
   right: 10px;
 }
 
-/* Lekki cień, żeby przycisk czytał się nad zdjęciem */
+/* A light shadow so the button reads against a photo */
 .creu-carousel__nav .creu-icon-button {
   box-shadow: var(--creu-raise);
 }
 
-/* Komunikat o zmianie slajdu — tylko dla czytników ekranu */
+/* Slide change announcement — for screen readers only */
 .creu-carousel__live {
   position: absolute;
   width: 1px;
@@ -91,7 +91,7 @@
   border: 0;
 }
 
-/* Wskaźniki — kropka, aktywna wydłużona w pigułkę (kształt + kolor); gęsto, jedno obok drugiego */
+/* Indicators — a dot; the active one stretches into a pill (shape + color); dense, side by side */
 .creu-carousel__indicators {
   display: flex;
   align-items: center;

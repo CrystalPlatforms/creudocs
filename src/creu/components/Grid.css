@@ -1,7 +1,7 @@
-/* Creu Grid — siatka CSS. Szablon kolumn ustawia komponent (liczba albo auto-fill
-   z minimalną szerokością). Elementy mają min-width: 0, więc długi tekst nie rozpycha siatki.
-   Span jest przycinany do faktycznej liczby kolumn (--creu-grid-cols): bez tego siatka
-   doprowadziłaby niejawną kolumnę i wychodziła poza kontener na wąskich ekranach. */
+/* Creu Grid — CSS grid. The column template is set by the component (a count, or auto-fill
+   with a minimum width). Items get min-width: 0, so long text cannot stretch the grid.
+   Span is clamped to the actual column count (--creu-grid-cols): without this the grid
+   would create an implicit column and overflow its container on narrow screens. */
 
 .creu-grid {
   --creu-grid-gap: var(--creu-space-md);
@@ -128,7 +128,7 @@
   min-width: 0;
 }
 
-/* min() daje liczbę całkowitą, więc wartość jest poprawna dla span; zapas 12 pokrywa pierwszą klatkę. */
+/* min() yields an integer, so the value is valid for span; the fallback of 12 covers the first frame. */
 .creu-grid__item[data-span] {
   grid-column: span min(var(--creu-grid-span), var(--creu-grid-cols, 12));
 }

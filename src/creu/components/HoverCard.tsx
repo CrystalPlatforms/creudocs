@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from
 import type { FocusEvent, HTMLAttributes, KeyboardEvent, ReactNode } from 'react';
 import './HoverCard.css';
 
-/** Położenie karty względem wyzwalacza. */
+/** Position of the card relative to the trigger. */
 export type HoverCardPlacement =
   | 'bottom-start'
   | 'bottom-end'
@@ -10,25 +10,25 @@ export type HoverCardPlacement =
   | 'top-end';
 
 export interface HoverCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onOpenChange' | 'content'> {
-  /** Treść karty. */
+  /** Card content. */
   content: ReactNode;
-  /** Wyzwalacz — element opisywany przez kartę. */
+  /** Trigger — the element the card describes. */
   children?: ReactNode;
-  /** Położenie karty. Domyślnie "bottom-start". */
+  /** Card placement. Defaults to "bottom-start". */
   placement?: HoverCardPlacement;
-  /** Szerokość karty w px. Domyślnie 300. */
+  /** Card width in px. Defaults to 300. */
   width?: number;
-  /** Opóźnienie otwarcia po najechaniu, w ms. Domyślnie 200. */
+  /** Delay before opening on hover, in ms. Defaults to 200. */
   openDelay?: number;
-  /** Grace time na przejście z wyzwalacza do karty, w ms. Domyślnie 150. */
+  /** Grace time to move from the trigger into the card, in ms. Defaults to 150. */
   closeDelay?: number;
-  /** Wywoływane przy każdej zmianie stanu otwarcia. */
+  /** Called on every open-state change. */
   onOpenChange?: (open: boolean) => void;
-  /** Etykieta karty dla czytników ekranu. */
+  /** Card label for screen readers. */
   'aria-label'?: string;
 }
 
-/** Hover Card — rozbudowana karta podpowiedzi otwierana najechaniem lub focusem. */
+/** Hover Card — a rich tooltip card opened on hover or focus. */
 export const HoverCard = function HoverCard({
   content,
   children,
@@ -71,7 +71,7 @@ export const HoverCard = function HoverCard({
     }, timeout);
   };
 
-  // Klik poza komponentem zamyka kartę.
+  // A click outside the component closes the card.
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
@@ -81,7 +81,7 @@ export const HoverCard = function HoverCard({
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [open, setOpenState]);
 
-  // Karta otwiera się w dole; gdy brakuje miejsca, a jest nad — w górę.
+  // The card opens below; when there is no room below but room above, it flips up.
   useLayoutEffect(() => {
     if (!open) return;
     const panel = panelRef.current;
@@ -100,7 +100,7 @@ export const HoverCard = function HoverCard({
     }
   };
 
-  // Blur przechodzący w głąb karty (np. do linku) nie zamyka.
+  // A blur moving deeper into the card (e.g. to a link) does not close it.
   const onBlur = (event: FocusEvent<HTMLDivElement>) => {
     if (rootRef.current?.contains(event.relatedTarget as Node)) return;
     setOpenState(false);

@@ -5,22 +5,22 @@ import { IconFile, IconX } from './icons';
 import './Attachment.css';
 
 export interface AttachmentProps extends HTMLAttributes<HTMLDivElement> {
-  /** Nazwa pliku. */
+  /** File name. */
   name: string;
-  /** Rozmiar w bajtach — pokaże się sformatowany (np. "1.2 MB"). */
+  /** Size in bytes — rendered formatted (e.g. "1.2 MB"). */
   size?: number;
-  /** Pokazuje krzyżyk usuwania i wywołuje go po kliknięciu. */
+  /** Shows the remove cross and calls this on click. */
   onRemove?: () => void;
-  /** Etykieta krzyżyka. Domyślnie "Remove". */
+  /** Cross label. Defaults to "Remove". */
   removeLabel?: string;
-  /** Wyłącza usuwanie. */
+  /** Disables removal. */
   disabled?: boolean;
 }
 
 const crossIcon = <IconX size={12} />;
 
-/** Attachment — pojedynczy załącznik: dokument z zagiętym rogiem, nazwa,
- *  rozmiar i opcjonalny krzyżyk usuwania (z neumorficznym kliknięciem). */
+/** Attachment — a single attachment: folded-corner document, name,
+ *  size, and an optional remove cross (with a neumorphic press). */
 export const Attachment = forwardRef<HTMLDivElement, AttachmentProps>(function Attachment(
   { name, size, onRemove, removeLabel = 'Remove', disabled, className, ...rest },
   ref,

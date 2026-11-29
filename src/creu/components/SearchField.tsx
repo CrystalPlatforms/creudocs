@@ -7,27 +7,27 @@ import { IconSearch, IconX } from './icons';
 
 export interface SearchFieldProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'value' | 'defaultValue' | 'onChange' | 'type'> {
-  /** Wartość — tryb kontrolowany. */
+  /** Value — controlled mode. */
   value?: string;
-  /** Wartość początkowa — tryb niekontrolowany. */
+  /** Initial value — uncontrolled mode. */
   defaultValue?: string;
-  /** Wywoływane po każdej zmianie (wpisanie lub wyczyszczenie). */
+  /** Called on every change (typing or clearing). */
   onValueChange?: (value: string) => void;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: InputSize;
-  /** Stan błędu. */
+  /** Error state. */
   invalid?: boolean;
-  /** Własna ikona zamiast domyślnej lupy (np. z zestawu ikon aplikacji). */
+  /** Custom icon instead of the default magnifier (e.g. from the app's icon set). */
   icon?: ReactNode;
-  /** Wywoływane po kliknięciu przycisku czyszczenia (obok onValueChange("")). */
+  /** Called when the clear button is clicked (in addition to onValueChange("")). */
   onClear?: () => void;
-  /** Tekst podpowiedzi. */
+  /** Placeholder text. */
   placeholder?: string;
 }
 
-/** Pole wyszukiwania — grupa z lupą z przodu i krzyżykiem czyszczenia z tyłu,
- *  który pojawia się dopiero, gdy jest co czyścić. Domyślna lupa jest
- *  rysowana w CSS — biblioteka nie zależy od żadnego zestawu ikon. */
+/** Search field — a group with a magnifier up front and a clear cross at the back,
+ *  which appears only once there is something to clear. The default magnifier and
+ *  clear icons come from the library's internal icon set (./icons). */
 export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(function SearchField(
   {
     value,

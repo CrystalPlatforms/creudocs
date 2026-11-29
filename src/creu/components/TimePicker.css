@@ -1,5 +1,5 @@
-/* Creu TimePicker — InputGroup z tarczą zegara (ikona Tabler);
-   natywny input type=time bez domyślnej skórki. */
+/* Creu TimePicker — an InputGroup with a clock face (Tabler icon);
+   a native input type=time without its default skin. */
 
 .creu-time-picker {
   display: inline-flex;
@@ -12,7 +12,7 @@
   color: var(--creu-fg-muted);
 }
 
-/* Natywny input type=time — goły, jak Input w InputGroup */
+/* Native input type=time — bare, like Input in InputGroup */
 .creu-time-picker__control {
   flex: 1;
   min-width: 0;
@@ -25,10 +25,6 @@
   font-family: var(--creu-font-sans);
   letter-spacing: var(--creu-tracking);
   transition: color var(--creu-duration) var(--creu-ease);
-}
-
-.creu-time-picker--sm .creu-time-picker__control {
-  font-size: var(--creu-text-sm);
 }
 
 .creu-time-picker__control:focus {

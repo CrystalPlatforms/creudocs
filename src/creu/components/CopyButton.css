@@ -1,6 +1,6 @@
-/* Creu Copy Button — opakowanie na Icon Button z logiką schowka.
-   aria-live="polite" siedzi na przycisku (zmiana etykiety ogłasza skopiowanie),
-   więc CSS potrzebuje tylko układu inline. */
+/* Creu Copy Button — a wrapper around an Icon Button with clipboard logic.
+   aria-live="polite" lives on the button (the label change announces the copy),
+   so the CSS only needs the inline layout. */
 
 .creu-copy-button {
   display: inline-flex;

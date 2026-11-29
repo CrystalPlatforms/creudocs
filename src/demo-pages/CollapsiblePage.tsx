@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger, Item, List } from '../creu';
 import { IconAdjustments, IconBell, IconMail, IconSettings } from '@tabler/icons-react';
+import { iconProps } from './demo-helpers';
 
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
 const column = { flexDirection: 'column', alignItems: 'stretch', gap: 18 } as const;
 
 const notifications = (

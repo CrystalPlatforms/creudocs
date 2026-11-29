@@ -4,7 +4,7 @@ import type { TypographyProps, TypographySize } from './Typography';
 
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 
-/** Poziom nagłówka mapuje się na stały stopień ze skali Creu. */
+/** A heading level maps to a fixed size on the Creu scale. */
 const levelSize: Record<HeadingLevel, TypographySize> = {
   1: '4xl',
   2: '3xl',
@@ -15,11 +15,11 @@ const levelSize: Record<HeadingLevel, TypographySize> = {
 };
 
 export interface HeadingProps extends Omit<TypographyProps, 'size' | 'weight' | 'as'> {
-  /** Poziom semantyczny h1–h6, decyduje też o stopieniu. Domyślnie 2. */
+  /** Semantic level h1–h6; also determines the type size. Defaults to 2. */
   level?: HeadingLevel;
 }
 
-/** Nagłówek — semantyczny alias na Typography (h1–h6, waga 500). */
+/** Heading — a semantic alias for Typography (h1–h6, weight 500). */
 export function Heading({ level = 2, className, ...rest }: HeadingProps) {
   const classes = className ? `creu-heading ${className}` : 'creu-heading';
 

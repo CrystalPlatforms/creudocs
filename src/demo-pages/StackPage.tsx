@@ -1,19 +1,8 @@
-import type { ReactNode } from 'react';
 import { Button, Separator, Stack } from '../creu';
 import type { CreuSpace, StackDirection } from '../creu';
+import { Labelled } from './demo-helpers';
 
 const gaps: CreuSpace[] = ['none', 'xs', 'sm', 'md', 'lg'];
-
-function Labelled({ label, children, width }: { label: string; children: ReactNode; width?: number }) {
-  return (
-    <div style={{ width: width ?? '100%', maxWidth: '100%' }}>
-      <p className="docs-hint" style={{ marginTop: 0, marginBottom: 8 }}>
-        {label}
-      </p>
-      {children}
-    </div>
-  );
-}
 
 const tile = (text: string) => <div className="docs-tile">{text}</div>;
 

@@ -1,6 +1,6 @@
-/* Creu Input — płaskie pole z obramowaniem:
-   spoczynek bez żadnych efektów → klik/fokus wciska pole do środka
-   (inset) i pogrubia ramkę, zalewając ją akcentem. */
+/* Creu Input — flat field with a border:
+   rest without any effects → click/focus presses the field inward
+   (inset) and thickens the border, flooding it with the accent. */
 
 .creu-input {
   display: block;
@@ -50,7 +50,7 @@
   box-shadow: var(--creu-inset), 0 0 0 1px var(--creu-accent);
 }
 
-/* invalid — czerwona ramka, fokus wciska pole i pogrubia ją na czerwono */
+/* invalid — red border, focus presses the field in and thickens it in red */
 .creu-input[data-invalid] {
   border-color: var(--creu-destructive);
 }

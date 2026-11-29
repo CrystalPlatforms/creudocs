@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { IconEye, IconEyeOff, IconKey, IconLink, IconUser } from '@tabler/icons-react';
 import { Input, InputGroup, Button } from '../creu';
-
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
+import { iconProps } from './demo-helpers';
 
 export default function InputGroupPage() {
   const [visible, setVisible] = useState(false);

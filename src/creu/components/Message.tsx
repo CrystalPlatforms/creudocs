@@ -3,19 +3,19 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import './Message.css';
 
 export interface MessageProps extends HTMLAttributes<HTMLDivElement> {
-  /** Autor wiadomości. */
+  /** Message author. */
   author?: ReactNode;
-  /** Avatar przed treścią, zwykle ikona lub inicjały. */
+  /** Avatar before the content, usually an icon or initials. */
   avatar?: ReactNode;
-  /** Czas lub dopisek przy autorze. */
+  /** Time or extra note next to the author. */
   time?: ReactNode;
-  /** Wiadomość własna — wyrównana do prawej, w akcencie Creu. Domyślnie false. */
+  /** Own message — right-aligned, in the Creu accent. Defaults to false. */
   own?: boolean;
-  /** Treść wiadomości. */
+  /** Message content. */
   children?: ReactNode;
 }
 
-/** Message — wiadomość czatu z autorem, avatarem i czasem. */
+/** Message — a chat message with author, avatar, and time. */
 export const Message = function Message({
   author,
   avatar,

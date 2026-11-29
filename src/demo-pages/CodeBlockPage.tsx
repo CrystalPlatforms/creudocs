@@ -1,6 +1,6 @@
 import { CodeBlock } from '../creu';
+import { stack } from './demo-helpers';
 
-const stack = { flexDirection: 'column', alignItems: 'flex-start' } as const;
 const width = { width: 460, maxWidth: '100%' } as const;
 
 export default function CodeBlockPage() {

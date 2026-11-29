@@ -1,6 +1,6 @@
-/* Creu Table — natywna tabela w obudowie: ramka i zaokrąglenie są na divie
-   (tabela z border-radius nie przycina komórek), separatory i hover na wierszach.
-   Liczby wyrównane do prawej dostają tabular-nums, więc kolumny się pokrywają. */
+/* Creu Table — a native table in a shell: border and rounding live on a div
+   (a table with border-radius doesn't clip cells), dividers and row hover.
+   Right-aligned numbers get tabular-nums, so columns line up. */
 
 .creu-table {
   --creu-table-pad-y: 10px;
@@ -33,8 +33,8 @@
   font-size: var(--creu-text-lg);
 }
 
-/* Obudowa — promień w zmiennej, bo komórki w narożnikach (nagłówek, stopka, hover
-   ostatniego wiersza) muszą go powtórzyć; overflow: hidden odpada, bo psuje sticky header. */
+/* Shell — the radius lives in a variable because corner cells (header, footer,
+   last row's hover) must repeat it; overflow: hidden is out, it breaks sticky headers. */
 .creu-table__frame {
   --creu-table-radius: var(--creu-radius-lg);
 
@@ -59,7 +59,7 @@
   border-end-end-radius: calc(var(--creu-table-radius) - 1px);
 }
 
-/* Bez stopy ostatni wiersz treści dotyka dolnej krawędzi — jego hover i zaznaczenie też zaokrąglamy. */
+/* Without a footer, the last body row touches the bottom edge — its hover and selection get rounded too. */
 .creu-table__frame--bordered .creu-table:not(:has(tfoot)) .creu-table__body tr:last-child .creu-table__cell:first-child {
   border-end-start-radius: calc(var(--creu-table-radius) - 1px);
 }
@@ -86,7 +86,7 @@
   text-align: left;
 }
 
-/* Komórki */
+/* Cells */
 .creu-table__cell,
 .creu-table__head-cell {
   box-sizing: border-box;
@@ -119,7 +119,7 @@
   white-space: nowrap;
 }
 
-/* Separatory poziome — nagłówek zawsze ma linię, wiersze zależnie od wariantu */
+/* Horizontal dividers — the header always has a line, rows depend on the variant */
 .creu-table__head-cell {
   background: var(--creu-surface-raised);
   border-bottom: 1px solid var(--creu-border);
@@ -134,7 +134,7 @@
   border-bottom: 0;
 }
 
-/* Separatory pionowe */
+/* Vertical dividers */
 .creu-table--dividers-vertical .creu-table__cell + .creu-table__cell,
 .creu-table--dividers-vertical .creu-table__head-cell + .creu-table__head-cell,
 .creu-table--dividers-both .creu-table__cell + .creu-table__cell,
@@ -142,14 +142,14 @@
   border-left: 1px solid var(--creu-border);
 }
 
-/* Stopka */
+/* Footer */
 .creu-table__foot .creu-table__cell {
   font-weight: 500;
   border-top: 1px solid var(--creu-border);
   background: var(--creu-surface-raised);
 }
 
-/* Hover i zaznaczenie wierszy */
+/* Row hover and selection */
 .creu-table--hoverable .creu-table__body tr:hover {
   background: var(--creu-surface-raised);
 }
@@ -159,9 +159,9 @@
   background: var(--creu-accent-soft);
 }
 
-/* Pasek akcentu zaznaczonego wiersza — prosty pasek o prostych końcach w pierwszej komórce
-   (nie cień inset, który uginał się w zaokrąglonym rogu tabeli) i biegnie pełną wysokość;
-   w ramce łuk rogu pierwszego i ostatniego wiersza zasłania jego koniec. */
+/* Accent bar of the selected row — a plain bar with square ends in the first cell
+   (not an inset shadow, which buckled in the table's rounded corner), running full height;
+   in the frame, the corner arc of the first and last rows covers its end. */
 .creu-table__row[data-selected] > .creu-table__cell:first-child {
   position: relative;
 }
@@ -177,10 +177,10 @@
   pointer-events: none;
 }
 
-/* Skrajne wiersze: komórka jest przycięta do swojego rzeczywistego zaokrąglonego kształtu,
-   więc łuk rogu tabeli zasłania koniec paska. */
-/* Wewnętrzna strona skrajnego wiersza może wystawać o 1 px (ujemny inset), żeby pasek
-   sąsiedujących zaznaczonych wierszy tworzył jedną linię przez linię podziału. */
+/* Outermost rows: the cell is clipped to its actual rounded shape,
+   so the table corner arc covers the end of the bar. */
+/* The inner side of an outermost row may stick out by 1 px (negative inset) so the bar
+   of adjacent selected rows forms one line across the divider. */
 .creu-table__frame--bordered .creu-table:not(:has(thead)) .creu-table__body tr:first-child[data-selected] > .creu-table__cell:first-child {
   clip-path: inset(0 0 -1px 0 round calc(var(--creu-table-radius) - 1px) 0 0 0);
 }
@@ -189,8 +189,8 @@
   clip-path: inset(-1px 0 0 0 round 0 0 0 calc(var(--creu-table-radius) - 1px));
 }
 
-/* Sąsiedujące zaznaczone wiersze: pasek każdego z nich przedłuża się o 1 px pod linię
-   podziału (zwinięte obramowanie leży poza polem komórki), więc razem tworzą jedną linię. */
+/* Adjacent selected rows: each bar extends 1 px under the divider
+   (collapsed borders sit outside the cell box), so together they form one line. */
 .creu-table__body tr[data-selected] + tr[data-selected] > .creu-table__cell:first-child::before {
   top: -1px;
 }
@@ -212,7 +212,7 @@
   outline-offset: -2px;
 }
 
-/* Przyklejony nagłówek — tło nieprzezroczyste, żeby treść nie prześwitywała */
+/* Sticky header — opaque background so content doesn't show through */
 .creu-table--sticky .creu-table__head-cell {
   position: sticky;
   top: 0;

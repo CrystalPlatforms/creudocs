@@ -8,23 +8,23 @@ import { IconCalendar, IconChevronDown, IconX } from './icons';
 import './DatePicker.css';
 
 export interface DatePickerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
-  /** Wybrana data — tryb kontrolowany. `null` = puste. */
+  /** Selected date — controlled mode. `null` = empty. */
   value?: globalThis.Date | null;
-  /** Data początkowa — tryb niekontrolowany. */
+  /** Initial date — uncontrolled mode. */
   defaultValue?: globalThis.Date | null;
-  /** Wywoływane po wyborze lub wyczyszczeniu. */
+  /** Called after the date is picked or cleared. */
   onValueChange?: (date: globalThis.Date | null) => void;
-  /** Tekst, gdy nic nie wybrano. */
+  /** Text shown when nothing is selected. */
   placeholder?: string;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: InputSize;
-  /** Stan błędu. */
+  /** Error state. */
   invalid?: boolean;
-  /** Wyłącza pole. */
+  /** Disables the field. */
   disabled?: boolean;
-  /** Pokazuje przycisk czyszczenia przy wybranej dacie. */
+  /** Shows a clear button once a date is selected. */
   clearable?: boolean;
-  /** Etykieta dla czytników ekranu. */
+  /** Label for screen readers. */
   'aria-label'?: string;
 }
 
@@ -37,8 +37,8 @@ export const formatDate = (date: globalThis.Date | null | undefined) =>
     ? date.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })
     : '';
 
-/** Date Picker — pole z kalendarzem pod spodem (popup jak w DropdownMenu).
- *  Klik w pole otwiera miesiąc; wybór dnia zamyka i wpisuje datę. */
+/** Date Picker — field with a calendar underneath (popup like DropdownMenu).
+ *  Clicking the field opens the month; picking a day closes it and fills in the date. */
 export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePicker(
   {
     value,

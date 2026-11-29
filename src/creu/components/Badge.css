@@ -1,5 +1,5 @@
-/* Creu Badge — płaska, mała etykieta statusu.
-   Bez cieni i bez interakcji: informuje, nie zaprasza do klikania. */
+/* Creu Badge — a small flat status label.
+   No shadows and no interaction: it informs, it doesn't invite clicking. */
 
 .creu-badge {
   display: inline-flex;
@@ -24,7 +24,7 @@
   font-size: var(--creu-text-xs);
 }
 
-/* lg — 28 px, większy padding i tekst md; ta sama linia 1 i promień */
+/* lg — 28 px, larger padding and md text; same line-height 1 and radius */
 .creu-badge--lg {
   height: 28px;
   padding: 0 10px;
@@ -49,7 +49,7 @@
   height: 7px;
 }
 
-/* neutral — domyślny */
+/* neutral — the default */
 .creu-badge--neutral {
   border-color: var(--creu-border);
   background: var(--creu-surface);
@@ -60,7 +60,7 @@
   background: var(--creu-fg-muted);
 }
 
-/* accent — miękka zieleń Creu */
+/* accent — soft Creu green */
 .creu-badge--accent {
   border-color: color-mix(in srgb, var(--creu-accent) 35%, transparent);
   background: var(--creu-accent-soft);

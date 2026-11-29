@@ -5,13 +5,13 @@ export type BadgeVariant = 'neutral' | 'accent' | 'destructive';
 export type BadgeSize = 'sm' | 'md' | 'lg';
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
-  /** Kolor etykiety. Domyślnie "neutral". */
+  /** Label color. Defaults to "neutral". */
   variant?: BadgeVariant;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: BadgeSize;
-  /** Kropka statusu przed tekstem. */
+  /** Status dot before the text. */
   dot?: boolean;
-  /** Treść etykiety. */
+  /** Label content. */
   children: ReactNode;
 }
 

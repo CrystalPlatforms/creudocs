@@ -1,13 +1,14 @@
 /**
- * Wewnętrzny, wspólny dla komponentów układu (Box, Container, Grid, Stack, Masonry):
- * skala odstępów `--creu-space-*` z tokens.css. Typ jest publiczny, bo wchodzi w propsy.
+ * Internal, shared by the layout components (Box, Container, Grid, Stack, Masonry):
+ * the `--creu-space-*` spacing scale from tokens.css. The type is public because
+ * it appears in props.
  */
 export type CreuSpace = 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 
-/** Klasa modyfikatora dla kroku skali, np. spaceClass('grid', 'gap', 'md') → "creu-grid--gap-md". */
+/** Modifier class for a scale step, e.g. spaceClass('grid', 'gap', 'md') → "creu-grid--gap-md". */
 export const spaceClass = (block: string, key: string, value: CreuSpace): string =>
   `creu-${block}--${key}-${value}`;
 
-/** Liczba jako px; string (jednostka CSS) przechodzi bez zmian. */
+/** Numbers become px; strings (CSS units) pass through unchanged. */
 export const toLength = (value: number | string): string =>
   typeof value === 'number' ? `${value}px` : value;

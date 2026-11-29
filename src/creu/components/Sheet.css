@@ -1,5 +1,5 @@
-/* Creu Sheet — arkusz mobilny wysuwany od dołu.
-   Zaokrąglony górny brzeg, uchwyt, treść z własnym scrollem. */
+/* Creu Sheet — mobile sheet sliding up from the bottom.
+   Rounded top edge, a handle, content with its own scroll. */
 
 .creu-sheet {
   position: fixed;
@@ -52,8 +52,8 @@
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
 }
 
-/* Uchwyt — klik i przeciągnięcie w dół zwijają arkusz.
-   Przycisk jest większy niż widoczny pasek (padding), żeby łatwo złapać. */
+/* Handle — a click or a downward drag dismisses the sheet.
+   The button is bigger than the visible bar (padding), so it's easy to grab. */
 .creu-sheet__handle {
   flex: none;
   align-self: center;
@@ -94,7 +94,7 @@
   border-radius: var(--creu-radius-sm);
 }
 
-/* Nagłówek */
+/* Header */
 .creu-sheet__header {
   flex: none;
   padding: 12px 20px 0;
@@ -116,7 +116,7 @@
   color: var(--creu-fg-muted);
 }
 
-/* Treść */
+/* Body */
 .creu-sheet__body {
   flex: 1;
   min-height: 0;
@@ -131,7 +131,7 @@
   padding-top: 20px;
 }
 
-/* Stopka z akcjami */
+/* Footer with actions */
 .creu-sheet__footer {
   flex: none;
   display: flex;
@@ -142,8 +142,8 @@
   border-top: 1px solid var(--creu-border);
 }
 
-/* Przyciski i pola na podniesionej powierzchni arkusza dziedziczą jej tło;
-   accent pozostaje wypełniony zielenią. */
+/* Buttons and inputs on the sheet's raised surface inherit its background;
+   accent stays filled with green. */
 .creu-sheet__panel :is(.creu-button:not(.creu-button--accent):not(.creu-button--plain), .creu-icon-button:not(.creu-icon-button--accent):not(.creu-icon-button--plain), .creu-input) {
   background: transparent;
 }
@@ -168,7 +168,7 @@
   }
 }
 
-/* Wyjście — zjazd w dół (także po doszarpnięciu uchwytem) */
+/* Exit — slides back down (also after the handle is yanked) */
 .creu-sheet--closing {
   pointer-events: none;
   animation: creu-sheet-fade-out var(--creu-duration) var(--creu-ease) forwards;

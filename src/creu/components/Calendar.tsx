@@ -4,23 +4,23 @@ import { IconChevronLeft, IconChevronRight } from './icons';
 import './Calendar.css';
 
 export interface CalendarProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
-  /** Wybrana data — tryb kontrolowany. `null` = nic nie wybrane. */
+  /** Selected date — controlled mode. `null` = nothing selected. */
   value?: Date | null;
-  /** Data początkowa — tryb niekontrolowany. */
+  /** Initial date — uncontrolled mode. */
   defaultValue?: Date | null;
-  /** Wywoływane po wyborze dnia. */
+  /** Called after a day is picked. */
   onValueChange?: (date: Date | null) => void;
-  /** Month widoczny na start (domyślnie miesiąc wartości albo bieżący). */
+  /** Month shown initially (defaults to the value's month or the current one). */
   defaultMonth?: Date;
-  /** Przejmuje klik na dzień — dla złożeń typu zakres (wtedy Calendar nie trzyma wyboru). */
+  /** Takes over day clicks — for range-style compositions (Calendar then holds no selection). */
   onDaySelect?: (date: Date) => void;
-  /** Zastępuje domyślne podświetlenie wybrania. */
+  /** Overrides the default selection highlight. */
   isDaySelected?: (date: Date) => boolean;
-  /** Dodatkowe podświetlenie (np. środek zakresu). */
+  /** Extra highlight (e.g. the middle of a range). */
   isDayHighlighted?: (date: Date) => boolean;
-  /** Wyłącza całość. */
+  /** Disables the whole calendar. */
   disabled?: boolean;
-  /** Etykieta dla czytników ekranu. */
+  /** Label for screen readers. */
   'aria-label'?: string;
 }
 
@@ -34,10 +34,10 @@ const sameDay = (a: Date | null | undefined, b: Date) =>
     && a.getMonth() === b.getMonth()
     && a.getDate() === b.getDate();
 
-/** Calendar — siatka miesiąca na płaskich kaflach z ramkami:
- *  hover z ramką, klik wciska, wybrany dzień zalewa akcentem,
- *  dziś ma zielony kontur. Klik na nazwę miesiąca otwiera wybór
- *  miesiąca i roku (strzałki przeskakują wtedy po latach). */
+/** Calendar — a month grid of flat tiles with outlines:
+ *  hover shows an outline, click presses in, the selected day floods with the accent,
+ *  today gets a green outline. Clicking the month name opens month and year
+ *  selection (the arrows then step through years). */
 export function Calendar({
   value,
   defaultValue = null,
@@ -76,9 +76,9 @@ export function Calendar({
   };
 
   const first = new Date(view.year, view.month, 1);
-  const offset = (first.getDay() + 6) % 7; // poniedziałek = 0
+  const offset = (first.getDay() + 6) % 7; // Monday = 0
   const daysInMonth = new Date(view.year, view.month + 1, 0).getDate();
-  // Tyle rzędów, ile faktycznie potrzeba — bez pustego pasa na dole.
+  // As many rows as actually needed — no empty band at the bottom.
   const cellCount = Math.ceil((offset + daysInMonth) / 7) * 7;
   const cells: Array<Date | null> = [];
   for (let i = 0; i < cellCount; i += 1) {

@@ -14,41 +14,41 @@ import {
 } from './chart-core';
 import type { ChartRow, ChartSeries } from './chart-core';
 
-/** Najgrubszy słupek — reszta pasma zostaje powietrzem (specyfikacja dataviz). */
+/** Widest a single bar gets — the rest of the band stays air (dataviz spec). */
 const MAX_BAR_WIDTH = 24;
-/** Odstęp w kolorze powierzchni między sąsiednimi słupkami i segmentami stosu. */
+/** Gap showing the surface color between adjacent bars and stack segments. */
 const SURFACE_GAP = 2;
 const MARGIN = { top: 12, right: 12, bottom: 28, left: 44 };
 const CORNER = 4;
 
 export interface BarChartProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
-  /** Wiersze: etykieta kategorii + wartości po kluczach serii. */
+  /** Rows: category label + values keyed by series keys. */
   data: ChartRow[];
-  /** Serie w stałej kolejności — pierwsza dostaje pierwszy kolor palety. */
+  /** Series in fixed order — the first gets the first palette color. */
   series: ChartSeries[];
-  /** Klucz etykiety kategorii w wierszu. Domyślnie "label". */
+  /** Key of the category label in a row. Defaults to "label". */
   categoryKey?: string;
-  /** Wysokość wykresu w px. Domyślnie 240. */
+  /** Chart height in px. Defaults to 240. */
   height?: number;
-  /** Skumulowane słupki zamiast grup obok siebie. Domyślnie false. */
+  /** Stacked bars instead of side-by-side groups. Defaults to false. */
   stacked?: boolean;
-  /** Legenda; domyślnie widoczna przy dwóch i więcej seriach. */
+  /** Legend; visible by default with two or more series. */
   showLegend?: boolean;
-  /** Formatowanie wartości w tooltipie i etykietach. */
+  /** Value formatting for the tooltip and labels. */
   formatValue?: (value: number, key: string) => string;
-  /** Animacja wejścia; wyłączona przy prefers-reduced-motion. Domyślnie true. */
+  /** Entry animation; disabled under prefers-reduced-motion. Defaults to true. */
   animate?: boolean;
-  /** Krótki opis wykresu dla czytników ekranu. */
+  /** Short chart description for screen readers. */
   'aria-label': string;
 }
 
-/** Prostokąt z zaokrąglonymi górnymi rogami (koniec danych) i kwadratowym baseline'em. */
+/** Rectangle with rounded top corners (the data end) and a square baseline. */
 function topRoundedRect(x: number, y: number, width: number, height: number, radius: number): string {
   const r = Math.min(radius, width / 2, height / 2);
   return `M${x},${y + height} L${x},${y + r} Q${x},${y} ${x + r},${y} L${x + width - r},${y} Q${x + width},${y} ${x + width},${y + r} L${x + width},${y + height} Z`;
 }
 
-/** Bar Chart — słupki kolumnowe; grupy obok siebie albo stos; tooltip i legenda z rdzenia. */
+/** Bar Chart — vertical bars; side-by-side groups or stacked; tooltip and legend from the core. */
 export function BarChart({
   data,
   series,
@@ -118,7 +118,7 @@ export function BarChart({
         const to = stacked ? cumulative : value;
         const top = Math.min(y(from), y(to));
         const bottom = Math.max(y(from), y(to));
-        // Odstęp w kolorze powierzchni: każdy segment krótszy o 2 px od strony danych.
+        // Surface-color gap: each segment is 2 px shorter on the data side.
         const gapAfter = stacked && slot < visibleIndexes.length - 1 ? SURFACE_GAP : 0;
         bars.push({
           seriesIndex,
@@ -191,7 +191,7 @@ export function BarChart({
             </g>
           ))}
         </g>
-        {/* Pola trafienia — jedno na kategorię, wyższe niż słupki; fokus pokazuje ten sam tooltip co hover */}
+        {/* Hit areas — one per category, taller than the bars; focus shows the same tooltip as hover */}
         <g className="creu-chart__hits">
           {categories.map((category, categoryIndex) => (
             <rect

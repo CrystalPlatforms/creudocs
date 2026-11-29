@@ -1,6 +1,6 @@
-/* Creu Progress — pasek postępu.
-   Row track z insetem, zielone wypełnienie Creu.
-   Tryb nieokreślony renderuje Loader (kropki) zamiast paska. */
+/* Creu Progress — progress bar.
+   Inset row track with the Creu green fill.
+   Indeterminate mode renders a Loader (dots) instead of the bar. */
 
 .creu-progress {
   display: flex;
@@ -33,7 +33,7 @@
   transition: width var(--creu-duration) var(--creu-ease);
 }
 
-/* Tryb nieokreślony — pasek płynie w kółko */
+/* Indeterminate mode — the bar slides in a loop */
 .creu-progress__fill--indeterminate {
   width: 40%;
   animation: creu-progress-slide 1.4s var(--creu-ease) infinite;

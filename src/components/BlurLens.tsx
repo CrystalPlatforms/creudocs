@@ -1,20 +1,31 @@
 import { useEffect, useRef } from 'react';
 import './BlurLens.css';
 
-const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const clamp = (value: number, min: number, max: number): number =>
+  Math.min(max, Math.max(min, value));
 
-/* Musi odpowiadać inset: -60px warstwy blur w BlurLens.css */
+/* Must match the -60px inset of the blur layer in BlurLens.css */
 const LAYER_BLEED = 60;
 
+export interface BlurLensProps {
+  src: string;
+  alt?: string;
+  blur?: number;
+  /** Lens radius as a fraction of the smaller logo side. */
+  lensSize?: number;
+  idle?: boolean;
+}
+
 /*
- * Soczewka rozmycia na prawdziwym obrazku: kolorowy logo zostaje nietknięty,
- * a kółko za kursorem pokazuje jego rozmytą kopię (z miękką krawędzią).
- * Kursor jest śledzony na całej stronie — poza logo soczewka dociska się
- * do jego krawędzi. Bez kursora soczewka powoli dryfuje (jak idle w ShapeBlur).
+ * Blur lens over a real image: the colorful logo stays untouched, and the
+ * circle behind the cursor shows a blurred copy of it (with a soft edge).
+ * The cursor is tracked across the whole page — outside the logo the lens
+ * presses against its nearest edge. Without a cursor the lens slowly drifts
+ * (like the idle state in ShapeBlur).
  */
-export default function BlurLens({ src, alt = '', blur = 14, lensSize = 0.3, idle = true }) {
-  const rootRef = useRef(null);
-  const layerRef = useRef(null);
+export default function BlurLens({ src, alt = '', blur = 14, lensSize = 0.3, idle = true }: BlurLensProps) {
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const layerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -29,7 +40,7 @@ export default function BlurLens({ src, alt = '', blur = 14, lensSize = 0.3, idl
     let time = 0;
     let alive = true;
 
-    const frame = (now) => {
+    const frame = (now: number) => {
       raf = 0;
       if (!alive) return;
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
@@ -45,8 +56,8 @@ export default function BlurLens({ src, alt = '', blur = 14, lensSize = 0.3, idl
       let ty = pos.y;
       let tp = 0;
       if (pointer.active) {
-        /* Kursor jest śledzony na całej stronie: gdy wyjeżdża za logo,
-           soczewka dociska się do najbliższej krawędzi (Y trzyma się paska liter). */
+        /* The cursor is tracked across the whole page: when it leaves the logo,
+           the lens presses against the nearest edge (Y holds onto the letters band). */
         tx = clamp(pointer.x, 0, width);
         ty = clamp(pointer.y, height * 0.32, height * 0.62);
         tp = 1;
@@ -83,7 +94,7 @@ export default function BlurLens({ src, alt = '', blur = 14, lensSize = 0.3, idl
       if (!raf && alive) raf = requestAnimationFrame(frame);
     };
 
-    const onMove = (event) => {
+    const onMove = (event: PointerEvent) => {
       const rect = root.getBoundingClientRect();
       pointer.x = event.clientX - rect.left;
       pointer.y = event.clientY - rect.top;
@@ -114,7 +125,7 @@ export default function BlurLens({ src, alt = '', blur = 14, lensSize = 0.3, idl
       <div
         className="blur-lens__blur-layer"
         ref={layerRef}
-        style={{ '--lens-blur': `${blur}px` }}
+        style={{ '--lens-blur': `${blur}px` } as React.CSSProperties}
         aria-hidden="true"
       >
         <img className="blur-lens__img" src={src} alt="" draggable={false} />

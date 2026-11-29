@@ -1,5 +1,5 @@
-/* Creu Feedback — karta mini-ankiety: gwiazdki, komentarz, wysyłka.
-   Po wysłaniu zostaje podziękowanie zamiast formularza. */
+/* Creu Feedback — mini survey card: stars, comment, submit.
+   After sending, a thank-you note takes the place of the form. */
 
 .creu-feedback {
   display: flex;

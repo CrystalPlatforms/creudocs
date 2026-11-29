@@ -1,6 +1,6 @@
-/* Creu Checkbox — płaski kwadratik z obramowaniem, bez neumorfizmu.
-   Zaznaczenie zalewa go akcentem. Natywny input jest przezroczysty
-   i leży na wierzchu, więc kliknięcie i klawiatura zostają natywne. */
+/* Creu Checkbox — a flat bordered square, no neumorphism.
+   Checking floods it with accent. The native input is transparent
+   and sits on top, so clicking and keyboard stay native. */
 
 .creu-checkbox {
   position: relative;
@@ -24,7 +24,7 @@
   cursor: not-allowed;
 }
 
-/* Input jest wszędzie, ale niewidoczny — klik w label trafia w niego */
+/* The input covers everything but is invisible — clicks on the label land on it */
 .creu-checkbox__input {
   position: absolute;
   inset: 0;
@@ -37,7 +37,7 @@
   cursor: inherit;
 }
 
-/* Kwadracik — flat + ramka, bez cieni */
+/* The square — flat + border, no shadows */
 .creu-checkbox__box {
   position: relative;
   display: inline-flex;
@@ -68,13 +68,13 @@
   outline-offset: 2px;
 }
 
-/* Zaznaczony — akcent bez cieni */
+/* Checked — accent, no shadows */
 .creu-checkbox__input:checked + .creu-checkbox__box {
   border-color: var(--creu-accent);
   background: var(--creu-accent);
 }
 
-/* Znak — ptaszek z dwóch odcinków ramki, obrócony o 45° */
+/* The mark — a check made of two border segments, rotated 45° */
 .creu-checkbox__mark {
   display: block;
   box-sizing: border-box;
@@ -91,7 +91,7 @@
   opacity: 1;
 }
 
-/* Nieokreślony — pozioma kreska zamiast ptaszka */
+/* Indeterminate — a horizontal dash instead of the check */
 .creu-checkbox__box[data-indeterminate] .creu-checkbox__mark {
   width: 60%;
   height: 1.5px;

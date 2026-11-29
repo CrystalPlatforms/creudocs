@@ -1,5 +1,5 @@
-/* Creu App Bar — górny pasek aplikacji (leading / tytuł / actions).
-   Delikatnie uniesiona powierzchnia z linią na dole. */
+/* Creu App Bar — the application top bar (leading / title / actions).
+   A gently raised surface with a line along the bottom. */
 
 .creu-appbar {
   display: flex;
@@ -33,7 +33,7 @@
   flex-shrink: 0;
 }
 
-/* Ikony w pasku dziedziczą jego tło — bordered hover przychodzi z IconButton */
+/* Icons in the bar inherit its background — the bordered hover comes from IconButton */
 .creu-appbar__leading .creu-icon-button,
 .creu-appbar__actions .creu-icon-button {
   background: transparent;

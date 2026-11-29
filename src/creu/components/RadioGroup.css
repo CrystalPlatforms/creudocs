@@ -1,5 +1,5 @@
-/* Creu RadioGroup — płaskie kółka z obramowaniem, bez neumorfizmu.
-   Wybór zalewa kółko akcentem, a kropka w środku się pojawia. */
+/* Creu RadioGroup — flat bordered circles, no neumorphism.
+   Selecting floods the circle with the accent and the inner dot appears. */
 
 .creu-radio-group {
   display: flex;
@@ -47,7 +47,7 @@
   cursor: inherit;
 }
 
-/* Kółko — flat + ramka, bez cieni */
+/* Circle — flat + border, no shadow */
 .creu-radio__circle {
   position: relative;
   display: inline-flex;
@@ -78,13 +78,13 @@
   outline-offset: 2px;
 }
 
-/* Zaznaczone — akcent bez cieni */
+/* Checked — accent, no shadow */
 .creu-radio__input:checked + .creu-radio__circle {
   border-color: var(--creu-accent);
   background: var(--creu-accent);
 }
 
-/* Kropka */
+/* Dot */
 .creu-radio__dot {
   display: block;
   border-radius: 50%;

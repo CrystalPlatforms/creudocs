@@ -14,10 +14,9 @@ import {
 } from '../creu';
 import { IconArrowRight, IconBook, IconCopy, IconDots, IconDotsVertical, IconLink, IconMapPin, IconPencil, IconSettings, IconTrash } from '@tabler/icons-react';
 import { gradientPhoto, portrait } from './demo-media';
+import { column, iconProps } from './demo-helpers';
 
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
 const cover = gradientPhoto('#0f766e', '#fcd34d', 640, 360);
-const column = { flexDirection: 'column', alignItems: 'stretch' } as const;
 
 const cardMenu = [
   { value: 'edit', label: 'Edit card', icon: <IconPencil size={16} stroke={1.75} aria-hidden /> },

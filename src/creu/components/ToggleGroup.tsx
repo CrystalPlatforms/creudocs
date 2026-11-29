@@ -8,7 +8,7 @@ export type ToggleGroupType = 'single' | 'multiple';
 
 interface ToggleGroupContextValue {
   size?: ButtonSize;
-  /** Kolor stanu wciśniętego propagowany Toggle'om wewnątrz grupy. */
+  /** Pressed-state color propagated to the Toggles inside the group. */
   tone?: 'accent' | 'neutral';
   isPressed: (value: string) => boolean;
   toggle: (value: string) => void;
@@ -17,17 +17,17 @@ interface ToggleGroupContextValue {
 export const ToggleGroupContext = createContext<ToggleGroupContextValue | null>(null);
 
 export interface ToggleGroupProps extends HTMLAttributes<HTMLDivElement> {
-  /** "single" — jeden wciśnięty; "multiple" — dowolna liczba. Domyślnie "single". */
+  /** "single" — one pressed at a time; "multiple" — any number. Defaults to "single". */
   type?: ToggleGroupType;
-  /** Wciśnięte pozycje — tryb kontrolowany. */
+  /** Pressed items — controlled mode. */
   value?: string | string[];
-  /** Wciśnięte pozycje na start — tryb niekontrolowany. */
+  /** Initially pressed items — uncontrolled mode. */
   defaultValue?: string | string[];
-  /** Wywoływane po każdej zmianie (typ zgodny z value/defaultValue). */
+  /** Called on every change (type matches value/defaultValue). */
   onValueChange?: (value: string | string[]) => void;
-  /** Rozmiar przekazywany Toggle'om wewnątrz grupy. */
+  /** Size passed down to the Toggles inside the group. */
   size?: ButtonSize;
-  /** Kolor stanu wciśniętego przekazywany Toggle'om (można nadpisać per Toggle). */
+  /** Pressed-state color passed to the Toggles (can be overridden per Toggle). */
   tone?: 'accent' | 'neutral';
 }
 

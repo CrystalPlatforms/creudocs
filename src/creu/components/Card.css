@@ -1,7 +1,7 @@
-/* Creu Card — bazowa powierzchnia: nagłówek, media, treść, stopka.
-   Warianty powierzchni (bordered / raised / inset / plain) i jeden odstęp (--creu-card-pad)
-   dzielony przez wszystkie części. Klikalna karta: hover odsłania obramowanie,
-   klik wciska (inset). Obrazek w mediach dostaje zaokrąglenie karty. */
+/* Creu Card — the base surface: header, media, body, footer.
+   Surface variants (bordered / raised / inset / plain) and a single padding (--creu-card-pad)
+   shared by every part. Clickable card: hover reveals the border,
+   click presses (inset). The media image gets the card's rounding. */
 
 .creu-card {
   --creu-card-pad: 16px;
@@ -35,7 +35,7 @@
   --creu-card-pad: 24px;
 }
 
-/* Warianty powierzchni */
+/* Surface variants */
 .creu-card--plain {
   border-color: transparent;
   background: transparent;
@@ -51,7 +51,7 @@
   box-shadow: var(--creu-inset-soft);
 }
 
-/* Hover / klik — wzorzec Creu: spoczynek → obramowanie → wciśnięcie */
+/* Hover / click — the Creu pattern: rest → border → press */
 .creu-card--clickable {
   cursor: pointer;
 }
@@ -72,7 +72,7 @@
   opacity: 0.45;
 }
 
-/* Nagłówek */
+/* Header */
 .creu-card__header {
   display: flex;
   align-items: flex-start;
@@ -127,7 +127,7 @@
   margin: -6px -6px 0 0;
 }
 
-/* Media — pas obrazka; przy krawędzi karty dostaje jej zaokrąglenie */
+/* Media — an image strip; at the card edge it takes the card's rounding */
 .creu-card__media {
   position: relative;
   box-sizing: border-box;
@@ -159,7 +159,7 @@
   height: 100%;
 }
 
-/* Treść */
+/* Body */
 .creu-card__body {
   flex: 1;
   min-width: 0;
@@ -172,7 +172,7 @@
   padding-top: 0;
 }
 
-/* Stopka */
+/* Footer */
 .creu-card__footer {
   display: flex;
   flex-wrap: wrap;
@@ -193,7 +193,7 @@
   justify-content: space-between;
 }
 
-/* Przyciski na podniesionej karcie dziedziczą jej tło (jak w Context Card). */
+/* Buttons on a raised card inherit its background (as in Context Card). */
 .creu-card--raised :is(.creu-button, .creu-icon-button):not(.creu-button--accent):not(.creu-button--plain):not(.creu-icon-button--accent):not(.creu-icon-button--plain) {
   background: transparent;
 }

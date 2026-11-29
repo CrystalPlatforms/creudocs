@@ -1,6 +1,6 @@
-/* Creu Floating Action Button — okrągła akcja główna unosząca się nad treścią.
-   Jedyny komponent z cieniem w spoczynku: unosi się, hover podnosi wyżej,
-   klik wciska do środka. */
+/* Creu Floating Action Button — circular primary action floating above the content.
+   The only component with a shadow at rest: it sits raised, hover lifts it higher,
+   click presses it inward. */
 
 .creu-fab {
   --creu-fab-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
@@ -58,7 +58,7 @@
   height: var(--creu-fab-icon-size, 20px);
 }
 
-/* accent — akcja główna wypełniona zielenią Creu */
+/* accent — primary action filled with Creu green */
 .creu-fab--accent {
   background: var(--creu-accent);
   color: var(--creu-accent-fg);
@@ -75,7 +75,7 @@
   box-shadow: var(--creu-inset-accent);
 }
 
-/* bordered — powierzchnia neutralna */
+/* bordered — neutral surface */
 .creu-fab--bordered:hover:not(:disabled) {
   border-color: var(--creu-border-strong);
   transform: translateY(-1px);
@@ -87,7 +87,7 @@
   box-shadow: var(--creu-inset);
 }
 
-/* plain — sama ikona, bez uniesienia */
+/* plain — icon only, no elevation */
 .creu-fab--plain {
   background: transparent;
   box-shadow: none;
@@ -101,7 +101,7 @@
   box-shadow: var(--creu-inset-soft);
 }
 
-/* destructive — akcja krytyczna */
+/* destructive — critical action */
 .creu-fab--destructive {
   color: var(--creu-destructive);
 }
@@ -128,7 +128,7 @@
   outline-offset: 3px;
 }
 
-/* fixed — przyklejony do prawego dolnego rogu okna */
+/* fixed — pinned to the bottom-right corner of the window */
 .creu-fab--fixed {
   position: fixed;
   right: max(24px, env(safe-area-inset-right));

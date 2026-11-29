@@ -1,8 +1,7 @@
 import { Avatar, Badge, Timeline, TimelineItem } from '../creu';
 import { IconCircleCheck, IconHome, IconRocket, IconTruck } from '@tabler/icons-react';
 import { portrait } from './demo-media';
-
-const column = { flexDirection: 'column', alignItems: 'stretch' } as const;
+import { column } from './demo-helpers';
 
 const shipping = [
   { status: 'done' as const, title: 'Order placed', description: 'Northwind confirmed order #2041.', time: 'Mon 09:12' },

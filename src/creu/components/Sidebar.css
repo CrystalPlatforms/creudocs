@@ -1,6 +1,6 @@
-/* Creu Sidebar — boczna nawigacja aplikacji z sekcjami, slotami header/footer
-   i trybem zwiniętym do samej kolumny ikon. Aktywny element dostaje miękkie
-   tło akcentu; klik wciska element do środka. */
+/* Creu Sidebar — app side navigation with sections and header/footer slots,
+   plus a collapsed mode that reduces it to an icon column. The active item gets
+   a soft accent background; a click presses the item in. */
 
 .creu-sidebar {
   display: flex;
@@ -138,7 +138,7 @@
   padding: 7px 0;
 }
 
-/* Wzorzec bordered: hover z obramowaniem, aktywny element zostaje z miękkim akcentem */
+/* Bordered pattern: hover adds a border, the active item keeps the soft accent */
 .creu-sidebar__item:hover:not(:disabled) {
   color: var(--creu-fg);
   border-color: var(--creu-border-strong);

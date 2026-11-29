@@ -1,7 +1,7 @@
 import { IconCheck, IconCopy } from '@tabler/icons-react';
 import { CopyButton, Snippet } from '../creu';
+import { iconProps } from './demo-helpers';
 
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
 const row = { display: 'inline-flex', alignItems: 'center', gap: '10px' } as const;
 
 export default function CopyButtonPage() {

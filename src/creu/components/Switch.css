@@ -1,6 +1,6 @@
-/* Creu Switch — płaski tor z obramowaniem, bez neumorfizmu;
-   ON zalewa go akcentem. Gałka lekko unosi się nad tor (cień raise),
-   klika natywnie i przeciąga się za kursorem (pointer capture w TSX). */
+/* Creu Switch — flat bordered track, no neumorphism;
+   ON floods it with the accent. The knob floats slightly above the track (raise
+   shadow), clicks natively and drags with the cursor (pointer capture in TSX). */
 
 .creu-switch {
   position: relative;
@@ -38,8 +38,8 @@
   cursor: inherit;
 }
 
-/* Tor — flat + ramka, bez cieni; touch-action none, żeby przeciąganie
-   na dotyku nie scrollowało strony */
+/* Track — flat + border, no shadows; touch-action none so dragging
+   on touch doesn't scroll the page */
 .creu-switch__track {
   position: relative;
   display: inline-flex;
@@ -67,7 +67,7 @@
   padding: 2px;
 }
 
-/* lg — tor 48×26, padding 4, gałka 16: 38 px wewnątrz minus 16 gałki = 22 px drogi */
+/* lg — track 48×26, padding 4, knob 16: 38 px inside minus 16 knob = 22 px of travel */
 .creu-switch--lg .creu-switch__track {
   width: 48px;
   height: 26px;
@@ -79,13 +79,13 @@
   outline-offset: 2px;
 }
 
-/* ON — akcent bez cieni */
+/* ON — accent, no shadows */
 .creu-switch__input:checked + .creu-switch__track {
   border-color: var(--creu-accent);
   background: var(--creu-accent);
 }
 
-/* Gałka */
+/* Knob */
 .creu-switch__knob {
   display: block;
   border-radius: 50%;
@@ -122,7 +122,7 @@
   transform: translateX(22px);
 }
 
-/* Podczas przeciągania gałka leci 1:1 za kursorem — bez animacji */
+/* While dragging, the knob follows the cursor 1:1 — no animation */
 .creu-switch__track[data-dragging] .creu-switch__knob {
   transition: none;
 }

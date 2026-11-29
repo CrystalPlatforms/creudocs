@@ -1,4 +1,4 @@
-/* Creu Empty Field — krótki wpis o braku wartości; dyskretny, nie koliduje z treścią. */
+/* Creu Empty Field — brief note about a missing value; unobtrusive, does not clash with content. */
 
 .creu-empty-field {
   display: inline-flex;

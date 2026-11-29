@@ -3,50 +3,50 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { IconPanel } from './icons';
 import './Sidebar.css';
 
-/** Jeden element nawigacji bocznej. */
+/** A single sidebar navigation item. */
 export interface SidebarItem {
-  /** Unikalna wartość elementu. */
+  /** Unique item value. */
   value: string;
-  /** Tekst elementu (ukrywany w trybie zwiniętym — zostaje ikona). */
+  /** Item text (hidden when collapsed — the icon remains). */
   label: string;
-  /** Element przed tekstem, np. ikona. */
+  /** Element before the text, e.g. an icon. */
   icon?: ReactNode;
-  /** Element po prawej, np. licznik; ukrywany w trybie zwiniętym. */
+  /** Element on the right, e.g. a count; hidden when collapsed. */
   badge?: ReactNode;
-  /** Wyłączony element. */
+  /** Disabled item. */
   disabled?: boolean;
 }
 
-/** Sekcja nawigacji z opcjonalnym nagłówkiem. */
+/** Navigation section with an optional heading. */
 export interface SidebarSection {
-  /** Nagłówek sekcji. */
+  /** Section heading. */
   label?: string;
-  /** Elementy sekcji. */
+  /** Section items. */
   items: SidebarItem[];
 }
 
 export interface SidebarProps extends Omit<HTMLAttributes<HTMLElement>, 'onSelect'> {
-  /** Sekcje nawigacji. */
+  /** Navigation sections. */
   sections?: SidebarSection[];
-  /** Skrót: elementy bez nagłówka sekcji (alternatywa dla sections). */
+  /** Shortcut: items without a section heading (alternative to sections). */
   items?: SidebarItem[];
-  /** Zawartość nagłówka, np. logo aplikacji. */
+  /** Header content, e.g. the app logo. */
   header?: ReactNode;
-  /** Zawartość stopki, np. profil użytkownika. */
+  /** Footer content, e.g. the user profile. */
   footer?: ReactNode;
-  /** Aktywny element — tryb kontrolowany. */
+  /** Active item — controlled mode. */
   activeValue?: string;
-  /** Aktywny element na start — tryb niekontrolowany. */
+  /** Initially active item — uncontrolled mode. */
   defaultActiveValue?: string;
-  /** Wywoływane po kliknięciu elementu. */
+  /** Called when an item is clicked. */
   onSelect?: (item: SidebarItem) => void;
-  /** Zwija pasek do samej kolumny ikon — tryb kontrolowany. */
+  /** Collapses the bar to an icon-only column — controlled mode. */
   collapsed?: boolean;
-  /** Stan zwinięcia na start — tryb niekontrolowany. */
+  /** Initial collapsed state — uncontrolled mode. */
   defaultCollapsed?: boolean;
-  /** Wywoływane po zwinięciu/rozwinięciu. */
+  /** Called after collapse/expand. */
   onCollapsedChange?: (collapsed: boolean) => void;
-  /** Pokazuje przycisk zwijania w nagłówku. */
+  /** Shows a collapse button in the header. */
   collapsible?: boolean;
   'aria-label'?: string;
   className?: string;

@@ -6,29 +6,29 @@ import './Combobox.css';
 
 export interface AutocompleteProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'value' | 'defaultValue' | 'onChange' | 'type'> {
-  /** Podpowiedzi — dowolny tekst można też zostawić własny. */
+  /** Suggestions — any text can also be kept as typed. */
   options: string[];
-  /** Wpisany tekst — tryb kontrolowany. */
+  /** Typed text — controlled mode. */
   value?: string;
-  /** Tekst początkowy — tryb niekontrolowany. */
+  /** Initial text — uncontrolled mode. */
   defaultValue?: string;
-  /** Wywoływane po każdej zmianie tekstu (również po podpowiedzi). */
+  /** Called on every text change (including picking a suggestion). */
   onValueChange?: (value: string) => void;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: InputSize;
-  /** Stan błędu. */
+  /** Error state. */
   invalid?: boolean;
-  /** Wyłącza pole. */
+  /** Disables the field. */
   disabled?: boolean;
-  /** Maksymalna liczba podpowiedzi. Domyślnie 8. */
+  /** Maximum number of suggestions. Defaults to 8. */
   maxSuggestions?: number;
-  /** Etykieta dla czytników ekranu. */
+  /** Label for screen readers. */
   'aria-label'?: string;
 }
 
-/** Autocomplete — wpisywanie dowolnego tekstu z podpowiedziami pod spodem.
- *  Trafienie ma podświetlony dopasowany fragment; Enter wybiera podświetloną
- *  podpowiedź, ale własny tekst zawsze zostaje. */
+/** Autocomplete — free text input with suggestions below.
+ *  A match highlights the matched fragment; Enter picks the highlighted
+ *  suggestion, but custom text always stays. */
 export const Autocomplete = forwardRef<HTMLInputElement, AutocompleteProps>(function Autocomplete(
   {
     options,
@@ -123,7 +123,7 @@ export const Autocomplete = forwardRef<HTMLInputElement, AutocompleteProps>(func
     }
   };
 
-  // Fragment trafienia podświetlamy akcentem, reszta zostaje zwykła.
+  // The matched fragment gets the accent; the rest stays plain.
   const renderSuggestion = (suggestion: string) => {
     const index = suggestion.toLowerCase().indexOf(normalized);
     if (index < 0) return suggestion;

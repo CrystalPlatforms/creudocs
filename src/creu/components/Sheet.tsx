@@ -5,27 +5,27 @@ import { lockScroll, unlockScroll, trapTabKey, useDelayedUnmount } from './overl
 import './Sheet.css';
 
 export interface SheetProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onClose' | 'title'> {
-  /** Czy arkusz jest otwarty — tryb w pełni kontrolowany. */
+  /** Whether the sheet is open — fully controlled mode. */
   open: boolean;
-  /** Wywoływane przy żądaniu zamknięcia (Escape, klik w tło). */
+  /** Called when a close is requested (Escape, backdrop click). */
   onClose: () => void;
-  /** Tytuł arkusza. */
+  /** Sheet title. */
   title?: ReactNode;
-  /** Tekst pomocniczy pod tytułem. */
+  /** Supporting text below the title. */
   description?: ReactNode;
-  /** Treść arkusza. */
+  /** Sheet content. */
   children?: ReactNode;
-  /** Stopka z akcjami, zwykle przyciski. */
+  /** Footer with actions, usually buttons. */
   footer?: ReactNode;
-  /** Maksymalna wysokość treści. Domyślnie "md". */
+  /** Maximum content height. Defaults to "md". */
   size?: 'sm' | 'md' | 'lg';
-  /** Pokazuje uchwyt u góry arkusza. Domyślnie true. */
+  /** Shows the handle at the top of the sheet. Defaults to true. */
   showHandle?: boolean;
-  /** Etykieta arkusza dla czytników ekranu, gdy brak tytułu. Domyślnie "Sheet". */
+  /** Screen reader label for the sheet, used when there is no title. Defaults to "Sheet". */
   'aria-label'?: string;
 }
 
-/** Sheet — arkusz wysuwany od dołu ekranu w stylu mobilnym, z uchwytem i zaokrąglonym górnym brzegiem. */
+/** Sheet — a mobile-style panel sliding up from the bottom of the screen, with a handle and a rounded top edge. */
 export const Sheet = function Sheet({
   open,
   onClose,
@@ -44,7 +44,7 @@ export const Sheet = function Sheet({
   const titleId = useId();
   const descriptionId = useId();
 
-  // Przeciąganie uchwytu w dół — zwijanie arkusza.
+  // Dragging the handle down dismisses the sheet.
   const dragStartRef = useRef<number | null>(null);
   const suppressClickRef = useRef(false);
   const [dragging, setDragging] = useState(false);
@@ -64,8 +64,8 @@ export const Sheet = function Sheet({
   const mounted = useDelayedUnmount(open);
   const closing = mounted && !open;
 
-  // Panel pojawia się w DOM dopiero w kolejnym renderze (useDelayedUnmount), więc fokus
-  // idzie stąd, a nie z efektu [open] — tam rAF trafiał jeszcze na pusty ref.
+  // The panel only enters the DOM on the next render (useDelayedUnmount), so focus
+  // is set from here rather than in the [open] effect — there the rAF still hit an empty ref.
   useEffect(() => {
     if (!open || !mounted) return;
     panelRef.current?.focus();
@@ -99,7 +99,7 @@ export const Sheet = function Sheet({
     setDragging(false);
     suppressClickRef.current = true;
     if (dy > 80) {
-      // Zostawiamy dragDy — animacja wyjścia rusza z aktualnego położenia.
+      // We keep dragDy — the exit animation starts from the current position.
       onClose();
       return;
     }
@@ -108,7 +108,7 @@ export const Sheet = function Sheet({
       onClose();
       return;
     }
-    setDragDy(0); // nie doszarpnięty — wraca na miejsce
+    setDragDy(0); // not flicked hard enough — moves back into place
   };
 
   const onHandleClick = () => {

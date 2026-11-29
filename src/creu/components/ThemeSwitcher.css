@@ -1,5 +1,5 @@
-/* Creu Theme Switcher — segment light / dark / system; wygląd prowadzi Toggle Group.
-   Pozycje mogą rosnąć, gdy aplikacja rozciągnie grupę na całą szerokość. */
+/* Creu Theme Switcher — a light / dark / system segment; Toggle Group drives the look.
+   The segments can grow when the app stretches the group to full width. */
 
 .creu-theme-switcher {
   max-width: 100%;

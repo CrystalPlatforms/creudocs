@@ -5,15 +5,15 @@ import type { ButtonSize, ButtonVariant } from './Button';
 import './FloatingActionButton.css';
 
 export interface FloatingActionButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Ikona akcji. */
+  /** Action icon. */
   children: ReactNode;
-  /** Dostępna nazwa (aria-label). FAB niesie samą ikonę, więc jest wymagany. */
+  /** Accessible name (aria-label). The FAB carries only an icon, so it is required. */
   label: string;
-  /** Styl — jak w Button. Domyślnie "accent". */
+  /** Style — same as Button. Defaults to "accent". */
   variant?: ButtonVariant;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: ButtonSize;
-  /** Przykleja FAB do prawego dolnego rogu okna, nad treścią strony. */
+  /** Pins the FAB to the bottom-right corner of the window, above the page content. */
   fixed?: boolean;
 }
 

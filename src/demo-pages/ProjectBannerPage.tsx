@@ -1,8 +1,8 @@
 import { Avatar, Badge, Button, Image, ProjectBanner } from '../creu';
 import { IconExternalLink, IconSettings, IconStar, IconUsers } from '@tabler/icons-react';
 import { gradientPhoto, portrait } from './demo-media';
+import { iconProps } from './demo-helpers';
 
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
 const column = { flexDirection: 'column', alignItems: 'stretch', gap: 20 } as const;
 const cover = gradientPhoto('#1e3a8a', '#f472b6', 1200, 400);
 

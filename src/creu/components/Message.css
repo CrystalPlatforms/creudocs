@@ -1,5 +1,5 @@
-/* Creu Message — wiersz czatu: avatar + meta + treść.
-   Wariant own odwraca układ i barwi dymek akcentem Creu. */
+/* Creu Message — chat row: avatar + meta + content.
+   The own variant flips the layout and tints the bubble with the Creu accent. */
 
 .creu-message {
   display: flex;
@@ -73,7 +73,7 @@
   overflow-wrap: break-word;
 }
 
-/* Wiadomość własna */
+/* Own message */
 .creu-message--own {
   flex-direction: row-reverse;
 }

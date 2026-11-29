@@ -7,31 +7,31 @@ import type { DialogSize } from './Dialog';
 import './AlertDialog.css';
 
 export interface AlertDialogProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onClose' | 'title'> {
-  /** Czy okno jest otwarte — tryb w pełni kontrolowany. */
+  /** Whether the dialog is open — fully controlled mode. */
   open: boolean;
-  /** Wywoływane przy żądaniu zamknięcia (Escape, Anuluj, potwierdzenie). */
+  /** Called when a close is requested (Escape, Cancel, confirm). */
   onClose: () => void;
-  /** Tytuł okna. */
+  /** Dialog title. */
   title: ReactNode;
-  /** Treść pytania — opis konsekwencji. */
+  /** Question body — describe the consequences. */
   children?: ReactNode;
-  /** Etykieta przycisku potwierdzenia. Domyślnie "Confirm". */
+  /** Confirm button label. Defaults to "Confirm". */
   confirmLabel?: string;
-  /** Etykieta przycisku anulowania. Domyślnie "Cancel". */
+  /** Cancel button label. Defaults to "Cancel". */
   cancelLabel?: string;
-  /** Wywoływane po potwierdzeniu; potem okno się zamyka. */
+  /** Called on confirm; the dialog then closes. */
   onConfirm?: () => void;
-  /** Akcja krytyczna — czerwony przycisk potwierdzenia. Domyślnie true. */
+  /** Destructive action — red confirm button. Defaults to true. */
   destructive?: boolean;
-  /** Blokuje przycisk potwierdzenia, np. do czasu wpisania frazy. */
+  /** Disables the confirm button, e.g. until a phrase is typed. */
   confirmDisabled?: boolean;
-  /** Rozmiar okna. Domyślnie "sm". */
+  /** Dialog size. Defaults to "sm". */
   size?: DialogSize;
-  /** Etykieta okna dla czytników ekranu. Domyślnie "Alert". */
+  /** Dialog label for screen readers. Defaults to "Alert". */
   'aria-label'?: string;
 }
 
-/** Alert Dialog — wymagające okno potwierdzenia; nie zamyka się klikiem w tło. */
+/** Alert Dialog — insistent confirmation dialog; does not close on backdrop click. */
 export const AlertDialog = function AlertDialog({
   open,
   onClose,
@@ -53,7 +53,7 @@ export const AlertDialog = function AlertDialog({
   const titleId = useId();
   const descriptionId = useId();
 
-  // Fokus startuje na przycisku anulowania — najbezpieczniejszej akcji.
+  // Focus starts on the cancel button — the safest action.
   useEffect(() => {
     if (!open) return;
     restoreFocusRef.current = document.activeElement as HTMLElement | null;
@@ -67,8 +67,8 @@ export const AlertDialog = function AlertDialog({
   const mounted = useDelayedUnmount(open);
   const closing = mounted && !open;
 
-  // Panel pojawia się w DOM dopiero w kolejnym renderze (useDelayedUnmount), więc fokus
-  // na Anuluj idzie stąd, a nie z efektu [open] — tam rAF trafiał jeszcze na pusty ref.
+  // The panel only enters the DOM on the next render (useDelayedUnmount), so focusing
+  // Cancel happens here rather than in the [open] effect — there the rAF still hit an empty ref.
   useEffect(() => {
     if (!open || !mounted) return;
     cancelRef.current?.focus();

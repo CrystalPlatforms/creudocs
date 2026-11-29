@@ -54,10 +54,9 @@ export default function ContainerPage() {
       <section className="docs-section">
         <h2>Page structure</h2>
         <div className="docs-canvas">
-          {/* Jeden dokument = jeden Box; strefy to Containery na trzech powierzchniach systemu:
-              podniesiony nagłówek, płaska treść, wklęśnięta stopka. Container daje odstęp
-              poziomy (padding), pionowy stref dochodzi z paddingBlock — minimum krok skali
-              od każdej krawędzi. */}
+          {/* One document = one Box; the zones are Containers on three system surfaces:
+              a raised header, flat body, inset footer. Container provides the horizontal
+              padding; the vertical rhythm comes from paddingBlock — minimum one scale step. */}
           <Box as="article" surface="bordered" padding="none" style={{ width: '100%', overflow: 'hidden' }}>
             <Container
               as="header"

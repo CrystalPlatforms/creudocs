@@ -10,8 +10,8 @@ import {
   IconUsers,
 } from '@tabler/icons-react';
 import { portrait } from './demo-media';
+import { iconProps } from './demo-helpers';
 
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
 const column = { flexDirection: 'column', alignItems: 'flex-start' } as const;
 
 const objects = [

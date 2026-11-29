@@ -5,23 +5,23 @@ import './InputOTP.css';
 export type InputOTPSize = 'sm' | 'md' | 'lg';
 
 export interface InputOTPProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
-  /** Liczba pól. Domyślnie 6. */
+  /** Number of boxes. Defaults to 6. */
   length?: number;
-  /** Wpisany kod — tryb kontrolowany. */
+  /** Entered code — controlled mode. */
   value?: string;
-  /** Kod początkowy — tryb niekontrolowany. */
+  /** Initial code — uncontrolled mode. */
   defaultValue?: string;
-  /** Wywoływane po każdej zmianie kodu. */
+  /** Called on every code change. */
   onValueChange?: (value: string) => void;
-  /** Zamienia znaki na kropki. */
+  /** Renders characters as dots. */
   masked?: boolean;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: InputOTPSize;
-  /** Stan błędu. */
+  /** Error state. */
   invalid?: boolean;
-  /** Wyłącza pole. */
+  /** Disables the field. */
   disabled?: boolean;
-  /** Etykieta dla czytników ekranu. */
+  /** Label for screen readers. */
   'aria-label'?: string;
 }
 
@@ -31,9 +31,9 @@ const sizeClass: Record<InputOTPSize, string> = {
   lg: 'creu-input-otp--lg',
 };
 
-/** Input OTP — ciąg pól na jednorazowy kod. Znak wpisywany w polu
- *  przesuwa fokus do następnej kostki, Backspace cofa, wklejenie kodu
- *  rozlewa się po polach od początku. */
+/** Input OTP — a row of boxes for a one-time code. A character typed into a box
+ *  moves focus to the next one, Backspace steps back, and pasting a code
+ *  spreads it across the boxes from the start. */
 export const InputOTP = forwardRef<HTMLDivElement, InputOTPProps>(function InputOTP(
   {
     length = 6,
@@ -73,7 +73,6 @@ export const InputOTP = forwardRef<HTMLDivElement, InputOTPProps>(function Input
 
   const handleChange = (index: number, raw: string) => {
     if (raw === '') {
-      // Skasowanie znaku w polu
       setCharAt(index, ' ');
       return;
     }

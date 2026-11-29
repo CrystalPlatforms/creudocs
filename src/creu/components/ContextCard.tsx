@@ -4,7 +4,7 @@ import { ButtonGroupContext } from './Button';
 import type { ButtonSize, ButtonVariant } from './Button';
 import './ContextCard.css';
 
-/** Położenie karty względem wyzwalacza. */
+/** Card position relative to the trigger. */
 export type ContextCardPlacement =
   | 'bottom-start'
   | 'bottom-end'
@@ -12,33 +12,33 @@ export type ContextCardPlacement =
   | 'top-end';
 
 export interface ContextCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onClick' | 'onOpenChange' | 'title'> {
-  /** Ikona lub avatar na górze karty. */
+  /** Icon or avatar at the top of the card. */
   icon?: ReactNode;
-  /** Tytuł encji. */
+  /** Entity title. */
   title: ReactNode;
-  /** Krótki opis pod tytułem. */
+  /** Short description under the title. */
   description?: ReactNode;
-  /** Dodatkowy wiersz metadanych pod opisem. */
+  /** Extra metadata row under the description. */
   meta?: ReactNode;
-  /** Stopka z akcjami, zwykle przyciski. */
+  /** Footer with actions, usually buttons. */
   footer?: ReactNode;
-  /** Tekst wyzwalacza. */
+  /** Trigger text. */
   children?: ReactNode;
-  /** Położenie karty. Domyślnie "bottom-start". */
+  /** Card placement. Defaults to "bottom-start". */
   placement?: ContextCardPlacement;
-  /** Szerokość karty w px. Domyślnie 320. */
+  /** Card width in px. Defaults to 320. */
   width?: number;
-  /** Styl wyzwalacza — jak w Button. Domyślnie "bordered". */
+  /** Trigger style — same as Button. Defaults to "bordered". */
   variant?: ButtonVariant;
-  /** Rozmiar wyzwalacza. Domyślnie "md"; nadpisywany przez ButtonGroup. */
+  /** Trigger size. Defaults to "md"; overridden by ButtonGroup. */
   size?: ButtonSize;
-  /** Wywoływane przy każdej zmianie stanu otwarcia. */
+  /** Called on every open-state change. */
   onOpenChange?: (open: boolean) => void;
-  /** Wyłącza wyzwalacz. */
+  /** Disables the trigger. */
   disabled?: boolean;
 }
 
-/** Context Card — strukturyzowana karta podglądu encji otwierana klikiem. */
+/** Context Card — a structured entity-preview card opened by click. */
 export const ContextCard = function ContextCard({
   icon,
   title,
@@ -68,7 +68,7 @@ export const ContextCard = function ContextCard({
     onOpenChange?.(next);
   }, [onOpenChange]);
 
-  // Klik poza komponentem zamyka kartę.
+  // A click outside the component closes the card.
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
@@ -78,7 +78,7 @@ export const ContextCard = function ContextCard({
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [open, setOpenState]);
 
-  // Karta otwiera się w dole; gdy brakuje miejsca, a jest nad — w górę.
+  // The card opens downward; when there is no room below but room above — it flips up.
   useLayoutEffect(() => {
     if (!open) return;
     const root = rootRef.current;
@@ -105,7 +105,7 @@ export const ContextCard = function ContextCard({
   const vertical = flipUp ? 'top' : 'bottom';
   const horizontal = placement.endsWith('end') ? 'end' : 'start';
 
-  // Etykieta tylko z tytułu tekstowego — z elementu React nie da się jej bezpiecznie wyciągnąć.
+  // Label from the text title only — it cannot be safely extracted from a React element.
   const titleText = typeof title === 'string' ? title : undefined;
 
   return (

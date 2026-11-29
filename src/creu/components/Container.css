@@ -1,6 +1,6 @@
-/* Creu Container — wyśrodkowana kolumna o ograniczonej szerokości.
-   Odstęp poziomy jest częścią szerokości (border-box), więc wąskie ekrany nie
-   potrzebują osobnego kroku. */
+/* Creu Container — a centered column with a limited width.
+   The horizontal padding is part of the width (border-box), so narrow screens don't
+   need a separate step. */
 
 .creu-container {
   --creu-container-max: 760px;

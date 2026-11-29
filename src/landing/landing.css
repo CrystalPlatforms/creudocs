@@ -1,6 +1,6 @@
 /*
- * Landing CreuDocs — klasyczny CSS na tokenach --creu-* (bez Tailwind).
- * Prefiks klas: landing-. Motyw sterują tokeny z src/creu/tokens.css.
+ * CreuDocs landing — classic CSS on the --creu-* tokens (no Tailwind).
+ * Class prefix: landing-. Theme is driven by the tokens in src/creu/tokens.css.
  */
 
 .landing {
@@ -13,7 +13,7 @@
 
 .landing-main {
   flex: 1;
-  /* Fokus z skip linka jest programowy — ring wokół całego main nie jest potrzebny */
+  /* The skip link moves focus programmatically — no ring needed around all of main */
   outline: none;
 }
 
@@ -23,8 +23,6 @@
   margin-inline: auto;
   padding-inline: clamp(16px, 4vw, 32px);
 }
-
-/* ------------------------------- Skip link ------------------------------- */
 
 .landing-skip {
   position: absolute;
@@ -46,10 +44,8 @@
   transform: translateY(0);
 }
 
-/* --------------------------------- Header --------------------------------- */
-
 .landing-header {
-  /* Geometria jak przy logo 44 px: hero ma stać dokładnie tam, gdzie stał */
+  /* Geometry kept from the 44px logo layout: the hero must stay exactly where it was */
   padding-block: 18px;
 }
 
@@ -61,10 +57,10 @@
 }
 
 /*
- * Duże logo wyrastające z kompaktowego headera: w flow zostaje box 44x44
- * (stara wysokość headera = niezmieniona pozycja hero), a sam obraz jest
- * absolute od lewej-górnej krawędzi i rośnie ponad pustą strefę hero.
- * Cały widoczny obraz siedzi w linku; z-index 2 bije hero grid (z-index 1).
+ * Large logo growing out of the compact header: a 44x44 box stays in flow
+ * (the old header height keeps the hero position unchanged), while the image
+ * itself is absolute from the top-left corner and grows over the hero's empty zone.
+ * The whole visible image sits inside the link; z-index 2 beats the hero grid (z-index 1).
  */
 .landing-brand {
   position: relative;
@@ -82,8 +78,8 @@
   z-index: 2;
 }
 
-/* Mobile: tytuł hero stoi przy ~108 px, nav sięga do ~x=123 — mieści się
-   tam logo max ~84 px (pomiar, zapas 6 px do tytułu); min() chroni <324 px */
+/* Mobile: the hero title sits at ~108px and the nav reaches ~x=123 — a logo of at
+   most ~84px fits there (measured, 6px of clearance before the title); min() protects <324px */
 @media (max-width: 1023.98px) {
   .landing-brand img {
     height: min(84px, 26vw);
@@ -95,8 +91,6 @@
   align-items: center;
   gap: 20px;
 }
-
-/* ---------------------------------- Hero ---------------------------------- */
 
 .landing-hero {
   position: relative;
@@ -138,13 +132,13 @@
   gap: 12px;
 }
 
-/* CTA to nawigacja (<a>), nie <button>: Button.css nie przewiduje podkreślenia linków */
+/* The CTA is navigation (<a>), not a <button>: Button.css has no notion of link underlines */
 .landing-hero__actions a.creu-button {
   text-decoration: none;
 }
 
-/* Tarcza shadera — maska rounded-full z referencji; canvas 1440x810 wystaje
-   poza koło i jest przycinany, żeby kolory sięgały krawędzi maski */
+/* Shader disc — rounded-full mask from the reference; the 1440x810 canvas overflows
+   the circle and gets cropped so the colors reach the mask edges */
 .landing-hero__visual {
   display: flex;
   justify-content: center;
@@ -155,8 +149,8 @@
   width: min(44vw, 520px);
   aspect-ratio: 1;
   overflow: hidden;
-  /* Bez tła i bordera: widać wyłącznie shader; przezroczyste partie
-     (colorBack) pokazują tło strony */
+  /* No background and no border: only the shader is visible; its transparent parts
+     (colorBack) show the page background */
   border-radius: var(--creu-radius-pill);
 }
 
@@ -173,7 +167,7 @@
   cursor: default;
 }
 
-/* Placeholder na czas ładowania chunka shadera — bez koła, tylko delikatny zmysł gradientu */
+/* Placeholder while the shader chunk loads — no disc, just a faint sense of gradient */
 .landing-shader-fallback {
   position: absolute;
   inset: 0;
@@ -185,8 +179,8 @@
   );
 }
 
-/* Pas shadera na mobile — "świetlisty horyzont": pełna szerokość, kotwica
-   w dolnej krawędzi hero, canvas przycinany pasem; dekoracyjny, bez dotyku */
+/* Mobile shader strip — a "glowing horizon": full width, anchored to the hero's
+   bottom edge, canvas cropped to the band; decorative, untouchable */
 .landing-shader-strip {
   display: none;
   position: absolute;
@@ -200,8 +194,8 @@
 .landing-shader-strip__fade {
   position: absolute;
   inset: 0;
-  /* Mocny fade u góry: pas zanurza się w tle strony, treść nad nim jest czytelna;
-     dół zmiękcza cięcie na granicy sekcji */
+  /* Strong fade at the top: the strip sinks into the page background and the content
+     above it stays readable; the bottom softens the cut at the section boundary */
   background: linear-gradient(
     180deg,
     var(--creu-bg) 0%,
@@ -220,7 +214,7 @@
     min-height: calc(100svh - 96px);
   }
 
-  /* Kolizja kursora ze scroll hijackiem ma sens tylko nad tarczą; pas mobile jest ukryty */
+  /* The cursor colliding with the scroll hijack only makes sense over the disc; the mobile strip is hidden */
   .landing-shader-strip {
     display: none;
   }
@@ -235,14 +229,12 @@
     display: block;
   }
 
-  /* Treść z przyciskami kończy się nad widoczną częścią pasa (fade trzyma
-     pełne tło do ~22% wysokości pasa), więc nic nie wchodzi na jasne pasma */
+  /* The content with buttons ends above the strip's visible part (the fade holds
+     full background down to ~22% of the strip height), so nothing sits on the bright bands */
   .landing-hero__grid {
     padding-bottom: clamp(200px, 28vh, 280px);
   }
 }
-
-/* -------------------------------- Sekcje -------------------------------- */
 
 .landing-section {
   border-top: 1px solid var(--creu-border);
@@ -253,8 +245,6 @@
   margin: 10px 0 0;
   max-width: 44rem;
 }
-
-/* ------------------------------ Live showcase ------------------------------ */
 
 .landing-showcase {
   display: grid;
@@ -283,7 +273,7 @@
   gap: 18px;
 }
 
-/* Krótka lista aktywności w karcie digest — wypełnia body i pokazuje StatusDot */
+/* Short activity list inside the digest card — fills the body and shows off StatusDot */
 .landing-feed {
   display: flex;
   flex-direction: column;
@@ -316,8 +306,6 @@
   }
 }
 
-/* ------------------------------- Advantages ------------------------------- */
-
 .landing-advantages {
   display: grid;
   gap: 16px;
@@ -343,7 +331,7 @@
   height: 40px;
   border-radius: var(--creu-radius-md);
   background: var(--creu-accent-soft);
-  /* ring, nie accent: w ciemnym motywie accent (#167c51) znika na ciemnym tle */
+  /* ring, not accent: in the dark theme accent (#167c51) vanishes against the dark surface */
   color: var(--creu-ring);
 }
 
@@ -373,13 +361,11 @@
   }
 }
 
-/* --------------------------------- Tiles --------------------------------- */
-
 .landing-tiles {
   display: flex;
   gap: 12px;
-  /* overflow-x auto przycina też w osi Y — padding-top jest zapasem na
-     uniesienie kafelka przy hoverze (-3 px), margin mniejszy żeby rytm został */
+  /* overflow-x auto also clips the Y axis — the padding-top is headroom for the
+     hover lift (-3px), the margin is smaller so the rhythm survives */
   margin: 16px 0 0;
   padding: 12px 0 10px;
   list-style: none;
@@ -404,7 +390,7 @@
   background: var(--creu-surface);
   color: var(--creu-fg);
   text-decoration: none;
-  /* Tylko transform/opacity/kolor — subtelny dryf na hover */
+  /* transform/opacity/color only — a subtle drift on hover */
   transition:
     transform var(--creu-duration) var(--creu-ease),
     border-color var(--creu-duration-fast) var(--creu-ease),
@@ -429,7 +415,7 @@
   font-size: 12px;
 }
 
-/* Mini-podglądy kafelków — sam CSS/SVG na tokenach, aria-hidden w markupie */
+/* Tile previews — pure CSS/SVG on tokens, aria-hidden in the markup. */
 
 .landing-mock-button {
   padding: 7px 14px;
@@ -583,8 +569,6 @@
   stroke: var(--creu-border-strong);
   stroke-width: 2;
 }
-
-/* --------------------------------- Footer --------------------------------- */
 
 .landing-footer {
   border-top: 1px solid var(--creu-border);

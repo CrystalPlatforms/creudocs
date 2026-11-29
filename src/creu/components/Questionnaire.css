@@ -1,5 +1,5 @@
-/* Creu Questionnaire — karta ankiety z walidacją pytań wymaganych.
-   Po wysłaniu zostaje potwierdzenie zamiast pytań. */
+/* Creu Questionnaire — survey card with required-question validation.
+   After submitting, a confirmation replaces the questions. */
 
 .creu-questionnaire {
   display: flex;

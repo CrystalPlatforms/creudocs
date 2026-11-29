@@ -1,5 +1,5 @@
-/* Creu Link — link tekstowy:
-   spoczynek bez podkreślenia → hover odsłania podkreślenie → klik przyciemnia. */
+/* Creu Link — text link:
+   rest without underline → hover reveals the underline → click darkens. */
 
 .creu-link {
   color: var(--creu-accent);
@@ -23,7 +23,7 @@
   color: var(--creu-accent-hover);
 }
 
-/* quiet — link wtrącony w tekst, kolor treści */
+/* quiet — link embedded in text, content color */
 .creu-link--quiet {
   color: inherit;
 }

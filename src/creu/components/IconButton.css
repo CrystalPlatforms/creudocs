@@ -1,5 +1,5 @@
-/* Creu Icon Button — przycisk tylko z ikoną (kwadratowy lub okrągły).
-   Wzorzec jak w Button: spoczynek bez cienia → hover z obramowaniem → klik wciśnięty do środka. */
+/* Creu Icon Button — button with an icon only (square or round).
+   Pattern as in Button: rest without shadow → hover with border → click pressed inward. */
 
 .creu-icon-button {
   position: relative;
@@ -50,7 +50,7 @@
   border-radius: var(--creu-radius-pill);
 }
 
-/* bordered — przycisk domyślny */
+/* bordered — default button */
 .creu-icon-button--bordered:hover {
   border-color: var(--creu-border-strong);
 }
@@ -60,7 +60,7 @@
   box-shadow: var(--creu-inset);
 }
 
-/* plain — sama ikona, bez ramki */
+/* plain — icon only, no border */
 .creu-icon-button--plain {
   background: transparent;
 }
@@ -73,7 +73,7 @@
   box-shadow: var(--creu-inset-soft);
 }
 
-/* accent — główna akcja, wypełniona zielenią Creu */
+/* accent — primary action, filled with Creu green */
 .creu-icon-button--accent {
   background: var(--creu-accent);
   color: var(--creu-accent-fg);
@@ -87,7 +87,7 @@
   box-shadow: var(--creu-inset-accent);
 }
 
-/* destructive — akcja krytyczna */
+/* destructive — critical action */
 .creu-icon-button--destructive {
   background: var(--creu-surface);
   color: var(--creu-destructive);
@@ -133,10 +133,10 @@
   height: 20px;
 }
 
-/* Zmiana ikony — sekwencyjny blur bez przemieszczania:
-   stara ikona rozmywa się i znika (--swap--out), a po jej czasie
-   nowa pojawia się z rozmycia (--swap--in, opóźniona o fazę out).
-   Ikony muszą różnić się typem albo key-em — patrz iconId w IconButton.tsx. */
+/* Icon swap — sequential blur without movement:
+   the old icon blurs out and disappears (--swap--out), and after its time
+   the new one fades in from a blur (--swap--in, delayed by the out phase).
+   Icons must differ in type or key — see iconId in IconButton.tsx. */
 .creu-icon-button__swap {
   display: inline-flex;
   align-items: center;
@@ -177,7 +177,7 @@
   }
 }
 
-/* Loader — te same kropki co w Button (nazwy keyframes współdzielone, definicje identyczne). */
+/* Loader — the same dots as in Button (keyframes names shared, definitions identical). */
 .creu-icon-button__loader {
   position: relative;
   display: inline-flex;

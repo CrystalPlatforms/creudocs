@@ -5,20 +5,20 @@ import type { CreuSpace } from './space';
 import './Masonry.css';
 
 export interface MasonryProps extends HTMLAttributes<HTMLDivElement> {
-  /** Liczba kolumn albo "auto" — tyle, ile się zmieści przy minColumnWidth. Domyślnie "auto". */
+  /** Number of columns, or "auto" — as many as fit at minColumnWidth. Defaults to "auto". */
   columns?: number | 'auto';
-  /** Najmniejsza szerokość kolumny dla columns="auto". Domyślnie 220. */
+  /** Smallest column width for columns="auto". Defaults to 220. */
   minColumnWidth?: number | string;
-  /** Odstęp między kafelkami — w poziomie i w pionie. Domyślnie "md". */
+  /** Gap between tiles — horizontal and vertical. Defaults to "md". */
   gap?: CreuSpace;
-  /** Kafelki — każdy dziecko dostaje własną komórkę. */
+  /** Tiles — each child gets its own cell. */
   children?: ReactNode;
 }
 
 /**
- * Masonry — kolumny o nierównych kafelkach, ułożone bez luk w wierszach (CSS multi-column, bez JS).
- * Kolejność w DOM jest kolejnością czytania: wizualnie kolumny biegną od góry do dołu,
- * a kolejne kolumny od lewej do prawej — jak w tekście wielokolumnowym.
+ * Masonry — columns of uneven tiles, laid out without row gaps (CSS multi-column, no JS).
+ * DOM order is the reading order: visually, columns run top to bottom,
+ * then successive columns run left to right — like multi-column text.
  */
 export const Masonry = forwardRef<HTMLDivElement, MasonryProps>(function Masonry(
   { columns = 'auto', minColumnWidth = 220, gap = 'md', className, style, children, ...rest },
@@ -27,7 +27,7 @@ export const Masonry = forwardRef<HTMLDivElement, MasonryProps>(function Masonry
   const classes = ['creu-masonry', spaceClass('masonry', 'gap', gap)];
   if (className) classes.push(className);
 
-  // Szerokość kolumny zamiast liczby: przeglądarka sama dobiera liczbę do dostępnej szerokości.
+  // Column width instead of count: the browser picks the count that fits the available width.
   const columnStyle = {
     ...(columns === 'auto'
       ? { columnWidth: toLength(minColumnWidth), columnCount: 'auto' }

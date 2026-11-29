@@ -133,8 +133,8 @@ a:focus-visible {
   place-self: center;
 }
 
-/* Zabezpieczenie: logo w intro nigdy nie przekroczy kontenera,
-   nawet gdyby CSS komponentu BlurLens nie doładował się w karcie. */
+/* Safety net: the intro logo never exceeds its container, even if the
+   BlurLens component CSS hasn't loaded in the tab. */
 .introduction-logo img {
   max-width: 100%;
   height: auto;
@@ -149,7 +149,7 @@ a:focus-visible {
   text-align: center;
 }
 
-/* Pozycja przełącznika motywu; wygląd pochodzi z komponentu IconButton (src/creu). */
+/* Positions the theme toggle; its look comes from the IconButton component (src/creu). */
 .theme-toggle {
   position: absolute;
   top: 22px;
@@ -180,13 +180,11 @@ a:focus-visible {
   }
 }
 
-/* Strona dokumentacji komponentu */
-
 .main-content--docs {
   display: block;
-  /* .main-content ma place-items: start; w układzie blokowym Chrome stosuje je też
-     do osi poziomej i zwęża bloki do szerokości treści — strona dokumentacji ma
-     zajmować całą kolumnę (do 760 px), niezależnie od tego, jak szeroka jest treść. */
+  /* .main-content sets place-items: start; in block layout Chrome also applies it to
+     the horizontal axis and shrinks blocks to content width — docs pages must fill
+     the whole column (up to 760 px) no matter how wide their content is. */
   justify-items: stretch;
   padding: 44px clamp(24px, 5vw, 64px) 80px;
 }
@@ -242,8 +240,6 @@ a:focus-visible {
   width: 360px;
 }
 
-/* Auto-check w demo Input OTP — zwinięte pole zamienia się w dużą ikonę
-   z animacją wskoczenia */
 .docs-otp-result {
   display: flex;
   flex-direction: column;
@@ -277,7 +273,6 @@ a:focus-visible {
   }
 }
 
-/* Auto-check — dwie kolumny (Valid / Invalid) z pionowym dividerem */
 .docs-otp-autocheck {
   align-items: stretch;
 }
@@ -306,8 +301,6 @@ a:focus-visible {
     padding: 24px 16px 64px;
   }
 }
-
-/* Zwijanie sidebaru */
 
 .app-shell {
   transition: grid-template-columns 220ms ease;
@@ -341,7 +334,7 @@ a:focus-visible {
   }
 }
 
-/* Demo helpers — tylko strony dokumentacji komponentów */
+/* Demo helpers — used by the component docs pages only. */
 .docs-hint {
   margin: 10px 4px 0;
   color: var(--creu-fg-muted);
@@ -392,14 +385,14 @@ a:focus-visible {
   font-size: 12px;
 }
 
-/* Demo Table — wąska kolumna z checkboxem (jak w Data Table) */
+/* Demo Table — narrow column holding the row checkbox (mirrors Data Table). */
 .docs-table-check {
   width: 1%;
   padding-right: 4px;
   white-space: nowrap;
 }
 
-/* Demo Card — wyzwalacz DropdownMenu z samą ikoną (⋮): bez strzałki, kwadratowy */
+/* Demo Card — icon-only (⋮) DropdownMenu trigger: no chevron, square shape. */
 .docs-icon-menu .creu-dropdown__chevron {
   display: none;
 }
@@ -410,7 +403,7 @@ a:focus-visible {
   padding: 0;
 }
 
-/* Demo Layout — widoczny kafelek i ramka do demo układu (Box, Container, Grid, Stack, Masonry) */
+/* Demo Layout — visible tile and dashed frame for the layout demos (Box, Container, Grid, Stack, Masonry). */
 .docs-tile {
   display: flex;
   align-items: center;
@@ -448,9 +441,10 @@ a:focus-visible {
   white-space: nowrap;
 }
 
-/* Demo App Shell — Tabs w wąskiej powłoce na całą szerokość pasma: aktywny tab ma ikonę
-   i etykietę, pozostałe tylko ikonę (etykieta zostaje w drzewie dostępności jako nazwa).
-   Zmiana aktywnego taba animuje flex-grow (tab rośnie / kurczy się), etykieta wchodzi opacity. */
+/* Demo App Shell — Tabs across a narrow shell band: the active tab shows icon
+   plus label, the others icon only (each label stays in the accessibility tree as
+   the tab's name). Switching tabs animates flex-grow (the active tab grows and the
+   rest shrink) while the label fades in through opacity. */
 .docs-tabs-icons .creu-tabs__list {
   display: flex;
   width: 100%;

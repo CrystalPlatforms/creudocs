@@ -11,23 +11,23 @@ import './DatePicker.css';
 export type DateRange = [globalThis.Date | null, globalThis.Date | null];
 
 export interface DateRangePickerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
-  /** Zakres — tryb kontrolowany. `[start, end]`, `null` = nie wybrano. */
+  /** Range — controlled mode. `[start, end]`, `null` = not picked yet. */
   value?: DateRange;
-  /** Zakres początkowy — tryb niekontrolowany. */
+  /** Initial range — uncontrolled mode. */
   defaultValue?: DateRange;
-  /** Wywoływane po każdym kliku w kalendarz (pierwszy klik = start). */
+  /** Called on every calendar click (first click = start). */
   onValueChange?: (range: DateRange) => void;
-  /** Tekst, gdy nic nie wybrano. */
+  /** Text shown when nothing is selected. */
   placeholder?: string;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: InputSize;
-  /** Stan błędu. */
+  /** Error state. */
   invalid?: boolean;
-  /** Wyłącza pole. */
+  /** Disables the field. */
   disabled?: boolean;
-  /** Pokazuje przycisk czyszczenia przy pełnym zakresie. */
+  /** Shows a clear button once the full range is picked. */
   clearable?: boolean;
-  /** Etykieta dla czytników ekranu. */
+  /** Label for screen readers. */
   'aria-label'?: string;
 }
 
@@ -35,8 +35,8 @@ const crossIcon = <IconX size={12} />;
 
 const chevronIcon = <IconChevronDown size={14} className="creu-date-picker__chevron" />;
 
-/** Krótki zapis zakresu — rok tylko przy dacie końcowej (i przy starcie,
- *  gdy lata się różnią), żeby obie daty mieściły się w polu. */
+/** Compact range format — the year only on the end date (and on the start
+ *  date when the years differ), so both dates fit in the field. */
 const formatRange = (start: globalThis.Date | null, end: globalThis.Date | null) => {
   if (!start || !end) return '';
   const sameYear = start.getFullYear() === end.getFullYear();
@@ -57,9 +57,9 @@ const before = (a: globalThis.Date, b: globalThis.Date) =>
   new Date(a.getFullYear(), a.getMonth(), a.getDate()).getTime()
     < new Date(b.getFullYear(), b.getMonth(), b.getDate()).getTime();
 
-/** Date Range Picker — klik pierwszy stawia początek, drugi koniec
- *  (klik przed początkiem zamienia je miejscami). Środek zakresu świeci
- *  miękką zielenią, końce pełnym akcentem. */
+/** Date Range Picker — the first click sets the start, the second the end
+ *  (a click before the start swaps the two). The middle of the range glows
+ *  soft green, the endpoints full accent. */
 export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(function DateRangePicker(
   {
     value,

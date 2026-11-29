@@ -1,9 +1,9 @@
-/* Creu Chart — wspólny chrome wykresów: tekst osi w kolorze muted, siatka
-   i osie jako cienkie linie pełne (nigdy kreskowane), tooltip, legenda,
-   ukryta tabela z danymi i animacja wejścia (tylko transform i opacity,
-   wyłączona przy prefers-reduced-motion). Tekst nigdy nie nosi koloru serii. */
+/* Creu Chart — shared chart chrome: axis text in muted color, grid
+   and axes as thin solid lines (never dashed), tooltip, legend,
+   a hidden data table and an entrance animation (transform and opacity only,
+   disabled under prefers-reduced-motion). Text never carries a series color. */
 
-/* Korzeń wykresu (kontener pomiaru) — pozycjonowany, bo tooltip jest jego dzieckiem. */
+/* Chart root (the measuring container) — positioned, because the tooltip is its child. */
 .creu-chart-root {
   position: relative;
   box-sizing: border-box;
@@ -55,7 +55,7 @@
   pointer-events: none;
 }
 
-/* Pole trafienia — przezroczyste, szersze niż znacznik; pierścień focusu w środku */
+/* Hit area — transparent, wider than the marker; focus ring in the middle */
 .creu-chart__hit {
   fill: transparent;
   stroke: transparent;
@@ -68,7 +68,7 @@
   stroke-width: 2;
 }
 
-/* Hover — seria (grupa) poza aktywną kategorią przygasa */
+/* Hover — series (group) outside the active category dims */
 .creu-chart-root[data-hover] .creu-chart__bar-group:not([data-active]) {
   opacity: 0.55;
 }
@@ -96,7 +96,7 @@
   line-height: 1.5;
   white-space: nowrap;
   pointer-events: none;
-  /* Przesuwanie do innej kategorii animuje transform; wejście — łagodne pojawienie się. */
+  /* Moving to another category animates the transform; the entrance is a gentle fade-in. */
   transition: transform var(--creu-duration) var(--creu-ease);
   animation: creu-chart-fade var(--creu-duration-fast) var(--creu-ease);
 }
@@ -131,7 +131,7 @@
   text-overflow: ellipsis;
 }
 
-/* Legenda */
+/* Legend */
 .creu-chart__legend {
   display: flex;
   flex-wrap: wrap;
@@ -190,8 +190,8 @@ button.creu-chart__legend-button:focus-visible {
   border-radius: 1px;
 }
 
-/* Tekstowa alternatywa — ukryta wizualnie na wrapperze (tabela sama ignoruje overflow i clip-path),
-   dostępna dla czytników ekranu */
+/* Text alternative — visually hidden on the wrapper (the table itself ignores overflow and clip-path),
+   available to screen readers */
 .creu-chart__sr {
   position: absolute;
   width: 1px;
@@ -215,7 +215,7 @@ button.creu-chart__legend-button:focus-visible {
   text-align: left;
 }
 
-/* Animacja wejścia — słupki rosną od baseline'u, linie i wycinki łagodnie się włączają */
+/* Entrance animation — bars grow from the baseline, lines and slices ease in */
 .creu-chart--animate .creu-chart__bar {
   transform-box: fill-box;
   transform-origin: 50% 100%;

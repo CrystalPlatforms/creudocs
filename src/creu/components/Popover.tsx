@@ -4,7 +4,7 @@ import { ButtonGroupContext } from './Button';
 import type { ButtonSize, ButtonVariant } from './Button';
 import './Popover.css';
 
-/** Położenie panelu względem wyzwalacza. */
+/** Panel position relative to the trigger. */
 export type PopoverPlacement =
   | 'bottom-start'
   | 'bottom-end'
@@ -12,27 +12,27 @@ export type PopoverPlacement =
   | 'top-end';
 
 export interface PopoverProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onClick' | 'onOpenChange' | 'content'> {
-  /** Styl wyzwalacza — jak w Button. Domyślnie "bordered". */
+  /** Trigger style — same as Button. Defaults to "bordered". */
   variant?: ButtonVariant;
-  /** Rozmiar wyzwalacza. Domyślnie "md"; nadpisywany przez ButtonGroup. */
+  /** Trigger size. Defaults to "md"; overridden by ButtonGroup. */
   size?: ButtonSize;
-  /** Tekst wyzwalacza. */
+  /** Trigger text. */
   children?: ReactNode;
-  /** Treść panelu. */
+  /** Panel content. */
   content: ReactNode;
-  /** Położenie panelu. Domyślnie "bottom-start". */
+  /** Panel placement. Defaults to "bottom-start". */
   placement?: PopoverPlacement;
-  /** Szerokość panelu w px; domyślnie dopasowuje się do treści. */
+  /** Panel width in px; fits the content by default. */
   width?: number;
-  /** Etykieta panelu i ikonowego wyzwalacza dla czytników ekranu. Domyślnie "Popover". */
+  /** Label for the panel and the icon-only trigger for screen readers. Defaults to "Popover". */
   'aria-label'?: string;
-  /** Wywoływane przy każdej zmianie stanu otwarcia. */
+  /** Called on every open-state change. */
   onOpenChange?: (open: boolean) => void;
-  /** Wyłącza wyzwalacz. */
+  /** Disables the trigger. */
   disabled?: boolean;
 }
 
-/** Popover — pływający panel z dowolną treścią, przypięty do wyzwalacza. */
+/** Popover — a floating panel with arbitrary content, anchored to its trigger. */
 export const Popover = function Popover({
   variant = 'bordered',
   size,
@@ -60,7 +60,7 @@ export const Popover = function Popover({
     onOpenChange?.(next);
   }, [onOpenChange]);
 
-  // Klik poza komponentem zamyka panel.
+  // Clicking outside the component closes the panel.
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
@@ -70,7 +70,7 @@ export const Popover = function Popover({
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [open, setOpenState]);
 
-  // Panel otwiera się w dole; gdy brakuje miejsca, a jest nad — w górę.
+  // The panel opens below; when there is no room below but room above, it flips up.
   useLayoutEffect(() => {
     if (!open) return;
     const panel = panelRef.current;

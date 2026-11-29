@@ -2,38 +2,38 @@ import { useState } from 'react';
 import type { HTMLAttributes, ReactNode } from 'react';
 import './NavigationMenu.css';
 
-/** Jeden element nawigacji. */
+/** One navigation item. */
 export interface NavMenuItem {
-  /** Unikalna wartość elementu. */
+  /** Unique item value. */
   value: string;
-  /** Tekst elementu. */
+  /** Item text. */
   label: string;
-  /** Element przed tekstem, np. ikona. */
+  /** Node shown before the text, e.g. an icon. */
   icon?: ReactNode;
-  /** Element po prawej stronie, np. licznik. */
+  /** Node on the right, e.g. a counter. */
   badge?: ReactNode;
-  /** Wyłączony element. */
+  /** Disables the item. */
   disabled?: boolean;
 }
 
-/** Sekcja nawigacji z opcjonalnym nagłówkiem. */
+/** Navigation section with an optional heading. */
 export interface NavMenuSection {
-  /** Nagłówek sekcji. */
+  /** Section heading. */
   label?: string;
-  /** Elementy sekcji. */
+  /** Section items. */
   items: NavMenuItem[];
 }
 
 export interface NavigationMenuProps extends Omit<HTMLAttributes<HTMLElement>, 'onSelect'> {
-  /** Sekcje nawigacji. */
+  /** Navigation sections. */
   sections?: NavMenuSection[];
-  /** Skrót: elementy bez nagłówka sekcji (alternatywa dla sections). */
+  /** Shorthand: items without a section heading (alternative to sections). */
   items?: NavMenuItem[];
-  /** Aktywny element — tryb kontrolowany. */
+  /** Active item — controlled mode. */
   activeValue?: string;
-  /** Aktywny element na start — tryb niekontrolowany. */
+  /** Initial active item — uncontrolled mode. */
   defaultActiveValue?: string;
-  /** Wywoływane po kliknięciu elementu. */
+  /** Called after an item is clicked. */
   onSelect?: (item: NavMenuItem) => void;
   'aria-label'?: string;
   className?: string;

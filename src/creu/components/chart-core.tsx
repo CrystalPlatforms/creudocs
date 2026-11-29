@@ -1,23 +1,23 @@
 /**
- * Wewnętrzne jądro wykresów (nie publiczne API): pomiar szerokości, skale,
- * etykiety osi, tooltip, legenda i ukryta tabela z danymi. Wszystkie wykresy
- * Creu składają się z tych klocków, więc wygląd chrome'u jest jeden.
+ * Internal chart kernel (not public API): width measurement, scales,
+ * axis labels, tooltip, legend, and the visually hidden data table. Every Creu
+ * chart is built from these blocks, so the chrome looks the same everywhere.
  */
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import './chart-core.css';
 
 export interface ChartSeries {
-  /** Klucz wartości w wierszu danych. */
+  /** Key of the value in a data row. */
   key: string;
-  /** Nazwa w legendzie, tooltipie i tabeli. */
+  /** Name in the legend, tooltip and table. */
   label: ReactNode;
 }
 
-/** Jeden wiersz danych: kategoria plus wartości po kluczach serii. */
+/** One data row: a category plus values keyed by series. */
 export type ChartRow = Record<string, unknown>;
 
-/** Wspólny stan wykresów kategorycznych: etykiety, wartości, widoczność serii z legendy, aktywna kategoria. */
+/** Shared state for categorical charts: labels, values, series visibility from the legend, active category. */
 export function useChartSeriesState(series: ChartSeries[], data: ChartRow[], categoryKey: string) {
   const categories = useMemo(() => data.map((row) => toLabel(row[categoryKey])), [data, categoryKey]);
   const values = useMemo(
@@ -41,12 +41,12 @@ export function useChartSeriesState(series: ChartSeries[], data: ChartRow[], cat
   };
 }
 
-export const SERIES_COLORS = 8;
+const SERIES_COLORS = 8;
 
-/** Kolor serii wg stałego slotu — kolejność nigdy się nie zmienia, więc kolor idzie za serią. */
+/** Series color by fixed slot — the order never changes, so the color follows the series. */
 export const seriesColor = (index: number): string => `var(--creu-chart-${(index % SERIES_COLORS) + 1})`;
 
-/** Domyślne formatowanie wartości: pełne do 10 000, zwięzłe powyżej (10K, 1.2M). */
+/** Default value formatting: full up to 10,000, compact above (10K, 1.2M). */
 export const formatValue = (value: number): string => {
   const abs = Math.abs(value);
   if (abs >= 1_000_000) return `${trimZero(value / 1_000_000)}M`;
@@ -67,7 +67,7 @@ export const toNumber = (value: unknown): number | null => {
 
 export const toLabel = (value: unknown): string => (value == null ? '' : String(value));
 
-/** Szerokość kontenera mierzona raz na montaż i zmianę rozmiaru — nigdy w klatce. */
+/** Container width measured once on mount and on resize — never per frame. */
 export function useMeasuredWidth<T extends HTMLElement>(): [RefObject<T | null>, number] {
   const ref = useRef<T | null>(null);
   const [width, setWidth] = useState(0);
@@ -87,7 +87,7 @@ export function useMeasuredWidth<T extends HTMLElement>(): [RefObject<T | null>,
   return [ref, width];
 }
 
-/** „Ładne” przedziały osi: krok 1/2/5 × 10^n, start i koniec na wielokrotnościach kroku. */
+/** "Nice" axis intervals: step of 1/2/5 × 10^n, start and end on multiples of the step. */
 export function niceTicks(min: number, max: number, count = 4): number[] {
   const lo = Math.min(min, max);
   const hi = Math.max(min, max);
@@ -115,7 +115,7 @@ export interface ChartTooltipRow {
   color: string;
 }
 
-/** Tooltip HTML nad wykresem: wartość mocna, nazwa serii drugorzędna, klucz jako kreska w kolorze serii. */
+/** HTML tooltip above the chart: value prominent, series name secondary, the key as a dash in the series color. */
 export function ChartTooltip({
   x,
   y,
@@ -128,7 +128,7 @@ export function ChartTooltip({
   rows: ChartTooltipRow[];
 }) {
   return (
-    // Pozycja przez transform (nie left/top), więc przesunięcie między kategoriami animuje się płynnie.
+    // Positioned with transform (not left/top), so moving between categories animates smoothly.
     <div
       className="creu-chart__tooltip"
       style={{ transform: `translate(${x}px, ${y}px) translate(-50%, calc(-100% - 8px))` }}
@@ -152,7 +152,7 @@ export interface ChartLegendItem {
   color: string;
 }
 
-/** Legenda — rect dla słupków i obszarów, kreska dla linii; z onToggle wchodzi w tryb przełączania serii. */
+/** Legend — a rect for bars and areas, a dash for lines; with onToggle it becomes a series switcher. */
 export function ChartLegend({
   items,
   shape = 'rect',
@@ -200,7 +200,7 @@ export function ChartLegend({
   );
 }
 
-/** Tekstowa alternatywa: ukryta wizualnie tabela z danymi wykresu, dostępna dla czytników ekranu. */
+/** Text alternative: a visually hidden table of the chart data, available to screen readers. */
 export function ChartTable({
   caption,
   categories,
@@ -210,11 +210,11 @@ export function ChartTable({
   caption: string;
   categories: string[];
   series: ChartSeries[];
-  /** values[seria][kategoria] */
+  /** values[series][category] */
   values: (number | null)[][];
 }) {
   return (
-    // Ukrycie wizualne jest na divie: <table> sam rozciąga się do treści i ignoruje overflow oraz clip-path.
+    // Visual hiding sits on the div: <table> on its own grows to its content and ignores overflow and clip-path.
     <div className="creu-chart__sr">
     <table className="creu-chart__table">
       <caption>{caption}</caption>
@@ -253,7 +253,7 @@ export interface ChartFrameProps {
   children: ReactNode;
 }
 
-/** Wspólny korzeń: kontener pozycjonowany (tooltip), SVG z role="img" i nazwą, elementy interaktywne w środku. */
+/** Shared root: a positioned container (tooltip), the SVG with role="img" and a name, interactive elements inside. */
 export function ChartFrame({ ariaLabel, animate, className, width, height, children }: ChartFrameProps) {
   return (
     <div
@@ -273,7 +273,7 @@ export function ChartFrame({ ariaLabel, animate, className, width, height, child
   );
 }
 
-/** Odstępy wykresów kartezjańskich; z prawej miejsce na etykiety końcowe serii. */
+/** Margins for cartesian charts; the right side leaves room for series end labels. */
 export const CARTESIAN_MARGIN = { top: 12, right: 64, bottom: 28, left: 44 };
 const END_LABEL_MIN_GAP = 14;
 
@@ -283,7 +283,7 @@ export interface CartesianPoint {
   value: number;
 }
 
-/** Geometria wykresu liniowego / obszarowego: skala Y z ładnymi podziałkami, środki pasm kategorii, punkty serii. */
+/** Line / area chart geometry: a Y scale with nice ticks, category band centers, series points. */
 export function cartesianGeometry(
   width: number,
   height: number,
@@ -330,7 +330,7 @@ export function cartesianGeometry(
   return { plotWidth, plotHeight, band, centers, ticks, y, lines };
 }
 
-/** Etykiety końcowe: co najwyżej 4 serie, pomijane, gdy zbiegają się (odstęp < 14 px) — wtedy legendą i tooltipem. */
+/** End labels: at most 4 series, skipped when they converge (gap < 14 px) — the legend and tooltip cover those. */
 export function endLabels(
   lines: { seriesIndex: number; points: CartesianPoint[] }[],
   format: (value: number, key: string) => string,

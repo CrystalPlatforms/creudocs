@@ -1,6 +1,6 @@
-/* Creu Textarea — płaskie pole wielolinijkowe z obramowaniem:
-   spoczynek bez efektów → klik/fokus wciska pole do środka i zalewa
-   ramkę akcentem. */
+/* Creu Textarea — flat multiline field with a border:
+   rest with no effects → click/focus presses the field inward and floods
+   the border with the accent. */
 
 .creu-textarea {
   display: block;

@@ -4,15 +4,15 @@ import type { InputSize } from './Input';
 import './InputGroup.css';
 
 export interface InputGroupProps extends HTMLAttributes<HTMLDivElement> {
-  /** Element przed polem — ikona albo krótki tekst. */
+  /** Element before the field — an icon or a short text. */
   leading?: ReactNode;
-  /** Element za polem — ikona, tekst albo akcja (np. pokazanie hasła). */
+  /** Element after the field — an icon, text, or an action (e.g. revealing the password). */
   trailing?: ReactNode;
-  /** Rozmiar — powinien odpowiadać rozmiarowi Inputa wewnątrz. Domyślnie "md". */
+  /** Size — should match the size of the Input inside. Defaults to "md". */
   size?: InputSize;
-  /** Stan błędu — czerwona ramka kontenera. */
+  /** Error state — red border on the container. */
   invalid?: boolean;
-  /** Treść — zwykle pojedynczy Input. */
+  /** Content — usually a single Input. */
   children?: ReactNode;
 }
 
@@ -22,8 +22,8 @@ const sizeClass: Record<InputSize, string> = {
   lg: 'creu-input-group--lg',
 };
 
-/** Kontener wokół pola z dodatkami po bokach — to on nosi inset i ramkę,
- *  a Input w środku zostaje "goły". Fokus pola podświetla cały kontener. */
+/** Container around a field with adornments on its sides — it carries the inset and border,
+ *  while the Input inside stays "bare". Focusing the field highlights the whole container. */
 export const InputGroup = forwardRef<HTMLDivElement, InputGroupProps>(function InputGroup(
   { leading, trailing, size = 'md', invalid, className, children, ...rest },
   ref,

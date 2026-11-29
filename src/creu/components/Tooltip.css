@@ -1,5 +1,5 @@
-/* Creu Tooltip — ciemna (wbudowana) etykieta nad treścią.
-   W ogonie kapsuły nie ma strzałki — język Creu trzyma się prostych kształtów. */
+/* Creu Tooltip — a dark (built-in) label above content.
+   The capsule's tail has no arrow — the Creu language sticks to simple shapes. */
 
 .creu-tooltip {
   position: relative;
@@ -11,8 +11,8 @@
   position: absolute;
   z-index: 130;
   box-sizing: border-box;
-  /* max-content trzyma krótkie etykiety w jednej linii,
-     max-width łamie długie zamiast wypychać tekst poza dymek */
+  /* max-content keeps short labels on one line,
+     max-width wraps long ones instead of pushing text past the bubble */
   width: max-content;
   max-width: 240px;
   padding: 6px 10px;
@@ -28,7 +28,7 @@
   animation: creu-tooltip-in var(--creu-duration-fast) var(--creu-ease-out);
 }
 
-/* Umiejscowienia — odsunięte 8px od wyzwalacza */
+/* Placements — offset 8px from the trigger */
 .creu-tooltip__bubble--top {
   bottom: calc(100% + 8px);
   left: 50%;

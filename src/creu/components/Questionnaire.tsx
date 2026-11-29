@@ -6,38 +6,38 @@ import { Input } from './Input';
 import { Radio, RadioGroup } from './RadioGroup';
 import './Questionnaire.css';
 
-/** Rodzaj pytania: wybór pojedynczy, skala 1–5 albo odpowiedź tekstowa. */
+/** Question kind: single choice, a 1-5 scale, or a text answer. */
 export type QuestionnaireType = 'single' | 'scale' | 'text';
 
 export interface QuestionnaireItem {
-  /** Unikalny identyfikator pytania — klucz w wynikach onSubmit. */
+  /** Unique question identifier — the key in onSubmit results. */
   id: string;
-  /** Treść pytania. */
+  /** Question text. */
   question: ReactNode;
-  /** Dopisek pod pytaniem. */
+  /** Note below the question. */
   description?: ReactNode;
-  /** Rodzaj pytania. Domyślnie "single". */
+  /** Question kind. Defaults to "single". */
   type?: QuestionnaireType;
-  /** Opcje dla typu "single". */
+  /** Options for the "single" type. */
   options?: string[];
-  /** Pytanie wymagane — blokuje wysyłkę bez odpowiedzi. Domyślnie false. */
+  /** Required question — blocks submission without an answer. Defaults to false. */
   required?: boolean;
-  /** Placeholder pola tekstowego. */
+  /** Text field placeholder. */
   placeholder?: string;
 }
 
 export interface QuestionnaireProps extends Omit<HTMLAttributes<HTMLFormElement>, 'onSubmit' | 'title'> {
-  /** Nagłówek ankiety. */
+  /** Survey heading. */
   title?: ReactNode;
-  /** Lista pytań. */
+  /** List of questions. */
   items: QuestionnaireItem[];
-  /** Etykieta przycisku wysyłania. Domyślnie "Submit". */
+  /** Submit button label. Defaults to "Submit". */
   submitLabel?: string;
-  /** Otrzymuje odpowiedzi po poprawnej walidacji: { id pytania: odpowiedź }. */
+  /** Receives the answers after validation passes: { question id: answer }. */
   onSubmit?: (values: Record<string, string>) => void;
 }
 
-/** Questionnaire — krótka ankieta: pytania jednokrotnego wyboru, skala, pole tekstowe. */
+/** Questionnaire — a short survey: single-choice questions, a scale, and a text field. */
 export const Questionnaire = function Questionnaire({
   title,
   items,

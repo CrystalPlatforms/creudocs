@@ -23,26 +23,26 @@ const sizeClass: Record<ChoiceboxSize, string> = {
 };
 
 export interface ChoiceboxGroupProps extends HTMLAttributes<HTMLDivElement> {
-  /** "single" — jedna karta; "multiple" — dowolna liczba. Domyślnie "single". */
+  /** "single" — one card; "multiple" — any number. Defaults to "single". */
   type?: ChoiceboxType;
-  /** Wybrane wartości — tryb kontrolowany (string dla single, string[] dla multiple). */
+  /** Selected values — controlled mode (string for single, string[] for multiple). */
   value?: string | string[];
-  /** Wybrane wartości na start — tryb niekontrolowany. */
+  /** Initial selected values — uncontrolled mode. */
   defaultValue?: string | string[];
-  /** Wywoływane po zmianie (typ zgodny z value/defaultValue). */
+  /** Called after a change (type matches value/defaultValue). */
   onValueChange?: (value: string | string[]) => void;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: ChoiceboxSize;
-  /** Kierunek układu kart. Domyślnie "vertical". */
+  /** Layout direction of the cards. Defaults to "vertical". */
   orientation?: ChoiceboxOrientation;
-  /** Wyłącza wszystkie karty w grupie. */
+  /** Disables all cards in the group. */
   disabled?: boolean;
-  /** Karty — zwykle Choicebox. */
+  /** The cards — usually Choicebox. */
   children?: ReactNode;
 }
 
-/** Grupa kart do zaznaczania — jak RadioGroup, ale w formie większych kart
- *  z tytułem i opisem. Pod spodem natywne radio/checkbox. */
+/** Group of selectable cards — like a RadioGroup, but as larger cards
+ *  with a title and description. Native radio/checkbox inputs underneath. */
 export const ChoiceboxGroup = forwardRef<HTMLDivElement, ChoiceboxGroupProps>(function ChoiceboxGroup(
   { type = 'single', value, defaultValue, onValueChange, size = 'md', orientation = 'vertical', disabled = false, className, children, ...rest },
   ref,
@@ -89,17 +89,17 @@ export const ChoiceboxGroup = forwardRef<HTMLDivElement, ChoiceboxGroupProps>(fu
 });
 
 export interface ChoiceboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'type' | 'checked' | 'title'> {
-  /** Wartość karty — unikalna wewnątrz grupy. */
+  /** Card value — unique within the group. */
   value: string;
-  /** Tytuł karty. */
+  /** Card title. */
   title: ReactNode;
-  /** Opis pod tytułem. */
+  /** Description under the title. */
   description?: ReactNode;
-  /** Wyłącza kartę. */
+  /** Disables the card. */
   disabled?: boolean;
 }
 
-/** Pojedyncza karta wyboru — wymaga ChoiceboxGroup po rodzicu. */
+/** A single choice card — requires a ChoiceboxGroup parent. */
 export const Choicebox = forwardRef<HTMLInputElement, ChoiceboxProps>(function Choicebox(
   { value, title, description, disabled, className, ...rest },
   ref,

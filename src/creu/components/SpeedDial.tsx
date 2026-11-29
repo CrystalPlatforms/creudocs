@@ -4,39 +4,39 @@ import { IconPlus, IconX } from './icons';
 import { FloatingActionButton } from './FloatingActionButton';
 import './SpeedDial.css';
 
-/** Jedna akcja Speed Diala. */
+/** A single Speed Dial action. */
 export interface SpeedDialAction {
-  /** Unikalna wartość przekazywana do onSelect. */
+  /** Unique value passed to onSelect. */
   value: string;
-  /** Etykieta obok ikony akcji. */
+  /** Label shown next to the action icon. */
   label: string;
-  /** Ikona akcji. */
+  /** Action icon. */
   icon?: ReactNode;
-  /** Wyłączona akcja. */
+  /** Disables the action. */
   disabled?: boolean;
 }
 
 export interface SpeedDialProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onSelect'> {
-  /** Akcje rozwijane obok przycisku głównego. */
+  /** Actions expanded next to the main button. */
   actions: SpeedDialAction[];
-  /** Wywoływane po wybraniu akcji. */
+  /** Called when an action is selected. */
   onSelect?: (action: SpeedDialAction) => void;
-  /** Ikona przycisku głównego. Domyślnie plus, po otwarciu zamienia się w krzyżyk. */
+  /** Main button icon. Defaults to a plus, which swaps to a cross when open. */
   triggerIcon?: ReactNode;
-  /** Kierunek rozwijania kolumny akcji. Domyślnie "up". */
+  /** Direction the action column expands in. Defaults to "up". */
   direction?: 'up' | 'down';
-  /** Strona etykiet akcji względem ich ikon. Domyślnie "right". */
+  /** Side of the action labels relative to their icons. Defaults to "right". */
   labelSide?: 'left' | 'right';
-  /** Czy dial jest otwarty — tryb kontrolowany. */
+  /** Whether the dial is open — controlled mode. */
   open?: boolean;
-  /** Wywoływane po otwarciu/zamknięciu (tryb kontrolowany). */
+  /** Called after opening/closing (controlled mode). */
   onOpenChange?: (open: boolean) => void;
-  /** Etykieta przycisku dla czytników ekranu. Domyślnie "Open actions". */
+  /** Button label for screen readers. Defaults to "Open actions". */
   'aria-label'?: string;
   className?: string;
 }
 
-/** Speed Dial — Floating Action Button rozwijający pionową kolumnę akcji z etykietami. */
+/** Speed Dial — a Floating Action Button that expands a vertical column of labeled actions. */
 export const SpeedDial = function SpeedDial({
   actions,
   onSelect,
@@ -57,7 +57,7 @@ export const SpeedDial = function SpeedDial({
     onOpenChange?.(next);
   };
 
-  // Klik poza komponentem zamyka diala.
+  // A click outside the component closes the dial.
   useEffect(() => {
     if (!isOpen) return;
     const onPointerDown = (event: PointerEvent) => {

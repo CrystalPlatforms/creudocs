@@ -1,11 +1,11 @@
-/* Creu Scroller — kontener przewijany z paskami w barwach systemu.
-   Natywne paski są tylko stylizowane, nigdy chowane, więc dotyk zostaje przy
-   własnych paskach nakładkowych. Dwa silniki, dwie drogi:
-   - WebKit / Blink (::-webkit-scrollbar): klasyczny pasek, który nie chowa się
-     jak nakładkowy — dlatego „always" naprawdę jest zawsze widoczne;
-   - Firefox (bez ::-webkit-scrollbar): scrollbar-color i cienki pasek.
-   W Chromium 121+ ustawienie scrollbar-color wyłącza ::-webkit-scrollbar, więc
-   nie mogą być aktywne jednocześnie. */
+/* Creu Scroller — scrollable container with system-colored bars.
+   Native bars are only restyled, never hidden, so touch keeps its own
+   overlay-style bars. Two engines, two paths:
+   - WebKit / Blink (::-webkit-scrollbar): a classic bar that doesn't hide
+     like an overlay — that's why "always" really is always visible;
+   - Firefox (no ::-webkit-scrollbar): scrollbar-color and a thin bar.
+   In Chromium 121+ setting scrollbar-color disables ::-webkit-scrollbar, so
+   the two can't be active at once. */
 
 .creu-scroller {
   box-sizing: border-box;
@@ -13,7 +13,7 @@
   min-width: 0;
   min-height: 0;
   overscroll-behavior: contain;
-  /* Treść przycięta do promienia kontenera (pasek przewijania jest częścią pola, więc nie wystaje). */
+  /* Content clipped to the container's radius (the scrollbar is part of the box, so it doesn't stick out). */
   border-radius: var(--creu-radius-lg);
 }
 
@@ -43,7 +43,7 @@
   overflow: scroll;
 }
 
-/* WebKit / Blink: tło wciśnięte, zaokrąglony uchwyt z obwódką w kolorze tła (odstęp od krawędzi) */
+/* WebKit / Blink: inset track background, rounded thumb with a border in the track color (gap from the edge) */
 .creu-scroller::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -68,7 +68,7 @@
   background: transparent;
 }
 
-/* hover — uchwyt pokazuje się po najechaniu albo focusie */
+/* hover — the thumb appears on hover or focus */
 .creu-scroller--scrollbars-hover::-webkit-scrollbar-thumb {
   background-color: transparent;
 }
@@ -78,7 +78,7 @@
   background-color: var(--creu-border-strong);
 }
 
-/* Firefox i inne silniki bez ::-webkit-scrollbar */
+/* Firefox and other engines without ::-webkit-scrollbar */
 @supports not selector(::-webkit-scrollbar) {
   .creu-scroller {
     scrollbar-width: thin;

@@ -4,7 +4,7 @@ import { Progress } from '../creu';
 export default function ProgressPage() {
   const [value, setValue] = useState(64);
 
-  // Pasek żyje — powoli dąży do 100% i zaczyna od nowa.
+  // The bar is alive — it slowly climbs toward 100% and starts over.
   useEffect(() => {
     const timer = window.setInterval(() => {
       setValue((current) => (current >= 100 ? 8 : current + 1));

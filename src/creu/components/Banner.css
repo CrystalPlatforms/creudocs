@@ -1,5 +1,5 @@
-/* Creu Banner — pasek ogłoszenia na całą szerokość.
-   Miękkie tło wariantu + kolorowa ikona; treść muted, akcja po prawej. */
+/* Creu Banner — a full-width announcement bar.
+   Soft variant-tinted background + a colored icon; body muted, action on the right. */
 
 .creu-banner {
   --banner-fg: var(--creu-accent);
@@ -84,7 +84,7 @@
   margin: -2px 0;
 }
 
-/* Zamknięcie — Icon Button jak przy przełączniku motywu; tło dziedziczy z baneru */
+/* Close — an Icon Button as in the theme switcher; background inherited from the banner */
 .creu-banner__close {
   flex: none;
   margin: -4px -6px 0 0;

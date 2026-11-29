@@ -4,8 +4,7 @@ import {
   IconExternalLink,
   IconSettings,
 } from '@tabler/icons-react';
-
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
+import { iconProps } from './demo-helpers';
 
 export default function ContextCardPage() {
   return (

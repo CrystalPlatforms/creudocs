@@ -5,26 +5,26 @@ import type { IconButtonShape, IconButtonSize, IconButtonVariant } from './IconB
 import './CopyButton.css';
 
 export interface CopyButtonProps {
-  /** Tekst trafiający do schowka. */
+  /** Text copied to the clipboard. */
   value: string;
-  /** Ikona stanu spoczynkowego. Bez niej przycisk pokazuje napis "Copy". */
+  /** Resting-state icon. Without it the button shows the text "Copy". */
   children?: ReactNode;
-  /** Ikona po skopiowaniu (zwykle "ptaszek"). Bez niej napis "Copied". */
+  /** Icon after copying (usually a checkmark). Without it the text "Copied". */
   copiedChildren?: ReactNode;
-  /** Dostępna nazwa. Domyślnie "Copy to clipboard". */
+  /** Accessible name. Defaults to "Copy to clipboard". */
   label?: string;
-  /** Dostępna nazwa po skopiowaniu. Domyślnie "Copied". */
+  /** Accessible name after copying. Defaults to "Copied". */
   copiedLabel?: string;
-  /** Ile ms trzyma się stan skopiowany. Domyślnie 2000. */
+  /** How long (ms) the copied state is held. Defaults to 2000. */
   duration?: number;
-  /** Styl i geometria przejmowane z Icon Button. */
+  /** Style and geometry inherited from Icon Button. */
   variant?: IconButtonVariant;
   size?: IconButtonSize;
   shape?: IconButtonShape;
   className?: string;
 }
 
-/** Przycisk kopiowania do schowka — dymek potwierdzenia po skopiowaniu. */
+/** Copy-to-clipboard button — a confirmation bubble after copying. */
 export function CopyButton({
   value,
   children,
@@ -51,7 +51,7 @@ export function CopyButton({
       if (timer.current !== null) window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => setCopied(false), duration);
     }).catch(() => {
-      // Brak dostępu do schowka (np. niezabezpieczony kontekst) — brak stanu copied.
+      // No clipboard access (e.g. an insecure context) — no copied state.
     });
   };
 

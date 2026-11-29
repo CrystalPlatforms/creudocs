@@ -8,8 +8,7 @@ import {
 } from '@tabler/icons-react';
 import { SplitButton } from '../creu';
 import type { SplitButtonOption } from '../creu';
-
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
+import { iconProps } from './demo-helpers';
 
 const saveOptions: SplitButtonOption[] = [
   { value: 'save-copy', label: 'Save as copy', icon: <IconCopy {...iconProps} /> },

@@ -4,7 +4,7 @@ import { IconButton } from './IconButton';
 import { IconAlertTriangle, IconCircleCheck, IconCircleX, IconInfoCircle, IconX } from './icons';
 import './Alert.css';
 
-/** Rodzaj komunikatu — dobiera kolor i ikonę domyślną. */
+/** Message kind — picks the color and default icon. */
 export type AlertVariant = 'info' | 'success' | 'warning' | 'destructive';
 
 const defaultIcons: Record<AlertVariant, ReactNode> = {
@@ -15,21 +15,21 @@ const defaultIcons: Record<AlertVariant, ReactNode> = {
 };
 
 export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
-  /** Rodzaj komunikatu. Domyślnie "info". */
+  /** Message kind. Defaults to "info". */
   variant?: AlertVariant;
-  /** Nagłówek komunikatu. */
+  /** Message heading. */
   title?: ReactNode;
-  /** Treść komunikatu. */
+  /** Message body. */
   children?: ReactNode;
-  /** Ikona zastępuje domyślną dla wariantu. */
+  /** Icon replaces the variant default. */
   icon?: ReactNode;
-  /** Pokazuje przycisk zamknięcia; wymaga onDismiss. Domyślnie false. */
+  /** Shows a dismiss button; requires onDismiss. Defaults to false. */
   dismissible?: boolean;
-  /** Wywoływane po kliknięciu przycisku zamknięcia. */
+  /** Called when the dismiss button is clicked. */
   onDismiss?: () => void;
 }
 
-/** Alert — komunikat stanu w treści strony: potwierdzenie, ostrzeżenie, błąd. */
+/** Alert — status message in page content: confirmation, warning, error. */
 export const Alert = function Alert({
   variant = 'info',
   title,
@@ -43,7 +43,7 @@ export const Alert = function Alert({
   const titleId = useId();
   const bodyId = useId();
 
-  // Krytyczne komunikaty czytniki ekranu zgłaszają od razu; reszta uprzejmie.
+  // Screen readers announce destructive messages right away; the rest politely.
   const role = variant === 'destructive' ? 'alert' : 'status';
 
   const classes = ['creu-alert', `creu-alert--${variant}`];

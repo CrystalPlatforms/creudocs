@@ -1,22 +1,22 @@
-/* Wspólny stan stosu toastów — czysty moduł bez Reacta.
-   Trzyma listę zamontowanych toastów z ich wysokościami, liczy każdemu pozycję
-   (indeks od przodu, przesunięcie w rozwinięciu) i zarządza kontenerem w DOM.
-   Komponenty <Toast> subskrybują go przez useSyncExternalStore. */
+/* Shared toast stack state — a plain module with no React in it.
+   Keeps the list of mounted toasts with their heights, computes each one's position
+   (index from the front, offset in the expanded state) and manages the DOM container.
+   <Toast> components subscribe to it through useSyncExternalStore. */
 
-/** Widok jednego toastu — wszystko, co komponent musi wiedzieć o swoim miejscu w stosie. */
+/** View of a single toast — everything the component needs to know about its place in the stack. */
 export interface ToastStackView {
-  /** 0 = najnowszy, z przodu; każdy kolejny o 1 więcej. */
+  /** 0 = newest, at the front; each further one is one more. */
   index: number;
-  /** Suma wysokości nowszych widocznych toastów, w px — przesunięcie w stanie rozwiniętym. */
+  /** Sum of the heights of newer visible toasts, in px — offset in the expanded state. */
   offset: number;
-  /** Wysokość przedniego toastu, w px — do zwiniętej geometrii. */
+  /** Height of the front toast, in px — used for the collapsed geometry. */
   frontHeight: number;
-  /** Czy toast stoi za przednim (ukrywa treść, dopóki stos jest zwinięty). */
+  /** Whether the toast sits behind the front one (hides its content while the stack is collapsed). */
   behind: boolean;
-  /** Czy toast czeka za limitem (niewidoczny, poza nawigacją klawiaturą). */
+  /** Whether the toast is waiting beyond the limit (invisible, out of keyboard navigation). */
   waiting: boolean;
-  /** Pierwszy za limitem — w rozwiniętym stosie pokazuje się jako półprzejrzysta „chmura”,
-      wskazówka, że za stosem stoją kolejne. Dalej liczy się jako czekający. */
+  /** First past the limit — in an expanded stack it shows as a translucent "cloud",
+      a hint that more toasts stand behind the stack. It still counts as waiting. */
   ghost: boolean;
 }
 
@@ -27,7 +27,7 @@ interface ToastStackEntry {
   limit: number;
   closing: boolean;
   dragging: boolean;
-  /** Pozycja zapamiętana na moment rozpoczęcia wyjścia — animacja rusza z miejsca, w którym toast stał. */
+  /** Position captured when the exit starts — the animation moves off from where the toast stood. */
   frozen: ToastStackView | null;
 }
 
@@ -57,8 +57,8 @@ const listeners = new Set<Listener>();
 let container: HTMLElement | null = null;
 let resizeObserver: ResizeObserver | null = null;
 
-/* useSyncExternalStore porównuje snapshot po referencji — ten sam widok zwracamy
-   jako ten sam obiekt, żeby toast nie renderował się od nowa bez zmiany. */
+/* useSyncExternalStore compares snapshots by reference — we return an unchanged view
+   as the same object so a toast doesn't re-render when nothing changed. */
 function sameView(a: ToastStackView | undefined, b: ToastStackView): ToastStackView {
   if (
     a
@@ -79,10 +79,10 @@ function update(): void {
   attachContainerListeners(node);
 
   const nextViews = new Map<string, ToastStackView>();
-  // Zamykane toasty nie liczą się do kolejności — reszta stosu przestawia się od razu,
-  // a wychodzący toast animuje z zapamiętanej pozycji.
+  // Closing toasts don't count toward the order — the rest of the stack reflows right away,
+  // while the exiting toast animates from its captured position.
   const visible = state.entries.filter((entry) => !entry.closing).reverse();
-  // Limit stosu bierzemy z najnowszego toastu — jest z przodu i decyduje, co widać.
+  // The stack limit comes from the newest toast — it sits at the front and decides what is visible.
   const limit = Math.max(1, visible[0]?.limit ?? TOAST_DEFAULT_LIMIT);
   const frontHeight = visible[0]?.height ?? 0;
   let offset = 0;
@@ -94,8 +94,8 @@ function update(): void {
       frontHeight,
       behind: position > 0,
       waiting: position >= limit,
-      // Chmura to pierwszy toast za limitem — jego przesunięcie liczy się w tym samym rytmie,
-      // więc gdy przednim toast zniknie, wsuwa się na miejsce pełnym toastem.
+      // The cloud is the first toast past the limit — its offset advances at the same pace,
+      // so when the front toast disappears it slides into place as a full toast.
       ghost: position === limit,
     }));
     offset += entry.height;
@@ -114,8 +114,8 @@ function notify(): void {
   listeners.forEach((listener) => listener());
 }
 
-/* Kontener szukamy w DOM, a nie trzymamy wyłącznie w zmiennej — przetrwa HMR
-   i nie powstaną duplikaty przy przeładowaniu modułu. */
+/* We look the container up in the DOM instead of keeping it only in a variable —
+   it survives HMR and no duplicates appear on module reload. */
 function getContainer(): HTMLElement {
   if (container?.isConnected) return container;
   const existing = document.querySelector<HTMLElement>('.creu-toast-stack');
@@ -130,11 +130,11 @@ function getContainer(): HTMLElement {
   return created;
 }
 
-/* Rozwinięcie stosu: najechanie myszą lub penem (sam dotyk nie daje hoveru — na dotyku
-   stos rozwija się przez fokus, czyli stuknięcie w toast, i zwija po stuknięciu gdzie indziej)
-   oraz fokus klawiatury w dowolnym toaście.
-   AbortController trzymamy na elemencie kontenera — po HMR nowa instancja modułu
-   potrafi zdjąć listenery starej i podpiąć własne. */
+/* Stack expansion: hovering with a mouse or pen (touch alone produces no hover — on touch
+   the stack expands via focus, i.e. tapping a toast, and collapses after tapping elsewhere)
+   plus keyboard focus on any toast.
+   The AbortController is kept on the container element — after HMR a new module instance
+   can remove the old instance's listeners and attach its own. */
 type BoundContainer = HTMLElement & { __creuToastStackAbort?: AbortController };
 let boundContainer: HTMLElement | null = null;
 
@@ -160,7 +160,7 @@ function attachContainerListeners(node: HTMLElement): void {
     update();
   }, options);
   node.addEventListener('focusout', (event) => {
-    // Fokus przeniesiony do innego toastu stosu nie zwija stosu.
+    // Focus moved to another toast of the stack doesn't collapse the stack.
     const next = event.relatedTarget as Node | null;
     if (next && node.contains(next)) return;
     state = { ...state, focused: false };
@@ -168,8 +168,8 @@ function attachContainerListeners(node: HTMLElement): void {
   }, options);
 }
 
-/* Wysokość toastu zmienia się z treścią (loading → wynik) i szerokością okna;
-   observe'ujemy elementy, a nie okno — jeden ResizeObserver na cały stos. */
+/* A toast's height changes with its content (loading → result) and the window width;
+   we observe the elements, not the window — one ResizeObserver for the whole stack. */
 function observeHeight(el: HTMLElement): void {
   if (!resizeObserver) {
     resizeObserver = new ResizeObserver((observations) => {
@@ -211,7 +211,7 @@ function isPaused(): boolean {
   return paused;
 }
 
-/** Rejestruje toast w stosie (na końcu = najnowszy) i zwraca funkcję wyrejestrowującą. */
+/** Registers a toast in the stack (at the end = newest) and returns an unregister function. */
 function mount(id: string, el: HTMLElement, limit: number): () => void {
   observeHeight(el);
   state.entries = state.entries.filter((entry) => entry.id !== id);
@@ -221,7 +221,7 @@ function mount(id: string, el: HTMLElement, limit: number): () => void {
     resizeObserver?.unobserve(el);
     state.entries = state.entries.filter((entry) => entry.id !== id);
     if (state.entries.length === 0) {
-      // Ostatni toast zniknął — stos wraca do stanu spoczynku.
+      // The last toast is gone — the stack returns to its resting state.
       state = { entries: [], hovered: false, focused: false };
     }
     update();
@@ -242,7 +242,7 @@ function setClosing(id: string, closing: boolean): void {
   update();
 }
 
-/** Przeciąganie wstrzymuje licznik auchtozamykania (dotyk nie daje hoveru). */
+/** Dragging pauses the auto-close counter (touch produces no hover). */
 function setDragging(id: string, dragging: boolean): void {
   const entry = state.entries.find((item) => item.id === id);
   if (!entry || entry.dragging === dragging) return;
@@ -250,8 +250,9 @@ function setDragging(id: string, dragging: boolean): void {
   update();
 }
 
-/** Przenosi fokus na sąsiedni widoczny toast — gdy zamykany toast właśnie ma fokus.
-    Szukamy od zamykanego w stronę nowszych, potem starszych; czekające za limitem pomijamy (są inert). */
+/** Moves focus to a neighboring visible toast — for when the closing toast is the one focused.
+    We search from the closing one toward newer toasts, then older ones; toasts waiting past
+    the limit are skipped (they are inert). */
 function focusNeighbor(id: string): void {
   const index = state.entries.findIndex((entry) => entry.id === id);
   if (index === -1) return;
@@ -269,7 +270,7 @@ function focusNeighbor(id: string): void {
 }
 
 export const toastStack = {
-  /** Kontener stosu w DOM — tworzony przy pierwszym użyciu (cel portalu). */
+  /** The stack's container in the DOM — created on first use (portal target). */
   getContainer,
   subscribe,
   getView,

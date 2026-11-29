@@ -1,5 +1,5 @@
-/* Creu Gauge — półokrągły wskaźnik poziomu.
-   Track na powierzchni inset, łuk wypełnienia zielenią Creu; odczyt pod łukiem. */
+/* Creu Gauge — semicircular level indicator.
+   Track on the inset surface, fill arc in Creu green; reading below the arc. */
 
 .creu-gauge {
   position: relative;

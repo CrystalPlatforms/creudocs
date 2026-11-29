@@ -4,21 +4,21 @@ import { Loader } from './Loader';
 import './CircularProgress.css';
 
 export interface CircularProgressProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
-  /** Wartość 0..max; ignorowana w trybie indeterminate. */
+  /** Value 0..max; ignored in indeterminate mode. */
   value?: number;
-  /** Maksimum. Domyślnie 100. */
+  /** Maximum. Defaults to 100. */
   max?: number;
-  /** Tryb nieokreślony — pierścień wiruje. Domyślnie false. */
+  /** Indeterminate mode — the ring spins. Defaults to false. */
   indeterminate?: boolean;
-  /** Średnica w px. Domyślnie 36. */
+  /** Diameter in px. Defaults to 36. */
   size?: number;
-  /** Dostępna nazwa dla czytników ekranu. Domyślnie "Progress". */
+  /** Accessible name for screen readers. Defaults to "Progress". */
   'aria-label'?: string;
-  /** Treść w środku pierścienia, np. liczba. */
+  /** Content inside the ring, e.g. a number. */
   children?: ReactNode;
 }
 
-/** Circular Progress — okrągły pasek postępu. */
+/** Circular Progress — round progress bar. */
 export const CircularProgress = function CircularProgress({
   value = 0,
   max = 100,
@@ -31,13 +31,13 @@ export const CircularProgress = function CircularProgress({
 }: CircularProgressProps) {
   const textId = useId();
   const clamped = Math.min(Math.max(value, 0), max);
-  // pathLength=100 — offset liczony w procentach obwodu, bez PI w JS.
+  // pathLength=100 — offset computed as a percentage of the circumference, no PI in JS.
   const offset = 100 - Math.round((clamped / max) * 100);
 
   const classes = ['creu-circle-progress'];
   if (className) classes.push(className);
 
-  // Tryb nieokreślony — zamiast pierścienia wirują kropki Loadera.
+  // Indeterminate mode — the Loader dots spin instead of the ring.
   if (indeterminate) {
     return (
       <span

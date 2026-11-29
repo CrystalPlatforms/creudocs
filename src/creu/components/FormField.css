@@ -1,5 +1,5 @@
-/* Creu FormField — etykieta nad polem, opis i błąd pod nim,
-   wszystko w jednym pionowym rytmie. */
+/* Creu FormField — label above the field, description and error below it,
+   all in a single vertical rhythm. */
 
 .creu-form-field {
   display: flex;

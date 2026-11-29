@@ -1,5 +1,5 @@
-/* Creu Chip — interaktywna etykieta: klikalna, z zaznaczeniem i usuwaniem.
-   Spoczynek bez cienia → hover z obramowaniem → klik wciska; zaznaczony trwale wciśnięty. */
+/* Creu Chip — an interactive label: clickable, with selection and removal.
+   Rest with no shadow → hover with a border → click presses; selected stays pressed. */
 
 .creu-chip {
   display: inline-flex;
@@ -24,12 +24,12 @@
   font-size: var(--creu-text-xs);
 }
 
-/* bordered — domyślny */
+/* bordered — the default */
 .creu-chip--bordered:hover:not(:has(.creu-chip__main:disabled)) {
   border-color: var(--creu-border-strong);
 }
 
-/* zaznaczony — trwale wciśnięty w miękkiej zieleni */
+/* selected — permanently pressed in soft green */
 .creu-chip--selected {
   border-color: color-mix(in srgb, var(--creu-accent) 35%, transparent);
   background: var(--creu-accent-soft);
@@ -59,7 +59,7 @@
   background: var(--creu-accent-hover);
 }
 
-/* destructive — jak Button destructive: klik neutralnie wciska, bez czerwonego tła */
+/* destructive — like Button destructive: a click presses neutrally, no red background */
 .creu-chip--destructive {
   color: var(--creu-destructive);
 }
@@ -74,7 +74,7 @@
   box-shadow: var(--creu-inset);
 }
 
-/* Główna część (etykieta) i przycisk usuwania */
+/* The main part (the label) and the remove button */
 .creu-chip__main {
   display: inline-flex;
   align-items: center;
@@ -96,7 +96,7 @@
   gap: 5px;
 }
 
-/* Efekt kliknięcia — tylko na wewnętrznym przycisku, jak w Button */
+/* Click effect — on the inner button only, as in Button */
 button.creu-chip__main:active:not(:disabled) {
   box-shadow: var(--creu-inset);
   border-radius: inherit;

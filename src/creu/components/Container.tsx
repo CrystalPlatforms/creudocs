@@ -7,11 +7,11 @@ import './Container.css';
 export type ContainerSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 
 export interface ContainerProps extends HTMLAttributes<HTMLElement> {
-  /** Element wyjściowy, np. "header", "main", "footer". Domyślnie "div". */
+  /** Output element, e.g. "header", "main", "footer". Defaults to "div". */
   as?: ElementType;
-  /** Największa szerokość treści. Domyślnie "md" (760 px). */
+  /** Maximum content width. Defaults to "md" (760 px). */
   maxWidth?: ContainerSize;
-  /** Odstęp poziomy ze skali — działa też przy szerokości poniżej maksimum. Domyślnie "md". */
+  /** Horizontal spacing from the scale — also applies below the maximum width. Defaults to "md". */
   padding?: CreuSpace;
 }
 
@@ -23,12 +23,12 @@ const sizeClass: Record<ContainerSize, string> = {
   full: 'creu-container--full',
 };
 
-/** Container — wyśrodkowana kolumna treści z ograniczoną szerokością i poziomym odstępem. */
+/** Container — a centered content column with a constrained width and horizontal padding. */
 export const Container = forwardRef<HTMLElement, ContainerProps>(function Container(
   { as, maxWidth = 'md', padding = 'md', className, ...rest },
   ref,
 ) {
-  // Unia tagów nie typuje się prosto z jednym refem — rzutowanie jak w Item i Typography.
+  // The tag union does not type cleanly with a single ref — cast, as in Item and Typography.
   const Tag = (as ?? 'div') as ElementType;
 
   const classes = ['creu-container', sizeClass[maxWidth], spaceClass('container', 'pad', padding)];

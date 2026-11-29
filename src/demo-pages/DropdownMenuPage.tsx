@@ -9,8 +9,7 @@ import {
 } from '@tabler/icons-react';
 import { DropdownMenu } from '../creu';
 import type { DropdownMenuOption } from '../creu';
-
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
+import { iconProps } from './demo-helpers';
 
 const docOptions: DropdownMenuOption[] = [
   { value: 'rename', label: 'Rename', icon: <IconEdit {...iconProps} /> },

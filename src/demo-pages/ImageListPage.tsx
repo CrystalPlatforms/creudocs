@@ -1,8 +1,7 @@
 import { ImageList } from '../creu';
 import type { ImageListItem } from '../creu';
 import { gradientPhoto } from './demo-media';
-
-const column = { flexDirection: 'column', alignItems: 'stretch' } as const;
+import { column } from './demo-helpers';
 
 const trips: ImageListItem[] = [
   { src: gradientPhoto('#065f46', '#fde68a'), alt: 'Kyoto temple in autumn', title: 'Kyoto', subtitle: '12 photos' },

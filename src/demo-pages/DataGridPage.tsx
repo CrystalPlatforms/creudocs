@@ -16,7 +16,7 @@ interface Person {
   active: boolean;
 }
 
-/** Deterministyczny generator (mulberry32) — te same 10 000 wierszy przy każdym otwarciu, bez sieci. */
+/** Deterministic generator (mulberry32) — the same 10,000 rows on every open, no network. */
 function seeded(seed: number) {
   let state = seed >>> 0;
   return () => {

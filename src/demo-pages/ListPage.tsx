@@ -3,9 +3,8 @@ import { Avatar, Button, EmptyState, Item, List, ListItem, Toggle, ToggleGroup }
 import type { ListDivider, ListVariant } from '../creu';
 import { IconFileText, IconFolderOpen, IconInbox, IconUsers } from '@tabler/icons-react';
 import { portrait } from './demo-media';
+import { column, iconProps } from './demo-helpers';
 
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
-const column = { flexDirection: 'column', alignItems: 'stretch' } as const;
 const threeColumns = { flexDirection: 'column', alignItems: 'stretch', gap: 24 } as const;
 
 const members = [

@@ -2,21 +2,21 @@ import type { HTMLAttributes } from 'react';
 import './Progress.css';
 
 export interface ProgressProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
-  /** Wartość 0..max; ignorowana w trybie indeterminate. */
+  /** Value from 0 to max; ignored in indeterminate mode. */
   value?: number;
-  /** Maksimum. Domyślnie 100. */
+  /** Maximum. Defaults to 100. */
   max?: number;
-  /** Tryb nieokreślony — zamiast paska wirują kropki Loadera. Domyślnie false. */
+  /** Indeterminate mode — spinning Loader dots instead of the bar. Defaults to false. */
   indeterminate?: boolean;
-  /** Grubość paska / wielkość kropek. Domyślnie "md". */
+  /** Bar thickness / dot size. Defaults to "md". */
   size?: 'sm' | 'md';
-  /** Dostępna nazwa dla czytników ekranu. Domyślnie "Progress". */
+  /** Accessible name for screen readers. Defaults to "Progress". */
   'aria-label'?: string;
-  /** Pokazuje liczbę obok paska. */
+  /** Shows the value next to the bar. */
   showValue?: boolean;
 }
 
-/** Progress — poziomy pasek postępu. */
+/** Progress — a horizontal progress bar. */
 export const Progress = function Progress({
   value = 0,
   max = 100,

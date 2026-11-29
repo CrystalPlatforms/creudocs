@@ -2,30 +2,30 @@ import { useState } from 'react';
 import type { HTMLAttributes, ReactNode } from 'react';
 import './BottomNavigation.css';
 
-/** Jeden element dolnej nawigacji. */
+/** A single bottom navigation item. */
 export interface BottomNavItem {
-  /** Unikalna wartość elementu. */
+  /** Unique item value. */
   value: string;
-  /** Podpis pod ikoną. */
+  /** Caption below the icon. */
   label: string;
-  /** Ikona elementu (wymagana — dolna nawigacja jest ikonowa). */
+  /** Item icon (required — bottom navigation is icon-based). */
   icon: ReactNode;
-  /** Element w rogu ikony, np. liczba powiadomień. */
+  /** Element in the icon corner, e.g. a notification count. */
   badge?: ReactNode;
-  /** Wyłączony element. */
+  /** Disabled item. */
   disabled?: boolean;
 }
 
 export interface BottomNavigationProps extends Omit<HTMLAttributes<HTMLElement>, 'onChange'> {
-  /** Elementy nawigacji — zalecane 3–5. */
+  /** Navigation items — 3–5 recommended. */
   items: BottomNavItem[];
-  /** Aktywny element — tryb kontrolowany. */
+  /** Active item — controlled mode. */
   value?: string;
-  /** Aktywny element na start — tryb niekontrolowany. Domyślnie pierwszy. */
+  /** Initially active item — uncontrolled mode. Defaults to the first one. */
   defaultValue?: string;
-  /** Wywoływane po zmianie aktywnego elementu. */
+  /** Called when the active item changes. */
   onChange?: (value: string) => void;
-  /** Przykleja pasek do dolnej krawędzi okna. */
+  /** Sticks the bar to the bottom edge of the window. */
   fixed?: boolean;
   'aria-label'?: string;
   className?: string;

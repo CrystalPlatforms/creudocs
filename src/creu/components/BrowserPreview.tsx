@@ -5,65 +5,65 @@ import { usePrefersReducedMotion } from './motion';
 import { useDelayedUnmount } from './overlay';
 import './BrowserPreview.css';
 
-/** Czas animacji powrotu okna — tyle, co trwa zanik tła (Backdrop), żeby wracać w kroku. */
+/** Window restore animation duration — matches the backdrop fade (Backdrop) so the return stays in step. */
 const CLOSE_MS = 160;
-/** Czas trzymania okna w DOM po zamknięciu — tyle, co Backdrop trzyma swoją warstwę. */
+/** How long the window stays in the DOM after closing — the same as Backdrop keeps its layer. */
 const UNMOUNT_MS = 180;
-/** Czas animacji powiększenia. */
+/** Expand animation duration. */
 const OPEN_MS = 220;
-/** Margines powiększonego okna od krawędzi widoku. */
+/** Margin of the expanded window from the viewport edges. */
 const SCREEN_MARGIN = 16;
 
 export interface BrowserPreviewProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
-  /** Adres w pasku — zwykle fikcyjny, bez akcji. */
+  /** Address in the bar — usually a dummy, non-interactive. */
   url?: string;
-  /** Elementy po prawej stronie paska narzędzi, np. przycisk odświeżenia. */
+  /** Elements on the right of the toolbar, e.g. a refresh button. */
   toolbar?: ReactNode;
-  /** Wysokość okna treści — liczba px lub jednostka CSS. Domyślnie 320. W oknie powiększonym treść wypełnia okno. */
+  /** Content window height — a px number or CSS unit. Defaults to 320. In the expanded window the content fills the window. */
   height?: number | string;
-  /** Szerokość powiększonego okna — liczba px lub jednostka CSS. Bez niej okno zajmuje prawie cały widok. */
+  /** Expanded window width — a px number or CSS unit. Without it the window takes up almost the whole viewport. */
   width?: number | string;
-  /** Szerokość zwiniętego podglądu. Bez niej naturalna szerokość kontenera. */
+  /** Collapsed preview width. Without it the container's natural width. */
   collapsedWidth?: number | string;
-  /** Nazwa regionu przewijanego dla czytników ekranu. */
+  /** Scrollable region name for screen readers. */
   label?: string;
-  /** Treść w oknie przeglądarki. */
+  /** Content inside the browser window. */
   children?: ReactNode;
 }
 
-/** Przekształcenie FLIP z prostokąta `to` do prostokąta `from` (transform-origin 0 0). */
+/** FLIP transform from the `to` rect to the `from` rect (transform-origin 0 0). */
 const flipTransform = (from: DOMRect, to: DOMRect): string =>
   `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`;
 
 /**
- * Browser Preview — rama okna przeglądarki (pasek z sygnałami i adresem) wokół
- * dowolnej treści. Zielone światełko jest przyciskiem: powiększa okno do niemal
- * pełnego ekranu (albo do `width`) jako osobne okno nad rozmytą stroną; okno rośnie
- * ze swojego miejsca i wraca animacją. Ponowne kliknięcie, klik w tło i Escape
- * przywracają. Czerwone i żółte są dekoracyjne. Treść wyższa niż okno przewija się w środku.
+ * Browser Preview — a browser window chrome (bar with traffic lights and address) around
+ * any content. The green light is a button: it expands the window to nearly
+ * fullscreen (or to `width`) as a separate window over the blurred page; the window grows
+ * out of its place and returns with an animation. Clicking again, clicking the backdrop, and Escape
+ * all restore it. The red and yellow lights are decorative. Content taller than the window scrolls inside.
  */
 export const BrowserPreview = forwardRef<HTMLDivElement, BrowserPreviewProps>(function BrowserPreview(
   { url, toolbar, height = 320, width, collapsedWidth, label, className, style, onKeyDown, children, ...rest },
   ref,
 ) {
   const [expanded, setExpanded] = useState(false);
-  // Powiększone okno zostaje w DOM jeszcze UNMOUNT_MS po zamknięciu (animacja powrotu).
-  // `mounted` z useDelayedUnmount zmienia się dopiero w efekcie, więc przy otwarciu
-  // steruje nim `expanded` — inaczej animacja startowałaby, zanim okno ma pozycję fixed.
+  // The expanded window stays in the DOM for another UNMOUNT_MS after closing (restore animation).
+  // `mounted` from useDelayedUnmount only flips in an effect, so on open
+  // `expanded` drives it — otherwise the animation would start before the window is position: fixed.
   const mounted = useDelayedUnmount(expanded, UNMOUNT_MS);
   const shown = expanded || mounted;
   const closing = mounted && !expanded;
   const reducedMotion = usePrefersReducedMotion();
   const lightRef = useRef<HTMLButtonElement>(null);
   const rootRef = useRef<HTMLDivElement | null>(null);
-  // Prostokąt zwiniętego podglądu zapamiętany przy powiększeniu — cel animacji powrotu
-  // (strona nie scrolluje pod tłem, więc pozycja się nie zmienia).
+  // Collapsed preview rect captured at expand time — target of the restore animation
+  // (the page doesn't scroll behind the backdrop, so the position stays the same).
   const originRef = useRef<DOMRect | null>(null);
-  // Animacja powrotu trzyma stan końcowy (forwards) do końca czasu CLOSE_MS — po powrocie
-  // do przepływu trzeba ją anulować, inaczej jej transform skalowałby już zwykły element.
+  // The restore animation holds its final state (forwards) for the full CLOSE_MS — once the window
+  // is back in flow it must be cancelled, or its transform would scale the now-ordinary element.
   const closingAnimationRef = useRef<Animation | null>(null);
 
-  // Escape działa także wtedy, gdy fokus jest poza oknem.
+  // Escape also works when focus is outside the window.
   useEffect(() => {
     if (!expanded) return undefined;
     const onKey = (event: KeyboardEvent) => {
@@ -73,18 +73,18 @@ export const BrowserPreview = forwardRef<HTMLDivElement, BrowserPreviewProps>(fu
     return () => document.removeEventListener('keydown', onKey);
   }, [expanded]);
 
-  // Fokus zostaje na światełku (Tab prowadzi do paska i okna treści); po zamknięciu,
-  // jeśli fokus był wewnątrz okna (treść zostaje w DOM, tylko zmienia położenie), wraca na światełko.
+  // Focus stays on the light (Tab leads to the bar and the content window); after closing,
+  // if focus was inside the window (the content stays in the DOM, only its position changes), it returns to the light.
   useEffect(() => {
     if (!expanded && shown === false && rootRef.current?.contains(document.activeElement)) {
       lightRef.current?.focus({ preventScroll: true });
     }
   }, [expanded, shown]);
 
-  // Powiększenie: okno „wyrasta" ze swojego miejsca w stronie (FLIP). Mierzymy raz, po
-  // layoutcie, gdy okno ma już pozycję fixed — kluczem jest `shown`, nie `expanded`
-  // (przy expanded okno jest jeszcze w przepływie i transform wyszedłby tożsamosciowy).
-  // Animujemy wyłącznie transform i krycie; przy reduced motion okno pojawia się od razu.
+  // Expansion: the window "grows" out of its place in the page (FLIP). We measure once, after
+  // layout, once the window is position: fixed — the key is `shown`, not `expanded`
+  // (with expanded the window is still in flow and the transform would come out identity).
+  // Only transform and opacity animate; under reduced motion the window appears immediately.
   useLayoutEffect(() => {
     const el = rootRef.current;
     if (!expanded || closing || !el || reducedMotion || !originRef.current) return;
@@ -95,14 +95,14 @@ export const BrowserPreview = forwardRef<HTMLDivElement, BrowserPreviewProps>(fu
     );
   }, [expanded, closing, reducedMotion]);
 
-  // Powrót: okno zostaje fixed i zmniejsza się do zapamiętanego miejsca w rytm zaniku tła
-  // (CLOSE_MS = czas zaniku Backdrop); dopiero potem wraca do przepływu — bez skoku.
+  // Restore: the window stays fixed and shrinks to the remembered spot in step with the backdrop fade
+  // (CLOSE_MS = the Backdrop fade time); only then does it return to flow — without a jump.
   useLayoutEffect(() => {
     const el = rootRef.current;
     if (!closing || !el || reducedMotion || !originRef.current) return undefined;
     const to = flipTransform(originRef.current, el.getBoundingClientRect());
     closingAnimationRef.current = el.animate(
-      // Bez rampy krycia: okno kończyłoby w 60% i wskakiwało na 100% przy powrocie do przepływu.
+      // No opacity ramp: the window would end at 60% and jump to 100% when returning to flow.
       [{ transform: 'none' }, { transform: to }],
       { duration: CLOSE_MS, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' },
     );
@@ -125,9 +125,9 @@ export const BrowserPreview = forwardRef<HTMLDivElement, BrowserPreviewProps>(fu
   if (shown) classes.push('creu-browser-preview--expanded');
   if (className) classes.push(className);
 
-  // Zwinięty: własna szerokość (albo kontenera). Powiększony: osobne okno nad rozmytą stroną —
-  // szerokość `width` (wyśrodkowane) albo prawie cały widok; bez limitu max-width kontenera.
-  // Okno jest nad swoim tłem (200), a pod oknami dialogowymi (210).
+  // Collapsed: its own width (or the container's). Expanded: a separate window over the blurred page —
+  // `width` (centered) or almost the whole viewport; no container max-width cap.
+  // The window sits above its backdrop (200) and below dialogs (210).
   const sizing: CSSProperties = shown
     ? {
         position: 'fixed',

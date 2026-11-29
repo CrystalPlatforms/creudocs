@@ -1,7 +1,7 @@
-/* Creu Image List — siatka obrazków z nakładką tytułu na dole kafelka.
-   Nakładka to czarna zasłona z białym tekstem w obu motywach — to element zdjęcia,
-   nie powierzchnia systemu, więc celowo nie idzie z tokenów (biała zasłona
-   w jasnym motywie przemywałaby zdjęcia). */
+/* Creu Image List — grid of images with a title overlay at the bottom of each tile.
+   The overlay is a black scrim with white text in both themes — it is part of the photo,
+   not a system surface, so it deliberately does not come from tokens (a white scrim
+   in the light theme would wash out the photos). */
 
 .creu-image-list {
   --creu-image-list-gap: 8px;
@@ -55,8 +55,8 @@ a.creu-image-list__tile:active {
   box-shadow: inset 0 0 0 1px var(--creu-border-strong), var(--creu-inset-soft);
 }
 
-/* Najechanie: obrazek wyraźnie się zbliża (transform 1.1), kafelek przycina — nic nie wystaje. */
-/* zoomOnHover — obrazek wyraźnie się zbliża (transform 1.1), kafelek przycina; poza tym brak. */
+/* On hover: the image visibly zooms in (transform 1.1), the tile clips it — nothing sticks out. */
+/* zoomOnHover — the image visibly zooms in (transform 1.1), the tile clips it; nothing else. */
 .creu-image-list--zoom .creu-image-list__tile .creu-image__img {
   transition:
     transform var(--creu-duration) var(--creu-ease),
@@ -77,7 +77,7 @@ a.creu-image-list__tile:active {
   border-radius: 0;
 }
 
-/* Nakładka */
+/* Overlay */
 .creu-image-list__overlay {
   position: absolute;
   right: 0;

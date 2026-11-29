@@ -1,6 +1,6 @@
-/* Creu Accordion — sekcje w obudowie z separatorami. Nagłówek to przycisk
-   (aria-expanded), panel rozwija się jak w Collapsible: wiersz siatki 0fr → 1fr,
-   widoczność dyskretnie na końcu zwijania. */
+/* Creu Accordion — sections inside a bordered shell with separators. The heading is a button
+   (aria-expanded); the panel expands like in Collapsible: grid row 0fr → 1fr,
+   visibility flips discreetly at the end of the collapse. */
 
 .creu-accordion {
   --creu-accordion-pad-y: 12px;
@@ -35,12 +35,12 @@
   border-top: 1px solid var(--creu-border);
 }
 
-/* Dwie klasy: reguła strony dokumentacji (.docs-section h3) nadawała by margines nagłówkowi. */
+/* Two classes: the docs site rule (.docs-section h3) would otherwise give the heading a margin. */
 .creu-accordion .creu-accordion__heading {
   margin: 0;
 }
 
-/* Nagłówek — przycisk; hover podnosi, klik wciska */
+/* Heading — a button; hover raises it, click presses it in */
 .creu-accordion__trigger {
   position: relative;
   display: flex;
@@ -78,9 +78,9 @@
   background: var(--creu-surface-raised);
 }
 
-/* Wciśnięcie — cień inset na warstwie ::after, wyraźny jak w wyzwalaczu Collapsible.
-   Zaokrąglone rogi ma tylko na zewnątrz pierwszej i ostatniej sekcji (tam, gdzie kontener
-   ma zaokrąglone rogi); sekcje w środku wciskają się prostokątnie. */
+/* Press — inset shadow on the ::after layer, as pronounced as the Collapsible trigger.
+   Rounded corners apply only on the outer edge of the first and last sections (where the container
+   itself is rounded); sections in the middle press in as rectangles. */
 .creu-accordion__trigger::after {
   content: "";
   position: absolute;
@@ -96,8 +96,8 @@
   border-start-end-radius: calc(var(--creu-radius-lg) - 1px);
 }
 
-/* Ostatnia sekcja: zaokrąglony dół tylko zamknięta — otwarta sąsiaduje z panelem,
-   więc wciska się prostokątnie jak sekcja w środku. */
+/* Last section: rounded bottom only while closed — an open one adjoins the panel,
+   so it presses in as a rectangle like a middle section. */
 .creu-accordion__item:last-child:not([data-state="open"]) .creu-accordion__trigger::after {
   border-end-start-radius: calc(var(--creu-radius-lg) - 1px);
   border-end-end-radius: calc(var(--creu-radius-lg) - 1px);
@@ -160,12 +160,12 @@
   transform: rotate(180deg);
 }
 
-/* Plus obrócony o 45° wygląda jak krzyżyk „zamknij”. */
+/* The plus rotated 45° reads as a "close" cross. */
 .creu-accordion__item--open .creu-accordion__trigger--plus .creu-accordion__indicator {
   transform: rotate(45deg);
 }
 
-/* Panel — wiersz siatki 0fr → 1fr; widoczność dyskretnie na końcu przejścia */
+/* Panel — grid row 0fr → 1fr; visibility flips discreetly at the end of the transition */
 .creu-accordion__panel {
   display: grid;
   grid-template-rows: 0fr;

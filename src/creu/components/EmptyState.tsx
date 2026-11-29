@@ -1,25 +1,25 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import './EmptyState.css';
 
-/** Wygląd stanu pustego — neutralny lub krytyczny (używany przez Error State). */
+/** Empty state appearance — neutral or destructive (used by Error State). */
 export type EmptyStateVariant = 'neutral' | 'destructive';
 
 export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
-  /** Ikona nad tytułem, zwykle z zestawu aplikacji. */
+  /** Icon above the title, usually from the app's icon set. */
   icon?: ReactNode;
-  /** Tytuł stanu. */
+  /** State title. */
   title: ReactNode;
-  /** Opis pod tytułem. */
+  /** Description under the title. */
   description?: ReactNode;
-  /** Slot na akcję, zwykle przycisk. */
+  /** Slot for an action, usually a button. */
   action?: ReactNode;
-  /** Wygląd. Domyślnie "neutral". */
+  /** Appearance. Defaults to "neutral". */
   variant?: EmptyStateVariant;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: 'sm' | 'md';
 }
 
-/** Empty State — komunikat o braku treści z ikoną i akcją. */
+/** Empty State — a no-content message with an icon and an action. */
 export const EmptyState = function EmptyState({
   icon,
   title,

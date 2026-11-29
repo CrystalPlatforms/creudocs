@@ -9,15 +9,15 @@ export type BoxSurface = 'plain' | 'raised' | 'inset' | 'bordered';
 export type BoxRadius = 'none' | 'sm' | 'md' | 'lg';
 
 export interface BoxProps extends HTMLAttributes<HTMLElement> {
-  /** Element wyjściowy, np. "section", "aside", "li". Domyślnie "div". */
+  /** Output element, e.g. "section", "aside", "li". Defaults to "div". */
   as?: ElementType;
-  /** Wygląd powierzchni — jak w Card. Domyślnie "plain" (bez tła i obramowania). */
+  /** Surface look — as in Card. Defaults to "plain" (no background or border). */
   surface?: BoxSurface;
-  /** Odstęp wewnątrz ze skali. Domyślnie "md". */
+  /** Inner spacing from the scale. Defaults to "md". */
   padding?: CreuSpace;
-  /** Zaokrąglenie rogów. Domyślnie "md". */
+  /** Corner rounding. Defaults to "md". */
   radius?: BoxRadius;
-  /** Dodaje obramowanie do dowolnej powierzchni, np. do raised. */
+  /** Adds a border to any surface, e.g. raised. */
   bordered?: boolean;
 }
 
@@ -36,8 +36,8 @@ const radiusClass: Record<BoxRadius, string> = {
 };
 
 /**
- * Box — generyczny blok: odstęp, powierzchnia, promień. Sam nie układa dzieci
- * (zwykły blok); to prymityw, z którego korzystają pozostałe komponenty układu.
+ * Box — generic block: spacing, surface, radius. It doesn't lay out children itself
+ * (a plain block); it's the primitive the other layout components build on.
  */
 export const Box = forwardRef<HTMLElement, BoxProps>(function Box(
   {
@@ -51,7 +51,7 @@ export const Box = forwardRef<HTMLElement, BoxProps>(function Box(
   },
   ref,
 ) {
-  // Unia tagów nie typuje się prosto z jednym refem — rzutowanie jak w Item i Typography.
+  // Tag unions don't type cleanly with a single ref — cast, as in Item and Typography.
   const Tag = (as ?? 'div') as ElementType;
 
   const classes = [

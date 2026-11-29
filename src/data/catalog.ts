@@ -1,9 +1,37 @@
-const slugify = (value) => value
-  .toLowerCase()
-  .replace(/[^a-z0-9]+/g, '-')
-  .replace(/(^-|-$)/g, '');
+export interface CatalogEntry {
+  /** Component label as shown in the sidebar, e.g. "Separator / Divider". */
+  label: string;
+  /** Group label the component belongs to. */
+  group: string;
+}
 
-export const catalogGroups = [
+export interface MenuItemChild {
+  value: string;
+  label: string;
+}
+
+export interface MenuItem {
+  /** Only leaf entries carry a route value; group headers don't. */
+  value?: string;
+  label: string;
+  children?: MenuItemChild[];
+}
+
+interface CatalogGroup {
+  label: string;
+  components: string[];
+}
+
+const slugify = (value: string): string =>
+  value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+
+// Slugs fold the "/" in labels like "Separator / Divider" into a dash first.
+const toSlug = (label: string): string => slugify(label.replaceAll('/', ' '));
+
+const catalogGroups: CatalogGroup[] = [
   {
     label: 'Basics',
     components: [
@@ -65,24 +93,22 @@ export const catalogGroups = [
   },
 ];
 
-export const componentPages = Object.fromEntries(
+export const componentPages: Record<string, CatalogEntry> = Object.fromEntries(
   catalogGroups.flatMap((group) => group.components.map((label) => {
-    const value = slugify(label.replaceAll('/', ' '));
-    return [value, { label, group: group.label }];
+    return [toSlug(label), { label, group: group.label }] as const;
   })),
 );
 
-export const menuItems = [
+export const menuItems: MenuItem[] = [
   { value: 'introduction', label: 'Introduction' },
   ...catalogGroups.map((group) => ({
     label: group.label,
     children: group.components.map((label) => ({
-      value: slugify(label.replaceAll('/', ' ')),
+      value: toSlug(label),
       label,
     })),
   })),
 ];
 
-export const getGroupIndex = (value) => menuItems.findIndex((item) =>
-  item.children?.some((child) => child.value === value),
-);
+export const getGroupIndex = (value: string): number =>
+  menuItems.findIndex((item) => item.children?.some((child) => child.value === value));

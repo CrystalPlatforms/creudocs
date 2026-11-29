@@ -9,21 +9,21 @@ import { IconChevronDown, IconFile } from './icons';
 import './DataTable.css';
 
 export interface DataTableColumn<T> {
-  /** Klucz kolumny — odczytywane z wiersza, gdy brak render. */
+  /** Column key — read from the row when render is not given. */
   key: string;
-  /** Nagłówek kolumny. */
+  /** Column header. */
   header: ReactNode;
-  /** Szerokość kolumny — liczba px lub jednostka CSS. */
+  /** Column width — a px number or a CSS unit. */
   width?: number | string;
-  /** Wyrównanie. Domyślnie "start". */
+  /** Alignment. Defaults to "start". */
   align?: TableColumnAlign;
-  /** Bez zawijania. */
+  /** Disables wrapping. */
   nowrap?: boolean;
-  /** Sortowalna — nagłówek staje się przyciskiem. */
+  /** Sortable — the header becomes a button. */
   sortable?: boolean;
-  /** Wartość do sortowania; domyślnie row[key]. */
+  /** Value to sort by; defaults to row[key]. */
   sortValue?: (row: T) => string | number | null | undefined;
-  /** Własne renderowanie komórki. */
+  /** Custom cell rendering. */
   render?: (row: T) => ReactNode;
 }
 
@@ -36,44 +36,44 @@ export type DataTableKey = string | number;
 
 export interface DataTableProps<T>
   extends Omit<HTMLAttributes<HTMLTableElement>, 'onChange' | 'onSelect' | 'rows'> {
-  /** Kolumny. */
+  /** Columns. */
   columns: DataTableColumn<T>[];
-  /** Wiersze — dowolny kształt, czytany przez kolumny. */
+  /** Rows — any shape, read through the columns. */
   rows: T[];
-  /** Klucz wiersza do zaznaczania i listy React. */
+  /** Row key used for selection and the React list. */
   rowKey: (row: T) => DataTableKey;
-  /** Sortowanie — tryb kontrolowany; null = bez sortowania. */
+  /** Sort state — controlled mode; null = no sorting. */
   sort?: DataTableSort | null;
-  /** Sortowanie na start — tryb niekontrolowany. */
+  /** Initial sort — uncontrolled mode. */
   defaultSort?: DataTableSort | null;
-  /** Wywoływane po zmianie sortowania (asc → desc → brak). */
+  /** Called when the sort changes (asc → desc → none). */
   onSortChange?: (sort: DataTableSort | null) => void;
-  /** Kolumna z checkboxami do zaznaczania wierszy. */
+  /** Column with checkboxes for row selection. */
   selectable?: boolean;
-  /** Zaznaczone klucze — tryb kontrolowany. */
+  /** Selected keys — controlled mode. */
   selected?: DataTableKey[];
-  /** Zaznaczone klucze na start — tryb niekontrolowany. */
+  /** Initial selected keys — uncontrolled mode. */
   defaultSelected?: DataTableKey[];
-  /** Wywoływane po zmianie zaznaczenia. */
+  /** Called when the selection changes. */
   onSelectedChange?: (keys: DataTableKey[]) => void;
-  /** Stan ładowania — szkieletowe wiersze zamiast treści. */
+  /** Loading state — skeleton rows instead of content. */
   loading?: boolean;
-  /** Liczba wierszy szkieletu. Domyślnie 5. */
+  /** Number of skeleton rows. Defaults to 5. */
   loadingRows?: number;
-  /** Treść, gdy nie ma wierszy. */
+  /** Content shown when there are no rows. */
   empty?: ReactNode;
-  /** Wygląd, gęstość i przewijanie — jak w Table. */
+  /** Appearance, density and scrolling — same as Table. */
   variant?: TableVariant;
   size?: TableSize;
   stickyHeader?: boolean;
   maxHeight?: number | string;
-  /** Strona (od 1) i jej rozmiar —Prezentacyjne cięcie posortowanych wiersży; paginację daje aplikacja. */
+  /** Page (1-based) and page size — presentational slicing of the sorted rows; pagination itself is the app's job. */
   page?: number;
   pageSize?: number;
 }
 
 const compareValues = (a: unknown, b: unknown): number => {
-  // Puste wartości trafiają na koniec niezależnie od kierunku.
+  // Empty values sort to the end regardless of direction.
   if (a == null && b == null) return 0;
   if (a == null) return 1;
   if (b == null) return -1;
@@ -98,8 +98,8 @@ interface RowProps<T> {
   rowKey: (row: T) => DataTableKey;
 }
 
-// Wiersz z checkboxami: klik gdziekolwiek przełąka zaznaczenie; sam wiersz nie jest punktem Tab
-// (klawiatura obsługuje checkbox), więc tabIndex=-1.
+// Row with a checkbox: clicking anywhere toggles selection; the row itself is not a Tab stop
+// (the checkbox handles the keyboard), so tabIndex=-1.
 function DataTableRow<T>({ row, index, columns, selectable, selected, onToggle, rowKey }: RowProps<T>) {
   return (
     <TableRow
@@ -126,13 +126,13 @@ function DataTableRow<T>({ row, index, columns, selectable, selected, onToggle, 
   );
 }
 
-// memo: hover i wpisywanie gdzie indziej nie przerysowują setek wierszy, których dane się nie zmieniły.
+// memo: hovering and typing elsewhere do not re-render hundreds of rows whose data has not changed.
 const MemoRow = memo(DataTableRow) as typeof DataTableRow;
 
 /**
- * DataTable — tabela z danych: sortowanie jednej kolumny (nagłówek-przycisk, aria-sort),
- * zaznaczanie wierszy checkboxami, stany ładowania i pustki, Presentacyjna strona.
- * Do list rzędu kilkuset wierszy; wiersze są spamiętywane.
+ * DataTable — data table: single-column sorting (button header, aria-sort),
+ * row selection with checkboxes, loading and empty states, presentational paging.
+ * Meant for lists of up to a few hundred rows; rows are memoized.
  */
 export function DataTable<T>({
   columns,
@@ -190,7 +190,7 @@ export function DataTable<T>({
   const allSelected = pageKeys.length > 0 && pageKeys.every((key) => selectedKeys.includes(key));
   const someSelected = !allSelected && pageKeys.some((key) => selectedKeys.includes(key));
 
-  // Stabilne callbacki przez refy — wiersze w memo nie przerysowują się przy każdej zmianie stanu rodzica.
+  // Stable callbacks via refs — memoized rows do not re-render on every parent state change.
   const selectionRef = useRef({ selectedKeys, pageKeys, allSelected, controlled: selected !== undefined, onSelectedChange });
   selectionRef.current = { selectedKeys, pageKeys, allSelected, controlled: selected !== undefined, onSelectedChange };
 

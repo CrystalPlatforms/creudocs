@@ -1,5 +1,5 @@
-/* Creu Toggle Group — sklejony rząd Toggle'ów (segment),
-   jak Button Group: zaokrąglone tylko końce. */
+/* Creu Toggle Group — a joined row of Toggles (a segment),
+   like Button Group: only the ends are rounded. */
 
 .creu-toggle-group {
   display: inline-flex;

@@ -1,19 +1,9 @@
 import { Grid, GridItem } from '../creu';
 import type { GridAlignItems, GridJustifyContent } from '../creu';
 import type { CSSProperties, ReactNode } from 'react';
+import { Labelled } from './demo-helpers';
 
 const narrow: CSSProperties = { maxWidth: 300 };
-
-function Labelled({ label, children, width }: { label: string; children: ReactNode; width?: number }) {
-  return (
-    <div style={{ width: width ?? '100%', maxWidth: '100%' }}>
-      <p className="docs-hint" style={{ marginTop: 0, marginBottom: 8 }}>
-        {label}
-      </p>
-      {children}
-    </div>
-  );
-}
 
 const tiles = (count: number, extra?: (index: number) => ReactNode) =>
   Array.from({ length: count }, (_, index) => (

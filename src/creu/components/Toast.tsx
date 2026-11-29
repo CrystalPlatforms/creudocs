@@ -15,18 +15,18 @@ import { useDelayedUnmount } from './overlay';
 import { TOAST_DEFAULT_LIMIT, toastStack } from './toastStack';
 import './Toast.css';
 
-/** Rodzaj powiadomienia — dobiera kolor i ikonę domyślną. */
+/** Notification kind — picks the color and the default icon. */
 export type ToastVariant = 'info' | 'success' | 'warning' | 'destructive';
-/** Wariant z stanem ładowania: "loading" pokazuje spinner i nie uruchamia licznika. */
+/** Variant including the loading state: "loading" shows a spinner and never starts the timer. */
 export type ToastVariantOrLoading = ToastVariant | 'loading';
 
-/** Minimalny ruch, który uznajemy za przeciąganie, a nie klik. */
+/** Minimum movement before we treat it as a drag rather than a click. */
 const DRAG_THRESHOLD_PX = 8;
-/** Przesunięcie w stronę krawędzi ekranu, po którym puszczenie zamyka toast. */
+/** Offset toward the screen edge past which releasing closes the toast. */
 const SWIPE_COMMIT_PX = 40;
-/** Przesunięcie w stronę środka ekranu jest tłumione — toast wraca jak na gumce. */
+/** Movement toward the screen center is damped — the toast pulls back as if on a rubber band. */
 const DAMPING = 0.3;
-/** Czas animacji wyjścia — musi się zgadzać z --creu-toast-duration w Toast.css. */
+/** Exit animation duration — must match --creu-toast-duration in Toast.css. */
 const EXIT_MS = 360;
 
 const INTERACTIVE_SELECTOR = 'button, a, input, textarea, select, [role="button"]';
@@ -38,12 +38,12 @@ const defaultIcons: Record<ToastVariant, ReactNode> = {
   destructive: <IconCircleX size={18} />,
 };
 
-/** setPointerCapture rzuca, gdy wskaźnik już nie jest aktywny — wtedy przeciąganie po prostu bez przechwycenia. */
+/** setPointerCapture throws when the pointer is no longer active — the drag then simply runs uncaptured. */
 const capturePointer = (element: HTMLElement, pointerId: number) => {
   try {
     element.setPointerCapture(pointerId);
   } catch {
-    // Wskaźnik zniknął między zdarzeniami — nie jest to błąd stanu.
+    // The pointer vanished between events — not a state error.
   }
 };
 
@@ -54,9 +54,9 @@ const clearTimer = (timerRef: { current: number | null }) => {
   }
 };
 
-/** Klik tuż po geście nie może trafić w to, co leży pod toastem — zamknięty toast jest już
-    pointer-events: none, więc click idzie w element pod spodem. Połykamy go na dokumencie;
-    nasłuch znika po pierwszym kliku, następnym naciśnięciu albo po 400 ms. */
+/** A click right after a gesture must not land on whatever sits under the toast — a closing toast is already
+    pointer-events: none, so the click goes to the element beneath. We swallow it at the document level;
+    the listener goes away after the first click, the next pointerdown, or 400 ms. */
 function swallowNextClick(): void {
   const swallow = (event: Event) => {
     event.preventDefault();
@@ -76,25 +76,25 @@ function swallowNextClick(): void {
 }
 
 export interface ToastProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'onClose'> {
-  /** Czy powiadomienie jest widoczne — tryb w pełni kontrolowany. */
+  /** Whether the notification is visible — fully controlled. */
   open: boolean;
-  /** Wywoływane przy żądaniu zamknięcia (licznik, przycisk, akcja, Escape, gest). */
+  /** Called when closing is requested (timer, close button, action, Escape, gesture). */
   onClose: () => void;
-  /** Wywoływane, gdy animacja wyjścia się skończyła — wtedy toast można zdjąć z listy. */
+  /** Called once the exit animation has finished — from then on the toast can be removed from the list. */
   onExited?: () => void;
-  /** Rodzaj powiadomienia albo "loading". Domyślnie "info". */
+  /** Notification kind or "loading". Defaults to "info". */
   variant?: ToastVariantOrLoading;
-  /** Nagłówek powiadomienia. */
+  /** Notification title. */
   title?: ReactNode;
-  /** Treść powiadomienia. */
+  /** Notification body. */
   children?: ReactNode;
-  /** Slot na akcję, np. przycisk "Undo". */
+  /** Slot for an action, e.g. an "Undo" button. */
   action?: ReactNode;
-  /** Czas do automatycznego zamknięcia, w ms; 0 wyłącza autozamykanie. Domyślnie 4000.
-      Nie tyka w stanie "loading" ani gdy stos jest najechany, w fokusie lub przeciągany. */
+  /** Time until auto-close, in ms; 0 disables auto-close. Defaults to 4000.
+      Doesn't tick in the "loading" state or while the stack is hovered, focused or being dragged. */
   duration?: number;
-  /** Ile toastów widać w stosie; starsze czekają za nimi. Domyślnie 3.
-      Stos bierze limit z najnowszego toastu. */
+  /** How many toasts are visible in the stack; older ones wait behind them. Defaults to 3.
+      The stack takes its limit from the newest toast. */
   limit?: number;
 }
 
@@ -105,7 +105,7 @@ interface DragState {
   axis: 'x' | 'y' | null;
 }
 
-/** Toast / Snackbar — ulotne powiadomienie; nowe trafiają na przód stosu w prawym dolnym rogu. */
+/** Toast / Snackbar — an ephemeral notification; new ones land at the front of the stack in the bottom-right corner. */
 export const Toast = function Toast({
   open,
   onClose,
@@ -150,7 +150,7 @@ export const Toast = function Toast({
   const [dragging, setDragging] = useState(false);
   const [swipeDir, setSwipeDir] = useState<'right' | 'down' | null>(null);
   const dragRef = useRef<DragState | null>(null);
-  // Gest zakończony puszczeniem kończy się klikiem na tym, co jest pod palcem — ten klik trzeba połknąć.
+  // A gesture ending in a release ends up as a click on whatever is under the finger — that click must be swallowed.
   const suppressClickRef = useRef(false);
 
   useEffect(() => {
@@ -158,12 +158,12 @@ export const Toast = function Toast({
     onExitedRef.current = onExited;
   });
 
-  // Rejestracja w stosie w layout effect — pozycja jest znana przed pierwszym malowaniem.
+  // Register with the stack in a layout effect — the position is known before the first paint.
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
     return toastStack.mount(id, el, limit);
-    // limit zmienia się przez setLimit niżej; tu chodzi tylko o cykl życia w DOM.
+    // limit is updated through setLimit below; only the DOM lifecycle matters here.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, mounted]);
 
@@ -175,15 +175,15 @@ export const Toast = function Toast({
     toastStack.setClosing(id, closing);
   }, [id, closing]);
 
-  // Wejście: pierwszą klatkę toast stoi poniżej krawędzi (modyfikator --enter), potem znika
-  // i transform płynie na miejsce. Odczyt układu wymusza przeliczenie stylu startowego.
+  // Entrance: on the first frame the toast sits below the edge (--enter modifier), then it clears
+  // and the transform eases into place. A layout read forces the starting style to compute.
   useLayoutEffect(() => {
     if (entered || !ref.current) return;
     ref.current.getBoundingClientRect();
     setEntered(true);
   }, [entered]);
 
-  // Po zniknięciu (koniec animacji wyjścia) mówimy właścicielowi, że może zdjąć toast z listy.
+  // After unmounting (exit animation done) we tell the owner it can drop the toast from the list.
   useEffect(() => {
     if (mounted) {
       everMountedRef.current = true;
@@ -195,7 +195,7 @@ export const Toast = function Toast({
     }
   }, [mounted]);
 
-  // Ponowne otwarcie tego samego toastu rusza od czystego stanu gestu.
+  // Reopening the same toast starts from a clean gesture state.
   useEffect(() => {
     if (!open) return;
     setSwipeDir(null);
@@ -203,14 +203,14 @@ export const Toast = function Toast({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  // Fokus na zamykanym toaście przenosimy na sąsiedni — nie ginie w <body>.
+  // Focus on a closing toast moves to its neighbor — it must not fall back to <body>.
   useEffect(() => {
     const el = ref.current;
     if (closing && el && el.contains(document.activeElement)) toastStack.focusNeighbor(id);
   }, [id, closing]);
 
-  // Autozamykanie. Pełny czas liczony od otwarcia albo od końca ładowania;
-  // pauza (hover, fokus, przeciąganie) zapamiętuje pozostały czas i wraca do niego.
+  // Auto-close. The full time runs from opening or from the end of loading;
+  // a pause (hover, focus, dragging) remembers the remaining time and resumes from it.
   useEffect(() => {
     remainingRef.current = duration;
   }, [open, duration, loading]);
@@ -245,7 +245,7 @@ export const Toast = function Toast({
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     onPointerDown?.(event);
     if (event.pointerType === 'mouse' && event.button !== 0) return;
-    // Gest nie startuje na przyciskach i linkach — klik w nie ma być kliknięciem.
+    // Gestures don't start on buttons and links — clicking them should stay a plain click.
     if ((event.target as Element).closest?.(INTERACTIVE_SELECTOR)) return;
     dragRef.current = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, axis: null };
     suppressClickRef.current = false;
@@ -259,14 +259,14 @@ export const Toast = function Toast({
     let dy = event.clientY - drag.startY;
     if (!drag.axis) {
       if (Math.hypot(dx, dy) < DRAG_THRESHOLD_PX) return;
-      // Oś ustalamy raz, po przekroczeniu progu — klik działa normalnie.
+      // The axis is picked once, after the threshold is crossed — below it a click still works.
       drag.axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
       capturePointer(event.currentTarget, event.pointerId);
       suppressClickRef.current = true;
       setDragging(true);
       toastStack.setDragging(id, true);
     }
-    // Wzdłuż osi toast idzie za palcem; w stronę środka ekranu jest tłumiony.
+    // Along the axis the toast follows the finger; toward the screen center it is damped.
     if (drag.axis === 'x') {
       dy = 0;
       if (dx < 0) dx *= DAMPING;
@@ -297,13 +297,13 @@ export const Toast = function Toast({
         : !cancelled && drag.axis === 'y' && dy >= SWIPE_COMMIT_PX ? 'down'
           : null;
     if (direction) {
-      // Przesunięcie z gestu zostaje w zmiennych — animacja wyjścia rusza z miejsca, gdzie puszczono.
+      // The gesture offset stays in the CSS variables — the exit animation starts from where the toast was released.
       setSwipeDir(direction);
       onCloseRef.current?.();
       return;
     }
     setSwipeDir(null);
-    setDrag(0, 0); // nie doszarpnięty — wraca na miejsce
+    setDrag(0, 0); // not committed — returns to its place
   };
 
   const handleClickCapture = (event: MouseEvent<HTMLDivElement>) => {
@@ -316,20 +316,20 @@ export const Toast = function Toast({
 
   if (!mounted) return null;
 
-  // Krytyczne komunikaty czytniki ekranu zgłaszają od razu; reszta uprzejmie.
+  // Screen readers announce critical messages immediately; the rest politely.
   const role = variant === 'destructive' ? 'alert' : 'status';
 
   const classes = ['creu-toast', `creu-toast--${variant}`];
   if (view.behind) classes.push('creu-toast--behind');
   if (view.waiting) classes.push('creu-toast--waiting');
-  // Chmura: pierwszy toast za limitem — w rozwiniętym stosie widoczny, ale dekoracyjny.
+  // Ghost: the first toast past the limit — visible in the expanded stack, but decorative.
   if (view.ghost) classes.push('creu-toast--ghost');
   if (closing) classes.push('creu-toast--closing');
   if (!entered) classes.push('creu-toast--enter');
   if (dragging) classes.push('creu-toast--dragging');
   if (className) classes.push(className);
 
-  // Pozycja w stosie jako zmienne CSS — geometria liczy się w arkuszu, nie w Reactie.
+  // Stack position as CSS variables — geometry is computed in the stylesheet, not in React.
   const stackStyle = {
     ...style,
     '--creu-toast-index': String(view.index),
@@ -346,8 +346,8 @@ export const Toast = function Toast({
       aria-labelledby={title != null ? titleId : undefined}
       aria-describedby={children != null ? bodyId : undefined}
       tabIndex={tabIndex ?? (view.waiting ? -1 : 0)}
-      // Czekające (z chmurą włącznie) są inert i ukryte dla czytników — stają się interaktywne,
-      // gdy wsuną się przed limit.
+      // Waiting toasts (ghost included) are inert and hidden from readers — they become interactive
+      // once they move in front of the limit.
       inert={view.waiting}
       aria-hidden={view.waiting || undefined}
       data-swipe={swipeDir ?? undefined}

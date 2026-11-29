@@ -6,7 +6,7 @@ import { Input } from './Input';
 import { useDelayedUnmount } from './overlay';
 import './DestructiveActionModal.css';
 
-/** Wyzwalacz: dowolny element klikalny (przycisk albo link) przyjmujący atrybuty ARIA. */
+/** Trigger: any clickable element (button or link) that accepts ARIA attributes. */
 export type DestructiveActionTrigger = ReactElement<{
   onClick?: MouseEventHandler<HTMLElement>;
   'aria-haspopup'?: AriaAttributes['aria-haspopup'];
@@ -15,26 +15,26 @@ export type DestructiveActionTrigger = ReactElement<{
 
 export interface DestructiveActionModalProps
   extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'open'> {
-  /** Element, który otwiera okno po kliknięciu, np. <Button variant="destructive" />. */
+  /** Element that opens the modal on click, e.g. <Button variant="destructive" />. */
   trigger?: DestructiveActionTrigger;
-  /** Czy okno jest otwarte — tryb w pełni kontrolowany. Bez tego stan prowadzi komponent. */
+  /** Whether the modal is open — fully controlled mode. Without it, the component keeps its own state. */
   open?: boolean;
-  /** Wywoływane po żądaniu zmiany stanu otwarcia (klik w wyzwalacz, Escape, Anuluj, potwierdzenie). */
+  /** Called when an open-state change is requested (trigger click, Escape, Cancel, confirm). */
   onOpenChange?: (open: boolean) => void;
-  /** Tytuł okna. */
+  /** Modal title. */
   title: ReactNode;
-  /** Opis konsekwencji akcji. */
+  /** Description of the action's consequences. */
   body?: ReactNode;
-  /** Etykieta przycisku potwierdzenia. Domyślnie "Delete". */
+  /** Confirm button label. Defaults to "Delete". */
   confirmLabel?: string;
-  /** Etykieta przycisku anulowania. Domyślnie "Cancel". */
+  /** Cancel button label. Defaults to "Cancel". */
   cancelLabel?: string;
-  /** Wywoływane po potwierdzeniu; potem okno się zamyka. */
+  /** Called after confirmation; the modal then closes. */
   onConfirm?: () => void;
-  /** Tryb „wpisz, aby potwierdzić": potwierdzenie odblokowuje się po wpisaniu tej frazy
-   *  (bez względu na wielkość liter i spacje na brzegach). */
+  /** "Type to confirm" mode: the confirm button unlocks once this phrase is typed
+   *  (case-insensitive, ignoring surrounding whitespace). */
   confirmPhrase?: string;
-  /** Rozmiar okna. Domyślnie "sm". */
+  /** Modal size. Defaults to "sm". */
   size?: DialogSize;
 }
 
@@ -42,10 +42,10 @@ const matchesPhrase = (typed: string, phrase: string): boolean =>
   typed.trim().toLowerCase() === phrase.trim().toLowerCase();
 
 /**
- * Destructive Action Modal — okno potwierdzenia akcji krytycznej na bazie AlertDialog.
- * Bezpieczna akcja (Anuluj) dostaje fokus, Escape i Anuluj zamykają bez skutku, fokus wraca
- * na wyzwalacz. W trybie wpisania pole tekstowe prowadzi fokus, a potwierdzenie jest zablokowane,
- * dopóki wpisany tekst nie zgadza się z frazą.
+ * Destructive Action Modal — confirmation dialog for a critical action, built on AlertDialog.
+ * The safe action (Cancel) gets focus; Escape and Cancel close with no effect; focus returns
+ * to the trigger. In type-to-confirm mode the text field takes focus and the confirm button
+ * stays disabled until the typed text matches the phrase.
  */
 export function DestructiveActionModal({
   trigger,
@@ -72,14 +72,14 @@ export function DestructiveActionModal({
     onOpenChange?.(next);
   };
 
-  // Zmiana frazy albo zamknięcie okna czyści wpisany tekst.
+  // Changing the phrase or closing the modal clears the typed text.
   useEffect(() => {
     if (!isOpen) setTyped('');
   }, [isOpen, confirmPhrase]);
 
-  // W trybie wpisania fokus idzie do pola — po AlertDialogzie, które stawia go na Anuluj
-  // (efekty dzieci idą przed rodzicem), i dopiero, gdy panel jest w DOM.
-  // Potwierdzenie jest wtedy zablokowane, więc to bezpieczny punkt startu.
+  // In type-to-confirm mode focus goes to the field — after AlertDialog, which places it on Cancel
+  // (child effects run before parent effects), and only once the panel is in the DOM.
+  // The confirm button is disabled then, so this is a safe starting point.
   const mounted = useDelayedUnmount(isOpen);
   useEffect(() => {
     if (!isOpen || !mounted || confirmPhrase == null) return;

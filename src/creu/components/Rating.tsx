@@ -5,21 +5,21 @@ import './Rating.css';
 export type RatingSize = 'sm' | 'md' | 'lg';
 
 export interface RatingProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
-  /** Liczba gwiazdek. Domyślnie 5. */
+  /** Number of stars. Defaults to 5. */
   max?: number;
-  /** Wartość — tryb kontrolowany. 0 = brak oceny. */
+  /** Value — controlled mode. 0 = no rating. */
   value?: number;
-  /** Wartość początkowa — tryb niekontrolowany. */
+  /** Initial value — uncontrolled mode. */
   defaultValue?: number;
-  /** Wywoływane po zmianie oceny. */
+  /** Called when the rating changes. */
   onValueChange?: (value: number) => void;
-  /** Tylko do odczytu — wyświetla ocenę bez interakcji. */
+  /** Read-only — displays the rating without interaction. */
   readOnly?: boolean;
-  /** Wyłącza interakcję. */
+  /** Disables interaction. */
   disabled?: boolean;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: RatingSize;
-  /** Etykieta dla czytników ekranu. */
+  /** Label for screen readers. */
   'aria-label'?: string;
 }
 
@@ -31,10 +31,10 @@ const sizeClass: Record<RatingSize, string> = {
 
 const STAR_PATH = 'M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z';
 
-/** Rating — gwiazdki na natywnych radio (strzałki działają same).
- *  Kontur gwiazdki ciągle się rysuje (dash animation), najechanie złości
- *  kontur na złoto, a kliknięcie potraca gwiazdkę i zalewa ją kolorem.
- *  Gwiazdki liczą się od lewej — klik w trzecią daje ocenę 3. */
+/** Rating — stars built on native radios (arrow keys work on their own).
+ *  The star outline keeps drawing itself (dash animation), hovering tints
+ *  the outline gold, and clicking spins the star and floods it with color.
+ *  Stars count from the left — clicking the third one gives a rating of 3. */
 export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
   {
     max = 5,
@@ -61,8 +61,8 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
   const classes = ['creu-rating', sizeClass[size]];
   if (className) classes.push(className);
 
-  // DOM od max do 1: row-reverse w CSS wyświetla je od lewej, a selektor
-  // input:checked ~ label świeci wszystko od lewej aż do klikniętej gwiazdki.
+  // DOM from max down to 1: row-reverse in CSS displays them left to right, and the
+  // input:checked ~ label selector lights up everything from the left up to the clicked star.
   const stars = Array.from({ length: max }, (_, i) => max - i);
 
   const svg = (

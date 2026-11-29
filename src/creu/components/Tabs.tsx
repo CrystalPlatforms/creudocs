@@ -2,15 +2,15 @@ import { createContext, useContext, useId, useState } from 'react';
 import type { HTMLAttributes, KeyboardEvent, ReactNode } from 'react';
 import './Tabs.css';
 
-/** Jeden tab. */
+/** A single tab. */
 export interface TabItem {
-  /** Unikalna wartość taba i odpowiadającego mu panelu. */
+  /** Unique value of the tab and its matching panel. */
   value: string;
-  /** Tekst taba. */
+  /** Tab text. */
   label: string;
-  /** Element przed tekstem, np. ikona. */
+  /** Element before the text, e.g. an icon. */
   icon?: ReactNode;
-  /** Wyłączony tab. */
+  /** Disabled tab. */
   disabled?: boolean;
 }
 
@@ -23,19 +23,19 @@ interface TabsContextValue {
 const TabsContext = createContext<TabsContextValue | null>(null);
 
 export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
-  /** Zestaw tabów. */
+  /** Set of tabs. */
   items: TabItem[];
-  /** Aktywny tab — tryb kontrolowany. */
+  /** Active tab — controlled mode. */
   value?: string;
-  /** Aktywny tab na start — tryb niekontrolowany. Domyślnie pierwszy. */
+  /** Initial active tab — uncontrolled mode. Defaults to the first tab. */
   defaultValue?: string;
-  /** Wywoływane po zmianie aktywnego taba. */
+  /** Called when the active tab changes. */
   onValueChange?: (value: string) => void;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: 'sm' | 'md';
-  /** Etykieta listy tabów dla czytników ekranu. */
+  /** Label for the tab list, for screen readers. */
   'aria-label'?: string;
-  /** Panele — TabsContent jako dziecko Tabs. */
+  /** Panels — TabsContent as a child of Tabs. */
   children?: ReactNode;
 }
 
@@ -123,12 +123,12 @@ export const Tabs = function Tabs({
 }
 
 export interface TabsContentProps extends HTMLAttributes<HTMLDivElement> {
-  /** Wartość taba, z którym ten panel jest powiązany. */
+  /** Value of the tab this panel belongs to. */
   value: string;
   children?: ReactNode;
 }
 
-/** Panel tabów — używaj jako dziecka Tabs; widoczny tylko dla aktywnego taba. */
+/** Tab panel — use as a child of Tabs; visible only for the active tab. */
 export const TabsContent = function TabsContent({
   value,
   className,

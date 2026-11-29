@@ -11,33 +11,33 @@ export interface ImageProps
     ImgHTMLAttributes<HTMLImageElement>,
     'src' | 'alt' | 'width' | 'height' | 'loading' | 'decoding' | 'onLoad' | 'onError' | 'className' | 'style'
   > {
-  /** Adres obrazka. */
+  /** Image URL. */
   src: string;
-  /** Tekst alternatywny; pusty string oznacza obrazek dekoracyjny. */
+  /** Alternative text; an empty string marks a decorative image. */
   alt: string;
-  /** Szerokość klatki — liczba px lub jednostka CSS. Domyślnie "100%". */
+  /** Frame width — a px number or a CSS unit. Defaults to "100%". */
   width?: number | string;
-  /** Wysokość klatki. Bez niej proporcje pochodzą z aspectRatio albo z width i height. */
+  /** Frame height. Without it, the ratio comes from aspectRatio or from width and height. */
   height?: number | string;
-  /** Proporcje klatki, gdy brak height — rezerwuje miejsce, zanim obrazek się załaduje. */
+  /** Frame aspect ratio when height is absent — reserves space before the image loads. */
   aspectRatio?: number | string;
-  /** Dopasowanie obrazka do klatki. Domyślnie "cover". */
+  /** How the image fits its frame. Defaults to "cover". */
   fit?: ImageFit;
-  /** Zaokrąglenie klatki. Domyślnie "md". */
+  /** Frame corner radius. Defaults to "md". */
   radius?: ImageRadius;
-  /** Treść po błędzie ładowania. Domyślnie ikona obrazka. */
+  /** Content shown on load error. Defaults to a photo icon. */
   fallback?: ReactNode;
-  /** Ładowanie — domyślnie "lazy" (obrazki poniżej widoku nie ściągają się od razu). */
+  /** Loading — defaults to "lazy" (images below the viewport are not fetched right away). */
   loading?: 'lazy' | 'eager';
-  /** Dekodowanie — domyślnie "async" (nie blokuje głównego wątku). */
+  /** Decoding — defaults to "async" (does not block the main thread). */
   decoding?: 'async' | 'sync' | 'auto';
-  /** Po załadowaniu. */
+  /** After the image loads. */
   onLoad?: () => void;
-  /** Po błędzie ładowania. */
+  /** On load error. */
   onError?: () => void;
-  /** Klasa klatki (span). */
+  /** Class of the frame (span). */
   className?: string;
-  /** Style klatki (span). */
+  /** Styles of the frame (span). */
   style?: CSSProperties;
 }
 
@@ -49,7 +49,7 @@ const radiusClass: Record<ImageRadius, string> = {
   pill: 'creu-image--radius-pill',
 };
 
-/** Proporcje jako liczba: 1.5, "1.5" albo "16 / 9". Nieczytelne zapisy dają undefined. */
+/** Ratio as a number: 1.5, "1.5", or "16 / 9". Unparseable input yields undefined. */
 const toRatioNumber = (ratio: number | string | undefined): number | undefined => {
   if (ratio == null) return undefined;
   if (typeof ratio === 'number') return Number.isFinite(ratio) && ratio > 0 ? ratio : undefined;
@@ -62,10 +62,10 @@ const toRatioNumber = (ratio: number | string | undefined): number | undefined =
 };
 
 /**
- * Image — obrazek z rezerwowaną klatką (bez przesunięcia układu), stanem ładowania
- * (shimmer jak w Skeleton), fallbackiem po błędzie i domyślnym lazy / async.
- * `className` i `style` trafiają do klatki, pozostałe atrybuty (srcSet, sizes, title…)
- * do <img>.
+ * Image — an image with a reserved frame (no layout shift), a loading state
+ * (shimmer like Skeleton), a fallback on error, and lazy / async defaults.
+ * `className` and `style` go to the frame; the remaining attributes (srcSet, sizes, title…)
+ * go to the <img>.
  */
 export const Image = forwardRef<HTMLSpanElement, ImageProps>(function Image(
   {
@@ -88,27 +88,27 @@ export const Image = forwardRef<HTMLSpanElement, ImageProps>(function Image(
   ref,
 ) {
   const imgRef = useRef<HTMLImageElement>(null);
-  // Stan zapamiętany razem z adresem — zmiana src sama wraca do ładowania.
+  // State stored together with the URL — a src change goes back to loading on its own.
   const [settledFor, setSettledFor] = useState<{ src: string; state: 'loaded' | 'error' } | null>(null);
   const settled = settledFor != null && settledFor.src === src ? settledFor.state : null;
   const state = settled ?? 'loading';
 
-  // Obrazek z cache bywa gotowy, zanim React zdąży podpiąć onLoad — sprawdzamy complete.
+  // A cached image can be ready before React attaches onLoad — we check complete.
   useEffect(() => {
     const img = imgRef.current;
     if (!img || !img.complete) return;
     setSettledFor({ src, state: img.naturalWidth > 0 ? 'loaded' : 'error' });
   }, [src]);
 
-  // Proporcje z liczbowych width i height (jak atrybuty HTML) — gdy brak jawnego aspectRatio.
+  // Ratio from numeric width and height (like the HTML attributes) — when no explicit aspectRatio is given.
   const ratio =
     aspectRatio ?? (typeof width === 'number' && typeof height === 'number' ? width / height : undefined);
   const ratioNumber = toRatioNumber(ratio);
-  // Klatka ma zarezerwowane miejsce, gdy ktoś podał height albo proporcje.
+  // The frame reserves space when a height or a ratio was provided.
   const reserved = height != null || ratio != null;
 
-  // Atrybuty width / height dla <img>: wymiary z propsów, brakujący wymiar z proporcji.
-  // Przeglądarka dostaje wewnętrzne proporcje także dla lazy-loadingu (bez przesunięć).
+  // width / height attributes for <img>: dimensions from props, the missing one derived from the ratio.
+  // The browser gets intrinsic dimensions for lazy loading too (no shifts).
   const attrWidth = typeof width === 'number' ? width : undefined;
   const attrHeight = typeof height === 'number' ? height : undefined;
   const imgWidth =

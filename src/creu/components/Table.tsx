@@ -14,24 +14,24 @@ const alignClass: Record<TableColumnAlign, string> = {
 };
 
 export interface TableProps extends Omit<HTMLAttributes<HTMLTableElement>, 'onChange'> {
-  /** Obudowa: z ramką i tłem albo sama tabela. Domyślnie "bordered". */
+  /** Wrapper: framed with a background, or the bare table. Defaults to "bordered". */
   variant?: TableVariant;
-  /** Gęstość (odstępy w komórkach). Domyślnie "md". */
+  /** Density (cell spacing). Defaults to "md". */
   size?: TableSize;
-  /** Separatory. Domyślnie "horizontal". */
+  /** Dividers. Defaults to "horizontal". */
   dividers?: TableDividers;
-  /** Podświetla wiersz po najechaniu. */
+  /** Highlights the row on hover. */
   hoverable?: boolean;
-  /** Przywiera nagłówek do góry kontenera przewijanego. */
+  /** Pins the header to the top of the scrollable container. */
   stickyHeader?: boolean;
-  /** Maksymalna wysokość — tabela przewija się w obudowie. Bez niej wysokość idzie z treści. */
+  /** Max height — the table scrolls inside the wrapper. Without it, height follows the content. */
   maxHeight?: number | string;
 }
 
 /**
- * Table — budulec natywnej tabeli: TableHeader / TableBody / TableFooter,
- * TableRow, TableHead, TableCell, TableCaption jako dzieci. Semantyka <table>
- * zostaje nietknięta; obudowa (ramka, zaokrąglenie, przewijanie) to div wokół.
+ * Table — building blocks for a native table: TableHeader / TableBody / TableFooter,
+ * TableRow, TableHead, TableCell, TableCaption as children. The <table>
+ * semantics stay untouched; the wrapper (frame, rounding, scrolling) is a div around it.
  */
 export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
   {
@@ -73,7 +73,7 @@ export interface TableCaptionProps extends HTMLAttributes<HTMLElement> {
   children?: ReactNode;
 }
 
-/** Podpis tabeli — element <caption>. */
+/** Table caption — the <caption> element. */
 export const TableCaption = forwardRef<HTMLElement, TableCaptionProps>(function TableCaption(
   { className, children, ...rest },
   ref,
@@ -91,7 +91,7 @@ export interface TableSectionProps extends HTMLAttributes<HTMLTableSectionElemen
   children?: ReactNode;
 }
 
-/** Sekcja nagłówka — <thead>. */
+/** Header section — <thead>. */
 export const TableHeader = forwardRef<HTMLTableSectionElement, TableSectionProps>(function TableHeader(
   { className, children, ...rest },
   ref,
@@ -103,7 +103,7 @@ export const TableHeader = forwardRef<HTMLTableSectionElement, TableSectionProps
   );
 });
 
-/** Sekcja treści — <tbody>. */
+/** Body section — <tbody>. */
 export const TableBody = forwardRef<HTMLTableSectionElement, TableSectionProps>(function TableBody(
   { className, children, ...rest },
   ref,
@@ -115,7 +115,7 @@ export const TableBody = forwardRef<HTMLTableSectionElement, TableSectionProps>(
   );
 });
 
-/** Stopka — <tfoot>. */
+/** Footer — <tfoot>. */
 export const TableFooter = forwardRef<HTMLTableSectionElement, TableSectionProps>(function TableFooter(
   { className, children, ...rest },
   ref,
@@ -128,14 +128,14 @@ export const TableFooter = forwardRef<HTMLTableSectionElement, TableSectionProps
 });
 
 export interface TableRowProps extends Omit<HTMLAttributes<HTMLTableRowElement>, 'onClick'> {
-  /** Stan zaznaczenia — wyróżnia wiersz i ustawia aria-selected. */
+  /** Selected state — highlights the row and sets aria-selected. */
   selected?: boolean;
-  /** Klik — wiersz staje się fokusowalny (Enter i Spacja też wywołują). Klik w kontrolkę
-   *  wewnątrz wiersza (checkbox, link, przycisk) nie wywołuje akcji wiersza. */
+  /** Click — makes the row focusable (Enter and Space also trigger it). Clicking a control
+   *  inside the row (checkbox, link, button) does not trigger the row action. */
   onClick?: MouseEventHandler<HTMLTableRowElement>;
 }
 
-/** Wiersz tabeli — <tr>. */
+/** Table row — <tr>. */
 export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(function TableRow(
   { selected = false, onClick, className, onKeyDown, tabIndex, ...rest },
   ref,
@@ -152,14 +152,14 @@ export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(function 
       aria-selected={selected || undefined}
       tabIndex={onClick ? (tabIndex ?? 0) : tabIndex}
       onClick={(event) => {
-        // Kontrolka wewnątrz wiersza obsługuje swój klik sama; akcja wiersza dotyczy reszty pola.
+        // A control inside the row handles its own click; the row action covers the rest of the cell.
         if ((event.target as HTMLElement).closest('input, button, a, label, [role="button"], [role="menuitem"]')) return;
         onClick?.(event);
       }}
       onKeyDown={(event) => {
         onKeyDown?.(event);
         if (!onClick || event.defaultPrevented) return;
-        // Wiersz nie jest przyciskiem, więc Enter i Spacja muszą wywołać klik ręcznie.
+        // The row is not a button, so Enter and Space must trigger the click manually.
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
           (event.currentTarget as HTMLTableRowElement).click();
@@ -171,14 +171,14 @@ export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(function 
 });
 
 export interface TableHeadProps extends Omit<ThHTMLAttributes<HTMLTableCellElement>, 'align'> {
-  /** Wyrównanie tekstu. Domyślnie "start". */
+  /** Text alignment. Defaults to "start". */
   align?: TableColumnAlign;
-  /** Bez zawijania — tekst w jednej linii z wielokropkiem. */
+  /** No wrapping — single-line text with an ellipsis. */
   nowrap?: boolean;
   children?: ReactNode;
 }
 
-/** Komórka nagłówka — <th scope="col">. */
+/** Header cell — <th scope="col">. */
 export const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(function TableHead(
   { align = 'start', nowrap = false, scope = 'col', className, children, ...rest },
   ref,
@@ -195,14 +195,14 @@ export const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(functi
 });
 
 export interface TableCellProps extends Omit<TdHTMLAttributes<HTMLTableCellElement>, 'align'> {
-  /** Wyrównanie tekstu. Domyślnie "start". Kolizja z liczbami działa najlepiej z "end". */
+  /** Text alignment. Defaults to "start". Numeric columns work best with "end". */
   align?: TableColumnAlign;
-  /** Bez zawijania. */
+  /** No wrapping. */
   nowrap?: boolean;
   children?: ReactNode;
 }
 
-/** Komórka treści — <td>. */
+/** Body cell — <td>. */
 export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(function TableCell(
   { align = 'start', nowrap = false, className, children, ...rest },
   ref,

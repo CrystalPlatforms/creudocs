@@ -4,7 +4,7 @@ import './Separator.css';
 export type SeparatorOrientation = 'horizontal' | 'vertical';
 
 export interface SeparatorProps extends HTMLAttributes<HTMLDivElement> {
-  /** Kierunek linii. Domyślnie "horizontal". */
+  /** Line direction. Defaults to "horizontal". */
   orientation?: SeparatorOrientation;
 }
 

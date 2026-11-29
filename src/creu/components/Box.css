@@ -1,5 +1,5 @@
-/* Creu Box — generyczny blok: odstęp, powierzchnia, promień. Powierzchnie jak w Card;
-   Obramowanie ma zerową grubość w spoczynku, więc włączenie go nie zmienia rozmiaru. */
+/* Creu Box — a generic block: padding, surface, radius. Surfaces as in Card;
+   the border has zero width at rest, so turning it on does not change the size. */
 
 .creu-box {
   --creu-box-pad: var(--creu-space-md);

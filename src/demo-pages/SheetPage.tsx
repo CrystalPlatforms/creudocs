@@ -5,8 +5,7 @@ import {
   IconCopy,
   IconTrash,
 } from '@tabler/icons-react';
-
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
+import { iconProps } from './demo-helpers';
 
 export default function SheetPage() {
   const [actions, setActions] = useState(false);

@@ -1,5 +1,5 @@
-/* Creu Donut Chart — pierścień z wycinkami w kolorach serii i 2 px odstępem
-   w kolorze powierzchni. Aktywny wycinek lekko rośnie (transform, nie układ). */
+/* Creu Donut Chart — a ring of slices in the series colors with 2 px gaps
+   in the surface color. The active slice grows slightly (transform, not layout). */
 
 .creu-donut {
   display: flex;
@@ -9,7 +9,7 @@
 }
 
 .creu-donut__svg {
-  /* Własna średnica z atrybutów SVG — bez rozciągania do szerokości kontenera. */
+  /* Its own diameter from the SVG attributes — no stretching to the container width. */
   flex: none;
   width: auto;
   height: auto;

@@ -3,24 +3,24 @@ import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import './PhonePreview.css';
 
 export interface PhonePreviewProps extends HTMLAttributes<HTMLDivElement> {
-  /** Szerokość ekranu — liczba px lub jednostka CSS. Domyślnie 320. */
+  /** Screen width — number in px or a CSS unit. Defaults to 320. */
   width?: number | string;
-  /** Wysokość ekranu — liczba px lub jednostka CSS. Domyślnie 640. */
+  /** Screen height — number in px or a CSS unit. Defaults to 640. */
   height?: number | string;
-  /** Pasek statusu u góry ekranu, np. godzina i ikony. */
+  /** Status bar at the top of the screen, e.g. clock and icons. */
   statusBar?: ReactNode;
-  /** Nazwa regionu przewijanego dla czytników ekranu. */
+  /** Scrollable region name for screen readers. */
   label?: string;
-  /** Treść na ekranie. Wyższa niż ekran przewija się w środku. */
+  /** Screen content. Content taller than the screen scrolls inside it. */
   children?: ReactNode;
-  /** Pasek na dole ekranu poza obszarem przewijanym — np. główna akcja. Zawsze widoczny nad wskaźnikiem home. */
+  /** Bar at the bottom of the screen, outside the scroll area — e.g. a primary action. Always visible above the home indicator. */
   footer?: ReactNode;
 }
 
 /**
- * Phone Preview — rama telefonu (notch, pasek statusu, wskaźnik home) wokół dowolnej
- * treści. Ekran ma stałą szerokość; treść przewija się w środku. Obszar treści jest
- * fokusowalny, żeby dało się go przewijać z klawiatury.
+ * Phone Preview — a phone frame (notch, status bar, home indicator) around arbitrary
+ * content. The screen has a fixed width; content scrolls inside it. The content area is
+ * focusable so it can be scrolled with the keyboard.
  */
 export const PhonePreview = forwardRef<HTMLDivElement, PhonePreviewProps>(function PhonePreview(
   { width = 320, height = 640, statusBar, label, footer, className, children, ...rest },
@@ -29,7 +29,7 @@ export const PhonePreview = forwardRef<HTMLDivElement, PhonePreviewProps>(functi
   const classes = ['creu-phone-preview'];
   if (className) classes.push(className);
 
-  // Zmienne CSS nie dostają jednostek od Reacta — liczby muszą dostać px jawnie.
+  // CSS custom properties don't get units from React — numbers must be given px explicitly.
   const toCss = (value: number | string) => (typeof value === 'number' ? `${value}px` : value);
   const style = {
     '--creu-phone-width': toCss(width),

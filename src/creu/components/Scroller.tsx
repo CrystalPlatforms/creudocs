@@ -6,23 +6,23 @@ export type ScrollerOrientation = 'horizontal' | 'vertical' | 'both';
 export type ScrollerScrollbars = 'always' | 'hover';
 
 export interface ScrollerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
-  /** Kierunki przewijania. Domyślnie "vertical". */
+  /** Scroll directions. Defaults to "vertical". */
   orientation?: ScrollerOrientation;
-  /** Paski: "always" — widoczne cały czas, "hover" — pokazują się po najechaniu lub focusie. Domyślnie "always". */
+  /** Scrollbars: "always" — visible at all times, "hover" — shown on hover or focus. Defaults to "always". */
   scrollbars?: ScrollerScrollbars;
-  /** Nazwa regionu dla czytników ekranu; włącza role="region". */
+  /** Region name for screen readers; enables role="region". */
   label?: string;
-  /** Wysokość kontenera — liczba px lub jednostka CSS. Bez niej wysokość pochodzi z otoczenia. */
+  /** Container height — a px number or a CSS unit. Without it, the height comes from the surrounding layout. */
   height?: number | string;
-  /** Przewijana treść. */
+  /** Scrollable content. */
   children?: ReactNode;
 }
 
 /**
- * Scroller (Scroll Area) — kontener przewijany z paskami w barwach systemu.
- * Natywne paski są tylko stylizowane (webkit + scrollbar-color), nigdy chowane,
- * więc dotyk i przeglądarki bez wsparcia zostają przy własnych paskach.
- * Region jest fokusowalny, żeby dało się go przewijać z klawiatury.
+ * Scroller (Scroll Area) — a scrollable container with scrollbars in system colors.
+ * Native scrollbars are only restyled (webkit + scrollbar-color), never hidden,
+ * so touch devices and browsers without support keep their own scrollbars.
+ * The region is focusable so it can be scrolled with the keyboard.
  */
 export const Scroller = forwardRef<HTMLDivElement, ScrollerProps>(function Scroller(
   { orientation = 'vertical', scrollbars = 'always', label, height, className, style, children, ...rest },

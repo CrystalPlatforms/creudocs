@@ -6,31 +6,31 @@ import { IconX } from './icons';
 import { lockScroll, unlockScroll, trapTabKey, useDelayedUnmount } from './overlay';
 import './Drawer.css';
 
-/** Strona, z której wysuwa się panel. */
+/** Edge the panel slides out from. */
 export type DrawerSide = 'left' | 'right' | 'top' | 'bottom';
 
 export interface DrawerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onClose' | 'title'> {
-  /** Czy panel jest otwarty — tryb w pełni kontrolowany. */
+  /** Whether the panel is open — fully controlled mode. */
   open: boolean;
-  /** Wywoływane przy żądaniu zamknięcia (Escape, klik w tło, przycisk zamknięcia). */
+  /** Called when closing is requested (Escape, backdrop click, close button). */
   onClose: () => void;
-  /** Strona wysuwania. Domyślnie "right". */
+  /** Side the panel slides in from. Defaults to "right". */
   side?: DrawerSide;
-  /** Rozmiar panelu. Domyślnie "md". */
+  /** Panel size. Defaults to "md". */
   size?: 'sm' | 'md' | 'lg';
-  /** Tytuł w nagłówku panelu. */
+  /** Title in the panel header. */
   title?: ReactNode;
-  /** Treść panelu. */
+  /** Panel content. */
   children?: ReactNode;
-  /** Stopka z akcjami, zwykle przyciski. */
+  /** Footer with actions, usually buttons. */
   footer?: ReactNode;
-  /** Pokazuje przycisk zamknięcia. Domyślnie true. */
+  /** Shows a close button. Defaults to true. */
   showClose?: boolean;
-  /** Etykieta panelu dla czytników ekranu, gdy brak tytułu. Domyślnie "Drawer". */
+  /** Screen-reader label for the panel when there is no title. Defaults to "Drawer". */
   'aria-label'?: string;
 }
 
-/** Drawer — panel wysuwany z krawędzi ekranu nad zaciemnionym tłem. */
+/** Drawer — a panel sliding out from the screen edge over a dimmed backdrop. */
 export const Drawer = function Drawer({
   open,
   onClose,
@@ -61,8 +61,8 @@ export const Drawer = function Drawer({
   const mounted = useDelayedUnmount(open);
   const closing = mounted && !open;
 
-  // Panel pojawia się w DOM dopiero w kolejnym renderze (useDelayedUnmount), więc fokus
-  // idzie stąd, a nie z efektu [open] — tam rAF trafiał jeszcze na pusty ref.
+  // The panel only enters the DOM on the next render (useDelayedUnmount), so focus
+  // is set from here instead of the [open] effect — there the rAF still hit an empty ref.
   useEffect(() => {
     if (!open || !mounted) return;
     panelRef.current?.focus();

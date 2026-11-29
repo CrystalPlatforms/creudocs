@@ -1,7 +1,7 @@
-/* Creu Kbd — klawisz skrótu.
-   Capka: płaska powierzchnia z obramowaniem i minimalnym uniesieniem
-   (--creu-raise), czcionka mono. Bez stanów interakcji — klawisz informuje,
-   nie jest przyciskiem. */
+/* Creu Kbd — shortcut key.
+   The cap: a flat surface with a border and minimal elevation
+   (--creu-raise), mono font. No interaction states — the key informs,
+   it is not a button. */
 
 .creu-kbd {
   display: inline-flex;

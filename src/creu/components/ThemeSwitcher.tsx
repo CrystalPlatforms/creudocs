@@ -27,7 +27,7 @@ const writeStored = (key: string, mode: CreuThemeMode) => {
   try {
     window.localStorage.setItem(key, mode);
   } catch {
-    // Bez dostępu do localStorage wybór po prostu nie jest pamiętany.
+    // Without localStorage access the choice simply isn't remembered.
   }
 };
 
@@ -39,33 +39,33 @@ const readSystemTheme = (): CreuResolvedTheme =>
     : 'dark';
 
 export interface UseCreuThemeOptions {
-  /** Tryb — tryb kontrolowany. Bez tego komponent prowadzi własny stan. */
+  /** Mode — controlled. Without it the component keeps its own state. */
   value?: CreuThemeMode;
-  /** Tryb na start, gdy nie ma zapamiętanego. Domyślnie "system". */
+  /** Initial mode when none is stored. Defaults to "system". */
   defaultValue?: CreuThemeMode;
-  /** Wywoływane po wyborze trybu, z już rozwiązanym motywem. */
+  /** Called after a mode is picked, with the already-resolved theme. */
   onChange?: (mode: CreuThemeMode, resolvedTheme: CreuResolvedTheme) => void;
-  /** Wywoływane, gdy zmienia się rozwiązany motyw — także gdy system zmieni prefers-color-scheme. */
+  /** Called when the resolved theme changes — including when the system changes prefers-color-scheme. */
   onResolvedThemeChange?: (resolvedTheme: CreuResolvedTheme) => void;
-  /** Klucz localStorage do zapamiętania trybu (zapis wygrywa z defaultValue). */
+  /** localStorage key for persisting the mode (a stored value wins over defaultValue). */
   storageKey?: string;
 }
 
 export interface UseCreuThemeResult {
-  /** Wybrany tryb. */
+  /** The selected mode. */
   mode: CreuThemeMode;
-  /** Motyw do zastosowania: tryb, a dla "system" — bieżący motyw systemu. */
+  /** Theme to apply: the mode itself, and for "system" — the current system theme. */
   resolvedTheme: CreuResolvedTheme;
-  /** Ustawia tryb (i zapamiętuje, gdy podano storageKey). */
+  /** Sets the mode (and persists it when storageKey is given). */
   setMode: (mode: CreuThemeMode) => void;
-  /** Bieżący motyw systemu — niezależnie od trybu. */
+  /** Current system theme — regardless of the mode. */
   systemTheme: CreuResolvedTheme;
 }
 
 /**
- * useCreuTheme — stan trybu motywu (light / dark / system) bez dotykania DOM:
- * aplikacja sama ustawia `data-theme` z `resolvedTheme`. Jedno źródło prawdy dla
- * przełącznika w nagłówku i dla Theme Switcher.
+ * useCreuTheme — theme mode state (light / dark / system) without touching the DOM:
+ * the app sets `data-theme` itself from `resolvedTheme`. One source of truth for
+ * both the header switch and the Theme Switcher.
  */
 export function useCreuTheme({
   value,
@@ -75,14 +75,14 @@ export function useCreuTheme({
   storageKey,
 }: UseCreuThemeOptions = {}): UseCreuThemeResult {
   const [internalMode, setInternalMode] = useState<CreuThemeMode>(() => {
-    // Zapamiętany wybór ma pierwszeństwo przed defaultValue — jak układ w Resizable Panel.
+    // A stored choice takes precedence over defaultValue — like the layout in Resizable Panels.
     const stored = storageKey ? readStored(storageKey) : null;
     return stored ?? defaultValue;
   });
   const mode = value ?? internalMode;
   const [systemTheme, setSystemTheme] = useState<CreuResolvedTheme>(readSystemTheme);
 
-  // Tryb "system" śledzi zmianę prefers-color-scheme na żywo.
+  // The "system" mode tracks prefers-color-scheme changes live.
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
     const query = window.matchMedia(SYSTEM_QUERY);
@@ -94,7 +94,7 @@ export function useCreuTheme({
 
   const resolvedTheme: CreuResolvedTheme = mode === 'system' ? systemTheme : mode;
 
-  // Raport rozwiązanego motywu tylko przy zmianie, nie na starcie.
+  // Report the resolved theme only on change, not at startup.
   const lastResolved = useRef(resolvedTheme);
   useEffect(() => {
     if (lastResolved.current === resolvedTheme) return;
@@ -115,36 +115,36 @@ export function useCreuTheme({
 }
 
 export interface ThemeSwitcherProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
-  /** Tryb — tryb kontrolowany. */
+  /** Mode — controlled. */
   value?: CreuThemeMode;
-  /** Tryb na start — tryb niekontrolowany. Domyślnie "system" (albo zapamiętany). */
+  /** Initial mode — uncontrolled. Defaults to "system" (or the stored one). */
   defaultValue?: CreuThemeMode;
-  /** Wywoływane po wyborze trybu, z już rozwiązanym motywem. */
+  /** Called after a mode is picked, with the already-resolved theme. */
   onChange?: (mode: CreuThemeMode, resolvedTheme: CreuResolvedTheme) => void;
-  /** Wywoływane, gdy zmienia się rozwiązany motyw (także przy zmianie motywu systemu). */
+  /** Called when the resolved theme changes (including system theme changes). */
   onResolvedThemeChange?: (resolvedTheme: CreuResolvedTheme) => void;
-  /** Klucz localStorage do zapamiętania trybu. */
+  /** localStorage key for persisting the mode. */
   storageKey?: string;
-  /** Rozmiar segmentu. Domyślnie "md". */
+  /** Segment size. Defaults to "md". */
   size?: ButtonSize;
-  /** Pokazuje etykiety tekstowe; bez nich nazwę niesie aria-label każdego przycisku. Domyślnie true. */
+  /** Shows text labels; without them each button carries an aria-label. Defaults to true. */
   showLabels?: boolean;
-  /** Ikony trzech trybów — domyślne z biblioteki. */
+  /** Icons for the three modes — library defaults. */
   lightIcon?: ReactNode;
   darkIcon?: ReactNode;
   systemIcon?: ReactNode;
-  /** Etykieta grupy dla czytników ekranu. Domyślnie "Color theme". */
+  /** Group label for screen readers. Defaults to "Color theme". */
   'aria-label'?: string;
-  /** Nazwy trybów (tekst albo aria-label). Domyślnie "Light", "Dark", "System". */
+  /** Mode names (text or aria-label). Defaults to "Light", "Dark", "System". */
   lightLabel?: string;
   darkLabel?: string;
   systemLabel?: string;
 }
 
 /**
- * Theme Switcher — segment light / dark / system na ToggleGroup. Stan prowadzi
- * useCreuTheme (kontrolowany albo niekontrolowany, z zapisem w localStorage),
- * a aplikacja stosuje `resolvedTheme` na <html data-theme>.
+ * Theme Switcher — a light / dark / system segment on ToggleGroup. State is run by
+ * useCreuTheme (controlled or uncontrolled, with localStorage persistence),
+ * and the app applies `resolvedTheme` to <html data-theme>.
  */
 export function ThemeSwitcher({
   value,
@@ -180,7 +180,7 @@ export function ThemeSwitcher({
       className={['creu-theme-switcher', className].filter(Boolean).join(' ')}
       value={mode}
       onValueChange={(next) => {
-        // Klik w aktualny tryb nie odznacza go — motyw musi być zawsze wybrany.
+        // Clicking the current mode doesn't deselect it — a theme must always be selected.
         if (isMode(next) && next !== mode) setMode(next);
       }}
       {...rest}

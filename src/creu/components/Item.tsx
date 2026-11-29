@@ -8,41 +8,41 @@ import './Item.css';
 export type ItemSize = 'sm' | 'md' | 'lg';
 
 export interface ItemProps extends Omit<HTMLAttributes<HTMLElement>, 'title' | 'onClick'> {
-  /** Element przed treścią: avatar, ikona albo miniatura. */
+  /** Element before the content: an avatar, icon, or thumbnail. */
   leading?: ReactNode;
-  /** Tytuł wiersza. */
+  /** Row title. */
   title: ReactNode;
-  /** Opis pod tytułem. */
+  /** Description under the title. */
   description?: ReactNode;
-  /** Dopisek przy tytule, wyrównany do prawej, np. czas albo status. */
+  /** Note beside the title, right-aligned, e.g. a time or status. */
   meta?: ReactNode;
-  /** Slot za treścią: akcje, przełącznik, przyciski. */
+  /** Slot after the content: actions, a switch, buttons. */
   trailing?: ReactNode;
-  /** Strzałka na końcu wiersza — sygnał, że wiersz prowadzi dalej. */
+  /** Arrow at the end of the row — signals that the row leads somewhere. */
   chevron?: boolean;
-  /** Adres — cały wiersz staje się linkiem. */
+  /** URL — the whole row becomes a link. */
   href?: string;
-  /** Klik — cały wiersz staje się klikalny. */
+  /** Click — the whole row becomes clickable. */
   onClick?: MouseEventHandler<HTMLElement>;
-  /** Stan zaznaczenia — tryb kontrolowany (wiersz działa jak przełącznik). */
+  /** Selection state — controlled mode (the row acts as a toggle). */
   selected?: boolean;
-  /** Stan początkowy — tryb niekontrolowany. */
+  /** Initial state — uncontrolled mode. */
   defaultSelected?: boolean;
-  /** Wywoływane po zmianie zaznaczenia. */
+  /** Called after the selection changes. */
   onSelectedChange?: (selected: boolean) => void;
-  /** Wyłącza wiersz. */
+  /** Disables the row. */
   disabled?: boolean;
-  /** Gęstość. Domyślnie z List, a poza nią "md". */
+  /** Density. Defaults to the List's value, or "md" outside a List. */
   size?: ItemSize;
-  /** Dostępna nazwa klikalnego obszaru. Domyślnie tytuł, gdy jest tekstem, albo "Open". */
+  /** Accessible name of the hit area. Defaults to the title when it is text, otherwise "Open". */
   actionLabel?: string;
 }
 
 /**
- * Item — jeden wiersz listy: leading, tytuł z opisem i metą, trailing.
- * Wewnątrz List opakowuje się w <li>; poza nią jest zwykłym divem.
- * Klikalny wiersz zostaje divem z rozciągniętym, niewidocznym przyciskiem /
- * linkiem, więc w trailing mogą być inne przyciski.
+ * Item — a single list row: leading, a title with description and meta, trailing.
+ * Inside a List it wraps itself in an <li>; outside one it is a plain div.
+ * A clickable row stays a div with a stretched, invisible button / link,
+ * so the trailing slot can hold other buttons.
  */
 export const Item = forwardRef<HTMLElement, ItemProps>(function Item(
   {
@@ -74,8 +74,8 @@ export const Item = forwardRef<HTMLElement, ItemProps>(function Item(
   const isSelected = selected ?? internalSelected;
   const clickable = href != null || onClick != null || selectable;
 
-  // W liście wiersz jest <li>; poza nią zwykłym divem. Rzutowanie jak w Typography —
-  // unia tagów nie daje się prosto typować z jednym refem.
+  // Inside a List the row is an <li>; outside one, a plain div. Cast as in Typography —
+  // the union of tags cannot be typed easily with a single ref.
   const Wrapper = (list ? 'li' : 'div') as ElementType;
 
   const toggle = () => {
@@ -91,11 +91,11 @@ export const Item = forwardRef<HTMLElement, ItemProps>(function Item(
     toggle();
   };
 
-  // Z nazwy tekstowej da się bezpiecznie zrobić etykietę; z elementu React nie.
+  // A text title can safely become a label; a React element cannot.
   const label = actionLabel ?? (typeof title === 'string' ? title : 'Open');
 
   const classes = ['creu-item', `creu-item--${resolvedSize}`];
-  // Klasa „w liście”: Lista decyduje o promiach skrajnych wierszy, samodzielny wiersz — o swoim.
+  // "In list" class: the List decides the end rows' radii, a standalone row decides its own.
   if (list) classes.push('creu-item--in-list');
   if (isSelected) classes.push('creu-item--selected');
   if (clickable) classes.push('creu-item--clickable');

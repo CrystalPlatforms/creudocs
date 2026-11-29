@@ -1,6 +1,6 @@
-/* Creu Code Block — blok kodu.
-   Studnio: powierzchnia inset z miękkim wciśnięciem neumorficznym,
-   obramowaniem i poziomym przewijaniem dla długich linii. */
+/* Creu Code Block — a code block.
+   A well: an inset surface with a soft neumorphic press,
+   a border, and horizontal scrolling for long lines. */
 
 .creu-code-block {
   box-sizing: border-box;

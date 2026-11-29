@@ -1,6 +1,6 @@
-/* Creu NativeSelect — natywny <select> bez domyślnej skórki:
-   flat + ramka, fokus wciska pole i zalewa ramkę akcentem,
-   strzałka chevron narysowana inline. */
+/* Creu NativeSelect — native <select> without the default skin:
+   flat + border, focus presses the field inward and floods the border with the accent,
+   chevron arrow drawn inline. */
 
 .creu-native-select {
   position: relative;

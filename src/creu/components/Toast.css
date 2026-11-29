@@ -1,8 +1,8 @@
-/* Creu Toast — stos powiadomień w prawym dolnym rogu.
-   Najnowszy toast jest z przodu; każdy starszy cofa się o --creu-toast-peek i jest o 10 % mniejszy,
-   więc widać tylko wąski pasek jego krawędzi. Po najechaniu lub fokusie stos rozwija się w listę
-   z odstępem --creu-toast-gap. Cała geometria to transformy (transform-origin: dół środka),
-   więc dodanie, usunięcie, rozwinięcie i gest płyną jednym transitionem i nic nie układa strony na nowo. */
+/* Creu Toast — a notification stack in the bottom-right corner.
+   The newest toast is at the front; each older one steps back by --creu-toast-peek and is 10% smaller,
+   so only a narrow strip of its edge shows. On hover or focus the stack expands into a list
+   with --creu-toast-gap spacing. All the geometry is transforms (transform-origin: bottom center),
+   so add, remove, expand and gesture ride one transition and nothing relays out the page. */
 
 .creu-toast-stack {
   --creu-toast-inset: 16px;
@@ -11,7 +11,7 @@
   --creu-toast-gap: 10px;
   --creu-toast-duration: 360ms;
   --creu-toast-ease: var(--creu-ease-out);
-  /* Powierzchnia pod stosem — w nią rozpuszcza się góra „chmury”; dopasuj, jeśli toast leży na innym tle. */
+  /* Surface under the stack — the top of the "cloud" dissolves into it; adjust if the toast sits on another background. */
   --creu-toast-fade-color: var(--creu-bg);
 
   position: fixed;
@@ -24,13 +24,13 @@
 
 .creu-toast {
   --creu-toast-fg: var(--creu-accent);
-  /* Pozycję w stosie (indeks, wysokości) ustawia komponent inline; reszta liczy się stąd. */
+  /* The component sets the position in the stack (index, heights) inline; the rest is derived here. */
   --creu-toast-index: 0;
   --creu-toast-lift: 0px;
   --creu-toast-front-height: 0px;
   --creu-toast-scale: max(0, 1 - var(--creu-toast-index) * 0.1);
-  /* Zwinięcie: górna krawędź każdego toastu ma być o index * peek wyżej niż górna przedniego,
-     więc znosimy go w dół o część wysokości, którą „zjadł” scale. */
+  /* Collapse: each toast's top edge should sit index * peek higher than the front toast's,
+     so we shift it down by the slice of height that scale "ate". */
   --creu-toast-shift: calc(
     var(--creu-toast-index) * var(--creu-toast-peek) * -1 +
       var(--creu-toast-scale) * 100% -
@@ -58,7 +58,7 @@
   transform: translate(var(--creu-toast-exit-x), var(--creu-toast-exit-y))
     translate(var(--creu-toast-drag-x), var(--creu-toast-drag-y))
     translateY(var(--creu-toast-shift)) scale(var(--creu-toast-scale));
-  /* Animujemy wyłącznie transformem i przezroczystością. */
+  /* Animate with transform and opacity only. */
   transition:
     transform var(--creu-toast-duration) var(--creu-toast-ease),
     opacity var(--creu-toast-duration) var(--creu-toast-ease);
@@ -68,7 +68,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Wejście i wyjście: toast wyjeżdża spod dolnej krawędzi (100 % wysokości + odstęp). */
+/* Enter and exit: the toast slides out from under the bottom edge (100% height + inset). */
 .creu-toast--enter {
   --creu-toast-exit-y: calc(100% + var(--creu-toast-inset));
 }
@@ -80,7 +80,7 @@
   pointer-events: none;
 }
 
-/* Zamknięcie gestem — wyjazd w stronę krawędzi, w którą szedł palec. */
+/* Dismiss by gesture — exits toward the edge the finger was heading for. */
 .creu-toast--closing[data-swipe="right"] {
   --creu-toast-exit-x: calc(100% + var(--creu-toast-inset));
   --creu-toast-exit-y: 0px;
@@ -91,7 +91,7 @@
   transition: none;
 }
 
-/* Toast czekający za limitem jest w DOM (ma zmierzoną wysokość), ale niewidoczny i inert. */
+/* A toast waiting past the limit stays in the DOM (its height is measured) but is invisible and inert. */
 .creu-toast--waiting {
   opacity: 0;
   pointer-events: none;
@@ -129,8 +129,8 @@
   --creu-toast-fg: #a5770e;
 }
 
-/* Rozwinięcie: każdy toast wraca do pełnej skali, stoi o wysokości nowszych + gap wyżej
-   i przestaje się wtapiać w tło — wszystkie mają ten sam kolor karty. */
+/* Expansion: every toast returns to full scale, sits the height of newer ones + gap higher,
+   and stops blending into the background — all cards share the same color. */
 .creu-toast-stack[data-expanded] .creu-toast {
   --creu-toast-scale: 1;
   --creu-toast-shift: calc(var(--creu-toast-lift) * -1 - var(--creu-toast-index) * var(--creu-toast-gap));
@@ -145,9 +145,10 @@
   outline-offset: 3px;
 }
 
-/* Cień „w tło”: im dalej za przednim, tym toast bliżej koloru strony — tylny pasek odstaje
-   od przedniego toastu. To warstwa z przezroczystością (nie transition background-color),
-   pod treścią (z-index: -1 w kontekście toastu) i w obrębie obramowania. */
+/* Fade-into-background shadow: the farther behind the front, the closer the toast gets to
+   the page color — the back strip stands off the front toast. It's an opacity layer
+   (not a background-color transition), under the content (z-index: -1 in the toast's
+   stacking context) and inside the border. */
 .creu-toast::after {
   content: "";
   position: absolute;
@@ -160,8 +161,8 @@
   transition: opacity var(--creu-toast-duration) var(--creu-toast-ease);
 }
 
-/* Mostek nad toastem na wysokość odstępu — przejście wskaźnika przez przerwę nie zwija stosu.
-   (Pseudo-element treści, bo ::after toastu zajęte jest cieniem.) */
+/* Bridge above the toast at the gap height — a pointer crossing the break doesn't collapse the stack.
+   (A pseudo-element on the content, because the toast's ::after is taken by the fade layer.) */
 .creu-toast__inner::after {
   content: "";
   position: absolute;
@@ -171,17 +172,17 @@
   height: var(--creu-toast-gap);
 }
 
-/* Chmura — czwarty toast w rozwiniętym stosie. Dolna połowa (od strony innych toastów)
-   to pełna, ostra karta; górna połowa rozpuszcza się w kolorze powierzchni pod stosem.
-   Nakładka sięga poza obramowanie (inset: -1px), żeby górna krawędź nie zostawała jako
-   twarda linia, a rampa ma kilka stopów wygładzających — bez nagłego cięcia.
-   Nakładka istnieje w każdym toaście (przezroczysta), więc wejście i zejście chmury
-   to czysty transition opacity. */
+/* Cloud — the fourth toast in the expanded stack. The lower half (toward the other toasts)
+   is a full, crisp card; the upper half dissolves into the color of the surface under the stack.
+   The layer reaches past the border (inset: -1px) so the top edge isn't left behind as a hard
+   line, and the ramp has several easing stops — no sudden cut.
+   The layer exists in every toast (transparent), so the cloud's entrance and exit are a pure
+   opacity transition. */
 .creu-toast::before {
   content: "";
   position: absolute;
   inset: -1px;
-  /* nad przyciskami wewnątrz toastu (są pozycjonowane), żeby chmura nie zostawiała gołego „×” */
+  /* above the buttons inside the toast (they're positioned), so the cloud doesn't leave a bare "×" */
   z-index: 1;
   border-radius: inherit;
   background: linear-gradient(
@@ -197,7 +198,7 @@
   transition: opacity var(--creu-toast-duration) var(--creu-toast-ease);
 }
 
-/* W rozwiniętym stosie chmura jest w pełni wyrysowana — zanik robi wyłącznie nakładka. */
+/* In the expanded stack the ghost is fully drawn — only the layer does the fading. */
 .creu-toast-stack[data-expanded] .creu-toast--ghost {
   opacity: 1;
 }
@@ -213,7 +214,8 @@
   transition: opacity var(--creu-duration) var(--creu-toast-ease);
 }
 
-/* Zwinięty stos: treść tylnych toastów jest ukryta — widać tylko pustą kartę z kolorową krawędzią. */
+/* Collapsed stack: the content of toasts behind the front is hidden — only an empty card with
+   a colored edge shows. */
 .creu-toast-stack:not([data-expanded]) .creu-toast--behind .creu-toast__inner {
   opacity: 0;
   pointer-events: none;
@@ -243,7 +245,7 @@
   line-height: 1.4;
   letter-spacing: var(--creu-tracking);
   color: var(--creu-toast-fg);
-  /* długi niełamliwy ciąg (URL, identyfikator) nie może wystawać poza kartę */
+  /* a long unbreakable string (URL, identifier) must not stick out past the card */
   overflow-wrap: anywhere;
 }
 
@@ -278,7 +280,7 @@
     transition: none;
   }
 
-  /* Bez animacji zamykany toast znika od razu; component i tak czeka na koniec wyjścia przed zdjęciem. */
+  /* Without animation a closing toast disappears at once; the component still waits for the exit to finish before unmounting. */
   .creu-toast--closing {
     visibility: hidden;
   }

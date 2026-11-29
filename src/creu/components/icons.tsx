@@ -1,6 +1,6 @@
-/** Ikony w stylu Tabler Icons (24×24, stroke 2, zaokrąglone końce) —
- *  biblioteka dalej nie zależy od żadnego zestawu ikon, tylko rysuje
- *  je sama w identycznym języku wizualnym. */
+/** Icons in the Tabler Icons style (24×24, stroke 2, round caps) —
+ *  the library still depends on no icon set; it draws
+ *  them itself in an identical visual language. */
 
 export interface IconProps {
   size?: number;

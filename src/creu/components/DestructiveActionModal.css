@@ -1,6 +1,6 @@
-/* Creu Destructive Action Modal — AlertDialog z trybem „wpisz, aby potwierdzić”.
-   Pole leży w treści okna (span blokowy, bo treść AlertDialogu to akapit);
-   etykieta niesie frazę, więc nie potrzebuje osobnego opisu. */
+/* Creu Destructive Action Modal — an AlertDialog with a "type to confirm" mode.
+   The field lives in the dialog body (a block span, because the AlertDialog body is a paragraph);
+   the label carries the phrase, so it needs no separate description. */
 
 .creu-destructive-action__confirm {
   display: block;

@@ -3,40 +3,40 @@ import type { AriaAttributes, ReactNode } from 'react';
 import { IconChevronRight } from './icons';
 import './TreeView.css';
 
-/** Jeden węzeł drzewa. */
+/** A single tree node. */
 export interface TreeNode {
-  /** Unikalna wartość węzła. */
+  /** Unique node value. */
   value: string;
-  /** Tekst węzła. */
+  /** Node text. */
   label: string;
-  /** Element przed tekstem, np. ikona. */
+  /** Element before the text, e.g. an icon. */
   icon?: ReactNode;
-  /** Węzły podrzędne — ich obecność włącza rozwijanie gałęzi. */
+  /** Child nodes — their presence enables expanding a branch. */
   children?: TreeNode[];
-  /** Wyłączony węzeł. */
+  /** Disabled node. */
   disabled?: boolean;
 }
 
 export interface TreeViewProps extends AriaAttributes {
-  /** Korzeń drzewa — jeden lub kilka węzłów najwyższego poziomu. */
+  /** Tree root — one or more top-level nodes. */
   nodes: TreeNode[];
-  /** Rozwinięte gałęzie — tryb kontrolowany. */
+  /** Expanded branches — controlled mode. */
   expandedValues?: string[];
-  /** Rozwinięte gałęzie na start — tryb niekontrolowany. */
+  /** Initially expanded branches — uncontrolled mode. */
   defaultExpandedValues?: string[];
-  /** Aktywny węzeł — tryb kontrolowany. */
+  /** Active node — controlled mode. */
   activeValue?: string;
-  /** Aktywny węzeł na start — tryb niekontrolowany. */
+  /** Initial active node — uncontrolled mode. */
   defaultActiveValue?: string;
-  /** Wywoływane po kliknięciu węzła (nie gałęzi przy zwijaniu). */
+  /** Called when a node is clicked (not a branch being collapsed). */
   onSelect?: (node: TreeNode) => void;
-  /** Wywoływane po rozwinięciu/zwinięciu gałęzi (tryb kontrolowany). */
+  /** Called when a branch is expanded/collapsed (controlled mode). */
   onExpandedChange?: (expandedValues: string[]) => void;
   'aria-label'?: string;
   className?: string;
 }
 
-/** Drzewo nawigacji — gałęzie rozwijane chevronem, węzły z ikonami i aktywnym stanem. */
+/** Navigation tree — branches expand via a chevron; nodes carry icons and an active state. */
 export const TreeView = function TreeView({
   nodes,
   expandedValues,

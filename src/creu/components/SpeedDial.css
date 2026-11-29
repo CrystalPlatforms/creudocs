@@ -1,7 +1,7 @@
-/* Creu Speed Dial — Floating Action Button rozwijający pionową kolumnę akcji
-   (domyślnie do góry, opcjonalnie w dół). Akcje wjeżdżają od strony przycisku
-   z zanikiem; etykiety stoją z wybranej strony ikon (labelSide). Ikona przycisku
-   zmienia się plus ↔ krzyżyk zamianą, bez przekręcania — jak w przełączniku motywu. */
+/* Creu Speed Dial — a Floating Action Button that unfolds a vertical column of actions
+   (upward by default, optionally downward). The actions slide in from the button's side
+   while fading; labels sit on the chosen side of the icons (labelSide). The button icon
+   swaps plus ↔ cross by replacement, without rotating — like the theme switcher. */
 
 .creu-speed-dial {
   display: inline-flex;
@@ -18,7 +18,7 @@
   order: 2;
 }
 
-/* Akcje — pionowa kolumna nad przyciskiem głównym */
+/* Actions — a vertical column above the main button */
 .creu-speed-dial__actions {
   display: flex;
   flex-direction: column;
@@ -38,8 +38,8 @@
   order: 1;
 }
 
-/* Slot: ikona akcji stoi dokładnie na osi przycisku głównego,
-   etykieta wisi absolutnie z wybranej strony ikony. */
+/* Slot: the action icon sits exactly on the main button's axis,
+   the label hangs absolutely on the chosen side of the icon. */
 .creu-speed-dial__slot {
   position: relative;
   display: flex;
@@ -63,7 +63,7 @@
   pointer-events: auto;
 }
 
-/* Etykieta akcji — capka przy przycisku, po prawej lub lewej stronie ikony */
+/* Action label — a pill next to the button, on the right or left of the icon */
 .creu-speed-dial__tag {
   position: absolute;
   top: 50%;
@@ -86,7 +86,7 @@
   right: calc(50% + 36px);
 }
 
-/* Akcja — duży okrągły przycisk w stylu bordered */
+/* Action — a large round button in the bordered style */
 .creu-speed-dial__action {
   display: inline-flex;
   align-items: center;

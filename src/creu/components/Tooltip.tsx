@@ -2,21 +2,21 @@ import { useEffect, useId, useRef, useState } from 'react';
 import type { HTMLAttributes, ReactNode } from 'react';
 import './Tooltip.css';
 
-/** Strona, z której strona etykiety wygląda. */
+/** Side the label appears from. */
 export type TooltipPlacement = 'top' | 'bottom' | 'left' | 'right';
 
 export interface TooltipProps extends HTMLAttributes<HTMLSpanElement> {
-  /** Treść etykiety. */
+  /** Label content. */
   label: ReactNode;
-  /** Strona wyświetlania. Domyślnie "top". */
+  /** Display side. Defaults to "top". */
   placement?: TooltipPlacement;
-  /** Opóźnienie pojawienia się przy najechaniu, w ms. Domyślnie 300. */
+  /** Delay before it appears on hover, in ms. Defaults to 300. */
   delay?: number;
-  /** Treść wyzwalacza — zwykle przycisk lub ikona. */
+  /** Trigger content — usually a button or an icon. */
   children?: ReactNode;
 }
 
-/** Tooltip — krótka etykieta podpowiedzi przy najechaniu lub focusie. */
+/** Tooltip — a short hint label on hover or focus. */
 export const Tooltip = function Tooltip({
   label,
   placement = 'top',
@@ -37,7 +37,6 @@ export const Tooltip = function Tooltip({
     }
   };
 
-  // Zwolnienie timera przy odmontowaniu.
   useEffect(() => clearTimer, []);
 
   const show = (withDelay: boolean) => {

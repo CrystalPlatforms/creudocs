@@ -1,12 +1,12 @@
-/* Wewnętrzne narzędzia dla komponentów warstw (Dialog, Alert Dialog, Drawer, Sheet, Backdrop).
-   Nie są częścią publicznego API biblioteki. */
+/* Internal utilities for the layer components (Dialog, Alert Dialog, Drawer, Sheet, Backdrop).
+   Not part of the library's public API. */
 
 import { useEffect, useState } from 'react';
 
 let lockCount = 0;
 let previousOverflow: string | null = null;
 
-/** Blokuje przewijanie strony na czas otwarcia warstwy; bezpieczna przy zagnieżdżonych warstwach. */
+/** Locks page scrolling while a layer is open; safe with nested layers. */
 export function lockScroll(): void {
   if (lockCount === 0) {
     previousOverflow = document.body.style.overflow;
@@ -15,7 +15,7 @@ export function lockScroll(): void {
   lockCount += 1;
 }
 
-/** Zdejmuje blokadę z lockScroll. */
+/** Releases the lock taken by lockScroll. */
 export function unlockScroll(): void {
   lockCount = Math.max(0, lockCount - 1);
   if (lockCount === 0 && previousOverflow !== null) {
@@ -32,7 +32,7 @@ const FOCUSABLE_SELECTOR = [
   'textarea:not(:disabled)',
   '[tabindex]:not([tabindex="-1"])',
 ].join(',');
-/** Zapętla klawisz Tab wewnątrz kontenera — pułapka focusu dla okien modalnych. */
+/** Loops the Tab key inside the container — focus trap for modal dialogs. */
 export function trapTabKey(
   container: HTMLElement | null,
   event: { key: string; shiftKey: boolean; preventDefault(): void },
@@ -56,8 +56,8 @@ export function trapTabKey(
   }
 }
 
-/** Trzyma warstwę w DOM przez `delay` ms po ustawieniu open=false,
-    żeby zdążyła zagrać animacja wyjścia. Zwraca "czy jeszcze renderować". */
+/** Keeps a layer in the DOM for `delay` ms after open is set to false,
+    so the exit animation gets to play. Returns "whether to keep rendering". */
 export function useDelayedUnmount(open: boolean, delay = 180): boolean {
   const [mounted, setMounted] = useState(open);
 

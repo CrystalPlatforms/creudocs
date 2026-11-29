@@ -1,5 +1,5 @@
-/* Creu Bubble — bąbelek rozmowy; ogonek sugerowany ściętym górnym rogiem.
-   Flat: bez obramowania, tło wpuszczone (inset) jak wciśnięta powierzchnia. */
+/* Creu Bubble — a chat bubble; the tail is suggested by a clipped top corner.
+   Flat: no border, an inset background like a pressed surface. */
 
 .creu-bubble {
   display: inline-block;

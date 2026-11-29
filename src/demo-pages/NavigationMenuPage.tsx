@@ -8,8 +8,7 @@ import {
 } from '@tabler/icons-react';
 import { NavigationMenu } from '../creu';
 import type { NavMenuSection } from '../creu';
-
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
+import { iconProps } from './demo-helpers';
 
 const sections: NavMenuSection[] = [
   {

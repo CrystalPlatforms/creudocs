@@ -7,26 +7,26 @@ import { Textarea } from './Textarea';
 import './Feedback.css';
 
 export interface FeedbackPayload {
-  /** Ocena w skali 1..5. */
+  /** Rating on a 1..5 scale. */
   rating: number;
-  /** Treść komentarza; pusty string gdy nie wpisano. */
+  /** Comment text; an empty string when nothing was typed. */
   comment: string;
 }
 
 export interface FeedbackProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'onSubmit'> {
-  /** Nagłówek ankiety. Domyślnie "Share your feedback". */
+  /** Survey heading. Defaults to "Share your feedback". */
   title?: ReactNode;
-  /** Treść pod nagłówkiem. */
+  /** Content under the heading. */
   children?: ReactNode;
-  /** Wywoływane po wysłaniu oceny i komentarza. */
+  /** Called after the rating and comment are submitted. */
   onSubmit?: (payload: FeedbackPayload) => void;
-  /** Etykieta przycisku wysyłania. Domyślnie "Send feedback". */
+  /** Submit button label. Defaults to "Send feedback". */
   submitLabel?: string;
-  /** Komunikat po wysłaniu. Domyślnie "Thanks — your feedback helps us improve.". */
+  /** Message shown after submitting. Defaults to "Thanks — your feedback helps us improve.". */
   sentMessage?: ReactNode;
 }
 
-/** Feedback — mini-ankieta: ocena gwiazdkami, komentarz, wysyłka. */
+/** Feedback — a mini survey: star rating, comment, submit. */
 export const Feedback = function Feedback({
   title = 'Share your feedback',
   children,

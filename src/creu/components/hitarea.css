@@ -1,7 +1,7 @@
-/* Creu Hit Area — wewnętrzny, niewidoczny element kliknięcia (nie publiczne API).
-   Rozciągnięty na cały klikalny kontener i położony NAD jego treścią, jak klasyczny
-   „stretched link”: klik w dowolne miejsce kontenera trafia tutaj. Interaktywne
-   elementy w środku (przyciski, linki, pola) unoszą się nad obszarem i zostają klikalne. */
+/* Creu Hit Area — an internal, invisible click target (not public API).
+   Stretched across the whole clickable container and placed ABOVE its content, like a classic
+   "stretched link": a click anywhere in the container lands here. Interactive
+   elements inside (buttons, links, fields) float above the area and stay clickable. */
 
 .creu-hitarea {
   position: absolute;
@@ -21,8 +21,8 @@
   touch-action: manipulation;
 }
 
-/* Pierścień focusu rysuje rodzic (::has poniżej), żeby obejmował cały kontener.
-   Bez :has() rodzic nie narysuje pierścienia, więc tam zostaje natywny obrys. */
+/* The parent draws the focus ring (::has below), so it wraps the whole container.
+   Without :has() the parent can't draw the ring, so there the native outline stays. */
 @supports selector(:has(*)) {
   .creu-hitarea:focus-visible {
     outline: none;
@@ -34,16 +34,16 @@
   cursor: not-allowed;
 }
 
-/* Kontenery z obszarem kliknięcia: własny kontekst scalania, żeby zagnieżdżone
-   klikalne kontenery nie przejmowały kliknięć rodzica. */
+/* Containers with a hit area: their own stacking context, so nested
+   clickable containers don't capture the parent's clicks. */
 :is(.creu-card--clickable, .creu-item--clickable, .creu-entity--clickable, .creu-material--selectable) {
   isolation: isolate;
 }
 
-/* Interaktywne potomki nad obszarem kliknięcia — także zagnieżdżone klikalne kontenery.
-   Zero specyficzności (:where): reguła tylko uzupełnia to, czego własny CSS elementu
-   nie ustawia. Wymuszanie position: relative psułoby ukryte inputy (Switch, Checkbox,
-   Radio, Choicebox — position: absolute) i wszystko, co aplikacja pozycjonuje sama. */
+/* Interactive descendants above the hit area — including nested clickable containers.
+   Zero specificity (:where): the rule only fills in what the element's own CSS
+   doesn't set. Forcing position: relative would break hidden inputs (Switch, Checkbox,
+   Radio, Choicebox — position: absolute) and anything the app positions itself. */
 :where(.creu-card--clickable, .creu-item--clickable, .creu-entity--clickable, .creu-material--selectable)
   :where(a, button, input, select, textarea, label, [role="button"], [role="menuitem"], [role="tab"], [tabindex], .creu-card--clickable, .creu-item--clickable, .creu-entity--clickable, .creu-material--selectable):not(:where(.creu-hitarea, [tabindex="-1"])) {
   position: relative;
@@ -55,7 +55,7 @@
   outline-offset: 3px;
 }
 
-/* Wiersz w liście — pierścień do środka, bo lista przycina overflow. */
+/* Row in a list — the ring drawn inward, because the list clips overflow. */
 .creu-item__root:has(> .creu-hitarea:focus-visible) {
   outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
   outline-offset: -2px;

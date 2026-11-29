@@ -1,7 +1,7 @@
-/* Creu Masonry — układ wielokolumnowy (CSS columns). Każdy kafelek to osobny blok,
-   którego nie wolno rozbić między kolumnami. Pionowy odstęp to margines dolny kafla;
-   kontener ma ten sam margines ujemny na dole, więc jego krawędź pokrywa się
-   z dolną krawędzią ostatniego rzędu (bez pustego pasa pod kafelkami). */
+/* Creu Masonry — multi-column layout (CSS columns). Each tile is a separate block
+   that must not be split across columns. The vertical gap is the tile's bottom margin;
+   the container carries the same negative margin at the bottom, so its edge lines up
+   with the bottom edge of the last row (no empty strip under the tiles). */
 
 .creu-masonry {
   --creu-masonry-gap: var(--creu-space-md);

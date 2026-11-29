@@ -3,19 +3,19 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import './Gauge.css';
 
 export interface GaugeProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'title'> {
-  /** Wartość 0..max. */
+  /** Value from 0 to max. */
   value: number;
-  /** Maksimum. Domyślnie 100. */
+  /** Maximum. Defaults to 100. */
   max?: number;
-  /** Szerokość wskaźnika. Domyślnie "md". */
+  /** Gauge width. Defaults to "md". */
   size?: 'sm' | 'md' | 'lg';
-  /** Podpis pod wartością. */
+  /** Caption below the value. */
   label?: ReactNode;
-  /** Dostępna nazwa dla czytników ekranu. Domyślnie "Meter". */
+  /** Accessible name for screen readers. Defaults to "Meter". */
   'aria-label'?: string;
 }
 
-/** Gauge / Meter — półokrągły wskaźnik poziomu z wartością w środku. */
+/** Gauge / Meter — semicircular level indicator with the value in the middle. */
 export const Gauge = function Gauge({
   value,
   max = 100,
@@ -27,7 +27,7 @@ export const Gauge = function Gauge({
 }: GaugeProps) {
   const valueId = useId();
   const clamped = Math.min(Math.max(value, 0), max);
-  // pathLength=100 — offset w procentach łuku, bez PI w JS.
+  // pathLength=100 — the offset is a percentage of the arc, no PI math in JS.
   const offset = 100 - Math.round((clamped / max) * 100);
 
   const classes = ['creu-gauge', `creu-gauge--${size}`];

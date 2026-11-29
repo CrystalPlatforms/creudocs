@@ -1,8 +1,8 @@
-/* Creu Browser Preview — rama okna przeglądarki: pasek z sygnałami i wciśniętym
-   polem adresu, pod nim okno treści. Sygnały mają stałe kolory makOS — to element
-   scenografii, nie kolor systemu, więc nie idą z tokenów. Zielone światełko jest
-   przyciskiem: wygląda jak pozostałe kropki, a klik daje neumorficzne wciśnięcie.
-   Powiększone okno jest nad stroną (fixed) i wypełnia treść swoim polem. */
+/* Creu Browser Preview — browser window chrome: a bar with traffic lights and a pressed
+   address field, with the content window below it. The lights keep fixed macOS colors — they are
+   set dressing, not a system color, so they don't come from tokens. The green light is
+   a button: it looks like the other dots, and clicking gives a neumorphic press.
+   The expanded window sits above the page (fixed) and fills it with its own field. */
 
 .creu-browser-preview {
   display: flex;
@@ -55,8 +55,8 @@
   background: #febc2e;
 }
 
-/* Zielone — przycisk wyglądający jak pozostałe kropki; większe pole trafienia (18 px)
-   i wciśnięcie inset jak każdy klikalny element Creu */
+/* The green one — a button that looks like the other dots; a larger hit area (18 px)
+   and an inset press like every clickable Creu control */
 .creu-browser-preview__light--expand {
   background: #28c840;
   cursor: pointer;
@@ -93,7 +93,7 @@
   border-radius: var(--creu-radius-pill);
   background: var(--creu-surface-inset);
   box-shadow: var(--creu-inset-soft);
-  /* fg zamiast muted — na wciśniętym polu (inset) muted nie trzyma 4,5:1 w jasnym motywie */
+  /* fg instead of muted — on a pressed (inset) field muted fails 4.5:1 in the light theme */
   color: var(--creu-fg);
   font-size: var(--creu-text-xs);
   white-space: nowrap;
@@ -108,7 +108,7 @@
   margin: -4px -4px -4px 0;
 }
 
-/* Okno treści — przewija się w środku i daje się go złapać klawiaturą */
+/* Content window — scrolls on the inside and can be reached by keyboard */
 .creu-browser-preview__viewport {
   position: relative;
   flex: 1 1 auto;
@@ -124,8 +124,8 @@
   outline-offset: -2px;
 }
 
-/* Powiększone okno — osobne okno nad rozmytym tłem; cień głębszy, żeby oddzielić się od strony.
-   Animacja powiększenia i powrotu (transform i krycie) prowadzi komponent przez Web Animations. */
+/* Expanded window — a separate window over a blurred backdrop; a deeper shadow, to separate it from the page.
+   The expand and restore animation (transform and opacity) is driven by the component through Web Animations. */
 .creu-browser-preview--expanded {
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
 }

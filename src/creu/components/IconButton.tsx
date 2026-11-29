@@ -7,17 +7,17 @@ export type IconButtonSize = 'sm' | 'md' | 'lg';
 export type IconButtonShape = 'square' | 'circle';
 
 export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Ikona — pojedynczy element, zwykle SVG. */
+  /** Icon — a single element, usually an SVG. */
   children: ReactNode;
-  /** Dostępna nazwa (aria-label). Ikona nie niesie tekstu, więc jest wymagana. */
+  /** Accessible name (aria-label). The icon carries no text, so it is required. */
   label: string;
-  /** Styl przycisku. Domyślnie "bordered". */
+  /** Button style. Defaults to "bordered". */
   variant?: IconButtonVariant;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: IconButtonSize;
-  /** Kształt: kwadratowy lub okrągły. Domyślnie "square". */
+  /** Shape: square or round. Defaults to "square". */
   shape?: IconButtonShape;
-  /** Pokazuje spinner i blokuje kliknięcia. */
+  /** Shows a spinner and blocks clicks. */
   loading?: boolean;
 }
 
@@ -34,13 +34,13 @@ const sizeClass: Record<IconButtonSize, string> = {
   lg: 'creu-icon-button--lg',
 };
 
-/** Czas trwania fazy blur-out w ms — musi się zgadzać z --creu-duration-fast w IconButton.css. */
+/** Duration of the blur-out phase in ms — must match --creu-duration-fast in IconButton.css. */
 const SWAP_OUT_MS = 100;
 
-/** Tożsamość ikony: typ elementu + key. Zmiana tej wartości odpala animację przejścia,
-    więc dwie różne ikony powinny mieć różne typy lub różne key.
-    Typy komponentów (w tym forwardRef z Tabler) rozróżniamy przez WeakMap —
-    String(typ) dałby "[object Object]" dla każdej ikony i animacja by nie odpalała. */
+/** Icon identity: element type + key. Changing this value triggers the swap animation,
+    so two different icons should differ in type or in key.
+    Component types (including Tabler's forwardRef components) are told apart via a WeakMap —
+    String(type) would yield "[object Object]" for every icon and the animation would never fire. */
 const typeIds = new WeakMap<object, number>();
 let typeCounter = 0;
 
@@ -82,8 +82,8 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
   const [current, setCurrent] = useState({ id: nextId, node: children });
   const [leaving, setLeaving] = useState<ReactNode>(null);
 
-  // Zmiana ikony: dotychczasowa trafia do stanu "leaving" (blur-out), a po
-  // SWAP_OUT_MS jest usuwana. Nowa wchodzi blur-in z opóźnieniem tej fazy.
+  // Icon change: the current icon moves into the "leaving" state (blur-out) and is
+  // removed after SWAP_OUT_MS. The new one enters with blur-in, delayed by that phase.
   if (nextId !== current.id) {
     setLeaving(current.node);
     setCurrent({ id: nextId, node: children });

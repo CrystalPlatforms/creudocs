@@ -4,17 +4,17 @@ import { Typography } from './Typography';
 import './Book.css';
 
 export interface BookProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
-  /** Tytuł pozycji. */
+  /** Entry title. */
   title: string;
-  /** Krótki opis pod tytułem. */
+  /** Short description below the title. */
   description?: string;
-  /** Opcjonalna ikona na początku (ReactNode z zestawu aplikacji). */
+  /** Optional icon at the start (ReactNode from the app's icon set). */
   leading?: ReactNode;
-  /** Adres docelowy wpisy. */
+  /** Entry target URL. */
   href: string;
 }
 
-/** Karta wpisu dokumentacji — link do rozdziału z tytułem i opisem. */
+/** Documentation entry card — a link to a chapter with a title and description. */
 export const Book = forwardRef<HTMLAnchorElement, BookProps>(function Book(
   {
     title,

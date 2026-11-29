@@ -1,6 +1,6 @@
-/* Creu FileUpload — kropkowana strefa upuszczania (flat):
-   hover z ramką, klik wciska, przeciągnięcie zalewa miękką zielenią.
-   Pliki poniżej jako płaskie wiersze z dokumentem i krzyżykiem. */
+/* Creu FileUpload — dotted drop zone (flat):
+   hover adds a border, click presses in, dragging floods it with soft green.
+   Files below as flat rows with a document icon and an X. */
 
 .creu-file-upload {
   display: flex;
@@ -68,7 +68,7 @@
   cursor: not-allowed;
 }
 
-/* Lista plików */
+/* File list */
 .creu-file-upload__list {
   display: flex;
   flex-direction: column;
@@ -89,7 +89,7 @@
   background: var(--creu-surface);
 }
 
-/* Dokument — ikona Tabler w przygaszonym kolorze */
+/* Document — Tabler icon in a dimmed color */
 .creu-file-upload__doc {
   display: inline-flex;
   flex-shrink: 0;

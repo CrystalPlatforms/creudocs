@@ -1,6 +1,6 @@
-/* Creu Aspect Ratio — klatka o stałych proporcjach.
-   Treść jest absolutnie pozycjonowana, więc nigdy nie rozpycha klatki:
-   dłuższy obrazek zostaje przycięty, a nie zmienia wysokości. */
+/* Creu Aspect Ratio — a frame with a fixed aspect ratio.
+   Content is absolutely positioned, so it can never stretch the frame:
+   a taller image gets cropped instead of changing the height. */
 
 .creu-aspect-ratio {
   position: relative;
@@ -21,7 +21,7 @@
   overflow: hidden;
 }
 
-/* Dziecko rozciąga się na całą klatkę; teksty mogą się przewijać. */
+/* Children stretch across the whole frame; text content may scroll. */
 .creu-aspect-ratio__content > * {
   flex: 1 1 auto;
   min-width: 0;

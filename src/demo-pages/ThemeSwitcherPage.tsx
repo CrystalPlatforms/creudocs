@@ -2,14 +2,14 @@ import { useState } from 'react';
 import { ThemeSwitcher } from '../creu';
 import type { CreuResolvedTheme, CreuThemeMode } from '../creu';
 import { IconDeviceDesktop, IconMoon, IconSun } from '@tabler/icons-react';
+import { iconProps } from './demo-helpers';
 
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
 const column = { alignItems: 'stretch' } as const;
 
 interface ThemeSwitcherPageProps {
-  /** Tryb strony dokumentacji — jedno źródło prawdy, wspólne z przełącznikiem w rogu. */
+  /** The docs page mode — one source of truth, shared with the corner toggle. */
   mode: CreuThemeMode;
-  /** Motyw zastosowany na <html data-theme>. */
+  /** The theme applied to <html data-theme>. */
   resolvedTheme: CreuResolvedTheme;
   onModeChange: (mode: CreuThemeMode) => void;
 }

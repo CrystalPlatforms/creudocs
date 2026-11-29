@@ -1,7 +1,7 @@
-/* Creu Material — karta pliku / dokumentu. Kaflik z ikoną jest wciśnięty
-   (surface-inset + inset-soft) jak fizyczny dokument na powierzchni; nazwa
-   i meta po prawej, akcje na końcu. Selekcja: obwódka akcentu + znacznik wyboru
-   w prawym górnym rogu. Układ pionowy = kafelek (ikona nad nazwą). */
+/* Creu Material — file / document card. The icon tile is pressed in
+   (surface-inset + inset-soft) like a physical document on the surface; name
+   and meta on the right, actions at the end. Selection: accent outline + check mark
+   in the top-right corner. Vertical layout = tile mode (icon above the name). */
 
 .creu-material {
   position: relative;
@@ -31,7 +31,7 @@
   text-align: center;
 }
 
-/* Kaflik z ikoną */
+/* Icon tile */
 .creu-material__tile {
   position: relative;
   flex: none;
@@ -63,7 +63,7 @@
   height: 24px;
 }
 
-/* Tekst */
+/* Text */
 .creu-material__text {
   display: flex;
   flex: 1;
@@ -108,7 +108,7 @@
   letter-spacing: 0.04em;
 }
 
-/* Akcje */
+/* Actions */
 .creu-material__actions {
   flex: none;
   display: inline-flex;
@@ -122,7 +122,7 @@
   margin: 0;
 }
 
-/* Znacznik wyboru */
+/* Check mark */
 .creu-material__check {
   position: absolute;
   top: -6px;
@@ -148,7 +148,7 @@
   height: 10px;
 }
 
-/* Selekcja */
+/* Selection */
 .creu-material--selectable {
   cursor: pointer;
 }

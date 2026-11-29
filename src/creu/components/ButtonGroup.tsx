@@ -5,7 +5,7 @@ import type { ButtonSize } from './Button';
 import './ButtonGroup.css';
 
 export interface ButtonGroupProps extends HTMLAttributes<HTMLDivElement> {
-  /** Rozmiar przekazywany Buttonom wewnątrz grupy (można nadpisać per Button). */
+  /** Size passed to Buttons inside the group (can be overridden per Button). */
   size?: ButtonSize;
 }
 

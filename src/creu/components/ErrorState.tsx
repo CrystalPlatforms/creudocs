@@ -4,21 +4,21 @@ import { IconCircleX } from './icons';
 import './EmptyState.css';
 
 export interface ErrorStateProps {
-  /** Ikona nad tytułem; domyślnie krzyżyk w kółku. */
+  /** Icon above the title; defaults to an X inside a circle. */
   icon?: ReactNode;
-  /** Tytuł błędu. */
+  /** Error title. */
   title: ReactNode;
-  /** Opis błędu — najlepiej z następnym krokiem. */
+  /** Error description — ideally including the next step. */
   description?: ReactNode;
-  /** Slot na akcję, zwykle przycisk "Try again". */
+  /** Slot for an action, usually a "Try again" button. */
   action?: ReactNode;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: 'sm' | 'md';
-  /** Klasa dokumentacji. */
+  /** Documentation class. */
   className?: string;
 }
 
-/** Error State — stan błędu; Empty State w krytycznym wariancie. */
+/** Error State — an error state; Empty State in its destructive variant. */
 export const ErrorState = function ErrorState({
   icon,
   title,

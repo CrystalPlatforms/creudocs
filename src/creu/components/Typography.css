@@ -1,6 +1,6 @@
-/* Creu Typography — bazowy prymityw tekstowy.
-   Mapuje rozmiar na skalę --creu-text-* i nadaje spójny rytm linii;
-  Heading/Text/Label/Description mogą później być semantycznymi aliasami na nim. */
+/* Creu Typography — the base text primitive.
+   Maps a size onto the --creu-text-* scale and sets a consistent line rhythm;
+  Heading/Text/Label/Description can later be semantic aliases on top of it. */
 
 .creu-typography {
   margin: 0;
@@ -11,7 +11,7 @@
   letter-spacing: var(--creu-tracking);
 }
 
-/* Skala */
+/* Scale */
 .creu-typography--xs {
   font-size: var(--creu-text-xs);
 }
@@ -48,7 +48,7 @@
   line-height: 1.2;
 }
 
-/* Ton */
+/* Tone */
 .creu-typography--default {
   color: inherit;
 }
@@ -65,7 +65,7 @@
   color: var(--creu-destructive);
 }
 
-/* Odmiany */
+/* Variants */
 .creu-typography--weight-500 {
   font-weight: 500;
 }

@@ -3,30 +3,30 @@ import { IconCheck, IconX } from './icons';
 import { Loader } from './Loader';
 import './Trace.css';
 
-/** Status kroku śladu wykonania. */
+/** Status of an execution-trace step. */
 export type TraceStatus = 'pending' | 'running' | 'ok' | 'error';
 
 export interface TraceStep {
-  /** Unikalny identyfikator kroku. */
+  /** Unique step id. */
   id: string;
-  /** Nazwa kroku. */
+  /** Step name. */
   label: string;
-  /** Dopisek pod nazwą, np. zapytanie czy wynik. */
+  /** Detail below the name, e.g. a query or a result. */
   detail?: string;
-  /** Status kroku. Domyślnie "ok". */
+  /** Step status. Defaults to "ok". */
   status?: TraceStatus;
-  /** Czas trwania, np. "1.2 s". */
+  /** Duration, e.g. "1.2 s". */
   duration?: string;
 }
 
 export interface TraceProps extends HTMLAttributes<HTMLOListElement> {
-  /** Kroki śladu wykonania, od pierwszego do ostatniego. */
+  /** Execution-trace steps, first to last. */
   steps: TraceStep[];
-  /** Dostępna nazwa dla czytników ekranu. Domyślnie "Execution trace". */
+  /** Accessible name for screen readers. Defaults to "Execution trace". */
   'aria-label'?: string;
 }
 
-/** Zawartość markera zależna od statusu kroku. */
+/** Marker content, depending on the step status. */
 function StepMarker({ status }: { status: TraceStatus }) {
   if (status === 'ok') {
     return <IconCheck size={13} className="creu-trace__icon creu-trace__icon--ok" />;
@@ -40,7 +40,7 @@ function StepMarker({ status }: { status: TraceStatus }) {
   return <span className="creu-trace__pending-dot" aria-hidden />;
 }
 
-/** Trace — ślad wykonania w stylu agentów AI: kroki, statusy, czasy. */
+/** Trace — an AI-agent-style execution trace: steps, statuses, timings. */
 export const Trace = function Trace({
   steps,
   'aria-label': ariaLabel = 'Execution trace',

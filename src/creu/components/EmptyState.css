@@ -1,5 +1,5 @@
-/* Creu Empty State — wyśrodkowany komunikat o braku treści.
-   Ikona w miękkim kółku; wariant destructive koloruje kółko na czerwono. */
+/* Creu Empty State — centered empty-content message.
+   Icon inside a soft circle; the destructive variant tints the circle red. */
 
 .creu-empty-state {
   display: flex;
@@ -61,7 +61,7 @@
   margin-top: 12px;
 }
 
-/* Kompaktowy — do kart i paneli */
+/* Compact — for cards and panels */
 .creu-empty-state--sm {
   padding: 20px 16px;
   gap: 3px;

@@ -7,19 +7,19 @@ export type TypographyWeight = 400 | 500;
 export type TypographyFamily = 'sans' | 'serif' | 'mono';
 
 export interface TypographyProps extends HTMLAttributes<HTMLElement> {
-  /** Element wyjściowy, np. "span", "p", "div". Domyślnie "span". */
+  /** Underlying element, e.g. "span", "p", "div". Defaults to "span". */
   as?: ElementType;
-  /** Rozmiar ze skali Creu. Domyślnie "md". */
+  /** Size from the Creu scale. Defaults to "md". */
   size?: TypographySize;
-  /** Kolor tekstu. Domyślnie "default" (dziedziczy). */
+  /** Text color. Defaults to "default" (inherits). */
   tone?: TypographyTone;
-  /** Grubość. 500 jest prawdziwe w mono; w sans przeglądarka ją syntetyzuje. Domyślnie 400. */
+  /** Weight. 500 is real in mono; in sans the browser synthesizes it. Defaults to 400. */
   weight?: TypographyWeight;
-  /** Rodzaj czcionki z CRS-Theme. Domyślnie "sans" (ABeeZee). */
+  /** Font family from CRS-Theme. Defaults to "sans" (ABeeZee). */
   family?: TypographyFamily;
-  /** Ucina jedną linię wielokropkiem. */
+  /** Clips a single line with an ellipsis. */
   truncate?: boolean;
-  /** Treść tekstu. */
+  /** Text content. */
   children?: ReactNode;
 }
 

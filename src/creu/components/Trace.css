@@ -1,6 +1,6 @@
-/* Creu Trace — ślad wykonania w stylu agentów AI.
-   Dyskretne ikony statusów, muted etykiety, monospace szczegóły i czasy;
-   piszący krok pokazuje kropki Loading Dots. */
+/* Creu Trace — an execution trail in AI-agent style.
+   Understated status icons, muted labels, monospace details and durations;
+   the step that's writing shows Loading Dots. */
 
 .creu-trace {
   display: flex;
@@ -27,7 +27,7 @@
   padding-bottom: 0;
 }
 
-/* Szyna łącząca kroki */
+/* Rail joining the steps */
 .creu-trace__step::before {
   content: "";
   position: absolute;

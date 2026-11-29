@@ -1,5 +1,5 @@
-/* Creu Button — lekki neumorfizm:
-   spoczynek bez cienia → hover z obramowaniem → klik wciśnięty do środka. */
+/* Creu Button — light neumorphism:
+   rest with no shadow → hover with a border → click pressed inward. */
 
 .creu-button {
   position: relative;
@@ -53,7 +53,7 @@
   --creu-loader-dot: 4.1px;
 }
 
-/* bordered — przycisk domyślny */
+/* bordered — the default button */
 .creu-button--bordered:hover {
   border-color: var(--creu-border-strong);
 }
@@ -63,7 +63,7 @@
   box-shadow: var(--creu-inset);
 }
 
-/* plain — sam tekst, bez ramki */
+/* plain — text only, no border */
 .creu-button--plain {
   background: transparent;
 }
@@ -76,7 +76,7 @@
   box-shadow: var(--creu-inset-soft);
 }
 
-/* accent — główna akcja, wypełniona zielenią Creu */
+/* accent — the primary action, filled with Creu green */
 .creu-button--accent {
   background: var(--creu-accent);
   color: var(--creu-accent-fg);
@@ -90,7 +90,7 @@
   box-shadow: var(--creu-inset-accent);
 }
 
-/* destructive — akcja krytyczna */
+/* destructive — a critical action */
 .creu-button--destructive {
   background: var(--creu-surface);
   color: var(--creu-destructive);
@@ -120,7 +120,7 @@
   align-items: center;
 }
 
-/* Ikona i tekst wrzucone razem w label nie mogą się skleić. */
+/* Icon and text dropped together into the label must not stick together. */
 .creu-button__label {
   gap: 8px;
 }
@@ -130,7 +130,7 @@
   height: 16px;
 }
 
-/* Loader — kropki z crs-assets/loader.tsx; na zielonym przycisku szare, poza nim zielone Creu */
+/* Loader — dots from crs-assets/loader.tsx; gray on a green button, Creu green elsewhere */
 .creu-button__loader {
   position: relative;
   display: inline-flex;

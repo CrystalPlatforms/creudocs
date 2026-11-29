@@ -5,9 +5,9 @@ import './Textarea.css';
 export type TextareaSize = 'sm' | 'md' | 'lg';
 
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: TextareaSize;
-  /** Stan błędu — czerwona ramka i aria-invalid. */
+  /** Error state — red border and aria-invalid. */
   invalid?: boolean;
 }
 
@@ -17,8 +17,8 @@ const sizeClass: Record<TextareaSize, string> = {
   lg: 'creu-textarea--lg',
 };
 
-/** Pole wielolinijkowe — ten sam inset co Input, resize tylko w pionie,
- *  żeby układ formularza nie rozjeżdżał się w bok. */
+/** Multi-line field — same inset as Input, vertical-only resize,
+ *  so the form layout doesn't sprawl sideways. */
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
   { size = 'md', invalid, className, ...rest },
   ref,

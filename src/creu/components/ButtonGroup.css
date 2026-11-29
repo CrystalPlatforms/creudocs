@@ -1,6 +1,6 @@
-/* Creu Button Group — sklejony rząd Buttonów (segment):
-   zaokrąglone tylko końce, każdy przycisk zachowuje własną, pełną ramkę —
-   w hoverze ma obramowanie ze wszystkich czterech stron. */
+/* Creu Button Group — a glued row of Buttons (a segment):
+   only the ends are rounded; each button keeps its own, full border —
+   on hover it shows a border on all four sides. */
 
 .creu-button-group {
   display: inline-flex;

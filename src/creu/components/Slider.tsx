@@ -3,27 +3,27 @@ import type { HTMLAttributes, KeyboardEvent as ReactKeyboardEvent, PointerEvent 
 import './Slider.css';
 
 export interface SliderProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
-  /** Najmniejsza wartość. Domyślnie 0. */
+  /** Lowest value. Defaults to 0. */
   min?: number;
-  /** Największa wartość. Domyślnie 100. */
+  /** Highest value. Defaults to 100. */
   max?: number;
-  /** Krok. Domyślnie 1. */
+  /** Step. Defaults to 1. */
   step?: number;
-  /** Wartość — tryb kontrolowany. */
+  /** Value — controlled mode. */
   value?: number;
-  /** Wartość początkowa — tryb niekontrolowany. */
+  /** Initial value — uncontrolled mode. */
   defaultValue?: number;
-  /** Wywoływane po każdej zmianie (przeciągnięcie, klik w tor, strzałki). */
+  /** Called on every change (drag, track click, arrow keys). */
   onValueChange?: (value: number) => void;
-  /** Wyłącza suwak. */
+  /** Disables the slider. */
   disabled?: boolean;
-  /** Etykieta dla czytników ekranu. */
+  /** Label for screen readers. */
   'aria-label'?: string;
 }
 
-/** Slider — płaski tor z ramką, wypełnienie akcentem i gałka, którą
- *  można przeciągać (pointer capture) albo klikać w dowolnym miejscu toru.
- *  Strzałki na gałce zmieniają wartość o krok, Home/End skaczą na brzegi. */
+/** Slider — flat bordered track with an accent fill and a thumb that can be
+ *  dragged (pointer capture) or clicked anywhere on the track.
+ *  Arrow keys on the thumb step the value; Home/End jump to the ends. */
 export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   {
     min = 0,

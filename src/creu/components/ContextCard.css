@@ -1,5 +1,5 @@
-/* Creu Context Card — strukturyzowany podgląd encji po kliknięciu.
-   Nagłówek (ikona + tytuł + opis), opcjonalny wiersz meta, stopka z akcjami. */
+/* Creu Context Card — a structured entity preview opened on click.
+   A header (icon + title + description), an optional meta row, a footer with actions. */
 
 .creu-contextcard {
   position: relative;
@@ -68,7 +68,7 @@
   border-color: color-mix(in srgb, var(--creu-destructive) 45%, transparent);
 }
 
-/* Wyzwalacz */
+/* Trigger */
 .creu-contextcard__trigger {
   display: inline-flex;
   align-items: center;
@@ -129,7 +129,7 @@
   height: 16px;
 }
 
-/* Karta */
+/* Card */
 .creu-contextcard__panel {
   position: absolute;
   z-index: 120;
@@ -167,13 +167,13 @@
   transform-origin: bottom;
 }
 
-/* Przyciski na podniesionej powierzchni karty dziedziczą jej tło;
-   accent pozostaje wypełniony zielenią. */
+/* Buttons on the card's raised surface inherit its background;
+   accent stays filled with green. */
 .creu-contextcard__panel :is(.creu-button:not(.creu-button--accent):not(.creu-button--plain), .creu-icon-button:not(.creu-icon-button--accent):not(.creu-icon-button--plain), .creu-input) {
   background: transparent;
 }
 
-/* Nagłówek */
+/* Header */
 .creu-contextcard__header {
   display: flex;
   align-items: center;
@@ -224,7 +224,7 @@
   color: var(--creu-fg-muted);
 }
 
-/* Wiersz metadanych */
+/* Metadata row */
 .creu-contextcard__meta {
   padding: 0 16px 16px;
   font-size: var(--creu-text-sm);
@@ -232,7 +232,7 @@
   color: var(--creu-fg-muted);
 }
 
-/* Stopka z akcjami */
+/* Footer with actions */
 .creu-contextcard__separator {
   height: 1px;
   background: var(--creu-border);

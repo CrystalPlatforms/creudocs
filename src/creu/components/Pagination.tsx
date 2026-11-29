@@ -3,11 +3,11 @@ import type { HTMLAttributes } from 'react';
 import { IconChevronLeft, IconChevronRight, IconDots } from './icons';
 import './Pagination.css';
 
-/** Liczby stron do wyświetlenia: strony, "…" między skrajnymi a środkiem.
-    Każdy układ ma dokładnie fullLength slotów — pasek ma stałą szerokość,
-    więc strzałki prev/next nie zmieniają pozycji. */
+/** Page numbers to display: pages, with "…" between the edges and the middle.
+    Every layout has exactly fullLength slots — the bar keeps a constant width,
+    so the prev/next arrows never change position. */
 const buildPageList = (total: number, page: number, siblings: number): (number | 'dots')[] => {
-  // Strony wokół bieżącej + pierwsza + ostatnia + 2x "…" — tyle zajmuje pełny pasek.
+  // Pages around the current one + first + last + 2x "…" — the full bar's width.
   const fullLength = siblings * 2 + 5;
   if (total <= fullLength) {
     return Array.from({ length: total }, (_, index) => index + 1);
@@ -16,12 +16,12 @@ const buildPageList = (total: number, page: number, siblings: number): (number |
   const right = Math.min(page + siblings, total);
   const showLeftDots = left > 3;
   const showRightDots = right < total - 2;
-  // Blisko początku: [1, …, 2..(2s+3), total]
+  // Near the start: [1, …, 2..(2s+3), total]
   if (!showLeftDots && showRightDots) {
     const range = Array.from({ length: siblings * 2 + 2 }, (_, index) => index + 2);
     return [1, 'dots' as const, ...range, total];
   }
-  // Blisko końca: [1, (total-2s-2)..(total-1), …, total]
+  // Near the end: [1, (total-2s-2)..(total-1), …, total]
   if (showLeftDots && !showRightDots) {
     const range = Array.from({ length: siblings * 2 + 2 }, (_, index) => total - siblings * 2 - 2 + index);
     return [1, ...range, 'dots' as const, total];
@@ -31,19 +31,19 @@ const buildPageList = (total: number, page: number, siblings: number): (number |
 };
 
 export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, 'onChange'> {
-  /** Łączna liczba stron. */
+  /** Total number of pages. */
   total: number;
-  /** Bieżąca strona — tryb kontrolowany. */
+  /** Current page — controlled mode. */
   page?: number;
-  /** Bieżąca strona na start — tryb niekontrolowany. Domyślnie 1. */
+  /** Initial current page — uncontrolled mode. Defaults to 1. */
   defaultPage?: number;
-  /** Wywoływane po zmianie strony. */
+  /** Called after the page changes. */
   onChange?: (page: number) => void;
-  /** Liczba sąsiadów bieżącej strony po obu stronach. Domyślnie 1. */
+  /** Number of neighbors shown on each side of the current page. Defaults to 1. */
   siblingCount?: number;
-  /** Wyłącza całą paginację. */
+  /** Disables the whole pagination. */
   disabled?: boolean;
-  /** Etykieta nawigacji dla czytników ekranu. Domyślnie "Pagination". */
+  /** Navigation label for screen readers. Defaults to "Pagination". */
   'aria-label'?: string;
   className?: string;
 }

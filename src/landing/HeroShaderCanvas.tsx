@@ -1,8 +1,8 @@
 /*
- * Wizual hero — JEDYNY moduł importujący @paper-design/shaders-react.
- * Landing ładuje go przez dynamiczny import(), więc paczka shaderów trafia
- * do osobnego chunka i nie powiększa bundle'a stron dokumentacji.
- * Port z referencji creu-hero-page.tsx (paleta właściciela bez zmian).
+ * Hero visual — the ONLY module importing @paper-design/shaders-react.
+ * The landing loads it through a dynamic import(), so the shader package lands
+ * in a separate chunk and never grows the docs pages' bundle.
+ * Ported from the creu-hero-page.tsx reference (owner palette unchanged).
  */
 import { useEffect, useRef, useState } from 'react';
 import { ColorPanels } from '@paper-design/shaders-react';
@@ -55,9 +55,9 @@ export default function HeroShaderCanvas({ variant }: HeroShaderCanvasProps) {
   }, [speed]);
 
   /*
-   * Przejęcie scrolla siedzi na elemencie tarczy, nie na window — hijack
-   * działa dokładnie nad shaderem, a kursor obok scrolluje stronę normalnie.
-   * Pod prefers-reduced-motion nic nie podepinamy: speed 0 = jedna martwa klatka.
+   * The scroll hijack sits on the disc element, not on window — it applies exactly
+   * over the shader while a cursor next to it scrolls the page normally.
+   * Under prefers-reduced-motion nothing is attached: speed 0 = one frozen frame.
    */
   useEffect(() => {
     if (reduced || variant !== 'disc') return;
@@ -106,8 +106,8 @@ export default function HeroShaderCanvas({ variant }: HeroShaderCanvasProps) {
   }, [reduced, variant]);
 
   if (variant === 'strip') {
-    // Pas na mobile: canvas 1440x810 wycentrowany i przycinany pasem (jak w tarczy),
-    // żeby kolory sięgały krawędzi. Czysto dekoracyjny, bez hijacku scrolla.
+    // Mobile strip: a 1440x810 canvas centered and cropped to the band (like in the
+    // disc), so the colors reach the edges. Purely decorative, no scroll hijack.
     return (
       <div className="landing-shader-canvas">
         <ColorPanels {...shaderBase} speed={reduced ? 0 : BASE_SPEED} width={1440} height={810} />

@@ -1,7 +1,7 @@
-/* Creu Avatar — obrazek, inicjały lub ikona w wciśniętym kółku (powierzchnia inset).
-   Obrazek wchodzi delikatnym rozzciem; inicjały są zawsze pod spodem,
-   więc widać je w trakcie ładowania i po błędzie. Kropka statusu ma obwódkę
-   w kolorze powierzchni, żeby "wycinała się" z avatara. */
+/* Creu Avatar — an image, initials or icon inside a pressed circle (inset surface).
+   The image fades in gently; initials always sit underneath,
+   so they are visible while loading and after an error. The status dot has a rim
+   in the surface color so it "cuts itself out" of the avatar. */
 
 .creu-avatar {
   --creu-avatar-size: 32px;
@@ -60,7 +60,7 @@
   box-sizing: border-box;
   overflow: hidden;
   border-radius: var(--creu-avatar-radius);
-  /* Zieleń Creu wmieszana w powierzchnię — nieprzezroczyste tło pod cieniem wciśnięcia. */
+  /* Creu green mixed into the surface — an opaque background under the press shadow. */
   background: color-mix(in srgb, var(--creu-accent) 14%, var(--creu-surface));
   box-shadow: var(--creu-inset-soft);
   color: var(--creu-fg);
@@ -71,8 +71,8 @@
   user-select: none;
 }
 
-/* accent — mocniejsza zieleń, ten sam cień wciśnięcia; inicjały w fg (akcent jako tekst
-   nie trzyma 4,5:1 w jasnym motywie) */
+/* accent — a stronger green, same press shadow; initials in fg (accent as text
+   fails 4.5:1 in the light theme) */
 .creu-avatar--accent .creu-avatar__media {
   background: color-mix(in srgb, var(--creu-accent) 30%, var(--creu-surface));
   box-shadow: var(--creu-inset-soft);
@@ -93,7 +93,7 @@
 }
 
 .creu-avatar__glyph {
-  /* Pełne pole mediów — procenty ikony liczą się z avatara, nie z rozmiaru SVG. */
+  /* Full media area — icon percentages resolve against the avatar, not the SVG size. */
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -101,13 +101,13 @@
   height: 100%;
 }
 
-/* Ikona skaluje się z avatarem, nie z rozmiarem SVG podanym przez aplikację. */
+/* The icon scales with the avatar, not with the SVG size supplied by the app. */
 .creu-avatar__glyph > svg {
   width: 52%;
   height: 52%;
 }
 
-/* Kropka statusu */
+/* Status dot */
 .creu-avatar__status {
   position: absolute;
   right: 0;
@@ -137,7 +137,7 @@
   }
 }
 
-/* Grupa — avatary nachodzą na siebie i mają obwódkę w kolorze powierzchni */
+/* Group — avatars overlap each other and get a rim in the surface color */
 .creu-avatar-group {
   --creu-avatar-group-overlap: 8px;
 
@@ -172,11 +172,11 @@
 }
 
 .creu-avatar-group__item > .creu-avatar .creu-avatar__media {
-  /* Obwódka w kolorze powierzchni oddziela nakładające się avatary, cień wciśnięcia zostaje. */
+  /* The surface-colored rim separates overlapping avatars; the press shadow stays. */
   box-shadow: 0 0 0 2px var(--creu-surface), var(--creu-inset-soft);
 }
 
-/* Kafelek "+N" — ten sam wciśnięty wygląd co inicjały */
+/* "+N" tile — the same pressed look as the initials */
 .creu-avatar--more .creu-avatar__media {
   background: color-mix(in srgb, var(--creu-accent) 14%, var(--creu-surface-raised));
   color: var(--creu-fg);

@@ -4,11 +4,11 @@ import './Note.css';
 export type NoteVariant = 'neutral' | 'accent' | 'destructive';
 
 export interface NoteProps extends HTMLAttributes<HTMLDivElement> {
-  /** Kolor notki. Domyślnie "neutral". */
+  /** Note color. Defaults to "neutral". */
   variant?: NoteVariant;
-  /** Opcjonalny nagłówek notki. */
+  /** Optional note heading. */
   title?: string;
-  /** Treść notki. */
+  /** Note content. */
   children: ReactNode;
 }
 
@@ -18,7 +18,7 @@ const variantClass: Record<NoteVariant, string> = {
   destructive: 'creu-note--destructive',
 };
 
-/** Notka — wyróżniony fragment tekstu obok treści dokumentu. */
+/** Note — a highlighted piece of text alongside document content. */
 export function Note({
   variant = 'neutral',
   title,

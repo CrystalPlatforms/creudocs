@@ -5,11 +5,11 @@ import './Link.css';
 export type LinkVariant = 'accent' | 'quiet';
 
 export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
-  /** Adres docelowy. */
+  /** Target URL. */
   href: string;
-  /** Styl linku. Domyślnie "accent" (zieleń Creu). */
+  /** Link style. Defaults to "accent" (Creu green). */
   variant?: LinkVariant;
-  /** Otwiera w nowej karcie i dokłada rel="noreferrer noopener". */
+  /** Opens in a new tab and adds rel="noreferrer noopener". */
   external?: boolean;
 }
 

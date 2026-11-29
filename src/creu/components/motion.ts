@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-/** Wewnętrzny: czy użytkownik prosi o ograniczenie ruchu; śledzi zmiany na żywo. */
+/** Internal: whether the user asked for reduced motion; tracks changes live. */
 export function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,

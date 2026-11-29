@@ -2,33 +2,33 @@ import { forwardRef } from 'react';
 import type { HTMLAttributes, ReactNode } from 'react';
 import './ProjectBanner.css';
 
-/** Tło okładki, gdy nie podano własnego `cover`. */
+/** Cover background when no custom `cover` is given. */
 export type ProjectBannerTone = 'neutral' | 'accent';
 
 export interface ProjectBannerProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
-  /** Nazwa projektu. */
+  /** Project name. */
   title: ReactNode;
-  /** Opis pod nazwą. */
+  /** Description below the name. */
   description?: ReactNode;
-  /** Wiersz metadanych pod opisem, np. Badge i tekst. */
+  /** Metadata row below the description, e.g. Badge and text. */
   meta?: ReactNode;
-  /** Akcje po prawej stronie, zwykle przyciski. */
+  /** Actions on the right, usually buttons. */
   actions?: ReactNode;
-  /** Avatar lub ikona na styku okładki i treści. */
+  /** Avatar or icon at the cover/content seam. */
   leading?: ReactNode;
-  /** Własna warstwa okładki, np. Image albo gradient — wypełnia pas u góry. */
+  /** Custom cover layer, e.g. Image or a gradient — fills the band at the top. */
   cover?: ReactNode;
-  /** Tło okładki bez `cover`. Domyślnie "neutral". */
+  /** Cover background when `cover` is absent. Defaults to "neutral". */
   tone?: ProjectBannerTone;
-  /** Wysokość okładki — liczba px lub jednostka CSS. Domyślnie 140 (96 px na wąskich ekranach). */
+  /** Cover height — number in px or a CSS unit. Defaults to 140 (96 px on narrow screens). */
   coverHeight?: number | string;
-  /** Element nazwy — dobierz poziom do hierarchii strony. Domyślnie "h3". */
+  /** Heading element for the name — pick the level to match the page hierarchy. Defaults to "h3". */
   titleAs?: 'h1' | 'h2' | 'h3' | 'h4' | 'span';
 }
 
 /**
- * Project Banner — szeroki nagłówek projektu: okładka (kolor, gradient albo obrazek),
- * nazwa, opis, meta i akcje. Na wąskiej szerokości akcje zawijają się pod tekst.
+ * Project Banner — a wide project header: cover (color, gradient or image),
+ * name, description, meta and actions. At narrow widths the actions wrap below the text.
  */
 export const ProjectBanner = forwardRef<HTMLElement, ProjectBannerProps>(function ProjectBanner(
   {
@@ -52,7 +52,7 @@ export const ProjectBanner = forwardRef<HTMLElement, ProjectBannerProps>(functio
 
   return (
     <header ref={ref} className={classes.join(' ')} {...rest}>
-      {/* Wysokość tylko, gdy podana jawnie — domyślna pochodzi z CSS i zmniejsza się na wąskich ekranach. */}
+      {/* Height only when given explicitly — the default comes from CSS and shrinks on narrow screens. */}
       <div
         className="creu-project-banner__cover"
         style={coverHeight != null ? { height: coverHeight } : undefined}

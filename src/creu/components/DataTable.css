@@ -1,7 +1,7 @@
-/* Creu Data Table — nakładka na Table: przycisk sortowania w nagłówku,
-   kolumna checkboxów, komórka stanu pustki i wiersze szkieletu. */
+/* Creu Data Table — an add-on layer over Table: a sort button in the header,
+   a checkbox column, an empty-state cell and skeleton rows. */
 
-/* Sortowanie — nagłówek jako przycisk w stylu Creu (hover z obramowaniem, klik wciśnięty) */
+/* Sorting — the header as a Creu-style button (hover with a border, click pressed) */
 .creu-table__sort {
   display: inline-flex;
   align-items: center;
@@ -60,7 +60,7 @@
   opacity: 1;
 }
 
-/* Kolumna checkboxów — wąska, bez zbędnego odstępu */
+/* Checkbox column — narrow, no extra padding */
 .creu-table__cell.creu-table__select-cell,
 .creu-table__head-cell.creu-table__select-cell {
   width: 1%;
@@ -68,7 +68,7 @@
   white-space: nowrap;
 }
 
-/* Stan pustki — EmptyState wnosi własny padding i ramkę */
+/* Empty state — EmptyState brings its own padding and border */
 .creu-table__cell.creu-table__empty-cell {
   padding: 0;
 }

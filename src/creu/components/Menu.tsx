@@ -3,39 +3,39 @@ import type { HTMLAttributes, KeyboardEvent, ReactNode } from 'react';
 import { Kbd } from './Kbd';
 import './Menu.css';
 
-/** Jedna pozycja menu. */
+/** One menu item. */
 export interface MenuOption {
-  /** Unikalna wartość przekazywana do onSelect. */
+  /** Unique value passed to onSelect. */
   value: string;
-  /** Tekst pozycji. */
+  /** Item text. */
   label: string;
-  /** Element przed tekstem, np. ikona. */
+  /** Node shown before the text, e.g. an icon. */
   icon?: ReactNode;
-  /** Skrót klawiszowy wyświetlany po prawej, np. "⌘S". */
+  /** Keyboard shortcut shown on the right, e.g. "⌘S". */
   shortcut?: string;
-  /** Pozycja krytyczna — czerwony tekst. */
+  /** Destructive item — red text. */
   destructive?: boolean;
-  /** Wyłączona pozycja. */
+  /** Disables the item. */
   disabled?: boolean;
-  /** Poziomy separator nad tą pozycją. */
+  /** Horizontal separator above this item. */
   divider?: boolean;
 }
 
 export interface MenuProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onSelect'> {
-  /** Pozycje menu. */
+  /** Menu items. */
   options: MenuOption[];
-  /** Wywoływane po wybraniu pozycji. */
+  /** Called after an item is selected. */
   onSelect?: (option: MenuOption) => void;
-  /** Etykieta menu dla czytników ekranu. */
+  /** Menu label for screen readers. */
   'aria-label'?: string;
-  /** Przenosi fokus na pierwszą pozycję po zamontowaniu (menu otwierane programowo). */
+  /** Moves focus to the first item after mounting (for menus opened programmatically). */
   autoFocus?: boolean;
-  /** Wywoływane przy Escape i Tab — miejsce na zamknięcie menu przez rodzica. */
+  /** Called on Escape and Tab — where the parent closes the menu. */
   onRequestClose?: () => void;
   className?: string;
 }
 
-/** Pionowa lista pozycji menu — gotowa do wklejenia w popover, dropdown czy menubar. */
+/** Vertical list of menu items — ready to drop into a popover, dropdown, or menubar. */
 export const Menu = function Menu({
   options,
   onSelect,
@@ -47,7 +47,7 @@ export const Menu = function Menu({
 }: MenuProps) {
   const menuRef = useRef<HTMLDivElement>(null);
 
-  // Po zamontowaniu fokus na pierwszą włączoną pozycję — używane przy otwieraniu z klawiatury.
+  // After mount, focus the first enabled item — used when opening from the keyboard.
   useEffect(() => {
     if (!autoFocus) return;
     const items = menuRef.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not(:disabled)');
@@ -95,7 +95,7 @@ export const Menu = function Menu({
       {...rest}
     >
       {options.map((option) => {
-        // Pozycja sama w sobie może być tylko separatorem — pusta etykieta + divider.
+        // An item can also be just a separator — empty label + divider.
         if (option.divider && !option.label) {
           return <div key={option.value} className="creu-menu__separator" role="separator" />;
         }

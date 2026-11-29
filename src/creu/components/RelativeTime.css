@@ -1,6 +1,6 @@
-/* Creu Relative Time — czas względny.
-   Element <time> dziedziczy kroj i kolor; komponent nie narzuca stylów,
-   więc w pleceniu wygląda jak zwykły fragment tekstu. */
+/* Creu Relative Time — relative time.
+   The <time> element inherits typeface and color; the component imposes no styles,
+   so it reads as an ordinary span of text. */
 
 .creu-relative-time {
   white-space: nowrap;

@@ -1,6 +1,6 @@
-/* Creu Rating — czyste kontury gwiazdek, bez kresek i rysowania.
-   Hover z żółci kontur, kliknięcie robi "yippee": gwiazdka znika
-   i wskakuje wypełniona złotem. Kontur z tokenu Creu, złoto klasyczne. */
+/* Creu Rating — clean star outlines, no extra strokes or drawn shapes.
+   Hover turns the outline gold, a click does the "yippee": the star vanishes
+   and pops back filled with gold. Outline comes from a Creu token, classic gold fill. */
 
 .creu-rating {
   display: flex;
@@ -61,12 +61,12 @@
   border-radius: 4px;
 }
 
-/* Hover — kontur staje się złoty */
+/* Hover — the outline turns gold */
 .creu-rating__star:hover svg {
   stroke: var(--creu-rating-fill);
 }
 
-/* Zaznaczona gwiazdka i wszystkie od lewej — złote wypełnienie z popem */
+/* The checked star and all stars to its left — gold fill with a pop */
 .creu-rating__input:checked + .creu-rating__star svg,
 .creu-rating__input:checked ~ .creu-rating__star svg,
 .creu-rating__star--checked svg {

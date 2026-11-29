@@ -1,5 +1,5 @@
-/* Creu MultiSelect — trigger jak Input z chipami w środku, lista pod spodem.
-   Chipy pochodzą z Chip (sm), nadmiar zwija się do "+N". */
+/* Creu MultiSelect — trigger like Input with chips inside, list below.
+   Chips come from Chip (sm), the overflow collapses into "+N". */
 
 .creu-multi-select__anchor {
   position: relative;
@@ -50,7 +50,7 @@
   border-radius: var(--creu-radius-lg);
 }
 
-/* Hover wjeżdża i wyjeżdża płynnie; klik wciska trigger do środka */
+/* Hover eases in and out; click presses the trigger inward */
 .creu-multi-select__trigger:hover {
   background: var(--creu-surface-raised);
 }
@@ -93,13 +93,13 @@
   overflow: hidden;
 }
 
-/* Chip ani badge nie kurczą się w wierszu — liczbę chipów dobiera pomiar, nie ucisk. */
+/* Neither chip nor badge shrinks in the row — measurement picks the chip count, not squeezing. */
 .creu-multi-select__chips > * {
   flex-shrink: 0;
 }
 
-/* Warstwa pomiarowa — niewidoczna kopia wszystkich wybranych chipów w naturalnej szerokości.
-   Jedyny odczyt układu na zmianę treści, rozmiaru, motywu albo szerokości pola. */
+/* Measure layer — an invisible copy of all selected chips at natural width.
+   The only layout read on content, size, theme, or field-width changes. */
 .creu-multi-select__measure {
   position: absolute;
   top: 0;
@@ -178,8 +178,8 @@
   transform: rotate(180deg);
 }
 
-/* Lista — w stylu DropdownMenu: uniesione menu na surface-raised,
-   pozycje pełnymi pasami (bez marginesów i promieni), wejście z animacją */
+/* List — in the DropdownMenu style: raised menu on surface-raised,
+   items as full-width bands (no margins or radii), animated entrance */
 .creu-multi-select__list {
   position: absolute;
   top: calc(100% + 6px);
@@ -214,7 +214,7 @@
   padding: 9px 14px;
   border-radius: 0;
   font-size: var(--creu-text-md);
-  /* normal zamiast 1 — line-height 1 obcina ogonki liter (g, j, p) przy ellipsis */
+  /* normal instead of 1 — line-height 1 clips letter descenders (g, j, p) with ellipsis */
   line-height: normal;
   color: var(--creu-fg);
   cursor: pointer;
@@ -246,7 +246,7 @@
   text-overflow: ellipsis;
 }
 
-/* Wejście listy — jak w DropdownMenu */
+/* List entrance — as in DropdownMenu */
 @keyframes creu-multi-select-list-in {
   from {
     opacity: 0;

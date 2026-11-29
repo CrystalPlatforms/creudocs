@@ -1,5 +1,5 @@
-/* Creu Backdrop — pełnoekranowa warstwa zaciemniająca.
-   Opcjonalne rozmycie treści pod spodem; sama warstwa przyjmuje kliki. */
+/* Creu Backdrop — a full-screen dimming layer.
+   Optional blur of the content underneath; the layer itself captures clicks. */
 
 .creu-backdrop {
   position: fixed;
@@ -28,7 +28,7 @@
   }
 }
 
-/* Wyjście */
+/* Exit */
 .creu-backdrop--closing {
   pointer-events: none;
   animation: creu-backdrop-fade-out var(--creu-duration) var(--creu-ease) forwards;

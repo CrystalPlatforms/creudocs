@@ -1,5 +1,5 @@
-/* Creu Loader — kropki z crs-assets; obieg kontenera + pojedynczych kropek
-   daje ruch "wirowania" bez pełnego koła. Ten sam wzór co loader w Button. */
+/* Creu Loader — dots from crs-assets; the container's orbit + each dot's
+   own spin gives a "swirling" motion without a full circle. Same pattern as the loader in Button. */
 
 .creu-loader {
   position: relative;
@@ -66,7 +66,7 @@
   animation-delay: -0.084s;
 }
 
-/* Współdzielone z Button.css — definicje identyczne. */
+/* Shared with Button.css — definitions identical. */
 @keyframes creu-loader-spin {
   0% {
     transform: rotate(0deg);

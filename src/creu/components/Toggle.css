@@ -1,6 +1,6 @@
-/* Creu Toggle — przycisk z trwałym stanem wciśnięcia:
-   spoczynek bez cienia → hover z obramowaniem → klik wciska do środka,
-   stan ON zostaje wciśnięty (inset + miękkie tło akcentu). */
+/* Creu Toggle — a button with a persistent pressed state:
+   rest with no shadow → hover with a border → click presses inward,
+   and the ON state stays pressed (inset + soft accent background). */
 
 .creu-toggle {
   position: relative;
@@ -49,7 +49,7 @@
   border-radius: var(--creu-radius-lg);
 }
 
-/* bordered — wariant domyślny */
+/* bordered — the default variant */
 .creu-toggle--bordered:hover:not(:disabled) {
   border-color: var(--creu-border-strong);
 }
@@ -59,7 +59,7 @@
   box-shadow: var(--creu-inset);
 }
 
-/* ON — trwale wciśnięty, miękkie tło akcentu, zielony tekst */
+/* ON — permanently pressed, soft accent background, green text */
 .creu-toggle--bordered[data-pressed] {
   border-color: color-mix(in srgb, var(--creu-accent) 45%, transparent);
   background: var(--creu-accent-soft);
@@ -75,7 +75,7 @@
   box-shadow: var(--creu-inset);
 }
 
-/* plain — sam tekst */
+/* plain — text only */
 .creu-toggle--plain {
   background: transparent;
 }
@@ -98,7 +98,7 @@
   box-shadow: var(--creu-inset);
 }
 
-/* tone neutral — wciśnięty bez zieleni: sama ramka i wgłębienie */
+/* tone neutral — pressed without green: just the border and the recess */
 .creu-toggle--bordered.creu-toggle--tone-neutral[data-pressed] {
   border-color: var(--creu-border-strong);
   background: var(--creu-surface);
@@ -116,7 +116,7 @@
   color: inherit;
 }
 
-/* accent — główna akcja; ON mocniej wciśnięty na zielonym */
+/* accent — the main action; ON is pressed deeper into the green */
 .creu-toggle--accent {
   background: var(--creu-accent);
   color: var(--creu-accent-fg);
@@ -135,7 +135,7 @@
   box-shadow: var(--creu-inset-accent);
 }
 
-/* destructive — akcja krytyczna */
+/* destructive — critical action */
 .creu-toggle--destructive {
   color: var(--creu-destructive);
 }

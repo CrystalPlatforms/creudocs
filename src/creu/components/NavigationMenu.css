@@ -1,5 +1,5 @@
-/* Creu Navigation Menu — pionowa nawigacja z opcjonalnymi sekcjami.
-   Aktywny element dostaje miękkie tło akcentu; klik wciska element do środka. */
+/* Creu Navigation Menu — vertical navigation with optional sections.
+   The active item gets a soft accent background; click presses the item inward. */
 
 .creu-nav-menu {
   display: flex;
@@ -54,7 +54,7 @@
     box-shadow var(--creu-duration-fast) var(--creu-ease);
 }
 
-/* Wzorzec bordered: hover z obramowaniem, aktywny element zostaje z miękkim akcentem */
+/* bordered pattern: hover with border, the active item keeps its soft accent */
 .creu-nav-menu__item:hover:not(:disabled) {
   color: var(--creu-fg);
   border-color: var(--creu-border-strong);

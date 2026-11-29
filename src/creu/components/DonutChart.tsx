@@ -4,12 +4,12 @@ import { ChartLegend, ChartTable, ChartTooltip, formatValue, seriesColor, toLabe
 import type { ChartRow } from './chart-core';
 import './DonutChart.css';
 
-/** Odstęp w kolorze powierzchni między wycinkami, w px. */
+/** Surface-color gap between slices, in px. */
 const SURFACE_GAP = 2;
 
 const polar = (cx: number, cy: number, r: number, angle: number): [number, number] => [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
 
-/** Pierścień (wycinek donuta) między promieniami, od kąta a0 do a1 (radiany). */
+/** Ring (donut slice) between the two radii, from angle a0 to a1 (radians). */
 function ringSegment(cx: number, cy: number, outer: number, inner: number, a0: number, a1: number): string {
   const large = a1 - a0 > Math.PI ? 1 : 0;
   const [x0, y0] = polar(cx, cy, outer, a0);
@@ -20,27 +20,27 @@ function ringSegment(cx: number, cy: number, outer: number, inner: number, a0: n
 }
 
 export interface DonutChartProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
-  /** Wiersze — każdy to jeden wycinek: etykieta + wartość. Maksymalnie ~6 wycinków. */
+  /** Rows — each row is one slice: label + value. At most ~6 slices. */
   data: ChartRow[];
-  /** Klucz wartości w wierszu. Domyślnie "value". */
+  /** Value key within a row. Defaults to "value". */
   valueKey?: string;
-  /** Klucz etykiety w wierszu. Domyślnie "label". */
+  /** Label key within a row. Defaults to "label". */
   categoryKey?: string;
-  /** Średnica w px. Domyślnie 220. */
+  /** Diameter in px. Defaults to 220. */
   height?: number;
-  /** Legenda z udziałami. Domyślnie true. */
+  /** Legend with shares. Defaults to true. */
   showLegend?: boolean;
-  /** Podpis pod sumą w środku. Domyślnie "Total". */
+  /** Caption under the center total. Defaults to "Total". */
   centerLabel?: ReactNode;
-  /** Formatowanie wartości. */
+  /** Value formatting. */
   formatValue?: (value: number, key: string) => string;
-  /** Animacja wejścia; wyłączona przy prefers-reduced-motion. Domyślnie true. */
+  /** Entry animation; disabled under prefers-reduced-motion. Defaults to true. */
   animate?: boolean;
-  /** Krótki opis wykresu dla czytników ekranu. */
+  /** Short chart description for screen readers. */
   'aria-label': string;
 }
 
-/** Donut Chart — część całości do rzutu oka (≤ 6 wycinków): tooltip, legenda z udziałami, suma w środku. */
+/** Donut Chart — part-to-whole at a glance (≤ 6 slices): tooltip, legend with shares, total in the center. */
 export function DonutChart({
   data,
   valueKey = 'value',

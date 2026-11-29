@@ -1,6 +1,6 @@
-/* Creu Middle Truncate — skracanie w środku.
-   Sam mechanizm nie wymaga stylów; span dziedziczy kroj i kolor otoczenia.
-   white-space: nowrap pilnuje, by skrócony ciąg nie złamał się w wierszu. */
+/* Creu Middle Truncate — truncation in the middle.
+   The mechanism itself needs no styles; the span inherits the face and color of its surroundings.
+   white-space: nowrap keeps the truncated string from wrapping onto a new line. */
 
 .creu-middle-truncate {
   white-space: nowrap;

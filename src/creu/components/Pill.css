@@ -1,6 +1,6 @@
-/* Creu Pill — etykieta w pełnym owalu (radius-pill).
-   Jak Badge: płaska, bez cieni i bez interakcji — informuje, nie zaprasza do klikania.
-   Różnica względem Badge to kształt: pełne zaokrąglenie i odrobinę szerszy stopa. */
+/* Creu Pill — label in a full oval (radius-pill).
+   Like Badge: flat, no shadows, no interactions — it informs, it does not invite clicking.
+   The difference from Badge is the shape: full rounding and a slightly wider footprint. */
 
 .creu-pill {
   display: inline-flex;
@@ -38,7 +38,7 @@
   height: 5px;
 }
 
-/* neutral — domyślny */
+/* neutral — default */
 .creu-pill--neutral {
   border-color: var(--creu-border);
   background: var(--creu-surface);
@@ -49,7 +49,7 @@
   background: var(--creu-fg-muted);
 }
 
-/* accent — miękka zieleń Creu */
+/* accent — soft Creu green */
 .creu-pill--accent {
   border-color: color-mix(in srgb, var(--creu-accent) 35%, transparent);
   background: var(--creu-accent-soft);

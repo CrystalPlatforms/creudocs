@@ -1,5 +1,5 @@
-/* Creu Command Menu — paleta komend (Cmd+K): przyciemnione tło nad stroną,
-   panel z polem wyszukiwania i filtrowaną listą akcji + stopka z podpowiedziami. */
+/* Creu Command Menu — a command palette (Cmd+K): a darkened layer over the page,
+   a panel with a search field and a filtered list of actions + a footer with hints. */
 
 .creu-command {
   position: fixed;
@@ -69,8 +69,8 @@
   padding: 0;
 }
 
-/* Pozycje wyglądają jak w komponencie Menu: pełne pasy od krawędzi,
-   hover z miękkim akcentem, klik wciska pozycję do środka. */
+/* Items look like the ones in the Menu component: full-width strips from the edge,
+   hover with a soft accent, click presses the item inward. */
 .creu-command__item {
   display: flex;
   align-items: center;

@@ -2,11 +2,11 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import './Snippet.css';
 
 export interface SnippetProps extends HTMLAttributes<HTMLElement> {
-  /** Fragment kodu wpleciony w tekst. */
+  /** Code fragment inline within text. */
   children: ReactNode;
 }
 
-/** Wtrącony kod w tekście — odpowiednik <code>. */
+/** Inline code within text — equivalent of <code>. */
 export function Snippet({
   className,
   children,

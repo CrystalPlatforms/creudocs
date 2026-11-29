@@ -1,11 +1,10 @@
 import { AspectRatio, Card, CardBody, Image } from '../creu';
 import { gradientPhoto } from './demo-media';
+import { column } from './demo-helpers';
 
 const forest = gradientPhoto('#065f46', '#84cc16', 640, 360);
 const ocean = gradientPhoto('#0c4a6e', '#22d3ee', 640, 480);
 const dune = gradientPhoto('#b45309', '#fbbf24', 480, 640);
-
-const column = { flexDirection: 'column', alignItems: 'stretch' } as const;
 
 export default function AspectRatioPage() {
   return (

@@ -1,6 +1,6 @@
-/* Creu Status Dot — samodzielna kropka statusu.
-   Płaska, bez cieni i bez interakcji; informuje o stanie, nie jest przyciskiem.
-   Puls to delikatny rozchodzący się pierścień z tego samego koloru co kropka. */
+/* Creu Status Dot — a standalone status dot.
+   Flat, no shadows, no interaction; it reports a state, it isn't a button.
+   The pulse is a subtle ring expanding outward in the same color as the dot. */
 
 .creu-status-dot {
   position: relative;
@@ -26,7 +26,7 @@
   height: 12px;
 }
 
-/* neutral — domyślny */
+/* neutral — default */
 .creu-status-dot--neutral {
   background: var(--creu-fg-muted);
 }
@@ -41,7 +41,7 @@
   background: var(--creu-destructive);
 }
 
-/* puls — pierścień z własnego koloru kropki */
+/* pulse — a ring in the dot's own color */
 .creu-status-dot--pulse::before {
   content: "";
   position: absolute;

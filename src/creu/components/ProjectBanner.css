@@ -1,7 +1,7 @@
-/* Creu Project Banner — nagłówek projektu: pas okładki + wiersz z leading, nazwą,
-   opisem, meta i akcjami. Okładka to gradient z tokenów albo własna warstwa;
-   leading (avatar) wystaje na okładkę i ma obwódkę w kolorze powierzchni.
-   Wiersz jest elastyczny: na wąskiej szerokości akcje zawijają się pod tekst. */
+/* Creu Project Banner — project header: a cover strip plus a row with leading, name,
+   description, meta and actions. The cover is a token gradient or a custom layer;
+   the leading (avatar) overlaps the cover and gets a surface-colored ring.
+   The row is flexible: at narrow widths the actions wrap below the text. */
 
 .creu-project-banner {
   --creu-project-banner__overlap: 28px;
@@ -20,7 +20,7 @@
   font-family: var(--creu-font-sans);
 }
 
-/* Okładka */
+/* Cover */
 .creu-project-banner__cover {
   position: relative;
   flex: none;
@@ -36,7 +36,7 @@
   );
 }
 
-/* Własna okładka (Image, gradient) wypełnia pas; pod spodem delikatna linia. */
+/* A custom cover (Image, gradient) fills the strip; a subtle line sits underneath. */
 .creu-project-banner__cover > * {
   position: absolute;
   inset: 0;
@@ -50,7 +50,7 @@
   box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--creu-bg) 30%, transparent);
 }
 
-/* Treść */
+/* Body */
 .creu-project-banner__body {
   display: flex;
   flex-wrap: wrap;
@@ -66,7 +66,7 @@
 }
 
 .creu-project-banner__leading > .creu-avatar .creu-avatar__media {
-  /* Sama obwódka w kolorze powierzchni — dodany cień wciśnięcia czytał się jako ciemna obwódka na okładce. */
+  /* Just a surface-colored ring — an added press inset shadow read as a dark ring on the cover. */
   box-shadow: 0 0 0 4px var(--creu-surface);
 }
 

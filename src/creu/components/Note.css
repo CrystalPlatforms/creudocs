@@ -1,6 +1,6 @@
-/* Creu Note — notka obok treści.
-   Płaska obudowa z miękkim tłem wariantu; bez cieni i bez interakcji.
-   Treść jest muted, nagłówek koloruje się na wariant. */
+/* Creu Note — note beside the content.
+   Flat shell with a soft variant background; no shadows, no interactions.
+   The body is muted, the title takes the variant color. */
 
 .creu-note {
   box-sizing: border-box;
@@ -29,7 +29,7 @@
   margin-top: 0;
 }
 
-/* neutral — domyślny */
+/* neutral — default */
 .creu-note--neutral {
   border-color: var(--creu-border);
   background: var(--creu-surface);

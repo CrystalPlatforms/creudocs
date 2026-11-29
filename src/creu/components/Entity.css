@@ -1,6 +1,6 @@
-/* Creu Entity — kompaktowa karta odniesienia: kaflik z ikoną (albo avatar),
-   typ nad nazwą, meta, akcje. Interakcyjna: hover odsłania obramowanie, klik wciska;
-   zaznaczona — trwale wciśnięta w miękkiej zieleni (jak Chip). */
+/* Creu Entity — compact reference card: tile with an icon (or an avatar),
+   type above the name, meta, actions. Interactive: hover reveals the border, click presses in;
+   selected — permanently pressed in soft green (like Chip). */
 
 .creu-entity {
   --creu-entity-gap: 10px;
@@ -34,7 +34,7 @@
   padding: 5px 8px 5px 5px;
 }
 
-/* Kaflik z ikoną — wciśnięty jak Skeleton / Avatar */
+/* Icon tile — pressed in like Skeleton / Avatar */
 .creu-entity__icon {
   flex: none;
   display: inline-flex;
@@ -112,7 +112,7 @@
   margin: -4px -4px -4px 0;
 }
 
-/* Interakcja */
+/* Interaction */
 .creu-entity--clickable {
   cursor: pointer;
 }
@@ -129,7 +129,7 @@
   opacity: 0.45;
 }
 
-/* Zaznaczenie — trwale wciśnięta */
+/* Selection — permanently pressed in */
 .creu-entity--selected {
   border-color: color-mix(in srgb, var(--creu-accent) 45%, transparent);
   background: var(--creu-accent-soft);

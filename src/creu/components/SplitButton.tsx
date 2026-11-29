@@ -4,40 +4,40 @@ import { ButtonGroupContext } from './Button';
 import type { ButtonSize, ButtonVariant } from './Button';
 import './SplitButton.css';
 
-/** Jedna pozycja w menu rozwijanym Split Buttona. */
+/** A single item in the Split Button dropdown menu. */
 export interface SplitButtonOption {
-  /** Unikalna wartość przekazywana do onSelect. */
+  /** Unique value passed to onSelect. */
   value: string;
-  /** Tekst pozycji menu. */
+  /** Menu item text. */
   label: string;
-  /** Element przed tekstem, np. ikona. */
+  /** Element before the text, e.g. an icon. */
   icon?: ReactNode;
-  /** Pozycja krytyczna — czerwony tekst. */
+  /** Destructive item — red text. */
   destructive?: boolean;
-  /** Wyłączona pozycja menu. */
+  /** Disabled menu item. */
   disabled?: boolean;
 }
 
 export interface SplitButtonProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onClick' | 'onSelect'> {
-  /** Styl segmentów — jak w Button. Domyślnie "bordered". */
+  /** Segment styling — same as Button. Defaults to "bordered". */
   variant?: ButtonVariant;
-  /** Rozmiar. Domyślnie "md"; nadpisywany przez ButtonGroup. */
+  /** Size. Defaults to "md"; overridden by ButtonGroup. */
   size?: ButtonSize;
-  /** Pozycje menu rozwijanego. */
+  /** Dropdown menu items. */
   options: SplitButtonOption[];
-  /** Wywoływane po wybraniu pozycji z menu. */
+  /** Called when a menu item is selected. */
   onSelect?: (option: SplitButtonOption) => void;
-  /** Akcja głównego segmentu. */
+  /** Main segment action. */
   onClick?: MouseEventHandler<HTMLButtonElement>;
-  /** Wyłącza oba segmenty. */
+  /** Disables both segments. */
   disabled?: boolean;
-  /** Element przed tekstem akcji głównej, np. ikona. */
+  /** Element before the main action text, e.g. an icon. */
   leading?: ReactNode;
-  /** Pokazuje spinner na akcji głównej i blokuje kliknięcia. */
+  /** Shows a spinner on the main action and blocks clicks. */
   loading?: boolean;
-  /** Etykieta menu dla czytników ekranu. Domyślnie "More options". */
+  /** Menu label for screen readers. Defaults to "More options". */
   menuLabel?: string;
-  /** Wyrównanie menu. Domyślnie "start". */
+  /** Menu alignment. Defaults to "start". */
   menuAlign?: 'start' | 'end';
 }
 
@@ -69,7 +69,7 @@ export const SplitButton = function SplitButton({
   children,
   ...rest
 }: SplitButtonProps) {
-  // Rozmiar: własny props > kontekst grupy > "md" — jak w Button.
+  // Size: own prop > group context > "md" — same as Button.
   const group = useContext(ButtonGroupContext);
   const resolvedSize = size ?? group.size ?? 'md';
 
@@ -80,7 +80,7 @@ export const SplitButton = function SplitButton({
   const [dropUp, setDropUp] = useState(false);
   const menuId = useId();
 
-  // Menu otwiera się w dół; gdy brakuje miejsca pod spodem, a jest nad — w górę.
+  // The menu opens downward; when there is no room below but there is above, it opens upward.
   useLayoutEffect(() => {
     if (!open) return;
     const menu = menuRef.current;
@@ -97,7 +97,7 @@ export const SplitButton = function SplitButton({
     if (refocus) toggleRef.current?.focus();
   }, []);
 
-  // Klik poza komponentem zamyka menu.
+  // A click outside the component closes the menu.
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
@@ -109,7 +109,7 @@ export const SplitButton = function SplitButton({
 
   const openMenu = (focus: 'first' | 'last') => {
     setOpen(true);
-    // Focus dopiero po zamontowaniu menu.
+    // Focus only after the menu is mounted.
     requestAnimationFrame(() => {
       const items = menuRef.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not(:disabled)');
       if (!items?.length) return;

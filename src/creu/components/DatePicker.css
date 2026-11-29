@@ -1,6 +1,6 @@
-/* Creu DatePicker — trigger jako InputGroup (flat + ramka, fokus wciska),
-   popup w stylu DropdownMenu. Klasy .creu-picker* współdzielą też
-   DateRangePicker i DateTimePicker. */
+/* Creu DatePicker — the trigger as an InputGroup (flat + border, focus presses it),
+   the popup in DropdownMenu style. The .creu-picker* classes are also shared
+   with DateRangePicker and DateTimePicker. */
 
 .creu-picker {
   position: relative;
@@ -86,7 +86,7 @@
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
 
-/* Rząd godziny w DateTimePicker — separator + tarcza zegara */
+/* The time row in DateTimePicker — a divider + the clock dial */
 .creu-date-time__divider {
   height: 1px;
   margin: 10px -10px;

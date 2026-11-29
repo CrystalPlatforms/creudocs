@@ -1,6 +1,6 @@
 /**
- * Obrazki do demo generowane w kodzie: SVG zakodowany jako data URI.
- * Bez sieci, bez dużych payloadów base64 — każdy obrazek to kilkaset znaków.
+ * Demo images generated in code: an SVG encoded as a data URI.
+ * No network, no large base64 payloads — each image is a few hundred characters.
  */
 
 const svgUri = (body: string, width: number, height: number) =>
@@ -13,7 +13,7 @@ const gradientDefs = (from: string, to: string) =>
   `<stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/>` +
   `</linearGradient></defs>`;
 
-/** Abstrakcyjne „zdjęcie”: gradient z dwoma kołami. */
+/** Abstract "photo": a gradient with two circles. */
 export const gradientPhoto = (from: string, to: string, width = 640, height = 480) =>
   svgUri(
     `${gradientDefs(from, to)}` +
@@ -24,7 +24,7 @@ export const gradientPhoto = (from: string, to: string, width = 640, height = 48
     height,
   );
 
-/** Portret: gradient z sylwetką (głowa i ramiona). */
+/** Portrait: a gradient with a silhouette (head and shoulders). */
 export const portrait = (from: string, to: string) =>
   svgUri(
     `${gradientDefs(from, to)}` +
@@ -35,20 +35,8 @@ export const portrait = (from: string, to: string) =>
     160,
   );
 
-/** Geometriczny wzór z linii — do demo dopasowania (fit). */
-export const patternSquare = (color = '#2bc585') =>
-  svgUri(
-    `<rect width="240" height="240" fill="#1f2937"/>` +
-      `<g stroke="${color}" stroke-width="6" fill="none">` +
-      `<circle cx="120" cy="120" r="70"/><circle cx="120" cy="120" r="40"/>` +
-      `<path d="M120 10v220M10 120h220"/>` +
-      `</g>`,
-    240,
-    240,
-  );
-
 /** Szeroki obrazek 400×100 z oznaczonymi bokami (L / C / P) — do demo dopasowania (fit):
- *  proporcje wyraźnie inne niż klatka, więc widać, co każda opcja robi z krawędziami. */
+ *  proportions clearly different from the frame, so each fit option shows what it does to the edges. */
 export const wideStrip = (color = '#2bc585') =>
   svgUri(
     `<rect width="400" height="100" fill="#0f172a"/>` +
@@ -61,5 +49,5 @@ export const wideStrip = (color = '#2bc585') =>
     100,
   );
 
-/** Adres, który nie dekoduje się jako obrazek — do demo stanu błędu (bez żadnego żądania sieciowego). */
+/** A URL that does not decode as an image — for the error-state demo (no network request at all). */
 export const brokenImage = 'data:image/png;base64,AAAA';

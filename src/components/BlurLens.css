@@ -10,8 +10,8 @@
   -webkit-user-drag: none;
 }
 
-/* Warstwa rozmyta — wystaje 60 px poza kontener, żeby halo rozmycia
-   nie było ścinane prostą krawędzią, gdy soczewka dociska się do brzegu logo */
+/* Blur layer — bleeds 60px past the container so the blur halo isn't cut off
+   by a hard edge when the lens presses against the logo boundary */
 .blur-lens__blur-layer {
   position: absolute;
   inset: -60px;

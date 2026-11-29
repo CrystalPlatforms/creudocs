@@ -3,16 +3,16 @@ import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import './AspectRatio.css';
 
 export interface AspectRatioProps extends HTMLAttributes<HTMLDivElement> {
-  /** Proporcje szerokości do wysokości: liczba (1.5) albo zapis CSS ("16 / 9"). Domyślnie 16 / 9. */
+  /** Width-to-height ratio: a number (1.5) or CSS notation ("16 / 9"). Defaults to 16 / 9. */
   ratio?: number | string;
-  /** Ograniczenie szerokości — liczba px lub jednostka CSS. Domyślnie 100% kontenera. */
+  /** Width constraint — a px number or CSS unit. Defaults to 100% of the container. */
   maxWidth?: number | string;
-  /** Treść wypełniająca klatkę. */
+  /** Content filling the frame. */
   children?: ReactNode;
 }
 
-/** Aspect Ratio — klatka o stałych proporcjach, szeroka na tyle, ile kontener;
- *  treść (img, Image, dowolny blok) wypełnia ją bez zmiany układu. */
+/** Aspect Ratio — frame with a fixed ratio, as wide as its container;
+ *  content (img, Image, any block) fills it without changing the layout. */
 export const AspectRatio = forwardRef<HTMLDivElement, AspectRatioProps>(function AspectRatio(
   { ratio = 16 / 9, maxWidth, className, style, children, ...rest },
   ref,

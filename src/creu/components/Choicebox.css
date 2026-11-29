@@ -1,6 +1,6 @@
-/* Creu Choicebox — karta do zaznaczania: flat + ramka; zaznaczenie
-   zalewa ramkę akcentem i dokłada miękkie tło akcentu.
-   Wskaźnik: kółko (single) albo kwadracik z ptaszkiem (multiple). */
+/* Creu Choicebox — a selectable card: flat + border; selection
+   floods the border with accent and adds a soft accent background.
+   Indicator: a circle (single) or a square with a check (multiple). */
 
 .creu-choicebox-group {
   display: grid;
@@ -8,9 +8,9 @@
 }
 
 .creu-choicebox-group--horizontal {
-  /* flex zamiast gridu — auto-fit w grido nie działa przy nieokreślonej
-     szerokości i karty stawały w pionie; width 100% eliminuje wąski
-     rozmiar grupy jako elementu kanwy */
+  /* flex instead of grid — auto-fit in a grid doesn't work with an indefinite
+     width and the cards stacked vertically; width 100% removes the narrow
+     size the group had as a canvas item */
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
@@ -67,14 +67,14 @@
   outline-offset: 2px;
 }
 
-/* Zaznaczona karta */
+/* Selected card */
 .creu-choicebox--selected {
   border-color: var(--creu-accent);
   background: var(--creu-accent-soft);
   box-shadow: 0 0 0 1px var(--creu-accent);
 }
 
-/* Wskaźnik — w każdym wariancie kropka: single = kółko, multiple = kwadracik */
+/* Indicator — a dot in every variant: single = circle, multiple = square */
 .creu-choicebox__indicator {
   position: relative;
   display: inline-flex;
@@ -102,7 +102,7 @@
   border-radius: var(--creu-radius-sm);
 }
 
-/* single — kółko */
+/* single — a circle */
 .creu-choicebox-group[role="radiogroup"] .creu-choicebox__indicator {
   border-radius: 50%;
 }
@@ -133,7 +133,7 @@
   transform: scale(1);
 }
 
-/* Treść karty */
+/* Card content */
 .creu-choicebox__content {
   display: flex;
   flex-direction: column;

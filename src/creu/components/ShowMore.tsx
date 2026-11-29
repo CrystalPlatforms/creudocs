@@ -3,18 +3,18 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import './ShowMore.css';
 
 export interface ShowMoreProps extends HTMLAttributes<HTMLDivElement> {
-  /** Wysokość zwiniętej treści w px. Domyślnie 80. */
+  /** Collapsed content height in px. Defaults to 80. */
   collapsedHeight?: number;
-  /** Etykieta rozwinięcia. Domyślnie "Show more". */
+  /** Expand label. Defaults to "Show more". */
   moreLabel?: string;
-  /** Etykieta zwinięcia. Domyślnie "Show less". */
+  /** Collapse label. Defaults to "Show less". */
   lessLabel?: string;
-  /** Zwijana treść. */
+  /** Collapsible content. */
   children: ReactNode;
 }
 
-/** Show more — zwija długą treść i odsłania ją przyciskiem.
-    Gdy treść mieści się w limicie, przycisk w ogóle nie występuje. */
+/** Show more — collapses long content and reveals it again with a button.
+    When the content fits within the limit, the button is not rendered at all. */
 export function ShowMore({
   collapsedHeight = 80,
   moreLabel = 'Show more',

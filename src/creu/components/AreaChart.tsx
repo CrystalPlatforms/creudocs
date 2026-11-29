@@ -2,10 +2,10 @@ import type { LineChartProps } from './LineChart';
 import { CartesianChart } from './LineChart';
 
 export interface AreaChartProps extends Omit<LineChartProps, 'zeroBaseline'> {
-  // Ten sam zestaw propsów co LineChart; oś Y zawsze od zera, bo pole pod linią oznacza wielkość.
+  // Same props as LineChart; the Y axis always starts at zero, because the area under the line encodes magnitude.
 }
 
-/** Area Chart — linie z wypełnieniem serii na ~10% krycia; oś Y od zera. */
+/** Area Chart — lines with the series filled at ~10% opacity; Y axis from zero. */
 export function AreaChart(props: AreaChartProps) {
   return <CartesianChart {...props} area zeroBaseline />;
 }

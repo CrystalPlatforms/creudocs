@@ -1,6 +1,6 @@
-/* Creu Item — wiersz listy: leading, treść (tytuł, meta, opis), trailing, strzałka.
-   Klikalny wiersz: hover podnosi powierzchnię, klik wciska (inset).
-   Zaznaczenie to dwa sygnały: pasek akcentu od lewej i miękkie wciśnięcie. */
+/* Creu Item — list row: leading, content (title, meta, description), trailing, chevron.
+   Clickable row: hover raises the surface, click presses in (inset).
+   Selection is two signals: an accent bar from the left and a soft press-in. */
 
 .creu-item {
   --creu-item-pad-y: 10px;
@@ -35,7 +35,7 @@
   width: 100%;
   padding: var(--creu-item-pad-y) var(--creu-item-pad-x);
   border: 1px solid transparent;
-  /* Promień i kolor hover ustawia List; poza nią — wartości domyślne. */
+  /* Radius and hover color are set by List; outside it — default values. */
   border-radius: var(--creu-item-radius, var(--creu-radius-md));
   background: transparent;
   color: var(--creu-fg);
@@ -51,8 +51,8 @@
   font-size: var(--creu-text-sm);
 }
 
-/* Interakcja — hover i wciśnięcie; reguły zaznaczenia mają wyższą specyficzność,
-   żeby klik w zaznaczony wiersz nie odbierał mu na chwilę paska i tinta (migotanie). */
+/* Interaction — hover and press-in; the selection rules are more specific,
+   so clicking a selected row does not briefly strip its bar and tint (flicker). */
 .creu-item--clickable {
   cursor: pointer;
 }
@@ -69,7 +69,7 @@
   opacity: 0.45;
 }
 
-/* Zaznaczenie — tło i wciśnięcie; rogi tła zostają zaokrąglone. */
+/* Selection — background and press-in; the background corners stay rounded. */
 .creu-item--selected .creu-item__root,
 .creu-item--clickable.creu-item--selected .creu-item__root:hover:not(:has(> .creu-hitarea:disabled)),
 .creu-item--clickable.creu-item--selected .creu-item__root:has(> .creu-hitarea:active:not(:disabled)) {
@@ -77,12 +77,12 @@
   box-shadow: var(--creu-inset-soft);
 }
 
-/* Pasek akcentu — osobny, prosty pasek na pełną wysokość wiersza, na samej lewej
-   krawędzi (cień inset uginałby się w rogu i wychodził obok avatara). Koniec paska
-   chowa się pod zaokrąglonym rogiem: cały korzeń zaznaczonego wiersza jest przycięty
-   do swojego rzeczywistego kształtu (clip-path z zaokrągleniem), więc pasek nigdy nie
-   obiega rogu — rogowy łuk go tylko zasłania, jak ściana kontenera. Samodzielny wiersz
-   tnie się własnym promieniem; w liście promieniem listy (reguły w List.css). */
+/* Accent bar — a separate, straight bar spanning the full row height on the very left
+   edge (an inset shadow would bend in the corner and peek out beside the avatar). The bar's
+   end hides under the rounded corner: the entire root of the selected row is clipped
+   to its actual shape (clip-path with rounding), so the bar never
+   wraps around the corner — the corner arc merely covers it, like the container's wall. A standalone row
+   clips itself with its own radius; in a list, with the list's radius (rules in List.css). */
 .creu-item--selected .creu-item__root::before {
   content: "";
   position: absolute;
@@ -99,7 +99,7 @@
   clip-path: inset(0 round var(--creu-radius-md));
 }
 
-/* Leading — avatar albo ikona wyśrodkowana w stałym polu */
+/* Leading — avatar or icon centered in a fixed field */
 .creu-item__leading {
   flex: none;
   display: inline-flex;
@@ -115,7 +115,7 @@
   height: var(--creu-item-icon);
 }
 
-/* Treść */
+/* Content */
 .creu-item__content {
   display: flex;
   flex: 1;
@@ -164,12 +164,12 @@
   white-space: nowrap;
 }
 
-/* Trailing i strzałka */
+/* Trailing and chevron */
 .creu-item__trailing {
   flex: none;
   display: inline-flex;
   align-items: center;
-  /* Odstęp między elementami trailing (np. badge i przełącznik) — nie mogą się stykać. */
+  /* Spacing between trailing elements (e.g. a badge and a switch) — they must not touch. */
   gap: 8px;
   margin: -4px -4px -4px 0;
 }

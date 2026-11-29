@@ -4,9 +4,9 @@ import './Marker.css';
 export type MarkerVariant = 'neutral' | 'accent' | 'destructive';
 
 export interface MarkerProps extends HTMLAttributes<HTMLElement> {
-  /** Kolor zakreślenia. Domyślnie "neutral". */
+  /** Highlight color. Defaults to "neutral". */
   variant?: MarkerVariant;
-  /** Zakreślony fragment tekstu. */
+  /** The highlighted text fragment. */
   children: ReactNode;
 }
 
@@ -16,7 +16,7 @@ const variantClass: Record<MarkerVariant, string> = {
   destructive: 'creu-marker--destructive',
 };
 
-/** Zakreślacz — miękka obudowa wokół fragmentu tekstu, odpowiednik <mark>. */
+/** Highlighter — a soft wrapper around a text fragment, the counterpart of <mark>. */
 export function Marker({
   variant = 'neutral',
   className,

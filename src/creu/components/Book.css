@@ -1,6 +1,6 @@
-/* Creu Book — karta wpisu dokumentacji (link).
-   Wzorzec Button: spoczynek z delikatnym obramowaniem → hover wzmacnia
-   border i unosi kartę → klik opuszcza. Ikona na hover przechodzi w zieleń. */
+/* Creu Book — a documentation entry card (a link).
+   Button pattern: rest with a subtle border → hover strengthens
+   the border and lifts the card → click drops it. The icon turns green on hover. */
 
 .creu-book {
   display: flex;

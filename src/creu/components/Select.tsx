@@ -3,38 +3,38 @@ import type { HTMLAttributes, KeyboardEvent as ReactKeyboardEvent, ReactNode } f
 import { IconCheck, IconChevronDown, IconX } from './icons';
 import './Select.css';
 
-/** Jedna pozycja w liście wyboru. */
+/** A single item in the select list. */
 export interface SelectOption {
-  /** Unikalna wartość. */
+  /** Unique value. */
   value: string;
-  /** Tekst pozycji. */
+  /** Item text. */
   label: string;
-  /** Element przed tekstem, np. ikona. */
+  /** Node rendered before the text, e.g. an icon. */
   icon?: ReactNode;
-  /** Wyłączona pozycja. */
+  /** Disables the item. */
   disabled?: boolean;
 }
 
 export interface SelectProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
-  /** Pozycje listy. */
+  /** List items. */
   options: SelectOption[];
-  /** Wybrana wartość — tryb kontrolowany. `null` = nic nie wybrane. */
+  /** Selected value — controlled mode. `null` = nothing selected. */
   value?: string | null;
-  /** Wartość początkowa — tryb niekontrolowany. */
+  /** Initial value — uncontrolled mode. */
   defaultValue?: string | null;
-  /** Wywoływane po wyborze lub wyczyszczeniu. */
+  /** Called after a selection or a clear. */
   onValueChange?: (value: string | null) => void;
-  /** Tekst, gdy nic nie wybrano. */
+  /** Text shown when nothing is selected. */
   placeholder?: string;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: 'sm' | 'md' | 'lg';
-  /** Stan błędu. */
+  /** Error state. */
   invalid?: boolean;
-  /** Wyłącza pole. */
+  /** Disables the field. */
   disabled?: boolean;
-  /** Pokazuje przycisk czyszczenia przy wybranej wartości. */
+  /** Shows a clear button when a value is selected. */
   clearable?: boolean;
-  /** Etykieta dla czytników ekranu. */
+  /** Label for screen readers. */
   'aria-label'?: string;
 }
 
@@ -50,9 +50,9 @@ const crossIcon = <IconX size={12} />;
 
 const chevronIcon = <IconChevronDown size={14} className="creu-select__chevron" />;
 
-/** Select — pole jak Input (flat, fokus wciska i zalewa ramkę akcentem)
- *  z listą wyboru pod spodem. Nawigacja strzałkami, Enter wybiera,
- *  Esc zamyka. */
+/** Select — a field like Input (flat, focus presses it in and floods the border with the accent)
+ *  with a selection list underneath. Arrow keys navigate, Enter selects,
+ *  Esc closes. */
 export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
   {
     options,
@@ -89,7 +89,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
     setOpen(false);
     setActiveIndex(-1);
   }, []);
-  // Klik poza komponentem zamyka listę.
+  // A click outside the component closes the list.
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
@@ -99,7 +99,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [open, close]);
 
-  // Lista otwiera się w dół; gdy brakuje miejsca, a jest nad — w górę.
+  // The list opens downward; when there is no room below but room above, it opens upward.
   useLayoutEffect(() => {
     if (!open) return;
     const root = rootRef.current;
@@ -111,7 +111,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
     setDropUp(spaceBelow < list.offsetHeight + 8 && spaceAbove > spaceBelow);
   }, [open]);
 
-  // Aktywna pozycja zawsze w kadrze listy.
+  // Keeps the active item inside the list viewport at all times.
   useEffect(() => {
     if (!open || activeIndex < 0) return;
     listRef.current

@@ -4,7 +4,7 @@ import './ResizablePanel.css';
 
 export type ResizableDirection = 'horizontal' | 'vertical';
 
-/** Rozmiary paneli w procentach; suma zawsze 100. */
+/** Panel sizes in percent; the sum is always 100. */
 export type ResizableLayout = number[];
 
 interface PanelConstraints {
@@ -17,9 +17,9 @@ interface GroupContextValue {
   direction: ResizableDirection;
   sizes: number[];
   constraints: PanelConstraints[];
-  /** Ustawia nowy układ — raportowanie i zapis w jednym miejscu. */
+  /** Applies a new layout — reporting and persistence in one place. */
   commit: (next: number[]) => void;
-  /** Rozmiar grupy w px wzdłuż kierunku; czytany raz na gest, nie na klatkę. */
+  /** Group size in px along the direction; read once per gesture, not per frame. */
   measureGroup: () => number;
   reset: () => void;
 }
@@ -47,28 +47,28 @@ const writeLayout = (key: string, sizes: number[]) => {
   try {
     window.localStorage.setItem(key, JSON.stringify(sizes));
   } catch {
-    // Bez dostępu do localStorage układ po prostu nie jest pamiętany.
+    // Without localStorage access the layout is simply not remembered.
   }
 };
 
 export interface ResizablePanelGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
-  /** Kierunek: panele obok siebie albo nad sobą. Domyślnie "horizontal". */
+  /** Direction: panels side by side or stacked. Defaults to "horizontal". */
   direction?: ResizableDirection;
-  /** Układ początkowy w procentach; bez niego z defaultSize paneli, reszta po równo. */
+  /** Initial layout in percent; without it, from the panels' defaultSize, the rest split evenly. */
   defaultLayout?: number[];
-  /** Wywoływane po każdej zmianie układu (drag, klawiatura, reset). */
+  /** Called after every layout change (drag, keyboard, reset). */
   onResize?: (sizes: number[]) => void;
-  /** Klucz localStorage do zapamiętania układu; zapis ma pierwszeństwo przed defaultLayout. */
+  /** localStorage key for persisting the layout; the stored value takes precedence over defaultLayout. */
   storageKey?: string;
-  /** Panele i uchwyty — ResizablePanel i ResizableHandle jako bezpośrednie dzieci. */
+  /** Panels and handles — ResizablePanel and ResizableHandle as direct children. */
   children?: ReactNode;
 }
 
 /**
- * Resizable Panel Group — panele rozdzielane uchwytami. Układ to procenty
- * (suma 100), więc nie zależy od pikseli grupy. Dzieci są czytane statycznie:
- * ResizablePanel i ResizableHandle dostają swój indeks przez cloneElement,
- * bez rejestracji w efekcie.
+ * Resizable Panel Group — panels separated by handles. The layout is given in
+ * percent (sum 100), so it does not depend on the group's pixel size. Children
+ * are read statically: ResizablePanel and ResizableHandle get their index via
+ * cloneElement, with no registration in an effect.
  */
 export const ResizablePanelGroup = forwardRef<HTMLDivElement, ResizablePanelGroupProps>(
   function ResizablePanelGroup(
@@ -77,11 +77,11 @@ export const ResizablePanelGroup = forwardRef<HTMLDivElement, ResizablePanelGrou
   ) {
     const groupId = useId();
     const groupRef = useRef<HTMLDivElement | null>(null);
-    // Najnowszy callback dla handlerów gestu, żeby nie trzeba było go memoizować w aplikacji.
+    // The latest callback for the gesture handlers, so the app does not have to memoize it.
     const onResizeRef = useRef(onResize);
     onResizeRef.current = onResize;
 
-    // Panele z dzieci — min/max/default są znane od razu, więc układ liczony jest w pierwszym renderze.
+    // Panels from children — min/max/default are known up front, so the layout is computed on the first render.
     const panelProps: { min: number; max: number; defaultSize?: number }[] = [];
     Children.forEach(children, (child) => {
       if (isValidElement(child) && child.type === ResizablePanel) {
@@ -125,15 +125,15 @@ export const ResizablePanelGroup = forwardRef<HTMLDivElement, ResizablePanelGrou
       return direction === 'horizontal' ? rect.width : rect.height;
     };
 
-    // Jeden element: ref przekazany dalej i własny do pomiaru rozmiaru grupy.
+    // One callback: the ref is forwarded and also kept for measuring the group size.
     const setGroupRef = (node: HTMLDivElement | null) => {
       groupRef.current = node;
       if (typeof ref === 'function') ref(node);
       else if (ref) ref.current = node;
     };
 
-    // Panelom nadajemy numer w kolejności, uchwytom — indeks panelu przed nimi,
-    // bo reguluje on ten panel i następny.
+    // Panels are numbered in order, handles get the index of the panel before them,
+    // since a handle resizes that panel and the next one.
     let panelIndex = 0;
     const content = Children.map(children, (child) => {
       if (!isValidElement(child)) return child;
@@ -171,21 +171,21 @@ export const ResizablePanelGroup = forwardRef<HTMLDivElement, ResizablePanelGrou
 );
 
 export interface ResizablePanelProps extends HTMLAttributes<HTMLDivElement> {
-  /** Szerokość (wysokość) panelu w procentach. Bez niej — równy udział w reszcie. */
+  /** Panel width (height) in percent. Without it — an equal share of what is left. */
   defaultSize?: number;
-  /** Najmniejszy udział w procentach. Domyślnie 0. */
+  /** Smallest share in percent. Defaults to 0. */
   minSize?: number;
-  /** Największy udział w procentach. Domyślnie 100. */
+  /** Largest share in percent. Defaults to 100. */
   maxSize?: number;
-  /** Nadawany przez grupę — nie ustawiaj samodzielnie. */
+  /** Assigned by the group — do not set it yourself. */
   index?: number;
-  /** Treść panelu. */
+  /** Panel content. */
   children?: ReactNode;
 }
 
-/** Panel — rozciąga się według udziału z grupy; treść przewija się w środku. */
+/** Panel — sized by its share from the group; content scrolls inside. */
 export const ResizablePanel = forwardRef<HTMLDivElement, ResizablePanelProps>(function ResizablePanel(
-  // minSize / maxSize / defaultSize czyta grupa z propsów; nie mogą trafić na div.
+  // minSize / maxSize / defaultSize are read from props by the group; they must not reach the div.
   { index = -1, className, style, children, minSize: _minSize, maxSize: _maxSize, defaultSize: _defaultSize, ...rest },
   ref,
 ) {
@@ -210,7 +210,7 @@ export const ResizablePanel = forwardRef<HTMLDivElement, ResizablePanelProps>(fu
               maxWidth: limits && !vertical ? `${limits.max}%` : undefined,
               minHeight: limits && vertical ? `${limits.min}%` : undefined,
               maxHeight: limits && vertical ? `${limits.max}%` : undefined,
-              // Style aplikacji dokłada się do układu z grupy, nie zastępuje go.
+              // The app's style is layered on top of the group layout, not replacing it.
               ...style,
             }}
             {...rest}
@@ -224,21 +224,21 @@ export const ResizablePanel = forwardRef<HTMLDivElement, ResizablePanelProps>(fu
 });
 
 export interface ResizableHandleProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
-  /** Dostępna nazwa uchwytu. Domyślnie "Resize panel". */
+  /** Accessible name of the handle. Defaults to "Resize panel". */
   label?: string;
-  /** Krok klawiszy strzałek w procentach. Domyślnie 5. */
+  /** Arrow key step in percent. Defaults to 5. */
   step?: number;
-  /** Krok Shift + strzałka w procentach. Domyślnie 25. */
+  /** Shift + arrow step in percent. Defaults to 25. */
   bigStep?: number;
-  /** Wyłącza uchwyt. */
+  /** Disables the handle. */
   disabled?: boolean;
-  /** Nadawany przez grupę — nie ustawiaj samodzielnie. */
+  /** Assigned by the group — do not set it yourself. */
   index?: number;
 }
 
 /**
- * Uchwyt — separator z role="separator": przeciąganie przez pointer capture,
- * strzałki (Shift — większy krok), Home/End — skrajne położenia, dwuklik — reset.
+ * Handle — a separator with role="separator": dragging via pointer capture,
+ * arrow keys (Shift — larger step), Home/End — extreme positions, double click — reset.
  */
 export const ResizableHandle = forwardRef<HTMLDivElement, ResizableHandleProps>(function ResizableHandle(
   { label = 'Resize panel', step = 5, bigStep = 25, disabled = false, index = -1, className, onKeyDown, ...rest },
@@ -254,8 +254,8 @@ export const ResizableHandle = forwardRef<HTMLDivElement, ResizableHandleProps>(
         const isDisabled = disabled || isLast;
         const horizontal = ctx?.direction === 'horizontal';
 
-        // Przenosi `delta` procentów z panelu index na index + 1 w granicach ich widełek;
-        // reszta paneli zostaje bez zmian, więc suma nadal wynosi 100.
+        // Moves `delta` percent from panel index to index + 1 within their min/max bounds;
+        // the remaining panels stay unchanged, so the sum is still 100.
         const apply = (base: number[], delta: number) => {
           if (!ctx || isLast) return;
           const a = base[index];
@@ -272,13 +272,13 @@ export const ResizableHandle = forwardRef<HTMLDivElement, ResizableHandleProps>(
 
         const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
           if (isDisabled || !ctx) return;
-          // preventDefault gasi zaznaczanie tekstu i focus na klik; uchwyt focusuje się z klawiatury.
+          // preventDefault kills text selection and focus-on-click; the handle is focused from the keyboard.
           event.preventDefault();
-          // Przechwycenie wskaźnika trzyma gest przy uchwycie; bez aktywnego wskaźnika leci wyjątek — ignorujemy.
+          // Pointer capture keeps the gesture attached to the handle; it throws with no active pointer — we ignore that.
           try {
             event.currentTarget.setPointerCapture(event.pointerId);
           } catch {
-            // Gest pójdzie bez przechwycenia.
+            // The gesture will proceed without capture.
           }
           dragRef.current = {
             start: horizontal ? event.clientX : event.clientY,
@@ -330,7 +330,7 @@ export const ResizableHandle = forwardRef<HTMLDivElement, ResizableHandleProps>(
         if (active) classes.push('creu-resizable__handle--active');
         if (className) classes.push(className);
 
-        // Wartości dla AT to udział panelu przed uchwytem i jego realne widełki.
+        // The values exposed to AT are the share of the panel before the handle and its actual min/max range.
         const now = isLast ? undefined : Math.round(ctx?.sizes[index] ?? 0);
         const min = isLast ? undefined : Math.round(ctx?.constraints[index].min ?? 0);
         const max = isLast || !ctx ? undefined : Math.round(Math.min(ctx.constraints[index].max, ctx.sizes[index] + ctx.sizes[index + 1] - ctx.constraints[index + 1].min));

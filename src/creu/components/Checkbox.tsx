@@ -5,13 +5,13 @@ import './Checkbox.css';
 export type CheckboxSize = 'sm' | 'md';
 
 export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'type'> {
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: CheckboxSize;
-  /** Stan nieokreślony — pozioma kreska zamiast ptaszka (np. "zaznacz część"). */
+  /** Indeterminate state — a horizontal dash instead of a checkmark (e.g. "select some"). */
   indeterminate?: boolean;
-  /** Wywoływane po zmianie stanu (obok natywnego onChange). */
+  /** Called after the state changes (alongside the native onChange). */
   onCheckedChange?: (checked: boolean) => void;
-  /** Etykieta obok kwadracika. */
+  /** Label next to the box. */
   children?: ReactNode;
 }
 
@@ -20,8 +20,8 @@ const sizeClass: Record<CheckboxSize, string> = {
   md: 'creu-checkbox--md',
 };
 
-/** Checkbox — natywny input schowany pod kafelkiem, więc klikanie,
- *  klawiatura i formularze działają jak w przeglądarce, a wygląd jest z Creu. */
+/** Checkbox — a native input hidden under the tile, so clicking,
+ *  keyboard and forms behave as the browser intends, while the look comes from Creu. */
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
   { size = 'md', indeterminate, onCheckedChange, disabled, className, children, ...rest },
   ref,

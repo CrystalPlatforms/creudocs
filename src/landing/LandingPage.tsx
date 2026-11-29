@@ -1,7 +1,7 @@
 /*
- * Landing CreuDocs — strona główna bez powłoki dokumentacji.
- * Wszystko budowane na komponentach z ../creu; shader hero dołącza się
- * dynamicznym importem (HeroShaderCanvas), żeby nie obciążał reszty bundle'a.
+ * CreuDocs landing — the home page, without the docs shell.
+ * Everything is built from components in ../creu; the hero shader joins via a
+ * dynamic import (HeroShaderCanvas) so it never weighs down the rest of the bundle.
  */
 import { lazy, Suspense, useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
@@ -36,7 +36,7 @@ import {
 import { MoonIcon, SunIcon } from '../components/ThemeIcons';
 import './landing.css';
 
-// Jedyny dynamiczny import w landingu — paczka shaderów ląduje w osobnym chunku.
+// The landing's only dynamic import — the shader package lands in its own chunk.
 const HeroShaderCanvas = lazy(() => import('./HeroShaderCanvas'));
 
 const repoUrl = 'https://github.com/CrystalPlatforms/creudocs';
@@ -55,7 +55,7 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
   const [subscribed, setSubscribed] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
 
-  // Skip link bez zmiany hasha (hash jest routingiem) — przenosi fokus programowo.
+  // Skip link without touching the hash (the hash is routing) — moves focus programmatically.
   const skipToContent = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
     mainRef.current?.focus();
@@ -88,7 +88,6 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
       </header>
 
       <main id="landing-main" ref={mainRef} tabIndex={-1} className="landing-main">
-        {/* ------------------------------- Hero ------------------------------- */}
         <section className="landing-hero" aria-labelledby="landing-hero-title">
           <div className="landing-container landing-hero__grid">
             <div className="landing-hero__content">
@@ -101,7 +100,7 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
                 live demo in the docs.
               </p>
               <div className="landing-hero__actions">
-                {/* Nawigacja, więc <a> w klasach przycisku Creu (creu-button) */}
+                {/* Navigation, hence a plain <a> styled with the Creu button classes (creu-button). */}
                 <a className="creu-button creu-button--accent creu-button--lg" href="#/docs">
                   Download
                 </a>
@@ -116,7 +115,7 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
               </div>
             </div>
 
-            {/* Wizual: czysto dekoracyjny (aria-hidden), nie focusowalny — bez pułapki na klawiaturę */}
+            {/* Purely decorative visual (aria-hidden), not focusable — no keyboard trap. */}
             <div className="landing-hero__visual" aria-hidden="true">
               <div className="landing-shader-disc">
                 <Suspense fallback={<div className="landing-shader-fallback" />}>
@@ -126,7 +125,7 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
             </div>
           </div>
 
-          {/* Pas shadera za treścią na mobile */}
+          {/* Shader strip behind the content on mobile. */}
           <div className="landing-shader-strip" aria-hidden="true">
             <Suspense fallback={null}>
               <HeroShaderCanvas variant="strip" />
@@ -135,7 +134,6 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
           </div>
         </section>
 
-        {/* ---------------------------- Live showcase ---------------------------- */}
         <section className="landing-section" aria-labelledby="landing-showcase-title">
           <div className="landing-container">
             <Heading level={2} id="landing-showcase-title">Live showcase</Heading>
@@ -221,7 +219,6 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
           </div>
         </section>
 
-        {/* ----------------------------- Advantages ----------------------------- */}
         <section className="landing-section" aria-labelledby="landing-why-title">
           <div className="landing-container">
             <Heading level={2} id="landing-why-title">Why Creu</Heading>
@@ -258,7 +255,6 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
           </div>
         </section>
 
-        {/* ------------------------------- Tiles ------------------------------- */}
         <section className="landing-section" aria-labelledby="landing-catalog-title">
           <div className="landing-container">
             <Heading level={2} id="landing-catalog-title">From the catalog</Heading>
@@ -363,14 +359,13 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
         </section>
       </main>
 
-      {/* ------------------------------- Footer ------------------------------- */}
       <footer className="landing-footer">
         <div className="landing-container">
           <nav className="landing-footer__nav" aria-label="Footer">
             <Link href="#/docs">Documentation</Link>
             <Link href={repoUrl} external>GitHub</Link>
             <Link href={repoUrl} external>License</Link>
-            {/* Placeholder do czasu decyzji o polityce prywatności */}
+            {/* Placeholder until the privacy policy exists. */}
             <Link href="#">Privacy</Link>
           </nav>
           <Text size="sm" tone="muted" className="landing-footer__note">

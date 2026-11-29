@@ -4,13 +4,13 @@ import { IconChevronDown, IconPlus } from './icons';
 import { inertRef } from './inert';
 import './Accordion.css';
 
-/** Tryb: "single" — jedna sekcja na raz, "multiple" — dowolna liczba. */
+/** Mode: "single" — one section at a time, "multiple" — any number. */
 export type AccordionType = 'single' | 'multiple';
 export type AccordionSize = 'sm' | 'md' | 'lg';
-/** Wskaźnik sekcji: strzałka albo plus (obracają się po otwarciu). */
+/** Section indicator: chevron or plus (they rotate when opened). */
 export type AccordionIndicator = 'chevron' | 'plus' | 'none';
 
-/** Wartość aktywnych sekcji: string w trybie single ("" = zamknięte), string[] w multiple. */
+/** Value of the open sections: string in single mode ("" = all closed), string[] in multiple. */
 export type AccordionValue = string | string[];
 
 interface AccordionContextValue {
@@ -29,32 +29,32 @@ const toList = (value: AccordionValue | undefined): string[] => {
 };
 
 export interface AccordionProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
-  /** Tryb. Domyślnie "single". */
+  /** Mode. Defaults to "single". */
   type?: AccordionType;
-  /** W trybie single: otwartą sekcję można z powrotem zamknąć. Domyślnie true. */
+  /** In single mode: an open section can be closed again. Defaults to true. */
   collapsible?: boolean;
-  /** Otwarte sekcje — tryb kontrolowany (string albo string[], jak type). */
+  /** Open sections — controlled mode (string or string[], matching type). */
   value?: AccordionValue;
-  /** Otwarte sekcje na start — tryb niekontrolowany. */
+  /** Open sections on mount — uncontrolled mode. */
   defaultValue?: AccordionValue;
-  /** Wywoływane po zmianie (typ zgodny z value). */
+  /** Called after a change (type matches value). */
   onValueChange?: (value: AccordionValue) => void;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: AccordionSize;
-  /** Wskaźnik w nagłówkach. Domyślnie "chevron". */
+  /** Indicator in the headers. Defaults to "chevron". */
   indicator?: AccordionIndicator;
-  /** Wyłącza wszystkie sekcje. */
+  /** Disables all sections. */
   disabled?: boolean;
-  /** Obudowa: "bordered" — ramka i zaokrąglenie, "plain" — do osadzenia w karcie. Domyślnie "bordered". */
+  /** Shell: "bordered" — frame with rounded corners, "plain" — for embedding in a card. Defaults to "bordered". */
   variant?: 'bordered' | 'plain';
-  /** Sekcje — AccordionItem. */
+  /** Sections — AccordionItem. */
   children?: ReactNode;
 }
 
 /**
- * Accordion — lista sekcji rozwijanych (AccordionItem). Nagłówek to przycisk
- * z aria-expanded i aria-controls, panel to region nazwany nagłówkiem.
- * Strzałki góra/dół i Home/End przenoszą fokus między nagłówkami.
+ * Accordion — list of collapsible sections (AccordionItem). Each header is a button
+ * with aria-expanded and aria-controls, and the panel is a region named by the header.
+ * Arrow up/down and Home/End move focus between headers.
  */
 export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
   {
@@ -88,7 +88,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Acc
     if (type === 'multiple') {
       next = isOpen(item) ? openList.filter((entry) => entry !== item) : [...openList, item];
     } else if (isOpen(item)) {
-      // W single otwartą sekcję da się zamknąć tylko, gdy collapsible.
+      // In single mode, an open section can only be closed when collapsible.
       if (!collapsible) return;
       next = '';
     } else {
@@ -98,7 +98,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Acc
     onValueChange?.(next);
   };
 
-  // Fokus przenosi się między nagłówkami (jak w WAI-ARIA accordion).
+  // Focus moves between headers (as in the WAI-ARIA accordion).
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(event);
     if (event.defaultPrevented) return;
@@ -120,7 +120,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Acc
   const classes = ['creu-accordion', `creu-accordion--${variant}`, `creu-accordion--${size}`];
   if (className) classes.push(className);
 
-  // Jeden element: ref przekazany dalej i własny do nawigacji klawiaturą po nagłówkach.
+  // One element: the ref passed through plus our own for keyboard navigation across headers.
   const setRootRef = (node: HTMLDivElement | null) => {
     rootRef.current = node;
     if (typeof ref === 'function') ref(node);
@@ -137,21 +137,21 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Acc
 });
 
 export interface AccordionItemProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
-  /** Unikalna wartość sekcji. */
+  /** Unique section value. */
   value: string;
-  /** Tytuł w nagłówku. */
+  /** Title in the header. */
   title: ReactNode;
-  /** Opis pod tytułem w nagłówku. */
+  /** Description below the title in the header. */
   description?: ReactNode;
-  /** Wyłącza tę sekcję. */
+  /** Disables this section. */
   disabled?: boolean;
-  /** Element tytułu — dobierz poziom do hierarchii strony. Domyślnie "h3". */
+  /** Title element — pick the level to match the page hierarchy. Defaults to "h3". */
   titleAs?: 'h2' | 'h3' | 'h4' | 'h5';
-  /** Treść sekcji. */
+  /** Section content. */
   children?: ReactNode;
 }
 
-/** Sekcja akordeonu — nagłówek z przyciskiem i panel regionu. */
+/** Accordion section — a header with a button and the region panel. */
 export const AccordionItem = forwardRef<HTMLDivElement, AccordionItemProps>(function AccordionItem(
   {
     value,

@@ -6,22 +6,22 @@ export type ButtonVariant = 'bordered' | 'accent' | 'plain' | 'destructive';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonGroupContextValue {
-  /** Rozmiar przekazywany Buttonom wewnątrz grupy. */
+  /** Size passed to Buttons inside the group. */
   size?: ButtonSize;
 }
 
 export const ButtonGroupContext = createContext<ButtonGroupContextValue>({});
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Styl przycisku. Domyślnie "bordered". */
+  /** Button style. Defaults to "bordered". */
   variant?: ButtonVariant;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: ButtonSize;
-  /** Pokazuje spinner i blokuje kliknięcia. */
+  /** Shows a spinner and blocks clicks. */
   loading?: boolean;
-  /** Element przed tekstem, np. ikona. */
+  /** Element before the text, e.g. an icon. */
   leading?: ReactNode;
-  /** Element za tekstem, np. strzałka. */
+  /** Element after the text, e.g. an arrow. */
   trailing?: ReactNode;
 }
 
@@ -53,7 +53,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   },
   ref,
 ) {
-  // Rozmiar: własny props > kontekst grupy > "md".
+  // Size: own prop > group context > "md".
   const group = useContext(ButtonGroupContext);
   const resolvedSize = size ?? group.size ?? 'md';
 

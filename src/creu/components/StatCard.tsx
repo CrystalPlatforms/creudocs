@@ -11,33 +11,33 @@ export type StatCardSize = 'sm' | 'md' | 'lg';
 export type StatCardTrend = 'up' | 'down' | 'flat';
 
 export interface StatCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onClick'> {
-  /** Nazwa miernika. */
+  /** Metric name. */
   label: ReactNode;
-  /** Wartość — formatowanie liczb należy do aplikacji. */
+  /** Value — number formatting is up to the application. */
   value: ReactNode;
-  /** Zmiana obok wartości, np. "+12,4%" albo "vs last week". */
+  /** Change next to the value, e.g. "+12.4%" or "vs last week". */
   delta?: ReactNode;
-  /** Kierunek trendu — strzałka przed deltą (nigdy tylko kolor). */
+  /** Trend direction — an arrow before the delta (never color alone). */
   trend?: StatCardTrend;
-  /** Element przed etykietą: ikona albo Avatar. */
+  /** Node rendered before the label: an icon or an Avatar. */
   icon?: ReactNode;
-  /** Wartości wykresu Sparkline pod liczbą. */
+  /** Sparkline values rendered below the number. */
   sparkline?: number[];
-  /** Opis wykresu dla czytników ekranu. Domyślnie "<etykieta> trend", a gdy etykieta nie jest tekstem — "Trend". */
+  /** Chart description for screen readers. Defaults to "<label> trend", or "Trend" when the label is not text. */
   sparklineLabel?: string;
-  /** Linia pod liczbą, np. okres porównania albo akcja. */
+  /** Line below the number, e.g. the comparison period or an action. */
   footer?: ReactNode;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: StatCardSize;
-  /** Powierzchnia karty — jak w Card. Domyślnie "bordered". */
+  /** Card surface — as in Card. Defaults to "bordered". */
   variant?: CardVariant;
-  /** Adres — cała karta staje się linkiem. */
+  /** URL — the whole card becomes a link. */
   href?: string;
-  /** Klik — cała karta staje się klikalna. */
+  /** Click — the whole card becomes clickable. */
   onClick?: MouseEventHandler<HTMLElement>;
-  /** Wyłącza klikalną kartę. */
+  /** Disables the clickable card. */
   disabled?: boolean;
-  /** Dostępna nazwa klikalnego obszaru. Domyślnie etykieta karty. */
+  /** Accessible name for the clickable area. Defaults to the card label. */
   actionLabel?: string;
 }
 
@@ -55,7 +55,7 @@ const trendGlyph: Record<StatCardTrend, ReactNode> = {
   flat: <IconMinus />,
 };
 
-/** Słowo kierunku dla czytników ekranu — strzałka jest dekoracyjna, więc tekst musi nieść znaczenie. */
+/** Direction word for screen readers — the arrow is decorative, so the text must carry the meaning. */
 const trendWord: Record<StatCardTrend, string> = {
   up: 'rising',
   down: 'falling',
@@ -63,9 +63,9 @@ const trendWord: Record<StatCardTrend, string> = {
 };
 
 /**
- * Stat Card — karta miernika na bazie Card: etykieta, wartość, zmiana z kierunkiem,
- * opcjonalny Sparkline i stopka. Klikalna karta używa rozciągniętego, niewidocznego
- * przycisku / linku (jak Card), więc nazwa pochodzi z etykiety.
+ * Stat Card — a metric card built on Card: label, value, change with a direction,
+ * an optional Sparkline and a footer. The clickable card uses a stretched, invisible
+ * button / link (like Card), so its accessible name comes from the label.
  */
 export const StatCard = forwardRef<HTMLDivElement, StatCardProps>(function StatCard(
   {
@@ -90,12 +90,12 @@ export const StatCard = forwardRef<HTMLDivElement, StatCardProps>(function StatC
 ) {
   const labelId = useId();
   const clickable = href != null || onClick != null;
-  // Z nazwy tekstowej da się bezpiecznie zrobić etykietę; z elementu React nie.
+  // A text name can safely become a label; JSX content cannot.
   const areaLabel = actionLabel ?? (typeof label === 'string' ? label : 'Open');
   const chartLabel = sparklineLabel ?? (typeof label === 'string' ? `${label} trend` : 'Trend');
 
-  // Obszar kliknięcia ma być nazwany etykietą tej karty (nie tytułem z CardHeader), więc Card
-  // nie dostaje href / onClick — klasę „klikalna” (hover, wciśnięcie, kursor) dokłada tu StatCard.
+  // The hit area should be named by this card's label (not the CardHeader title), so Card
+  // gets no href / onClick — StatCard adds the "clickable" class (hover, pressed, cursor) here.
   const classes = ['creu-stat-card', sizeClass[size]];
   if (clickable) classes.push('creu-card--clickable', 'creu-card--hoverable');
   if (clickable && disabled) classes.push('creu-card--disabled');

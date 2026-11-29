@@ -1,6 +1,6 @@
-/* Creu Menubar — poziomy pasek etykiet menu (File, Edit, View…).
-   Dropdown pozycji reużywa komponentu Menu. Gdy jedno menu jest otwarte,
-   najechanie na inną etykietę je przełącza. */
+/* Creu Menubar — horizontal bar of menu labels (File, Edit, View…).
+   The item dropdown reuses the Menu component. While one menu is open,
+   hovering another label switches to it. */
 
 .creu-menubar {
   display: inline-flex;

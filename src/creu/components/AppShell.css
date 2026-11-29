@@ -1,10 +1,10 @@
-/* Creu App Shell — szkielet strony: pasek górny, kolumna boczna, przewijany obszar treści.
-   Korzeń jest kontenerem zapytania kontenerowego, a siatka z nazwanymi obszarami siedzi
-   we własnym elemencie (element nie może pytać o własną szerokość). Wiersz treści ma min 0,
-   więc to treść przewija się wewnątrz, nie pasek. Szerokość kolumny bocznej ustawia komponent.
-   Poniżej 680 px szerokości powłoki kolumna boczna przechodzi nad treść jako płaski pas;
-   węzeł slotu wnosi własny wygląd (Tabs — własny segment, Sidebar — poziomy pas elementów).
-   Bez JS, więc nic nie wychodzi w poziomie. */
+/* Creu App Shell — page skeleton: top bar, sidebar column, scrollable content area.
+   The root is a container query container, and the named-areas grid lives in its own node
+   (a node cannot query its own width). The content row has min 0,
+   so the content scrolls inside, not the bar. The sidebar width is set by the component.
+   Below 680 px of shell width the sidebar moves above the content as a flat strip;
+   the slot node brings its own look (Tabs — its own segment, Sidebar — a horizontal strip of items).
+   No JS, so nothing overflows horizontally. */
 
 .creu-app-shell {
   --creu-app-shell__sidebar-width: 240px;
@@ -64,14 +64,14 @@
 .creu-app-shell__header {
   grid-area: header;
   min-width: 0;
-  /* Nawet zbyt szeroki pasek nie wychodzi poza powłokę. */
+  /* Even an overly wide bar cannot escape the shell. */
   overflow-x: clip;
 }
 
-/* Kolumna boczna to wklęśnięta studzienka (jak inicjały avatara) z linią od strony treści;
-   Slot siedzi w niej na równo (flush), bez drugiej ramki w ramce.
-   Przycina wszystko, co wychodzi poza kolumnę (np. za wąsko ustawiona szerokość) —
-   strona nigdy nie przewija się w poziomie. */
+/* The sidebar column is an inset well (like avatar initials) with a line on the content side;
+   the slot sits flush inside it, with no frame within a frame.
+   It clips anything that escapes the column (e.g. a width set too narrow) —
+   the page never scrolls horizontally. */
 .creu-app-shell__sidebar {
   grid-area: sidebar;
   box-sizing: border-box;
@@ -89,7 +89,7 @@
   border-left: 1px solid var(--creu-border);
 }
 
-/* Sidebar wprost w kolumnie: bez własnej ramki, promienia i tła — wszystko bierze z kolumny. */
+/* Sidebar placed directly in the column: no frame, radius or background of its own — it takes everything from the column. */
 .creu-app-shell__sidebar > .creu-sidebar {
   height: 100%;
   border: 0;
@@ -115,7 +115,7 @@
   overscroll-behavior: contain;
 }
 
-/* Obszar treści jest fokusowalny (cel linku „pomiń”), więc sam rysuje pierścień do środka. */
+/* The content area is focusable (the "skip" link target), so it draws the ring inward itself. */
 .creu-app-shell__main:focus-visible {
   outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
   outline-offset: -2px;
@@ -138,7 +138,7 @@
       "main";
   }
 
-  /* Pas pod paskiem: płaski, z linią od dołu — węzeł (np. Tabs) wnosi własne tło. */
+  /* Strip under the bar: flat, with a bottom line — the node (e.g. Tabs) brings its own background. */
   .creu-app-shell__sidebar {
     padding: var(--creu-space-xs) var(--creu-space-sm);
     border-right: 0;
@@ -151,8 +151,8 @@
     padding: var(--creu-space-md);
   }
 
-  /* Sidebar w wąskim układzie: poziomy pas — nagłówek, stopka i tytuły sekcji ukryte,
-     elementy w jednym przewijanym wierszu. */
+  /* Sidebar in the narrow layout: a horizontal strip — header, footer and section titles hidden,
+     items in a single scrollable row. */
   .creu-app-shell__sidebar > .creu-sidebar {
     width: 100%;
     min-width: 0;

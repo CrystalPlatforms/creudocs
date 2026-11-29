@@ -2,18 +2,18 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import './AppBar.css';
 
 export interface AppBarProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
-  /** Zawartość po lewej, np. przycisk menu albo strzałka wstecz. */
+  /** Content on the left, e.g. a menu button or back arrow. */
   leading?: ReactNode;
-  /** Tytuł aplikacji lub bieżącej sekcji. */
+  /** App or current section title. */
   title?: ReactNode;
-  /** Zawartość po prawej, np. akcje i ikony. */
+  /** Content on the right, e.g. actions and icons. */
   actions?: ReactNode;
-  /** Przykleja pasek do górnej krawędzi kontenera. */
+  /** Sticks the bar to the top edge of the container. */
   sticky?: boolean;
   className?: string;
 }
 
-/** Górny pasek aplikacji: leading — tytuł — actions. */
+/** Top app bar: leading — title — actions. */
 export const AppBar = function AppBar({
   leading,
   title,

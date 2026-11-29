@@ -6,21 +6,21 @@ import type { ButtonSize } from './Button';
 import './Toggle.css';
 
 export interface ToggleProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onPressedChange'> {
-  /** Stan wciśnięcia — tryb kontrolowany (bez grupy). */
+  /** Pressed state — controlled mode (outside a group). */
   pressed?: boolean;
-  /** Stan początkowy — tryb niekontrolowany (bez grupy). */
+  /** Initial state — uncontrolled mode (outside a group). */
   defaultPressed?: boolean;
-  /** Wywoływane po zmianie stanu. */
+  /** Called when the state changes. */
   onPressedChange?: (pressed: boolean) => void;
-  /** Klucz pozycji — wymagany dla Toggle wewnątrz ToggleGroup. */
+  /** Item key — required for a Toggle inside a ToggleGroup. */
   value?: string;
-  /** Styl — jak w Button. Domyślnie "bordered". */
+  /** Style — same as Button. Defaults to "bordered". */
   variant?: ButtonVariant;
-  /** Kolor stanu wciśniętego: "accent" — zielone tło i tekst, "neutral" — szary inset bez zieleni. Domyślnie "accent". */
+  /** Pressed-state color: "accent" — green background and text; "neutral" — gray inset without green. Defaults to "accent". */
   tone?: 'accent' | 'neutral';
-  /** Rozmiar. Domyślnie "md"; nadpisywany przez ToggleGroup. */
+  /** Size. Defaults to "md"; overridden by ToggleGroup. */
   size?: ButtonSize;
-  /** Element przed tekstem, np. ikona. */
+  /** Element before the text, e.g. an icon. */
   leading?: ReactNode;
 }
 
@@ -59,10 +59,10 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle
   const group = useContext(ToggleGroupContext);
   const [internalPressed, setInternalPressed] = useState(defaultPressed);
 
-  // W grupie stan i kliknięcie prowadzi grupa; poza nią — własny stan.
+  // Inside a group, the group owns state and clicks; outside it, local state.
   const inGroup = group != null && value != null;
   const isPressed = inGroup ? group.isPressed(value) : (pressed ?? internalPressed);
-  // Kolor stanu: własny props > kontekst grupy > "accent".
+  // Tone: own prop > group context > "accent".
   const resolvedTone = tone ?? group?.tone ?? 'accent';
 
   const classes = [

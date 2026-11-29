@@ -1,5 +1,5 @@
-/* Creu Circular Progress — okrągły pasek postępu.
-   Track na powierzchni inset, wypełnienie zielenią Creu; start od góry (12:00). */
+/* Creu Circular Progress — a circular progress bar.
+   Track on an inset surface, fill in Creu green; starts from the top (12 o'clock). */
 
 .creu-circle-progress {
   position: relative;
@@ -43,7 +43,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Tryb nieokreślony renderuje Loader (kropki) — patrz CircularProgress.tsx. */
+/* Indeterminate mode renders the Loader (dots) — see CircularProgress.tsx. */
 
 @media (prefers-reduced-motion: reduce) {
   .creu-circle-progress__fill {

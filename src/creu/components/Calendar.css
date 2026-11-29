@@ -1,6 +1,6 @@
-/* Creu Calendar — płaska siatka miesiąca: dni bez tła z ramką na hover,
-   klik wciska (inset), wybrany zalewa akcentem, środek zakresu dostaje
-   miękką zieleń, dziś zielony kontur. Nawigacja to płaskie kwadraciki. */
+/* Creu Calendar — a flat month grid: days with no background and a border on hover,
+   a click presses (inset), the selected day floods with accent, the middle of a range gets
+   soft green, today a green outline. Navigation is flat little squares. */
 
 .creu-calendar {
   width: 280px;
@@ -28,7 +28,7 @@
   color: var(--creu-fg);
 }
 
-/* Nazwa miesiąca jako przycisk — otwiera wybór miesiąca i roku */
+/* The month name as a button — opens the month and year picker */
 .creu-calendar__title {
   display: inline-flex;
   gap: 2px;
@@ -128,7 +128,7 @@
   gap: 2px;
 }
 
-/* Siatka miesięcy — widok po kliknięciu nazwy miesiąca w nagłówku */
+/* Month grid — the view shown after clicking the month name in the header */
 .creu-calendar__months {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

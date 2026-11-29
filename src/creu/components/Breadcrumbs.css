@@ -1,5 +1,5 @@
-/* Creu Breadcrumbs — ścieżka okruszków z separatorami; ostatni okruszek
-   to bieżąca strona (aria-current="page") i nie reaguje na kursor. */
+/* Creu Breadcrumbs — a breadcrumb trail with separators; the last crumb
+   is the current page (aria-current="page") and does not respond to the cursor. */
 
 .creu-breadcrumbs {
   display: inline-flex;
@@ -43,7 +43,7 @@
     box-shadow var(--creu-duration-fast) var(--creu-ease);
 }
 
-/* Wzorzec bordered: hover pokazuje obramowanie; bieżąca strona (aria-current) jest statyczna. */
+/* Bordered pattern: hover reveals the border; the current page (aria-current) stays static. */
 a.creu-breadcrumbs__link:hover {
   color: var(--creu-fg);
   border-color: var(--creu-border-strong);
@@ -85,7 +85,7 @@ a.creu-breadcrumbs__link:focus-visible,
   height: 14px;
 }
 
-/* Zwinięte okruszki — przycisk "…" rozwijający środek ścieżki */
+/* Collapsed crumbs — a "…" button that expands the middle of the trail */
 .creu-breadcrumbs__ellipsis {
   display: inline-flex;
   align-items: center;

@@ -1,5 +1,5 @@
-/* Creu NumberField — InputGroup + przyciski ± z ikonami w stylu Tabler.
-   Natywne strzałki input[type=number] są ukryte — robótę robią nasze ±. */
+/* Creu NumberField — InputGroup + ± buttons with Tabler-style icons.
+   The native input[type=number] arrows are hidden — our ± buttons do the job. */
 
 .creu-number-field .creu-input {
   -moz-appearance: textfield;

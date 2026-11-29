@@ -1,5 +1,5 @@
-/* Creu Dialog — modalne okno nad zaciemnionym tłem.
-   Panel na powierzchni raised z mocnym cieniem; treść i stopka oddzielone linią. */
+/* Creu Dialog — a modal window over a darkened backdrop.
+   The panel sits on a raised surface with a strong shadow; body and footer are separated by a line. */
 
 .creu-dialog {
   position: fixed;
@@ -50,7 +50,7 @@
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
 }
 
-/* Nagłówek */
+/* Header */
 .creu-dialog__header {
   display: flex;
   align-items: center;
@@ -73,8 +73,8 @@
   right: 12px;
 }
 
-/* Przyciski i pola na podniesionej powierzchni okna dziedziczą jej tło;
-   accent pozostaje wypełniony zielenią. */
+/* Buttons and inputs on the dialog's raised surface inherit its background;
+   accent stays filled with green. */
 .creu-dialog__panel :is(.creu-button:not(.creu-button--accent):not(.creu-button--plain), .creu-icon-button:not(.creu-icon-button--accent):not(.creu-icon-button--plain), .creu-input) {
   background: transparent;
 }
@@ -86,7 +86,7 @@
   color: var(--creu-fg-muted);
 }
 
-/* Treść */
+/* Body */
 .creu-dialog__body {
   padding: 16px 20px 20px;
   overflow-y: auto;
@@ -99,7 +99,7 @@
   padding-top: 20px;
 }
 
-/* Stopka z akcjami */
+/* Footer with actions */
 .creu-dialog__footer {
   display: flex;
   justify-content: flex-end;
@@ -131,7 +131,7 @@
   }
 }
 
-/* Wyjście — odwrotność wejścia; forwards trzyma koniec do odmontowania. */
+/* Exit — the reverse of the entrance; forwards holds the end state until unmount. */
 .creu-dialog--closing {
   pointer-events: none;
   animation: creu-dialog-fade-out var(--creu-duration) var(--creu-ease) forwards;

@@ -10,23 +10,23 @@ export type StackAlignItems = 'start' | 'center' | 'end' | 'stretch' | 'baseline
 export type StackJustifyContent = 'start' | 'center' | 'end' | 'between';
 
 export interface StackProps extends HTMLAttributes<HTMLElement> {
-  /** Element wyjściowy, np. "ul" (dzieci wtedy jako <li>). Domyślnie "div". */
+  /** Underlying element, e.g. "ul" (children then rendered as <li>). Defaults to "div". */
   as?: ElementType;
-  /** Kierunek układu. Domyślnie "column". */
+  /** Layout direction. Defaults to "column". */
   direction?: StackDirection;
-  /** Odwraca porządek wizualny (kolejność w DOM — także dla czytników — zostaje bez zmian). */
+  /** Reverses the visual order (DOM order — and thus screen readers — stays unchanged). */
   reverse?: boolean;
-  /** Odstęp między dziećmi. Domyślnie "md". */
+  /** Gap between children. Defaults to "md". */
   gap?: CreuSpace;
-  /** Wyrównanie w osi poprzecznej (align-items). Domyślnie "stretch". */
+  /** Alignment on the cross axis (align-items). Defaults to "stretch". */
   align?: StackAlignItems;
-  /** Rozmieszczenie w osi głównej (justify-content). Domyślnie "start". */
+  /** Distribution along the main axis (justify-content). Defaults to "start". */
   justify?: StackJustifyContent;
-  /** Zawijanie do kolejnego wiersza (dla direction="row"). */
+  /** Wraps onto the next line (for direction="row"). */
   wrap?: boolean;
-  /** Separator między dziećmi: true daje Separator w kierunku układu, węzeł — własny. */
+  /** Separator between children: true renders a Separator along the layout direction, a node renders itself. */
   divider?: boolean | ReactNode;
-  /** Dzieci — jeden element Stacka każde. */
+  /** Children — each a direct Stack element. */
   children?: ReactNode;
 }
 
@@ -46,8 +46,8 @@ const justifyClass: Record<StackJustifyContent, string> = {
 };
 
 /**
- * Stack — układ w jednym kierunku (flex). Dzieci mogą się kurczyć (min-width: 0),
- * więc tekst w nich daje się uciąć wielokropkiem zamiast wychodzić poza kontener.
+ * Stack — single-direction layout (flex). Children can shrink (min-width: 0),
+ * so text inside them can be truncated with an ellipsis instead of overflowing the container.
  */
 export const Stack = forwardRef<HTMLElement, StackProps>(function Stack(
   {
@@ -65,9 +65,9 @@ export const Stack = forwardRef<HTMLElement, StackProps>(function Stack(
   },
   ref,
 ) {
-  // Unia tagów nie typuje się prosto z jednym refem — rzutowanie jak w Item i Typography.
+  // The tag union doesn't type cleanly with a single ref — cast as in Item and Typography.
   const Tag = (as ?? 'div') as ElementType;
-  // W liście separator też musi być <li>, żeby HTML został poprawny; lista gubi znaki wypunktowania.
+  // In a list the divider must also be an <li> for the HTML to stay valid; the list loses its bullet markers.
   const isList = as === 'ul' || as === 'ol';
   const DividerTag = (isList ? 'li' : 'div') as ElementType;
 

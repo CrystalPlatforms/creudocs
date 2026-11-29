@@ -1,24 +1,24 @@
 import { IconCheck } from './icons';
 import './Stepper.css';
 
-/** Jeden krok procesu. */
+/** One step of a process. */
 export interface StepItem {
-  /** Nazwa kroku. */
+  /** Step name. */
   label: string;
-  /** Dodatkowy opis pod nazwą (widoczny w orientacji pionowej i poziomej). */
+  /** Extra description below the name (shown in both vertical and horizontal orientations). */
   description?: string;
 }
 
 export interface StepperProps {
-  /** Kroki w kolejności wykonywania. */
+  /** Steps in execution order. */
   steps: StepItem[];
-  /** Indeks (od 0) bieżącego kroku; kroki przed nim są ukończone. */
+  /** Zero-based index of the current step; steps before it count as done. */
   current: number;
-  /** Układ. Domyślnie "horizontal". */
+  /** Layout. Defaults to "horizontal". */
   orientation?: 'horizontal' | 'vertical';
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: 'sm' | 'md';
-  /** Podany — kroki stają się klikalne i wywołują tę funkcję z indeksem kroku. */
+  /** When provided, steps become clickable and call it with the step index. */
   onStepChange?: (index: number) => void;
   'aria-label'?: string;
   className?: string;

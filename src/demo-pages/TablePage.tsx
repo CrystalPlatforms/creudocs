@@ -16,6 +16,7 @@ import {
 } from '../creu';
 import type { DataTableColumn, DataTableKey, DataTableSort } from '../creu';
 import { IconFileText, IconRefresh } from '@tabler/icons-react';
+import { iconProps } from './demo-helpers';
 
 type Status = 'Paid' | 'Pending' | 'Overdue';
 
@@ -49,7 +50,6 @@ const orders: Order[] = Array.from({ length: 24 }, (_, index) => ({
 const column = { flexDirection: 'column', alignItems: 'stretch', gap: 18 } as const;
 const docNames = ['Atlas brief.pdf', 'Budget FY27.xlsx', 'Kickoff deck.key'];
 const docSizes = ['2.4 MB', '0.8 MB', '14.0 MB'];
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
 
 function StatusPill({ status }: { status: Status }) {
   return (
@@ -93,7 +93,7 @@ export default function TablePage() {
   const toggleDoc = (name: string) =>
     setPickedDocs((current) => (current.includes(name) ? current.filter((entry) => entry !== name) : [...current, name]));
 
-  // Pierwsze wejście: szkielet przez 1,5 s, potem stan pustki — to samo robi Reload.
+  // First load: a skeleton for 1.5s, then the empty state — Reload does the same.
   useEffect(() => {
     if (!loading) return undefined;
     const id = window.setTimeout(() => setLoading(false), 1500);

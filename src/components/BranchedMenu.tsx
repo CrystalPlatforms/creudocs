@@ -1,10 +1,44 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import './BranchedMenu.css';
+
+export interface BranchedMenuChild {
+  value: string;
+  label: string;
+}
+
+export interface BranchedMenuItem {
+  /** Only leaf entries navigate; group headers toggle their section. */
+  value?: string;
+  label: string;
+  children?: BranchedMenuChild[];
+}
+
+export interface BranchedMenuProps {
+  items: BranchedMenuItem[];
+  activeValue: string;
+  /** Section open on first render; negative means none. */
+  defaultOpen?: number;
+  onSelect: (value: string) => void;
+  color?: string;
+  accentColor?: string;
+  lineColor?: string;
+  width?: number;
+  rowHeight?: number;
+  indent?: number;
+  trunk?: number;
+  radius?: number;
+  lineWidth?: number;
+  fontSize?: number;
+  drawDuration?: number;
+  foldDuration?: number;
+}
 
 const PAD = 6;
 const MARKER_HEIGHT = 16;
 
-const toSet = (value) => new Set(Array.isArray(value) ? value : value >= 0 ? [value] : []);
+const toSet = (value: number | number[]): Set<number> =>
+  new Set(Array.isArray(value) ? value : value >= 0 ? [value] : []);
 
 export default function BranchedMenu({
   items,
@@ -23,11 +57,11 @@ export default function BranchedMenu({
   fontSize = 14,
   drawDuration = 400,
   foldDuration = 300,
-}) {
+}: BranchedMenuProps) {
   const [open, setOpen] = useState(() => toSet(defaultOpen));
-  const navRef = useRef(null);
-  const headRefs = useRef([]);
-  const markerRef = useRef(null);
+  const navRef = useRef<HTMLElement | null>(null);
+  const headRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const markerRef = useRef<HTMLSpanElement | null>(null);
 
   const activeSection = items.findIndex((item) =>
     item.children?.some((child) => child.value === activeValue),
@@ -46,7 +80,7 @@ export default function BranchedMenu({
   }, [activeSection]);
 
   useLayoutEffect(() => {
-    const placeMarker = (animate) => {
+    const placeMarker = (animate: boolean) => {
       const marker = markerRef.current;
       const heading = headRefs.current[activeSection];
       if (!marker) return;
@@ -79,7 +113,7 @@ export default function BranchedMenu({
     return () => observer.disconnect();
   }, [activeSection, markerShown, items]);
 
-  const toggle = (index) => {
+  const toggle = (index: number) => {
     setOpen((current) => {
       const next = new Set(current);
       if (next.has(index)) next.delete(index);
@@ -89,37 +123,39 @@ export default function BranchedMenu({
   };
 
   const rightEdge = indent - 8;
-  const rowY = (index) => PAD + index * rowHeight + rowHeight / 2;
-  const branch = (index) =>
+  const rowY = (index: number) => PAD + index * rowHeight + rowHeight / 2;
+  const branch = (index: number) =>
     `M ${trunk} ${rowY(index) - radius} A ${radius} ${radius} 0 0 0 ${trunk + radius} ${rowY(index)} H ${rightEdge}`;
-  const reach = (index) =>
+  const reach = (index: number) =>
     `M ${trunk} 0 V ${rowY(index) - radius} A ${radius} ${radius} 0 0 0 ${trunk + radius} ${rowY(index)} H ${rightEdge}`;
-  const pathLength = (index) =>
+  const pathLength = (index: number) =>
     rowY(index) - radius + (Math.PI * radius) / 2 + (rightEdge - trunk - radius);
 
   return (
     <nav
       ref={navRef}
       className="branched-menu"
-      aria-label="Nawigacja komponentów"
-      style={{
-        '--bm-w': `${width}px`,
-        '--bm-ink': color,
-        '--bm-accent': accentColor,
-        '--bm-line': lineColor,
-        '--bm-font': `${fontSize}px`,
-        '--bm-row': `${rowHeight}px`,
-        '--bm-indent': `${indent}px`,
-        '--bm-line-w': lineWidth,
-        '--bm-draw': `${drawDuration}ms`,
-        '--bm-fold': `${foldDuration}ms`,
-      }}
+      aria-label="Component navigation"
+      style={
+        {
+          '--bm-w': `${width}px`,
+          '--bm-ink': color,
+          '--bm-accent': accentColor,
+          '--bm-line': lineColor,
+          '--bm-font': `${fontSize}px`,
+          '--bm-row': `${rowHeight}px`,
+          '--bm-indent': `${indent}px`,
+          '--bm-line-w': lineWidth,
+          '--bm-draw': `${drawDuration}ms`,
+          '--bm-fold': `${foldDuration}ms`,
+        } as CSSProperties
+      }
     >
       <span ref={markerRef} className="branched-menu__marker" aria-hidden="true" />
-      {items.map((item, index) => {
+      {items.map((item, index): ReactNode => {
         const children = item.children;
         const isOpen = children ? open.has(index) : false;
-        const active = item.value === activeValue;
+        const active = 'value' in item && item.value === activeValue;
         const bodyHeight = children ? PAD * 2 + children.length * rowHeight : 0;
         const groupId = `branched-menu-group-${index}`;
 
@@ -137,7 +173,7 @@ export default function BranchedMenu({
               aria-controls={children ? groupId : undefined}
               aria-current={active ? 'page' : undefined}
               data-active={active ? '' : undefined}
-              onClick={() => (children ? toggle(index) : onSelect(item.value))}
+              onClick={() => (children ? toggle(index) : onSelect(item.value ?? ''))}
             >
               {item.label}
             </button>

@@ -5,35 +5,35 @@ import { Image } from './Image';
 import type { ImageFit } from './Image';
 import './Card.css';
 
-/** Id elementu tytułu karty — CardHeader nakłada je na tytuł, a obszar kliknięcia czyta nazwę stamtąd. */
+/** Id of the card title element — CardHeader applies it to the title, and the hit area reads its name from there. */
 const CardTitleContext = createContext<string | null>(null);
 
 export type CardVariant = 'bordered' | 'raised' | 'inset' | 'plain';
 export type CardPadding = 'none' | 'sm' | 'md' | 'lg';
 
 export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onClick'> {
-  /** Wygląd powierzchni. Domyślnie "bordered". */
+  /** Surface appearance. Defaults to "bordered". */
   variant?: CardVariant;
-  /** Odstęp w nagłówku, treści i stopce. Domyślnie "md". */
+  /** Spacing in the header, body and footer. Defaults to "md". */
   padding?: CardPadding;
-  /** Podświetla kartę po najechaniu (obramowanie), bez akcji kliknięcia. */
+  /** Highlights the card on hover (outline), without a click action. */
   hoverable?: boolean;
-  /** Adres — cała karta staje się linkiem (niewidoczny obszar kliknięcia). */
+  /** URL — the whole card becomes a link (invisible hit area). */
   href?: string;
-  /** Klik — cała karta staje się klikalna (niewidoczny obszar kliknięcia). */
+  /** Click — the whole card becomes clickable (invisible hit area). */
   onClick?: MouseEventHandler<HTMLElement>;
-  /** Nazwa klikalnego obszaru, gdy karta nie ma CardHeader. Domyślnie "Open". */
+  /** Name for the hit area when the card has no CardHeader. Defaults to "Open". */
   actionLabel?: string;
-  /** Wyłącza klikalną kartę. */
+  /** Disables a clickable card. */
   disabled?: boolean;
 }
 
 /**
- * Card — bazowa powierzchnia na nagłówek, media, treść i stopkę
- * (CardHeader, CardMedia, CardBody, CardFooter jako dzieci).
- * Klikalna karta zostaje zwykłym divem z rozciągniętym, niewidocznym przyciskiem /
- * linkiem, więc w środku mogą być inne przyciski i linki. Nazwa klikalnego obszaru
- * pochodzi z tytułu w CardHeader (aria-labelledby), a bez niego z actionLabel.
+ * Card — base surface for a header, media, body and footer
+ * (CardHeader, CardMedia, CardBody, CardFooter as children).
+ * A clickable card stays a plain div with a stretched, invisible button /
+ * link inside, so other buttons and links can live within it. The hit area's
+ * name comes from the CardHeader title (aria-labelledby), or from actionLabel otherwise.
  */
 export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
   {
@@ -79,24 +79,24 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
 });
 
 export interface CardHeaderProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
-  /** Tytuł karty. */
+  /** Card title. */
   title: ReactNode;
-  /** Opis pod tytułem. */
+  /** Description under the title. */
   description?: ReactNode;
-  /** Element przed tytułem, np. ikona lub avatar. */
+  /** Element before the title, e.g. an icon or avatar. */
   leading?: ReactNode;
-  /** Slot po prawej stronie, np. przyciski albo menu. */
+  /** Slot on the right side, e.g. buttons or a menu. */
   trailing?: ReactNode;
-  /** Element tytułu — dobierz poziom do hierarchii strony. Domyślnie "h3". */
+  /** Title element — pick the level to match the page hierarchy. Defaults to "h3". */
   titleAs?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'span';
 }
 
-/** Nagłówek karty — opcjonalny leading, tytuł z opisem, slot akcji. */
+/** Card header — optional leading, title with description, action slot. */
 export const CardHeader = forwardRef<HTMLElement, CardHeaderProps>(function CardHeader(
   { title, description, leading, trailing, titleAs: Title = 'h3', className, ...rest },
   ref,
 ) {
-  // Id z Card — klikalny obszar karty czyta stąd swoją nazwę (aria-labelledby).
+  // Id from Card — the card's hit area reads its name from here (aria-labelledby).
   const titleId = useContext(CardTitleContext);
   const classes = ['creu-card__header'];
   if (className) classes.push(className);
@@ -114,19 +114,19 @@ export const CardHeader = forwardRef<HTMLElement, CardHeaderProps>(function Card
 });
 
 export interface CardMediaProps extends HTMLAttributes<HTMLDivElement> {
-  /** Obrazek wypełniający pas media. */
+  /** Image filling the media band. */
   src?: string;
-  /** Tekst alternatywny obrazka. Domyślnie pusty (dekoracyjny). */
+  /** Image alt text. Defaults to empty (decorative). */
   alt?: string;
-  /** Własna treść zamiast obrazka, np. AspectRatio z czymkolwiek. */
+  /** Custom content instead of an image, e.g. an AspectRatio with anything inside. */
   children?: ReactNode;
-  /** Wysokość pasa — liczba px lub jednostka CSS. Domyślnie 160. */
+  /** Band height — a px number or a CSS unit. Defaults to 160. */
   height?: number | string;
-  /** Dopasowanie obrazka. Domyślnie "cover". */
+  /** Image fit. Defaults to "cover". */
   fit?: ImageFit;
 }
 
-/** Media karty — pas obrazka u góry lub u dołu (zależnie od kolejności dzieci). */
+/** Card media — an image band at the top or bottom (depending on child order). */
 export const CardMedia = forwardRef<HTMLDivElement, CardMediaProps>(function CardMedia(
   { src, alt = '', children, height = 160, fit = 'cover', className, style, ...rest },
   ref,
@@ -146,11 +146,11 @@ export const CardMedia = forwardRef<HTMLDivElement, CardMediaProps>(function Car
 });
 
 export interface CardBodyProps extends HTMLAttributes<HTMLDivElement> {
-  /** Treść karty. */
+  /** Card body content. */
   children?: ReactNode;
 }
 
-/** Treść karty — rozciąga się na wolne miejsce. */
+/** Card body — stretches to fill the remaining space. */
 export const CardBody = forwardRef<HTMLDivElement, CardBodyProps>(function CardBody(
   { className, children, ...rest },
   ref,
@@ -166,13 +166,13 @@ export const CardBody = forwardRef<HTMLDivElement, CardBodyProps>(function CardB
 });
 
 export interface CardFooterProps extends HTMLAttributes<HTMLElement> {
-  /** Wyrównanie akcji. Domyślnie "end". */
+  /** Action alignment. Defaults to "end". */
   justify?: 'start' | 'end' | 'between';
-  /** Zwykle przyciski. */
+  /** Usually buttons. */
   children?: ReactNode;
 }
 
-/** Stopka karty — wiersz akcji. */
+/** Card footer — a row of actions. */
 export const CardFooter = forwardRef<HTMLElement, CardFooterProps>(function CardFooter(
   { justify = 'end', className, children, ...rest },
   ref,

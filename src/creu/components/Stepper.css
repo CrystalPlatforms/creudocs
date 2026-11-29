@@ -1,6 +1,6 @@
-/* Creu Stepper — kroki procesu: ukończone (akcent + ptaszek), bieżący
-   (wciśnięty, obwódka akcentem), nadchodzące (wygaszone). Linia między
-   markerami przejmuje kolor ukończonego odcinka. */
+/* Creu Stepper — process steps: done (accent + checkmark), current
+   (pressed, accented border), upcoming (dimmed). The line between markers
+   takes on the color of the completed segment. */
 
 .creu-stepper {
   display: flex;
@@ -64,7 +64,7 @@
   border-color: var(--creu-border-strong);
 }
 
-/* Ukończone kółko podświetla się jak przycisk Accent — jaśniejsza zieleń */
+/* A done circle highlights like an Accent button — lighter green */
 .creu-stepper__step--done .creu-stepper__circle:hover:not(:disabled) {
   border-color: var(--creu-accent-hover);
   background: var(--creu-accent-hover);
@@ -79,14 +79,14 @@
   outline-offset: 2px;
 }
 
-/* Ukończony — wypełniony akcentem z ptaszkiem */
+/* Done — filled with the accent and a checkmark */
 .creu-stepper__step--done .creu-stepper__circle {
   border-color: var(--creu-accent);
   background: var(--creu-accent);
   color: var(--creu-accent-fg);
 }
 
-/* Bieżący — obwódka akcentem i wciśnięcie */
+/* Current — accent border and a pressed look */
 .creu-stepper__step--current .creu-stepper__circle {
   border-color: var(--creu-accent);
   color: var(--creu-accent);
@@ -99,9 +99,9 @@
   background: transparent;
 }
 
-/* Łącznik między krokami — szara baza + akcentowa nakładka, która
-   animuje się przy zmianie kroku: rośnie przy przejściu naprzód,
-   chowa się przy powrocie (klik na ukończony krok). */
+/* Connector between steps — gray base + accent overlay that animates
+   on step change: it grows when moving forward and hides when going back
+   (click on a done step). */
 .creu-stepper__line {
   position: relative;
   background: var(--creu-border);
@@ -122,7 +122,7 @@
   transform-origin: top;
 }
 
-/* Ukończony krok koloruje linię prowadzącą do następnego */
+/* A done step colors the line leading to the next one */
 .creu-stepper__step--done .creu-stepper__line::after {
   transform: scaleX(1);
 }
@@ -131,7 +131,7 @@
   transform: scaleY(1);
 }
 
-/* Opisy kroków */
+/* Step labels */
 .creu-stepper__label {
   font-size: var(--creu-text-sm);
   line-height: normal;
@@ -154,7 +154,7 @@
   color: var(--creu-fg-muted);
 }
 
-/* Poziomo — marker nad opisem, linia biegnie między krokami */
+/* Horizontal — marker above the label, line runs between steps */
 .creu-stepper--horizontal {
   flex-direction: row;
   align-items: flex-start;
@@ -190,7 +190,7 @@
   padding-right: 8px;
 }
 
-/* Pionowo — marker w lewej szynie, opis obok, linia domyka krok */
+/* Vertical — marker in the left rail, label beside it, line closes off the step */
 .creu-stepper--vertical {
   flex-direction: column;
 }

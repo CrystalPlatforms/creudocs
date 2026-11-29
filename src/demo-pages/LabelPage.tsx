@@ -1,6 +1,5 @@
 import { Label } from '../creu';
-
-const stack = { flexDirection: 'column', alignItems: 'flex-start' } as const;
+import { stack } from './demo-helpers';
 
 export default function LabelPage() {
   return (

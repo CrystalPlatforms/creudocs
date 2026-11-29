@@ -1,6 +1,6 @@
-/* Creu Show More — zwijanie długiej treści.
-   Treść jest przycinana wysokością, a przy krawędzi miękko przechodzi
-   w tło strony; przycisk to cichy, tekstowy link w zielieni Creu. */
+/* Creu Show More — collapsing long content.
+   The content is clipped by height and softly fades into the page background
+   at the edge; the toggle is a quiet, text-only link in Creu green. */
 
 .creu-show-more__content {
   position: relative;

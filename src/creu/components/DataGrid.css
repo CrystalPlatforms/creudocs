@@ -1,8 +1,8 @@
-/* Creu Data Grid — wirtualizowana siatka. Nagłówek i przypięte kolumny trzymają
-   position: sticky w kontenerze przewijanym (nagłówek: top, kolumny: left/right),
-   wiersze są pozycjonowane absolutnie w odstępie rowHeight, więc wysokość
-   dokumentu nie zależy od liczby wierszy. Tło komórek jest nieprzezroczyste,
-   żeby przypięte kolumny zakrywały przewijaną treść. */
+/* Creu Data Grid — a virtualized grid. The header and pinned columns hold
+   position: sticky inside the scroll container (header: top, columns: left/right);
+   rows are absolutely positioned at rowHeight intervals, so the document height
+   doesn't depend on the row count. Cell backgrounds are opaque,
+   so pinned columns cover the scrolled content. */
 
 .creu-datagrid {
   position: relative;
@@ -36,7 +36,7 @@
   overscroll-behavior: contain;
 }
 
-/* Nagłówek */
+/* Header */
 .creu-datagrid__header-row {
   position: sticky;
   top: 0;
@@ -112,7 +112,7 @@
   opacity: 1;
 }
 
-/* Uchwyt szerokości — niewidoczny pas na prawej krawędzi nagłówka */
+/* Width handle — an invisible strip on the header's right edge */
 .creu-datagrid__resizer {
   position: absolute;
   top: 0;
@@ -145,7 +145,7 @@
   box-shadow: inset 2px 0 0 var(--creu-accent);
 }
 
-/* Krawędź obszaru przypiętego — linia zawsze, cień tylko gdy treść jest przewinięta */
+/* Pinned area edge — a line always, a shadow only while content is scrolled */
 .creu-datagrid__cell--pin-shadow-right::before,
 .creu-datagrid__header--pin-shadow-right::before {
   content: "";
@@ -191,7 +191,7 @@
   opacity: 1;
 }
 
-/* Wiersze i komórki */
+/* Rows and cells */
 .creu-datagrid__body {
   position: relative;
 }
@@ -228,8 +228,8 @@
   white-space: nowrap;
 }
 
-/* Ucinanie tekstu jest na wewnętrznym spanie — komórka musi zostawiać widoczne
-   cień przypiętej krawędzi, który wystaje poza jej pole. */
+/* Text truncation happens on the inner span — the cell must keep visible
+   the pinned-edge shadow that sticks out beyond its own box. */
 .creu-datagrid__cell-content {
   min-width: 0;
   overflow: hidden;
@@ -257,10 +257,10 @@
   z-index: 2;
 }
 
-/* Wyróżnienie zaznaczenia jest półprzezroczyste i zwykle składa się z tła wiersza
-   i dziedziczonego tła komórki. Przypięta komórka leży nad przewijaną treścią,
-   więc dostaje ten sam efekt na nieprzezroczystym podkładzie — inaczej tekst
-   spod niej prześwituje. */
+/* The selection highlight is semi-transparent and usually built from the row background
+   plus the cell's inherited background. A pinned cell sits above the scrolled content,
+   so it gets the same effect on an opaque backing — otherwise text
+   underneath it shows through. */
 .creu-datagrid__row[data-selected] .creu-datagrid__cell--pin-left,
 .creu-datagrid__row[data-selected] .creu-datagrid__cell--pin-right {
   background-color: var(--creu-surface);
@@ -269,7 +269,7 @@
     linear-gradient(var(--creu-accent-soft), var(--creu-accent-soft));
 }
 
-/* Fokus komórki — pierścień do środka, nie jest przycinany przez przewijanie */
+/* Cell focus — the ring goes inward, so scrolling doesn't clip it */
 .creu-datagrid__cell[data-grid-focus]:focus-visible {
   outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
   outline-offset: -2px;
@@ -280,7 +280,7 @@
   outline-offset: -2px;
 }
 
-/* Stany */
+/* States */
 .creu-datagrid__loading {
   position: absolute;
   top: 0;
@@ -307,7 +307,7 @@
   padding: 24px;
 }
 
-/* Instrukcja klawiatury — tylko dla czytników ekranu */
+/* Keyboard instructions — for screen readers only */
 .creu-datagrid__sr {
   position: absolute;
   width: 1px;

@@ -5,13 +5,13 @@ export type PillVariant = 'neutral' | 'accent' | 'destructive';
 export type PillSize = 'sm' | 'md';
 
 export interface PillProps extends HTMLAttributes<HTMLSpanElement> {
-  /** Kolor pigułki. Domyślnie "neutral". */
+  /** Pill color. Defaults to "neutral". */
   variant?: PillVariant;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: PillSize;
-  /** Kropka statusu przed tekstem. */
+  /** Status dot before the text. */
   dot?: boolean;
-  /** Treść pigułki. */
+  /** Pill content. */
   children: ReactNode;
 }
 

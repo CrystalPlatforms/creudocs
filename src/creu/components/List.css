@@ -1,6 +1,6 @@
-/* Creu List — kontener wierszy. Powierzchnie jak w Card, separatory pełne albo
-   z wcięciem (od pola leading wiersza). Item dziedziczy gęstość i promień z listy;
-   hover wiersza dobiera kolor, który widać na danej powierzchni. */
+/* Creu List — container of rows. Surfaces as in Card, dividers full or
+   inset (from the row's leading field). Item inherits density and radius from the list;
+   the row hover picks a color that stays visible on the given surface. */
 
 .creu-list {
   --creu-list__pad-y: 10px;
@@ -34,7 +34,7 @@
   --creu-list__inset: 68px;
 }
 
-/* Powierzchnie */
+/* Surfaces */
 .creu-list--bordered,
 .creu-list--raised,
 .creu-list--inset {
@@ -58,8 +58,8 @@
   box-shadow: var(--creu-inset-soft);
   --creu-item-hover: var(--creu-surface);
 }
-/* Promień skrajnych wierszy = wewnętrzny promień obudowy; plain nie ma obudowy,
-   więc bierze naturalny promień wiersza. */
+/* Radius of the outermost rows = the shell's inner radius; plain has no shell,
+   so it takes the row's natural radius. */
 .creu-list {
   --creu-list__radius: calc(var(--creu-radius-lg) - 1px);
 }
@@ -68,11 +68,11 @@
   --creu-list__radius: var(--creu-radius-md);
 }
 
-/* Skrajne klikalne wiersze mają zaokrąglone rogi na zewnątrz, żeby podświetlenie
-   (hover / wciśnięcie / zaznaczenie) powtarzało promień kontenera — także w plain.
-   Pasek akcentu zaznaczonego wiersza jest prosty i biegnie pełną wysokość; korzeń
-   skrajnego wiersza jest przycięty do zaokrąglonego kształtu, więc łuk kontenera
-   zasłania koniec paska — nie obiega rogu i nie kończy się nagle pod łukiem. */
+/* The outermost clickable rows get rounded corners on the outside, so the highlight
+   (hover / press-in / selection) repeats the container's radius — in plain too.
+   The selected row's accent bar is straight and runs the full height; the root
+   of an outermost row is clipped to the rounded shape, so the container's arc
+   covers the bar's end — it does not wrap the corner and does not stop abruptly under the arc. */
 .creu-list > .creu-item:first-child > .creu-item__root,
 .creu-list > .creu-item:first-child > .creu-item__root:hover:not(:has(> .creu-hitarea:disabled)),
 .creu-list > .creu-item:first-child > .creu-item__root:has(> .creu-hitarea:active:not(:disabled)),
@@ -97,8 +97,8 @@
   clip-path: inset(-1px 0 0 0 round 0 0 var(--creu-list__radius) var(--creu-list__radius));
 }
 
-/* Sąsiedujące zaznaczone wiersze: pasek przedłuża się o 1 px pod separator (obramowanie li
-   leży między korzeniami wierszy), żeby razem stanowić jedną linię. */
+/* Adjacent selected rows: the bar extends 1 px under the divider (the li border
+   sits between the row roots), so together they form a single line. */
 .creu-list > .creu-item--selected + .creu-item--selected > .creu-item__root::before {
   top: -1px;
 }
@@ -111,7 +111,7 @@
   clip-path: inset(0 round var(--creu-list__radius));
 }
 
-/* Separatory */
+/* Dividers */
 .creu-list--dividers-full > * + * {
   border-top: 1px solid var(--creu-border);
 }
@@ -130,7 +130,7 @@
   background: var(--creu-border);
 }
 
-/* Zwykły wiersz (ListItem) */
+/* Plain row (ListItem) */
 .creu-list__row {
   padding: var(--creu-list__pad-y) var(--creu-list__pad-x);
   font-size: var(--creu-text-md);

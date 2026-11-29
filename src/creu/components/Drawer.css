@@ -1,5 +1,5 @@
-/* Creu Drawer — panel wysuwany z krawędzi ekranu.
-   Panel przyklejony do wybranej krawędzi; animacja wjazdu od tej strony. */
+/* Creu Drawer — a panel that slides out from a screen edge.
+   The panel sticks to the chosen edge; the entrance animation comes from that side. */
 
 .creu-drawer {
   position: fixed;
@@ -49,7 +49,7 @@
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
 }
 
-/* Krawędzie i wymiary paneli pionowych (left / right) */
+/* Edges and dimensions of the vertical panels (left / right) */
 .creu-drawer__panel--left,
 .creu-drawer__panel--right {
   width: 100%;
@@ -76,7 +76,7 @@
 .creu-drawer__panel--left.creu-drawer__panel--lg,
 .creu-drawer__panel--right.creu-drawer__panel--lg { max-width: 560px; }
 
-/* Krawędzie i wymiary paneli poziomych (top / bottom) */
+/* Edges and dimensions of the horizontal panels (top / bottom) */
 .creu-drawer__panel--top,
 .creu-drawer__panel--bottom {
   width: 100%;
@@ -101,7 +101,7 @@
 .creu-drawer__panel--top.creu-drawer__panel--lg,
 .creu-drawer__panel--bottom.creu-drawer__panel--lg { max-height: 440px; }
 
-/* Nagłówek */
+/* Header */
 .creu-drawer__header {
   flex: none;
   display: flex;
@@ -122,13 +122,13 @@
   white-space: nowrap;
 }
 
-/* Przyciski i pola na podniesionej powierzchni panelu dziedziczą jej tło;
-   accent pozostaje wypełniony zielenią. */
+/* Buttons and inputs on the panel's raised surface inherit its background;
+   accent stays filled with green. */
 .creu-drawer__panel :is(.creu-button:not(.creu-button--accent):not(.creu-button--plain), .creu-icon-button:not(.creu-icon-button--accent):not(.creu-icon-button--plain), .creu-input) {
   background: transparent;
 }
 
-/* Treść */
+/* Body */
 .creu-drawer__body {
   flex: 1;
   min-height: 0;
@@ -139,7 +139,7 @@
   line-height: 1.55;
 }
 
-/* Stopka z akcjami */
+/* Footer with actions */
 .creu-drawer__footer {
   flex: none;
   display: flex;
@@ -200,7 +200,7 @@
   }
 }
 
-/* Wyjście — panel wraca w stronę swojej krawędzi */
+/* Exit — the panel slides back toward its edge */
 .creu-drawer--closing {
   pointer-events: none;
   animation: creu-drawer-fade-out var(--creu-duration) var(--creu-ease) forwards;

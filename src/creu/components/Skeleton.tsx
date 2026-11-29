@@ -2,15 +2,15 @@ import type { HTMLAttributes } from 'react';
 import './Skeleton.css';
 
 export interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {
-  /** Szerokość bloku — liczba px lub jednostka CSS. Domyślnie "100%". */
+  /** Block width — a px number or a CSS unit. Defaults to "100%". */
   width?: number | string;
-  /** Wysokość bloku w px. Domyślnie 12. */
+  /** Block height in px. Defaults to 12. */
   height?: number;
-  /** Kształt kółka — avatar/ikona; szerokość = wysokość. Domyślnie false. */
+  /** Circle shape — avatar/icon; width = height. Defaults to false. */
   circle?: boolean;
 }
 
-/** Skeleton — migający blok zastępujący treść w trakcie ładowania. */
+/** Skeleton — a blinking block that stands in for content while it loads. */
 export const Skeleton = function Skeleton({
   width = '100%',
   height = 12,

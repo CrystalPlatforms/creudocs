@@ -11,58 +11,58 @@ export type GridKey = string | number;
 export type GridAlign = 'start' | 'center' | 'end';
 
 export interface DataGridColumn<T> {
-  /** Klucz kolumny — odczytywane z wiersza, gdy brak render. */
+  /** Column key — read from the row when there is no render. */
   key: string;
-  /** Nagłówek kolumny. */
+  /** Column header. */
   header: ReactNode;
-  /** Szerokość w px. Domyślnie 160. */
+  /** Width in px. Defaults to 160. */
   width?: number;
-  /** Najmniejsza / największa szerokość przy zmienianiu. Domyślnie 60 / 480. */
+  /** Smallest / largest width when resizing. Defaults to 60 / 480. */
   minWidth?: number;
   maxWidth?: number;
-  /** Przypięta kolumna — przykleja się do lewej lub prawej krawędzi. */
+  /** Pinned column — sticks to the left or right edge. */
   pinned?: 'left' | 'right';
-  /** Pozwala zmieniać szerokość. Domyślnie true. */
+  /** Allows resizing. Defaults to true. */
   resizable?: boolean;
-  /** Sortowalna — klik w nagłówek sortuje. */
+  /** Sortable — clicking the header sorts. */
   sortable?: boolean;
-  /** Wyrównanie treści. Domyślnie "start". */
+  /** Content alignment. Defaults to "start". */
   align?: GridAlign;
-  /** Własne renderowanie komórki. */
+  /** Custom cell rendering. */
   render?: (row: T) => ReactNode;
 }
 
 export interface DataGridProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, 'onScroll' | 'onChange' | 'rows'> {
-  /** Kolumny w kolejności startowej. */
+  /** Columns in their initial order. */
   columns: DataGridColumn<T>[];
-  /** Wiersze — dowolny kształt; tylko widoczne trafiają do DOM. */
+  /** Rows — any shape; only visible ones reach the DOM. */
   rows: T[];
-  /** Stały klucz wiersza (z danych, nie z indeksu po sortowaniu). */
+  /** Stable row key (from the data, not the index after sorting). */
   rowKey: (row: T) => GridKey;
-  /** Wysokość wiersza w px — stała, aby wirtualizacja była przewidywalna. Domyślnie 40. */
+  /** Row height in px — fixed, so virtualization stays predictable. Defaults to 40. */
   rowHeight?: number;
-  /** Wysokość siatki (z nagłówkiem) — liczba px lub jednostka CSS. Domyślnie 400. */
+  /** Grid height (including the header) — a px number or a CSS unit. Defaults to 400. */
   height?: number | string;
-  /** Zapas wierszy renderowanych poza widocznym obszarem. Domyślnie 6. */
+  /** Rows rendered beyond the visible area as buffer. Defaults to 6. */
   overscan?: number;
-  /** Sortowanie — jak w DataTable; kontrolowane, niekontrolowane albo brak. */
+  /** Sorting — same as DataTable; controlled, uncontrolled, or none. */
   sort?: DataTableSort | null;
   defaultSort?: DataTableSort | null;
   onSortChange?: (sort: DataTableSort | null) => void;
-  /** Zaznaczanie: jeden wiersz albo wiele (kolumna checkboxów). Domyślnie brak. */
+  /** Selection: a single row or multiple (checkbox column). Defaults to none. */
   selectionMode?: 'single' | 'multiple';
   selected?: GridKey[];
   defaultSelected?: GridKey[];
   onSelectedChange?: (keys: GridKey[]) => void;
-  /** Klik w wiersz (także Enter na fokusowanej komórce). */
+  /** Row click (also Enter on a focused cell). */
   onRowClick?: (row: T, index: number) => void;
-  /** Stan ładowania — szkielet nad siatką. */
+  /** Loading state — a skeleton over the grid. */
   loading?: boolean;
-  /** Treść, gdy nie ma wierszy. */
+  /** Content when there are no rows. */
   empty?: ReactNode;
-  /** Nowa kolejność kluczy kolumn (grupy przypięte zostają na swoich miejscach). */
+  /** New column key order (pinned columns keep their positions). */
   onColumnOrderChange?: (keys: string[]) => void;
-  /** Zmiana szerokości kolumny. */
+  /** Column width change. */
   onColumnResize?: (key: string, width: number) => void;
   'aria-label'?: string;
 }
@@ -108,13 +108,13 @@ interface GridRowProps<T> {
   firstRightPin: string | null;
   selectable: boolean;
   selected: boolean;
-  /** Tryb zaznaczania — klik w komórkę zaznacza (single) albo przełąka (multiple) wiersz. */
+  /** Selection mode — clicking a cell selects (single) or toggles (multiple) the row. */
   selectionMode: DataGridProps<T>["selectionMode"];
-  /** Kolumna checkboxów trzyma się lewej krawędzi, gdy siatka ma przypięte kolumny. */
+  /** The checkbox column sticks to the left edge when the grid has pinned columns. */
   pinSelect: boolean;
-  /** Indeks kolumny (w kolejności wyświetlania) z fokusem, -1 gdy brak. */
+  /** Index of the focused column (in display order), -1 when none. */
   focusedCol: number;
-  /** Kolumna będąca punktem Tab, -1 gdy ten wiersz nie ma punktu Tab. */
+  /** Column holding the Tab stop, -1 when this row has no Tab stop. */
   tabCol: number;
   onFocusCell: (rowIndex: number, colIndex: number) => void;
   onToggle: (key: GridKey) => void;
@@ -155,7 +155,7 @@ function GridRow<T>({
         const cell = (event.target as HTMLElement).closest<HTMLElement>('[role="gridcell"]');
         if (cell?.dataset.colIndex == null || (event.target as HTMLElement).closest('input, button, a, label')) return;
         onFocusCell(index, Number(cell.dataset.colIndex));
-        // Klik w komórkę zaznacza (single) albo przełąka (multiple) wiersz; checkbox robi to samo.
+        // Clicking a cell selects (single) or toggles (multiple) the row; the checkbox does the same.
         if (selectionMode) onToggle(rowKey);
       }}
       onDoubleClick={() => onActivate(index)}
@@ -183,7 +183,7 @@ function GridRow<T>({
         const displayIndex = columnIndex + columnOffset;
         const pin = pins[column.key];
         const isFocused = focusedCol === displayIndex;
-        // Ostatnia kolumna zabiera wolne miejsce, żeby wiersz nie kończył się pustym pasem.
+        // The last column takes the free space so the row doesn't end with an empty band.
         const isLast = columnIndex === columns.length - 1;
         const classes = ['creu-datagrid__cell', `creu-datagrid__cell--${column.align ?? 'start'}`];
         if (pin) classes.push(`creu-datagrid__cell--pin-${pin.side}`);
@@ -217,13 +217,13 @@ function GridRow<T>({
   );
 }
 
-// memo: zmiana fokusu lub hover przerysowuje tylko wiersz, którego dotyczy.
+// memo: a focus or hover change re-renders only the row it concerns.
 const MemoRow = memo(GridRow) as unknown as <T>(props: GridRowProps<T>) => React.JSX.Element | null;
 
 /**
- * DataGrid — wirtualizowana siatka: w DOM są tylko widoczne wiersze (+ zapas),
- * zmiana szerokości i kolejności kolumn, przypinanie, przyklejony nagłówek,
- * nawigacja klawiaturą wg WAI-ARIA grid (roving tabindex) i zaznaczanie wierszy.
+ * DataGrid — a virtualized grid: only visible rows (+ buffer) are in the DOM,
+ * with column resizing and reordering, pinning, a sticky header,
+ * WAI-ARIA grid keyboard navigation (roving tabindex) and row selection.
  */
 export function DataGrid<T>({
   columns,
@@ -253,14 +253,14 @@ export function DataGrid<T>({
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const headerRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
-  // Kolejność logiczna kolumn i szerokości — stan lokalny, inicjowany z propsów.
+  // Logical column order and widths — local state, initialized from props.
   const [order, setOrder] = useState<string[]>(() => columns.map((column) => column.key));
   const [widths, setWidths] = useState<Record<string, number>>(() =>
     Object.fromEntries(columns.map((column) => [column.key, column.width ?? DEFAULT_WIDTH])),
   );
 
   const columnsByKey = useMemo(() => new Map(columns.map((column) => [column.key, column])), [columns]);
-  // Kolumny usunięte z propsów znikają z kolejności; nowe trafiają na koniec.
+  // Columns removed from props drop out of the order; new ones go to the end.
   const effectiveOrder = useMemo(
     () => [...order.filter((key) => columnsByKey.has(key)), ...columns.filter((column) => !order.includes(column.key)).map((column) => column.key)],
     [order, columnsByKey, columns],
@@ -270,7 +270,7 @@ export function DataGrid<T>({
     () => effectiveOrder.map((key) => columnsByKey.get(key)).filter((column): column is DataGridColumn<T> => column != null),
     [effectiveOrder, columnsByKey],
   );
-  // Kolejność wyświetlania: przypięte lewe, środek, przypięte prawe.
+  // Display order: left-pinned, middle, right-pinned.
   const displayColumns = useMemo(() => {
     const left = orderedColumns.filter((column) => column.pinned === 'left');
     const right = orderedColumns.filter((column) => column.pinned === 'right');
@@ -282,7 +282,7 @@ export function DataGrid<T>({
   const hasPinned = displayColumns.some((column) => column.pinned != null);
   const firstRightPin = displayColumns.find((column) => column.pinned === 'right')?.key ?? null;
 
-  // Przesunięcia przypiętych kolumn liczą się z szerokości poprzednich przypiętych.
+  // Pinned column offsets are computed from the widths of the preceding pinned columns.
   const pins = useMemo(() => {
     const result: Record<string, PinInfo> = {};
     let leftOffset = selectableOffset(selectionMode);
@@ -306,7 +306,7 @@ export function DataGrid<T>({
     [displayColumns, widths, selectionMode],
   );
 
-  // Sortowanie
+  // Sorting
   const [internalSort, setInternalSort] = useState<DataTableSort | null>(defaultSort ?? null);
   const activeSort = sort === undefined ? internalSort : sort;
   const sortedRows = useMemo(() => {
@@ -323,7 +323,7 @@ export function DataGrid<T>({
     onSortChange?.(next);
   };
 
-  // Zaznaczenie — stabilne callbacki przez ref, żeby wiersze w memo nie przerysowywały się bez potrzeby.
+  // Selection — stable callbacks via a ref, so memoized rows don't re-render needlessly.
   const [internalSelected, setInternalSelected] = useState<GridKey[]>(defaultSelected ?? []);
   const selectedKeys = selected ?? internalSelected;
   const allKeys = useMemo(() => sortedRows.map(rowKey), [sortedRows, rowKey]);
@@ -347,10 +347,10 @@ export function DataGrid<T>({
     commitSelection(all ? current.filter((key) => !allKeys.includes(key)) : [...new Set([...current, ...allKeys])]);
   }, [commitSelection]);
 
-  // Wirtualizacja — stanem jest zakres renderowanych wierszy, nie pozycja scrolla,
-  // więc przewijanie w obrębie zakresu nie wywołuje renderu.
+  // Virtualization — the state is the range of rendered rows, not the scroll position,
+  // so scrolling within the range triggers no re-render.
   const [range, setRange] = useState({ start: 0, end: 0 });
-  // Wysokość widocznego obszaru zapamiętana ze scrolla, żeby sterowanie fokusem nie czytało układu.
+  // Viewport height remembered from scroll events, so focus control doesn't read the layout.
   const viewportHeightRef = useRef(0);
   const updateRange = useCallback(() => {
     const el = scrollRef.current;
@@ -376,11 +376,11 @@ export function DataGrid<T>({
     updateRange();
   }, [sortedRows.length, updateRange]);
 
-  // Fokus: komórka (wiersz, kolumna w kolejności wyświetlania) albo nagłówek.
+  // Focus: a cell (row, column in display order) or a header.
   const [focused, setFocused] = useState<{ row: number; col: number } | null>(null);
   const [focusedHeader, setFocusedHeader] = useState<number | null>(null);
 
-  // Stabilne callbacki dla wierszy (memo): najnowsze dane czytane przez refy.
+  // Stable callbacks for rows (memo): the latest data read through refs.
   const latestRowsRef = useRef(sortedRows);
   latestRowsRef.current = sortedRows;
   const onRowClickRef = useRef(onRowClick);
@@ -395,13 +395,13 @@ export function DataGrid<T>({
   const focusCell = useCallback((rowIndex: number, colIndex: number) => {
     setFocusedHeader(null);
     const row = clamp(rowIndex, 0, Math.max(0, sortedRows.length - 1));
-    // Ta sama komórka → ten sam obiekt stanu, żeby fokus z efektu nie zapętlał się.
+    // Same cell → same state object, so the effect-driven focus doesn't loop.
     setFocused((current) => (current && current.row === row && current.col === colIndex ? current : { row, col: colIndex }));
   }, [sortedRows.length]);
 
-  // Po zmianie fokusu przenosimy go do DOM i przewijamy komórkę w widok. Gdy wiersz jest poza
-  // renderowanym zakresem, tylko ustawiamy scrollTop — zdarzenie scrolla aktualizuje zakres
-  // i ten efekt odpala się ponownie (zakres jest w zależnościach).
+  // After a focus change we move it into the DOM and scroll the cell into view. When the row is outside
+  // the rendered range, we only set scrollTop — the scroll event updates the range
+  // and this effect runs again (the range is in the dependencies).
   useLayoutEffect(() => {
     const el = scrollRef.current;
     if (!el || !focused || sortedRows.length === 0) return;
@@ -513,7 +513,7 @@ export function DataGrid<T>({
     }
   };
 
-  // Zmiana szerokości kolumny — z klawiatury (przyrost) lub przeciągania.
+  // Column resize — from the keyboard (incremental) or by dragging.
   const resizeColumn = (key: string, delta: number, relative: boolean) => {
     const column = columnsByKey.get(key);
     const min = column?.minWidth ?? MIN_WIDTH;
@@ -535,7 +535,7 @@ export function DataGrid<T>({
     try {
       event.currentTarget.setPointerCapture(event.pointerId);
     } catch {
-      // Bez aktywnego wskaźnika gest po prostu nie ruszy.
+      // Without an active pointer the gesture simply won't start.
     }
     resizeDrag.current = { key, startX: event.clientX, startWidth: widths[key] ?? DEFAULT_WIDTH };
     setResizingKey(key);
@@ -552,8 +552,8 @@ export function DataGrid<T>({
     if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
   };
 
-  // Przeciąganie nagłówka zmienia kolejność w grupie nieprzypiętych kolumn.
-  // Prostokąty nagłówków czytane raz, na starcie gestu — nie na klatkę.
+  // Dragging a header reorders within the unpinned group.
+  // Header rects are read once, at gesture start — not per frame.
   const reorderDrag = useRef<{ key: string; startX: number; rects: { key: string; left: number; width: number }[]; to: number } | null>(null);
   const [reorderTarget, setReorderTarget] = useState<string | null>(null);
 
@@ -574,7 +574,7 @@ export function DataGrid<T>({
     try {
       event.currentTarget.setPointerCapture(event.pointerId);
     } catch {
-      // Bez przechwycenia gest może się urwać — kolejność zostanie bez zmian.
+      // Without capture the gesture may cut off — the order stays unchanged.
     }
     let to = 0;
     for (let i = 0; i < drag.rects.length; i += 1) {
@@ -593,7 +593,7 @@ export function DataGrid<T>({
     if (!drag || drag.to === middleKeys.indexOf(drag.key) || drag.to === middleKeys.indexOf(drag.key) + 1) return;
     const nextMiddle = middleKeys.filter((key) => key !== drag.key);
     nextMiddle.splice(drag.to > middleKeys.indexOf(drag.key) ? drag.to - 1 : drag.to, 0, drag.key);
-    // Składamy pełną kolejność: przypięte trzymają swoje miejsca w oryginalnej liście.
+    // Assemble the full order: pinned columns keep their places from the original list.
     const nextOrder: string[] = [];
     const left = effectiveOrder.filter((key) => columnsByKey.get(key)?.pinned === 'left');
     const right = effectiveOrder.filter((key) => columnsByKey.get(key)?.pinned === 'right');
@@ -604,7 +604,7 @@ export function DataGrid<T>({
   };
 
   const visibleCount = Math.max(0, range.end - range.start);
-  // Punkt Tab: fokusowana komórka, a gdy poza renderowanym zakresem albo brak fokusu — pierwsza widoczna.
+  // Tab stop: the focused cell, or the first visible one when focus is outside the rendered range or absent.
   const focusedRendered = focused != null && focused.row >= range.start && focused.row < range.end;
   const tabStop = (focusedRendered ? focused : null) ?? (visibleCount > 0 ? { row: range.start, col: 0 } : null);
 
@@ -749,7 +749,7 @@ export function DataGrid<T>({
           </div>
         ) : null}
       </div>
-      {/* Instrukcja klawiatury dla czytników ekranu — poza siatką, żeby nie zaśmiecać nawigacji. */}
+      {/* Screen-reader keyboard instructions — outside the grid, so they don't clutter navigation. */}
       <p id={`${gridId}-instructions`} className="creu-datagrid__sr">
         Arrow keys move between cells. Page Up and Page Down move by page. Home and End go to the first and last column. Ctrl or Cmd with Home goes to the first cell. Space selects the row. In a column header, Shift with Left or Right resizes the column and Enter sorts.
       </p>
@@ -757,7 +757,7 @@ export function DataGrid<T>({
   );
 }
 
-/** Szerokość kolumny checkboxów w px albo 0, gdy jej nie ma. */
+/** Checkbox column width in px, or 0 when absent. */
 function selectableOffset(selectionMode: 'single' | 'multiple' | undefined): number {
   return selectionMode === 'multiple' ? SELECT_COLUMN_WIDTH : 0;
 }

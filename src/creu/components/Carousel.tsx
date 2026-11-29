@@ -11,47 +11,47 @@ export interface CarouselProps
     HTMLAttributes<HTMLDivElement>,
     'onChange' | 'onKeyDown' | 'onPointerDown' | 'onPointerMove' | 'onPointerUp' | 'onPointerCancel'
   > {
-  /** Aktywny slajd — tryb kontrolowany. */
+  /** Active slide — controlled mode. */
   index?: number;
-  /** Aktywny slajd na start. Domyślnie 0. */
+  /** Initial active slide. Defaults to 0. */
   defaultIndex?: number;
-  /** Wywoływane po zmianie slajdu. */
+  /** Called after the slide changes. */
   onIndexChange?: (index: number) => void;
-  /** Zawijanie po ostatnim slajdzie. Domyślnie false. */
+  /** Wraps around after the last slide. Defaults to false. */
   loop?: boolean;
-  /** Automatyczne przełączanie. Wyłączone przy prefers-reduced-motion; pauzuje po najechaniu,
-   *  focusie i w trakcie przeciągania. Domyślnie false. */
+  /** Automatic advancing. Disabled under prefers-reduced-motion; pauses on hover,
+   *  focus and while dragging. Defaults to false. */
   autoplay?: boolean;
-  /** Odstęp między slajdami przy autoplay, w ms. Domyślnie 4000. */
+  /** Delay between slides during autoplay, in ms. Defaults to 4000. */
   autoplayInterval?: number;
-  /** Nazwa regionu dla czytników ekranu. Domyślnie "Carousel". */
+  /** Region name for screen readers. Defaults to "Carousel". */
   label?: string;
-  /** Pokazuje przyciski poprzedni / następny. Domyślnie true. */
+  /** Shows the previous / next buttons. Defaults to true. */
   showControls?: boolean;
-  /** Pokazuje wskaźniki slajdów. Domyślnie true. */
+  /** Shows the slide indicators. Defaults to true. */
   showIndicators?: boolean;
-  /** Slajdy — każdy bezpośredni potomek to jeden slajd. */
+  /** Slides — each direct child is one slide. */
   children?: ReactNode;
 }
 
-/** Minimalny ruch, który uznajemy za przeciąganie, a nie klik. */
+/** Minimum movement we treat as a drag rather than a click. */
 const DRAG_THRESHOLD_PX = 8;
-/** Przesunięcie mniejsze niż ta wartość (px) wraca na miejsce. */
+/** A shift smaller than this value (px) snaps back into place. */
 const SWIPE_COMMIT_PX = 40;
 
-/** setPointerCapture rzuca, gdy wskaźnik już nie jest aktywny — wtedy przeciąganie po prostu bez przechwycenia. */
+/** setPointerCapture throws when the pointer is no longer active — dragging then simply proceeds without capture. */
 const capturePointer = (element: HTMLElement, pointerId: number) => {
   try {
     element.setPointerCapture(pointerId);
   } catch {
-    // Wskaźnik zniknął między zdarzeniami — nie jest to błąd stanu.
+    // The pointer vanished between events — not a state error.
   }
 };
 
 /**
- * Carousel — slajdy przewijane transformem, przyciski i wskaźniki, klawisze strzałek,
- * przeciąganie przez pointer events. Nieaktywne slajdy są `inert` i aria-hidden,
- * więc nie trafiają pod Tab ani do czytników ekranu.
+ * Carousel — slides scrolled with a transform, buttons and indicators, arrow keys,
+ * dragging via pointer events. Inactive slides are `inert` and aria-hidden,
+ * so they never receive Tab focus or reach screen readers.
  */
 export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carousel(
   {
@@ -86,10 +86,10 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carou
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{ startX: number; startY: number; width: number } | null>(null);
-  // Przeciąganie kończy się klikiem na tym, co jest pod palcem — ten klik trzeba połknąć.
+  // A drag ends with a click on whatever is under the pointer — that click must be swallowed.
   const suppressClickRef = useRef(false);
 
-  // Jedny element: ref przekazany dalej i własny do zarządzania focusem.
+  // One element: the forwarded ref plus our own for focus management.
   const setRootRef = (node: HTMLDivElement | null) => {
     rootRef.current = node;
     if (typeof ref === 'function') ref(node);
@@ -100,26 +100,26 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carou
     if (count === 0) return;
     if (!loop && (next < 0 || next >= count)) return;
     const target = ((next % count) + count) % count;
-    // Fokus w slajdzie, który za chwilę stanie się inert, przenosimy na region karuzeli.
+    // Focus inside a slide about to become inert moves to the carousel region.
     const focusInTrack = trackRef.current?.contains(document.activeElement) ?? false;
     if (index === undefined) setInternalIndex(target);
     onIndexChange?.(target);
     if (focusInTrack) requestAnimationFrame(() => rootRef.current?.focus());
   };
 
-  // Najnowsze callbacki dla interwału autoplay, żeby nie restartował timera przy każdym renderze.
+  // Latest callbacks for the autoplay interval, so it does not restart the timer on every render.
   const latestRef = useRef({ active, goTo, onIndexChange, index });
   latestRef.current = { active, goTo, onIndexChange, index };
 
-  // Pozycja toru ustawiana bezpośrednio na elemencie (bez stanu na klatkę),
-  // po layoutcie, żeby nie było migotania między slajdami.
+  // Track position set directly on the element (no per-frame state),
+  // after layout, so there is no flicker between slides.
   useLayoutEffect(() => {
     const track = trackRef.current;
     if (track) track.style.transform = `translateX(${-active * 100}%)`;
   }, [active]);
 
-  // Autoplay — nie przy reduced motion, po zatrzymaniu (hover, focus, przeciąganie)
-  // ani po ostatnim slajdzie bez loop.
+  // Autoplay — not under reduced motion, while paused (hover, focus, dragging),
+  // or past the last slide without loop.
   const paused = hovered || focused || dragging;
   const canAutoplay = autoplay && !reducedMotion && !paused && (loop || active < count - 1);
   useEffect(() => {
@@ -131,7 +131,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carou
     return () => window.clearInterval(id);
   }, [canAutoplay, autoplayInterval]);
 
-  // Klawiatura na regionie: strzałki zmieniają slajd, Home/End skaczą na końce.
+  // Keyboard on the region: arrows change slides, Home/End jump to the ends.
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     let target: number | null = null;
     if (event.key === 'ArrowRight') target = active + 1;
@@ -145,10 +145,10 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carou
 
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
-    // Jedyny odczyt układu na gest — szerokość do przeliczenia pikseli na procenty.
+    // The only layout read per gesture — width to convert pixels into percentages.
     const width = viewportRef.current?.getBoundingClientRect().width ?? 0;
     dragRef.current = { startX: event.clientX, startY: event.clientY, width };
-    // Gest, który się nie skończył klikiem (pointercancel), nie może połknąć następnego kliku.
+    // A gesture that ended without a click (pointercancel) must not swallow the next click.
     suppressClickRef.current = false;
   };
 
@@ -158,7 +158,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carou
     if (!drag || !track || !viewportRef.current) return;
     const dx = event.clientX - drag.startX;
     const dy = event.clientY - drag.startY;
-    // Kierunek ustalamy dopiero po przekroczeniu progu, żeby klik i pionowy scroll działały normalnie.
+    // Direction is decided only after the threshold is crossed, so clicks and vertical scrolling work normally.
     if (!dragging) {
       if (Math.abs(dx) < DRAG_THRESHOLD_PX && Math.abs(dy) < DRAG_THRESHOLD_PX) return;
       if (Math.abs(dx) <= Math.abs(dy)) {

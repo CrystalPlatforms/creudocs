@@ -1,6 +1,6 @@
-/* Creu Form — kolumna pól z równym odstępem.
-   Fieldset tylko porządkuje strukturę i daje natywne blokowanie pól
-   (disabled) — sam nie ma żadnej stylizacji poza resetem. */
+/* Creu Form — column of fields with even spacing.
+   The fieldset only organizes the structure and provides native field disabling
+   (disabled) — it carries no styling of its own beyond the reset. */
 
 .creu-form {
   display: block;

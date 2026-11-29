@@ -1,6 +1,6 @@
-/* Creu Image — klatka z rezerwowanym miejscem, shimmer w trakcie ładowania,
-   łagodne wejście po załadowaniu, fallback po błędzie. Klatka (span) jest wyrównana
-   do góry, więc można ją kłaść obok tekstu jak zwykły obrazek. */
+/* Creu Image — frame with reserved space, shimmer while loading,
+   a gentle fade-in once loaded, fallback on error. The frame (span) is top-aligned,
+   so it can sit next to text like a plain image. */
 
 .creu-image {
   position: relative;
@@ -31,7 +31,7 @@
   border-radius: var(--creu-radius-pill);
 }
 
-/* Klatka z zarezerwowanym miejscem: obrazek absolutnie, nigdy nie zmienia układu. */
+/* Frame with reserved space: image positioned absolutely, never shifts the layout. */
 .creu-image[data-reserved] .creu-image__img {
   position: absolute;
   inset: 0;
@@ -39,7 +39,7 @@
   height: 100%;
 }
 
-/* Bez rezerwacji obrazek zostaje w przepływie i sam ustala wysokość. */
+/* Without reservation the image stays in flow and sets its own height. */
 .creu-image:not([data-reserved]) .creu-image__img {
   display: block;
   width: 100%;
@@ -56,8 +56,8 @@
   opacity: 1;
 }
 
-/* Placeholder — jak Skeleton: wciśnięty blok z wąską kreską przebiegającą w poprzek.
-   Kreska z fg przez color-mix działa w obu motywach bez nadpisań. */
+/* Placeholder — like Skeleton: pressed-in block with a narrow streak sweeping across.
+   The streak built from fg via color-mix works in both themes without overrides. */
 .creu-image__placeholder {
   position: absolute;
   inset: 0;
@@ -86,7 +86,7 @@
   display: none;
 }
 
-/* Fallback po błędzie — ikona w przygaszonym kolorze, wyśrodkowana w klatce */
+/* Fallback on error — icon in a dimmed color, centered in the frame */
 .creu-image__fallback {
   position: absolute;
   inset: 0;
@@ -96,7 +96,7 @@
   padding: 12px;
   background: var(--creu-surface-inset);
   box-shadow: var(--creu-inset-soft);
-  /* fg zamiast muted — własny tekstowy fallback na wciśniętej powierzchni musi trzymać 4,5:1 */
+  /* fg instead of muted — text fallback on the pressed-in surface must hold 4.5:1 */
   color: var(--creu-fg);
   font-family: var(--creu-font-sans);
   font-size: var(--creu-text-sm);

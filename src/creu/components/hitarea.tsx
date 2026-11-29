@@ -2,27 +2,27 @@ import type { MouseEventHandler } from 'react';
 import './hitarea.css';
 
 interface HitAreaProps {
-  /** Adres — obszar staje się linkiem rozciągniętym na kontener. */
+  /** Href — the area becomes a link stretched over the container. */
   href?: string;
-  /** Klik w obszar. */
+  /** Click on the area. */
   onClick?: MouseEventHandler<HTMLElement>;
-  /** Wyłącza obszar (przycisk) lub blokuje link. */
+  /** Disables the area (button) or blocks the link. */
   disabled?: boolean;
-  /** Stan wciśnięcia (aria-pressed) — dla kontenerów działających jak przełącznik. */
+  /** Pressed state (aria-pressed) — for containers that act as toggles. */
   pressed?: boolean;
-  /** Oznaczenie bieżącej pozycji (aria-current) — dla linków. */
+  /** Marks the current position (aria-current) — for links. */
   current?: boolean;
-  /** Dostępna nazwa — obszar jest niewidoczny, więc nazwa jest wymagana. */
+  /** Accessible name — the area is invisible, so a name is required. */
   label: string;
-  /** Id elementu, który nazywa obszar (aria-labelledby); label zostaje jako nazwa zapasowa. */
+  /** Id of the element naming the area (aria-labelledby); label stays as the fallback name. */
   labelledBy?: string;
 }
 
-/** Wewnętrzny, niewidoczny element kliknięcia rozciągnięty na cały klikalny kontener
- *  (Card, Item, Entity, Material). Dzięki niemu kontener zostaje zwykłym divem,
- *  a zagnieżdżone przyciski i linki nadal są prawidłowym HTML-em.
- *  Rodzic musi mieć position: relative; rodzeństwo unosi się nad obszarem przez z-index,
- *  a pierścień focusu rysuje rodzic przez :has(.creu-hitarea:focus-visible). */
+/** Internal, invisible click target stretched over the whole clickable container
+ *  (Card, Item, Entity, Material). Thanks to it the container stays a plain div,
+ *  and nested buttons and links remain valid HTML.
+ *  The parent must have position: relative; siblings rise above the area via z-index,
+ *  and the focus ring is drawn by the parent through :has(.creu-hitarea:focus-visible). */
 export function HitArea({ href, onClick, disabled, pressed, current, label, labelledBy }: HitAreaProps) {
   const handleClick: MouseEventHandler<HTMLElement> = (event) => {
     if (disabled) {

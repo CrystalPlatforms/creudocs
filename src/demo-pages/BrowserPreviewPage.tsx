@@ -3,9 +3,8 @@ import type { ReactNode } from 'react';
 import { Avatar, BrowserPreview, Button, Card, CardBody, CardHeader, IconButton, Image, Item, List } from '../creu';
 import { IconFolder, IconInbox, IconRefresh, IconSearch, IconUsers } from '@tabler/icons-react';
 import { gradientPhoto, portrait } from './demo-media';
+import { column, iconProps } from './demo-helpers';
 
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
-const column = { flexDirection: 'column', alignItems: 'stretch' } as const;
 const hero = gradientPhoto('#0f766e', '#fcd34d', 800, 450);
 
 function MiniApp({ toolbar }: { toolbar?: ReactNode }) {

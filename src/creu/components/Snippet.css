@@ -1,6 +1,6 @@
-/* Creu Snippet — kod wtrącony w tekst.
-   Płaski, bez obramowania i cieni: tylko miękkie tło powierzchni inset
-   i mono. Rozmiar 1 stopień mniejszy od otaczającego tekstu. */
+/* Creu Snippet — code embedded in text.
+   Flat, no border and no shadow: just a soft inset surface background
+   and mono. Sized one step smaller than the surrounding text. */
 
 .creu-snippet {
   box-sizing: border-box;

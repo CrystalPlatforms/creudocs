@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import type { ReactNode } from 'react';
 import {
   AppBar,
   AppShell,
@@ -36,8 +35,8 @@ import {
   IconUsers,
 } from '@tabler/icons-react';
 import { portrait } from './demo-media';
+import { Labelled, iconProps } from './demo-helpers';
 
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
 const frame = { border: '1px solid var(--creu-border)', borderRadius: 'var(--creu-radius-lg)', overflow: 'hidden' } as const;
 
 const sections: SidebarSection[] = [
@@ -141,7 +140,7 @@ const accountLinks = [
   { value: 'audit', label: 'Audit log', icon: <IconHistory {...iconProps} /> },
 ];
 
-/** Własny węzeł zamiast Sidebara: Box jako landmark nawigacji z listą Itemów. */
+/** A custom node instead of Sidebar: a Box as the navigation landmark holding a list of Items. */
 function AccountNav({ active, onSelect }: { active: string; onSelect: (value: string) => void }) {
   return (
     <Box as="nav" aria-label="Account" padding="sm" style={{ height: '100%' }}>
@@ -162,7 +161,7 @@ function AccountNav({ active, onSelect }: { active: string; onSelect: (value: st
 
 const tabItems: TabItem[] = sections.flatMap((section) => section.items).map(({ value, label, icon }) => ({ value, label, icon }));
 
-/** Nawigacja wąskiej powłoki: biblioteczne Tabs w slocie bocznym. Bez paneli — treścią steruje powłoka. */
+/** Navigation for the narrow shell: library Tabs in the side slot. No panels — the shell drives the content. */
 function WorkspaceTabs({ value, onChange, iconsOnly = false }: { value: string; onChange: (value: string) => void; iconsOnly?: boolean }) {
   return (
     <Tabs
@@ -174,17 +173,6 @@ function WorkspaceTabs({ value, onChange, iconsOnly = false }: { value: string; 
       aria-label="Workspace sections"
       className={iconsOnly ? 'docs-tabs-icons' : undefined}
     />
-  );
-}
-
-function Labelled({ label, children, width }: { label: string; children: ReactNode; width?: number }) {
-  return (
-    <div style={{ width: width ?? '100%', maxWidth: '100%' }}>
-      <p className="docs-hint" style={{ marginTop: 0, marginBottom: 8 }}>
-        {label}
-      </p>
-      {children}
-    </div>
   );
 }
 

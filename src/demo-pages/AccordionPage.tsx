@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 import { Accordion, AccordionItem, Button, Card, List, ListItem } from '../creu';
 import type { AccordionValue } from '../creu';
 import { IconFileText, IconSettings, IconUsers } from '@tabler/icons-react';
+import { iconProps } from './demo-helpers';
 
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
 const column = { flexDirection: 'column', alignItems: 'stretch', gap: 18 } as const;
 
 const topics: { value: string; title: string; description?: string; body: ReactNode }[] = [

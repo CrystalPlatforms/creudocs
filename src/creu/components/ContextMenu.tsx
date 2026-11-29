@@ -5,18 +5,18 @@ import type { MenuOption } from './Menu';
 import './ContextMenu.css';
 
 export interface ContextMenuProps {
-  /** Pozycje menu (te same co w Menu). */
+  /** Menu options (the same as in Menu). */
   options: MenuOption[];
-  /** Wywoływane po wybraniu pozycji. */
+  /** Called after an option is chosen. */
   onSelect?: (option: MenuOption) => void;
-  /** Obszar, na którym prawy przycisk myszy otwiera menu. */
+  /** The area where a right-click opens the menu. */
   children: ReactNode;
-  /** Etykieta menu dla czytników ekranu. Domyślnie "Context menu". */
+  /** Menu label for screen readers. Defaults to "Context menu". */
   'aria-label'?: string;
   className?: string;
 }
 
-/** Menu kontekstowe — prawy klik na zawartości otwiera komponent Menu przy kursorze. */
+/** Context menu — right-clicking the content opens the Menu component at the cursor. */
 export const ContextMenu = function ContextMenu({
   options,
   onSelect,
@@ -35,8 +35,8 @@ export const ContextMenu = function ContextMenu({
     setPosition({ x: event.clientX, y: event.clientY });
   };
 
-  // Klik (także prawy) poza panelem zamyka; prawy klik na obszarze otworzy menu ponownie
-  // przez własny handler onContextMenu.
+  // A click (including right-click) outside the panel closes it; a right-click on the area
+  // reopens the menu through its own onContextMenu handler.
   useEffect(() => {
     if (position == null) return;
     const onPointerDown = (event: PointerEvent) => {
@@ -46,7 +46,7 @@ export const ContextMenu = function ContextMenu({
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [position]);
 
-  // Scroll i zmiana rozmiaru okna rozjeżdżają pozycję fixed — zamykamy.
+  // Scroll and window resize shift the fixed position out of place — we close.
   useEffect(() => {
     if (position == null) return;
     const closeOnMove = () => setPosition(null);
@@ -58,7 +58,7 @@ export const ContextMenu = function ContextMenu({
     };
   }, [position]);
 
-  // Menu nie wychodzi poza krawędzie viewportu.
+  // The menu never leaves the viewport edges.
   useLayoutEffect(() => {
     if (position == null) return;
     const panel = panelRef.current;

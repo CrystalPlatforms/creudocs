@@ -2,13 +2,13 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import './Bubble.css';
 
 export interface BubbleProps extends HTMLAttributes<HTMLDivElement> {
-  /** Bąbelek własny — w akcencie Creu, z ogonkiem po prawej. Domyślnie false. */
+  /** Own bubble — in the Creu accent, with a tail on the right. Defaults to false. */
   own?: boolean;
-  /** Treść bąbelka. */
+  /** Bubble content. */
   children?: ReactNode;
 }
 
-/** Bubble — sam bąbelek rozmowy, bez metadanych autora. */
+/** Bubble — a single chat bubble, without author metadata. */
 export const Bubble = function Bubble({
   own = false,
   children,

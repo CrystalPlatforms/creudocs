@@ -1,5 +1,5 @@
-/* Creu Hover Card — rozbudowana karta podpowiedzi.
-   Wyzwalacz bez własnej obudowy (avatar, link, tekst); karta na powierzchni raised. */
+/* Creu Hover Card — rich tooltip card.
+   Trigger without chrome of its own (avatar, link, text); the card sits on the raised surface. */
 
 .creu-hovercard {
   position: relative;
@@ -44,7 +44,7 @@
   height: 16px;
 }
 
-/* Karta */
+/* Card */
 .creu-hovercard__panel {
   position: absolute;
   z-index: 120;

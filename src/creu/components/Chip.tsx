@@ -6,24 +6,24 @@ export type ChipVariant = 'bordered' | 'plain' | 'accent' | 'destructive';
 export type ChipSize = 'sm' | 'md';
 
 export interface ChipProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'> {
-  /** Styl — jak w Button. Domyślnie "bordered". */
+  /** Style — same as Button. Defaults to "bordered". */
   variant?: ChipVariant;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: ChipSize;
-  /** Stan zaznaczenia — tryb kontrolowany. */
+  /** Selected state — controlled mode. */
   selected?: boolean;
-  /** Stan początkowy — tryb niekontrolowany. */
+  /** Initial state — uncontrolled mode. */
   defaultSelected?: boolean;
-  /** Wywoływane po zmianie zaznaczenia. */
+  /** Called after the selection changes. */
   onSelectedChange?: (selected: boolean) => void;
-  /** Element przed tekstem, np. ikona. */
+  /** Element before the text, e.g. an icon. */
   leading?: ReactNode;
-  /** Pokazuje przycisk usuwania (✕) i wywołuje go po kliknięciu
-   *  (handler dostaje zdarzenie, więc można zrobić stopPropagation). */
+  /** Shows a remove button (✕) and calls it when clicked
+   *  (the handler receives the event, so stopPropagation is possible). */
   onRemove?: MouseEventHandler<HTMLButtonElement>;
-  /** Etykieta przycisku usuwania dla czytników ekranu. Domyślnie "Remove". */
+  /** Remove button label for screen readers. Defaults to "Remove". */
   removeLabel?: string;
-  /** Akcja kliknięcia chipa (bez niej chip jest nieklikalny, chyba że selekcjonuje). */
+  /** Chip click action (without it the chip is not clickable, unless it selects). */
   onClick?: MouseEventHandler<HTMLButtonElement>;
 }
 

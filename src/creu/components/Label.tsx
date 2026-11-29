@@ -3,17 +3,17 @@ import { Typography } from './Typography';
 import type { TypographyFamily, TypographyTone } from './Typography';
 
 export interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
-  /** Kolor etykiety. Domyślnie "default" (dziedziczy). */
+  /** Label color. Defaults to "default" (inherits). */
   tone?: TypographyTone;
-  /** Rodzaj czcionki. Domyślnie "sans". */
+  /** Font family. Defaults to "sans". */
   family?: TypographyFamily;
-  /** Ucina jedną linię wielokropkiem. */
+  /** Truncates a single line with an ellipsis. */
   truncate?: boolean;
-  /** Etykieta pola. */
+  /** Field label. */
   children?: ReactNode;
 }
 
-/** Etykieta pola formularza — alias na Typography (label, sm, waga 500). */
+/** Form field label — an alias for Typography (label, sm, weight 500). */
 export function Label({
   tone,
   family,

@@ -1,5 +1,5 @@
-/* Creu InputOTP — rząd płaskich kwadracików z ramką (jak Input):
-   fokus wciska kostkę i zalewa ramkę akcentem. */
+/* Creu InputOTP — row of flat bordered squares (like Input):
+   focus presses the box inward and floods its border with the accent. */
 
 .creu-input-otp {
   display: inline-flex;

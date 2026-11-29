@@ -6,40 +6,40 @@ import './Entity.css';
 export type EntitySize = 'sm' | 'md';
 
 export interface EntityProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onClick'> {
-  /** Nazwa obiektu. */
+  /** Entity name. */
   name: ReactNode;
-  /** Typ albo nadpis — mały tekst nad nazwą, np. "Project". */
+  /** Type or kicker — small text above the name, e.g. "Project". */
   kicker?: ReactNode;
-  /** Ikona w kafliku; svg dostaje rozmiar i kolor z Entity. */
+  /** Icon inside the tile; the svg gets its size and color from Entity. */
   icon?: ReactNode;
-  /** Avatar zamiast ikony — renderowany bez kaflika, zwykle Avatar. */
+  /** Avatar instead of an icon — rendered without the tile, usually an Avatar. */
   avatar?: ReactNode;
-  /** Dopisek za nazwą, np. liczba elementów albo data. */
+  /** Note next to the name, e.g. an item count or a date. */
   meta?: ReactNode;
-  /** Slot akcji po prawej, np. IconButton z menu. */
+  /** Action slot on the right, e.g. an IconButton with a menu. */
   actions?: ReactNode;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: EntitySize;
-  /** Adres — cała encja staje się linkiem. */
+  /** URL — the whole entity becomes a link. */
   href?: string;
-  /** Klik — cała encja staje się klikalna. */
+  /** Click — the whole entity becomes clickable. */
   onClick?: MouseEventHandler<HTMLElement>;
-  /** Stan zaznaczenia — tryb kontrolowany (encja działa jak przełącznik). */
+  /** Selected state — controlled mode (the entity acts as a toggle). */
   selected?: boolean;
-  /** Stan początkowy — tryb niekontrolowany. */
+  /** Initial state — uncontrolled mode. */
   defaultSelected?: boolean;
-  /** Wywoływane po zmianie zaznaczenia. */
+  /** Called when the selection changes. */
   onSelectedChange?: (selected: boolean) => void;
-  /** Wyłącza interakcyjną encję. */
+  /** Disables the interactive entity. */
   disabled?: boolean;
-  /** Dostępna nazwa klikalnego obszaru. Domyślnie nazwa, gdy jest tekstem, albo "Open". */
+  /** Accessible name for the hit area. Defaults to the name when it is text, otherwise "Open". */
   actionLabel?: string;
 }
 
 /**
- * Entity — kompaktowa karta odniesienia do obiektu: ikona lub avatar, typ, nazwa,
- * meta, link albo akcje. Klikalna encja zostaje divem z rozciągniętym, niewidocznym
- * przyciskiem / linkiem, więc w `actions` mogą być inne przyciski.
+ * Entity — a compact reference card for an object: icon or avatar, type, name,
+ * meta, link or actions. A clickable entity stays a div with a stretched, invisible
+ * button / link on top, so `actions` can hold other buttons.
  */
 export const Entity = forwardRef<HTMLDivElement, EntityProps>(function Entity(
   {
@@ -81,7 +81,7 @@ export const Entity = forwardRef<HTMLDivElement, EntityProps>(function Entity(
     toggle();
   };
 
-  // Z tekstowej nazwy da się bezpiecznie zrobić etykietę; z elementu React nie.
+  // A text name can safely double as the label; a React element cannot.
   const label = actionLabel ?? (typeof name === 'string' ? name : 'Open');
 
   const classes = ['creu-entity', `creu-entity--${size}`];

@@ -8,46 +8,46 @@ import './Material.css';
 export type MaterialOrientation = 'horizontal' | 'vertical';
 
 export interface MaterialProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onSelect'> {
-  /** Nazwa pliku lub dokumentu. */
+  /** File or document name. */
   name: string;
-  /** Meta pod nazwą, np. typ, rozmiar i data. */
+  /** Meta below the name, e.g. type, size, and date. */
   meta?: ReactNode;
-  /** Ikona typu — domyślnie dokument. */
+  /** Type icon — a document by default. */
   icon?: ReactNode;
-  /** Krótka etykieta typu przy meta, np. "PDF". */
+  /** Short type label next to the meta, e.g. "PDF". */
   typeLabel?: string;
-  /** Układ: wiersz albo kafelek. Domyślnie "horizontal". */
+  /** Layout: row or tile. Defaults to "horizontal". */
   orientation?: MaterialOrientation;
-  /** Otwiera — pokazuje przycisk i wywołuje go po kliknięciu. */
+  /** Opens — shows a button and calls it on click. */
   onOpen?: () => void;
-  /** Pobiera — pokazuje przycisk i wywołuje go po kliknięciu. */
+  /** Downloads — shows a button and calls it on click. */
   onDownload?: () => void;
-  /** Usuwa — pokazuje krzyżyk i wywołuje go po kliknięciu. */
+  /** Removes — shows an X and calls it on click. */
   onRemove?: () => void;
-  /** Etykieta przycisku otwarcia. Domyślnie "Open". */
+  /** Open button label. Defaults to "Open". */
   openLabel?: string;
-  /** Etykieta przycisku pobrania. Domyślnie "Download". */
+  /** Download button label. Defaults to "Download". */
   downloadLabel?: string;
-  /** Etykieta krzyżyka. Domyślnie "Remove". */
+  /** X button label. Defaults to "Remove". */
   removeLabel?: string;
-  /** Własne akcje zamiast open / download / remove. */
+  /** Custom actions instead of open / download / remove. */
   actions?: ReactNode;
-  /** Stan zaznaczenia — tryb kontrolowany (klik w kartę przełącza). */
+  /** Selected state — controlled mode (clicking the card toggles it). */
   selected?: boolean;
-  /** Stan początkowy — tryb niekontrolowany. */
+  /** Initial state — uncontrolled mode. */
   defaultSelected?: boolean;
-  /** Wywoływane po zmianie zaznaczenia. */
+  /** Called after the selection changes. */
   onSelectedChange?: (selected: boolean) => void;
-  /** Dostępna nazwa klikalnego obszaru. Domyślnie "Select {name}". */
+  /** Accessible name for the clickable hit area. Defaults to "Select {name}". */
   selectLabel?: string;
-  /** Wyłącza kartę. */
+  /** Disables the card. */
   disabled?: boolean;
 }
 
 /**
- * Material — karta pliku lub dokumentu: kaflik z ikoną typu, nazwa, meta
- * i akcje open / download / remove. Selekcjonowalna: klik w kartę przełącza
- * stan (aria-pressed), a w rogu pojawia się znacznik wyboru.
+ * Material — file or document card: a tile with the type icon, the name, meta,
+ * and open / download / remove actions. Selectable: clicking the card toggles
+ * the state (aria-pressed), and a check mark appears in the corner.
  */
 export const Material = forwardRef<HTMLDivElement, MaterialProps>(function Material(
   {

@@ -5,15 +5,15 @@ import { lockScroll, unlockScroll, useDelayedUnmount } from './overlay';
 import './Backdrop.css';
 
 export interface BackdropProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onClose'> {
-  /** Czy warstwa jest widoczna — tryb w pełni kontrolowany. */
+  /** Whether the layer is visible — fully controlled mode. */
   open: boolean;
-  /** Wywoływane po kliknięciu w warstwę. */
+  /** Called when the layer is clicked. */
   onClose?: () => void;
-  /** Rozmywa stronę pod warstwą. Domyślnie false. */
+  /** Blurs the page behind the layer. Defaults to false. */
   blur?: boolean;
 }
 
-/** Backdrop — zaciemniająca warstwa zamykająca stronę; podstawa pod własne nakładki. */
+/** Backdrop — dimming layer that covers the page; a base for custom overlays. */
 export const Backdrop = function Backdrop({
   open,
   onClose,
@@ -21,7 +21,7 @@ export const Backdrop = function Backdrop({
   className,
   ...rest
 }: BackdropProps) {
-  // Strona pod warstwą nie scrolluje.
+  // The page behind the layer doesn't scroll.
   useEffect(() => {
     if (!open) return;
     lockScroll();

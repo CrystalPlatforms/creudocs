@@ -1,5 +1,5 @@
-/* Creu Attachment — płaski wiersz załącznika z ramką: dokument, nazwa,
-   rozmiar i krzyżyk z neumorficznym kliknięciem. */
+/* Creu Attachment — a flat bordered attachment row: document icon, name,
+   size and a close cross with a neumorphic press. */
 
 .creu-attachment {
   display: flex;
@@ -18,7 +18,7 @@
   opacity: 0.45;
 }
 
-/* Dokument — ikona Tabler w przygaszonym kolorze */
+/* Document — a Tabler icon in a muted color */
 .creu-attachment__doc {
   display: inline-flex;
   flex-shrink: 0;

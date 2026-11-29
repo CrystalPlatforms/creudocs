@@ -11,8 +11,7 @@ import {
 } from '@tabler/icons-react';
 import { Menubar } from '../creu';
 import type { MenubarMenu } from '../creu';
-
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
+import { iconProps } from './demo-helpers';
 
 const menus: MenubarMenu[] = [
   {

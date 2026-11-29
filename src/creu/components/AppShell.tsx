@@ -6,35 +6,35 @@ import './AppShell.css';
 export type AppShellSidebarSide = 'left' | 'right';
 
 export interface AppShellProps extends HTMLAttributes<HTMLDivElement> {
-  /** Pasek górny — zwykle AppBar (jego <header> to landmark banner) albo własny <header>. */
+  /** Top bar — usually AppBar (its <header> is the banner landmark) or a custom <header>. */
   header?: ReactNode;
-  /** Kolumna boczna — zwykle Sidebar (własny <aside> i <nav>) albo własny <nav> / <aside>. */
+  /** Side column — usually Sidebar (own <aside> and <nav>) or a custom <nav> / <aside>. */
   sidebar?: ReactNode;
-  /** Strona kolumny bocznej. Domyślnie "left". */
+  /** Side of the side column. Defaults to "left". */
   sidebarSide?: AppShellSidebarSide;
-  /** Szerokość kolumny bocznej w px; nie węższa niż szerokość samego Sidebara. Domyślnie 240. */
+  /** Side column width in px; never narrower than the Sidebar itself. Defaults to 240. */
   sidebarWidth?: number | string;
-  /** Nazwa paska górnego (aria-label) — dokładana do elementu slotu. */
+  /** Top bar name (aria-label) — applied to the slot element. */
   headerLabel?: string;
-  /** Nazwa nawigacji bocznej (aria-label) — dokładana do elementu slotu. */
+  /** Side navigation name (aria-label) — applied to the slot element. */
   sidebarLabel?: string;
-  /** Nazwa obszaru treści (aria-label). */
+  /** Content area name (aria-label). */
   mainLabel?: string;
-  /** Element obszaru treści. Domyślnie "main"; użyj "div", gdy powłoka jest osadzona w cudzym <main>. */
+  /** Content area element. Defaults to "main"; use "div" when the shell is nested inside another <main>. */
   mainAs?: ElementType;
-  /** Treść strony. */
+  /** Page content. */
   children?: ReactNode;
 }
 
-/** Dokłada aria-label do elementu slotu, jeśli jest elementem React (AppBar i Sidebar przyjmują go w rest). */
+/** Adds an aria-label to the slot element if it is a React element (AppBar and Sidebar accept it via rest). */
 const withLabel = (node: ReactNode, label?: string): ReactNode =>
   label && isValidElement<AriaAttributes>(node) ? cloneElement(node, { 'aria-label': label }) : node;
 
 /**
- * App Shell — szkielet strony: pasek górny, kolumna boczna i przewijany obszar treści.
- * Układ prowadzi CSS grid, więc sloty są opcjonalne i każda kombinacja ma sens.
- * Poniżej 680 px szerokości powłoki kolumna boczna przechodzi nad treść jako poziomy
- * pas (Sidebar) albo zwykły blok — bez nakładki i bez JS, więc nic nie wychodzi w poziomie.
+ * App Shell — page skeleton: top bar, side column, and a scrollable content area.
+ * The layout is driven by CSS grid, so the slots are optional and every combination makes sense.
+ * Below 680 px of shell width, the side column moves above the content as a horizontal
+ * band (Sidebar) or a plain block — no overlay and no JS, so nothing overflows horizontally.
  */
 export const AppShell = forwardRef<HTMLDivElement, AppShellProps>(function AppShell(
   {
@@ -53,7 +53,7 @@ export const AppShell = forwardRef<HTMLDivElement, AppShellProps>(function AppSh
   },
   ref,
 ) {
-  // Unia tagów nie typuje się prosto z jednym refem — rzutowanie jak w Item i Typography.
+  // Tag unions don't type cleanly with a single ref — cast, as in Item and Typography.
   const Main = (mainAs ?? 'main') as ElementType;
 
   const classes = ['creu-app-shell', `creu-app-shell--side-${sidebarSide}`];
@@ -68,8 +68,8 @@ export const AppShell = forwardRef<HTMLDivElement, AppShellProps>(function AppSh
 
   return (
     <div ref={ref} className={classes.join(' ')} style={shellStyle} {...rest}>
-      {/* Siatka siedzi we własnym elemencie: zapytanie kontenerowe sprawdza kontener-rodzica
-          (ten div), a element nie może pytać o własną szerokość. */}
+      {/* The grid lives in its own element: the container query checks the parent container
+          (this div), and an element cannot query its own width. */}
       <div className="creu-app-shell__frame">
         {header != null ? <div className="creu-app-shell__header">{withLabel(header, headerLabel)}</div> : null}
         {sidebar != null ? <div className="creu-app-shell__sidebar">{withLabel(sidebar, sidebarLabel)}</div> : null}

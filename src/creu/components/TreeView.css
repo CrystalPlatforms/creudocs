@@ -1,6 +1,6 @@
-/* Creu Tree View — drzewo z rozwijanymi gałęziami. Węzeł aktywny dostaje
-   miękkie tło akcentu, hover pokazuje obramowanie (wzorzec bordered),
-   chevron gałęzi obraca się przy rozwinięciu. */
+/* Creu Tree View — a tree with expandable branches. The active node gets
+   a soft accent background, hover shows a border (the bordered pattern),
+   and a branch's chevron rotates when expanded. */
 
 .creu-tree {
   display: flex;
@@ -27,7 +27,7 @@
   gap: 8px;
   width: 100%;
   padding: 6px 10px;
-  padding-inline-start: 10px; /* nadpisywane inline wg głębokości zagnieżdżenia */
+  padding-inline-start: 10px; /* overridden inline by nesting depth */
   box-sizing: border-box;
   border: 1px solid transparent;
   border-radius: var(--creu-radius-sm);

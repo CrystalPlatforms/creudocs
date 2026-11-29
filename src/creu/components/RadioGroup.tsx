@@ -6,13 +6,13 @@ export type RadioSize = 'sm' | 'md';
 export type RadioOrientation = 'vertical' | 'horizontal';
 
 interface RadioGroupContextValue {
-  /** Wspólna nazwa natywnych radio — daje nawigację strzałkami za darmo. */
+  /** Shared name for the native radios — arrow-key navigation for free. */
   name: string;
-  /** Aktualnie wybrana wartość. */
+  /** Currently selected value. */
   value: string | null;
-  /** Zmiana wyboru z poziomu grupy. */
+  /** Changes the selection from the group. */
   setValue: (value: string) => void;
-  /** Rozmiar przekazywany Radio wewnątrz grupy. */
+  /** Size passed to Radio components inside the group. */
   size: RadioSize;
 }
 
@@ -24,24 +24,24 @@ const sizeClass: Record<RadioSize, string> = {
 };
 
 export interface RadioGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
-  /** Wybrana wartość — tryb kontrolowany. */
+  /** Selected value — controlled mode. */
   value?: string;
-  /** Wartość początkowa — tryb niekontrolowany. */
+  /** Initial value — uncontrolled mode. */
   defaultValue?: string;
-  /** Wywoływane po zmianie wyboru. */
+  /** Called after the selection changes. */
   onValueChange?: (value: string) => void;
-  /** Rozmiar. Domyślnie "md". */
+  /** Size. Defaults to "md". */
   size?: RadioSize;
-  /** Kierunek układu opcji. Domyślnie "vertical". */
+  /** Direction of the option layout. Defaults to "vertical". */
   orientation?: RadioOrientation;
-  /** Etykieta grupy dla czytników ekranu. */
+  /** Group label for screen readers. */
   'aria-label'?: string;
-  /** Opcje — zwykle Radio. */
+  /** Options — usually Radio. */
   children?: ReactNode;
 }
 
-/** Grupa radio — trzyma wybór w jednym miejscu i rozdaje go Radio przez kontekst.
- *  Opcje współdzielą natywną nazwę, więc strzałki przełączają je bez dodatkowego JS. */
+/** Radio group — keeps the selection in one place and hands it to Radio components via context.
+ *  Options share a native name, so arrow keys switch them with no extra JS. */
 export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup(
   { value, defaultValue, onValueChange, size = 'md', orientation = 'vertical', className, children, ...rest },
   ref,
@@ -81,13 +81,13 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
 });
 
 export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'type' | 'checked'> {
-  /** Wartość opcji — unikalna wewnątrz grupy. */
+  /** Option value — unique within the group. */
   value: string;
-  /** Etykieta opcji. */
+  /** Option label. */
   children?: ReactNode;
 }
 
-/** Pojedyncza opcja — wymaga RadioGroup po rodzicu. */
+/** A single option — requires a RadioGroup parent. */
 export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
   { value, disabled, className, children, ...rest },
   ref,

@@ -1,5 +1,5 @@
-/* Creu Dropdown Menu — wyzwalacz + rozwijana lista opcji.
-   Wzorzec stanów jak w Button: spoczynek bez cienia → hover z obramowaniem → klik wciśnięty. */
+/* Creu Dropdown Menu — trigger + expandable list of options.
+   State pattern as in Button: rest without shadow → hover with border → click pressed in. */
 
 .creu-dropdown {
   position: relative;
@@ -35,13 +35,13 @@
   font-size: var(--creu-text-lg);
 }
 
-/* bordered — wariant domyślny */
+/* bordered — default variant */
 .creu-dropdown--bordered:hover,
 .creu-dropdown--open {
   border-color: var(--creu-border-strong);
 }
 
-/* plain — sam tekst, reaguje jak plain w Button */
+/* plain — text only, reacts like plain in Button */
 .creu-dropdown--plain {
   background: transparent;
 }
@@ -51,7 +51,7 @@
   background: var(--creu-accent-soft);
 }
 
-/* accent — główna akcja wypełniona zielenią Creu */
+/* accent — primary action filled with Creu green */
 .creu-dropdown--accent {
   background: var(--creu-accent);
   color: var(--creu-accent-fg);
@@ -62,7 +62,7 @@
   background: var(--creu-accent-hover);
 }
 
-/* destructive — akcja krytyczna */
+/* destructive — critical action */
 .creu-dropdown--destructive {
   color: var(--creu-destructive);
 }
@@ -72,7 +72,7 @@
   border-color: color-mix(in srgb, var(--creu-destructive) 45%, transparent);
 }
 
-/* Wyzwalacz */
+/* Trigger */
 .creu-dropdown__trigger {
   display: inline-flex;
   align-items: center;
@@ -178,7 +178,7 @@
   transform-origin: bottom;
 }
 
-/* Pozycje — pełne pasy wypełniające menu od krawędzi do krawędzi */
+/* Items — full-width bands filling the menu from edge to edge */
 .creu-dropdown__item {
   display: flex;
   align-items: center;
@@ -189,7 +189,7 @@
   background: transparent;
   color: var(--creu-fg);
   font: inherit;
-  /* normal zamiast 1 — line-height 1 obcina ogonki liter (g, j, p) */
+  /* normal instead of 1 — line-height 1 clips letter descenders (g, j, p) */
   line-height: normal;
   text-align: left;
   white-space: nowrap;
@@ -230,7 +230,7 @@
   height: 16px;
 }
 
-/* Separator — pozioma linia nad pozycją z flagą divider */
+/* Separator — horizontal line above the item with the divider flag */
 .creu-dropdown__separator {
   height: 1px;
   background: color-mix(in srgb, currentColor 20%, transparent);

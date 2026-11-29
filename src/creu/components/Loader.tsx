@@ -2,13 +2,13 @@ import type { HTMLAttributes } from 'react';
 import './Loader.css';
 
 export interface LoaderProps extends HTMLAttributes<HTMLSpanElement> {
-  /** Średnica ładowania. Domyślnie "md". */
+  /** Spinner diameter. Defaults to "md". */
   size?: 'sm' | 'md' | 'lg';
-  /** Dostępna nazwa dla czytników ekranu. Domyślnie "Loading". */
+  /** Accessible name for screen readers. Defaults to "Loading". */
   'aria-label'?: string;
 }
 
-/** Loader — wirujące kropki (jak w przycisku w stanie loading). */
+/** Loader — spinning dots (like in a button's loading state). */
 export const Loader = function Loader({
   size = 'md',
   'aria-label': ariaLabel = 'Loading',

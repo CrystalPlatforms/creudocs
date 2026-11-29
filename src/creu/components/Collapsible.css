@@ -1,7 +1,7 @@
-/* Creu Collapsible — wyzwalacz (przycisk w stylu wiersza) i treść rozwijana.
-   Animacja: panel jest siatką o jednym wierszu 0fr → 1fr; wewnętrzny blok ma
-   overflow: hidden, więc nic nie wystaje. Widoczność przechodzi dyskretnie
-   na końcu zwijania, więc zamknięta treść znika też z klawiatury i czytników. */
+/* Creu Collapsible — a trigger (a row-style button) and expandable content.
+   Animation: the panel is a grid with a single row 0fr → 1fr; the inner block has
+   overflow: hidden, so nothing sticks out. Visibility flips discreetly
+   at the end of the collapse, so closed content also disappears from keyboard and screen readers. */
 
 .creu-collapsible {
   display: flex;
@@ -19,7 +19,7 @@
   background: var(--creu-surface);
 }
 
-/* Wyzwalacz — wzorzec Creu: spoczynek → hover podnosi → klik wciska */
+/* Trigger — the Creu pattern: rest → hover raises → click presses */
 .creu-collapsible__trigger {
   display: flex;
   align-items: center;
@@ -106,12 +106,12 @@
   transform: rotate(180deg);
 }
 
-/* Plus obrócony o 45° wygląda jak krzyżyk „zamknij”. */
+/* The plus rotated 45° reads as a "close" cross. */
 .creu-collapsible__trigger--plus[data-state="open"] .creu-collapsible__indicator {
   transform: rotate(45deg);
 }
 
-/* Panel — wiersz siatki 0fr → 1fr; widoczność dyskretnie na końcu przejścia */
+/* Panel — grid row 0fr → 1fr; visibility flips discreetly at the end of the transition */
 .creu-collapsible__panel {
   display: grid;
   grid-template-rows: 0fr;

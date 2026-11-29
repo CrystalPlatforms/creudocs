@@ -15,9 +15,9 @@ const DIVISIONS = [
 const formatter = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
 
 export interface RelativeTimeProps extends HTMLAttributes<HTMLTimeElement> {
-  /** Data i czas odniesienia — obiekt Date albo to, co przyjmuje new Date(). */
+  /** Reference date and time — a Date object or anything new Date() accepts. */
   date: Date | string | number;
-  /** Odświeża wyświetlaną wartość w tle (co 30 s). Domyślnie true. */
+  /** Refreshes the displayed value in the background (every 30 s). Defaults to true. */
   live?: boolean;
 }
 
@@ -33,7 +33,7 @@ function formatRelative(target: Date, now: Date): string {
   return formatter.format(Math.round(duration), 'year');
 }
 
-/** Czas względny — "2 minutes ago", "in 3 hours"; opcjonalnie żywy i odświeżany. */
+/** Relative time — "2 minutes ago", "in 3 hours"; optionally live and self-refreshing. */
 export function RelativeTime({
   date,
   live = true,

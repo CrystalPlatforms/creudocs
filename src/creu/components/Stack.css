@@ -1,5 +1,5 @@
-/* Creu Stack — układ w jednym kierunku. Dzieci dostają min-width: 0, żeby tekst
-   w flexie mógł się kurczyć (inaczej minimalna szerokość treści rozpycha kontener). */
+/* Creu Stack — layout in a single direction. Children get min-width: 0 so text
+   inside flex can shrink (otherwise the content's minimum width pushes the container out). */
 
 .creu-stack {
   --creu-stack-gap: var(--creu-space-md);
@@ -101,12 +101,12 @@
   justify-content: space-between;
 }
 
-/* Dzieci mogą się kurczyć do zera — ucina je dopiero overflow ustawiony na dziecku. */
+/* Children can shrink to zero — only overflow set on a child clips them. */
 .creu-stack > * {
   min-width: 0;
 }
 
-/* Separator rozciąga się na całą wysokość wiersza, także gdy wyrównanie nie jest stretch. */
+/* The divider stretches across the full row height, even when alignment isn't stretch. */
 .creu-stack__divider {
   display: flex;
   flex: none;

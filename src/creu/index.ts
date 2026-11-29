@@ -1,6 +1,6 @@
 import './tokens.css';
 
-export { Button, ButtonGroupContext } from './components/Button';
+export { Button } from './components/Button';
 export type {
   ButtonProps,
   ButtonVariant,
@@ -26,7 +26,7 @@ export { FloatingActionButton } from './components/FloatingActionButton';
 export type { FloatingActionButtonProps } from './components/FloatingActionButton';
 export { Toggle } from './components/Toggle';
 export type { ToggleProps } from './components/Toggle';
-export { ToggleGroup, ToggleGroupContext } from './components/ToggleGroup';
+export { ToggleGroup } from './components/ToggleGroup';
 export type { ToggleGroupProps, ToggleGroupType } from './components/ToggleGroup';
 export { Badge } from './components/Badge';
 export type { BadgeProps, BadgeVariant, BadgeSize } from './components/Badge';
@@ -216,7 +216,7 @@ export { Trace } from './components/Trace';
 export type { TraceProps, TraceStep, TraceStatus } from './components/Trace';
 export { Questionnaire } from './components/Questionnaire';
 export type { QuestionnaireProps, QuestionnaireItem, QuestionnaireType } from './components/Questionnaire';
-export { Avatar, AvatarGroup, getInitials } from './components/Avatar';
+export { Avatar, AvatarGroup } from './components/Avatar';
 export type {
   AvatarProps,
   AvatarGroupProps,

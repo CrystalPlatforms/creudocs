@@ -7,8 +7,7 @@ import {
 } from '@tabler/icons-react';
 import { Menu } from '../creu';
 import type { MenuOption } from '../creu';
-
-const iconProps = { size: 16, stroke: 1.75, 'aria-hidden': true } as const;
+import { iconProps } from './demo-helpers';
 
 const docOptions: MenuOption[] = [
   { value: 'rename', label: 'Rename', icon: <IconEdit {...iconProps} />, shortcut: '⌘R' },

@@ -1,7 +1,7 @@
-/* Creu Timeline — uporządkowana lista zdarzeń: znacznik po lewej, łącznik do
-   następnego znacznika, treść po prawej. Stan niesie glif (ptaszek, kropka,
-   trójkąt, pusty okrąg), kolor jest tylko wsparciem. Wersja pozioma układa
-   zdarzenia w rząd z łącznikiem nad treścią. */
+/* Creu Timeline — an ordered list of events: marker on the left, connector to
+   the next marker, content on the right. The state is carried by the glyph
+   (checkmark, dot, triangle, empty circle), color is only support. The horizontal
+   variant lays events out in a row with the connector above the content. */
 
 .creu-timeline {
   --creu-timeline-marker: 24px;
@@ -42,7 +42,7 @@
   padding-left: calc(var(--creu-timeline-marker) + var(--creu-timeline-gap));
 }
 
-/* Znacznik */
+/* Marker */
 .creu-timeline__marker {
   position: absolute;
   top: 0;
@@ -62,19 +62,19 @@
   height: var(--creu-timeline-glyph);
 }
 
-/* pending — pusty okrąg */
+/* pending — empty circle */
 .creu-timeline__item--pending .creu-timeline__marker {
   border: 2px solid var(--creu-border-strong);
   background: var(--creu-surface);
 }
 
-/* done — wypełniony akcentem z ptaszkiem */
+/* done — accent fill with a checkmark */
 .creu-timeline__item--done .creu-timeline__marker {
   background: var(--creu-accent);
   color: var(--creu-accent-fg);
 }
 
-/* current — obwódka akcentu, pierścień i kropka (kropka tylko bez własnej ikony) */
+/* current — accent border, ring and dot (the dot only when there's no custom icon) */
 .creu-timeline__item--current .creu-timeline__marker {
   border: 2px solid var(--creu-accent);
   background: var(--creu-surface);
@@ -89,14 +89,14 @@
   background: var(--creu-accent);
 }
 
-/* error — miękki czerwony z trójkątem */
+/* error — soft red with a triangle */
 .creu-timeline__item--error .creu-timeline__marker {
   border: 2px solid color-mix(in srgb, var(--creu-destructive) 45%, transparent);
   background: color-mix(in srgb, var(--creu-destructive) 12%, transparent);
   color: var(--creu-destructive);
 }
 
-/* Łącznik — od znacznika do znacznika następnego zdarzenia */
+/* Connector — from the marker to the next event's marker */
 .creu-timeline__connector {
   position: absolute;
   top: calc(var(--creu-timeline-marker) + 4px);
@@ -119,7 +119,7 @@
   display: none;
 }
 
-/* Treść */
+/* Content */
 .creu-timeline__content {
   min-width: 0;
 }
@@ -164,7 +164,7 @@
   margin-top: 8px;
 }
 
-/* Poziomo — znaczniki w rzędzie, treść pod nimi */
+/* Horizontal — markers in a row, content below them */
 .creu-timeline--horizontal {
   flex-direction: row;
   gap: var(--creu-timeline-item-gap);

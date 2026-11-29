@@ -4,39 +4,39 @@ import { Kbd } from './Kbd';
 import { IconSearch } from './icons';
 import './CommandMenu.css';
 
-/** Jedna komenda w palecie. */
+/** A single command in the palette. */
 export interface CommandItem {
-  /** Unikalna wartość przekazywana do onSelect. */
+  /** Unique value passed to onSelect. */
   value: string;
-  /** Tekst komendy. */
+  /** Command text. */
   label: string;
-  /** Element przed tekstem, np. ikona. */
+  /** Element before the text, e.g. an icon. */
   icon?: ReactNode;
-  /** Skrót klawiszowy renderowany komponentem Kbd. */
+  /** Keyboard shortcut rendered with the Kbd component. */
   shortcut?: string;
-  /** Dodatkowe słowa uwzględniane przy wyszukiwaniu. */
+  /** Extra words included when searching. */
   keywords?: string;
-  /** Pozycja krytyczna — czerwony tekst. */
+  /** Destructive entry — red text. */
   destructive?: boolean;
 }
 
 export interface CommandMenuProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onSelect'> {
-  /** Czy paleta jest otwarta — tryb w pełni kontrolowany. */
+  /** Whether the palette is open — fully controlled mode. */
   open: boolean;
-  /** Wywoływane przy żądaniu zamknięcia (Escape, klik w tło, wybór komendy). */
+  /** Called when closing is requested (Escape, backdrop click, command selection). */
   onClose: () => void;
-  /** Lista komend. */
+  /** List of commands. */
   commands: CommandItem[];
-  /** Wywoływane po wybraniu komendy. */
+  /** Called after a command is chosen. */
   onSelect?: (command: CommandItem) => void;
-  /** Placeholder pola wyszukiwania. Domyślnie "Type a command or search…". */
+  /** Search field placeholder. Defaults to "Type a command or search…". */
   placeholder?: string;
-  /** Etykieta okna dla czytników ekranu. Domyślnie "Command menu". */
+  /** Window label for screen readers. Defaults to "Command menu". */
   'aria-label'?: string;
   className?: string;
 }
 
-/** Paleta komend (Cmd+K) — pole wyszukiwania nad filtrowaną listą akcji. */
+/** Command palette (Cmd+K) — a search field above a filtered list of actions. */
 export const CommandMenu = function CommandMenu({
   open,
   onClose,
@@ -53,7 +53,7 @@ export const CommandMenu = function CommandMenu({
   const [activeIndex, setActiveIndex] = useState(0);
   const listId = useId();
 
-  // Reset przy każdym otwarciu: pusta fraza, fokus w polu.
+  // Reset on every open: empty query, focus in the field.
   useEffect(() => {
     if (!open) return;
     setQuery('');
@@ -69,7 +69,7 @@ export const CommandMenu = function CommandMenu({
   });
   const safeIndex = Math.min(activeIndex, Math.max(results.length - 1, 0));
 
-  // Po zafeiltrowaniu aktywny wynik musi nadal istnieć.
+  // After filtering, the active result must still exist.
   useEffect(() => {
     setActiveIndex(0);
   }, [normalized]);

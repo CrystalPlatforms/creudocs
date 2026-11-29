@@ -1,5 +1,5 @@
-/* Creu Pagination — pasek stron ze strzałkami i wielokropkiem.
-   Bieżąca strona jest wciśnięta (inset) i podświetlona akcentem. */
+/* Creu Pagination — page bar with arrows and an ellipsis.
+   The current page is pressed in (inset) and highlighted with the accent. */
 
 .creu-pagination {
   display: inline-flex;
@@ -36,7 +36,7 @@
     box-shadow var(--creu-duration-fast) var(--creu-ease);
 }
 
-/* Wzorzec bordered: hover z obramowaniem */
+/* bordered pattern: hover with border */
 .creu-pagination__page:hover:not(:disabled) {
   color: var(--creu-fg);
   border-color: var(--creu-border-strong);
@@ -53,7 +53,7 @@
   outline-offset: -2px;
 }
 
-/* Bieżąca strona — wciśnięta, akcent */
+/* Current page — pressed in, accent */
 .creu-pagination__page--current {
   border-color: var(--creu-border);
   background: var(--creu-surface-raised);
@@ -86,8 +86,8 @@
   cursor: not-allowed;
 }
 
-/* Wielokropek ma tę samą szerokość slotu co przycisk strony — dzięki temu
-   pasek nie zmienia szerokości między układami i strzałki nie skaczą. */
+/* The ellipsis has the same slot width as a page button — thanks to this
+   the bar keeps its width across layouts and the arrows do not jump. */
 .creu-pagination__dots {
   display: inline-flex;
   align-items: center;
