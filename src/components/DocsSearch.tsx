@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  IconArrowLeft,
   IconBook,
   IconHistory,
   IconLicense,
@@ -76,6 +77,13 @@ export default function DocsSearch({ onNavigate }: DocsSearchProps) {
 
   return (
     <>
+      <IconButton
+        label="Back to the landing page"
+        title="Back to the landing page"
+        onClick={() => onNavigate('/')}
+      >
+        <IconArrowLeft {...iconProps} />
+      </IconButton>
       <IconButton
         className="docs-search-trigger"
         label="Search components"
