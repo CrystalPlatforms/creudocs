@@ -97,10 +97,58 @@ function findChrome() {
       return { bin: candidate, version: probe.stdout.trim() };
     }
   }
-  throw new Error(
-    'Google Chrome for Testing not found. Install it or point CHROME_PATH at the binary, e.g.:\n'
-    + `  CHROME_PATH="${PINNED_CHROME}" npm run prerender`,
+  // No local Chrome (e.g. a CI machine like Cloudflare Pages): download the
+  // small headless shell instead. Cached per machine, one download total.
+  console.log('Local Chrome not found — downloading chrome-headless-shell…');
+  const cacheDir = path.join(process.cwd(), 'node_modules', '.cache', 'chrome-headless-shell');
+  const install = spawnSync(
+    'npx',
+    ['-y', '@puppeteer/browsers', 'install', 'chrome-headless-shell@stable', '--path', cacheDir],
+    { encoding: 'utf8', timeout: 300000, stdio: ['ignore', 'pipe', 'inherit'] },
   );
+  if (install.status !== 0) {
+    throw new Error(
+      'chrome-headless-shell download failed. Install Google Chrome for Testing locally '
+      + `or point CHROME_PATH at a binary:\n  CHROME_PATH="${PINNED_CHROME}" npm run prerender`,
+    );
+  }
+  const match = install.stdout.match(/chrome-headless-shell@[\d.]+ ([^\s]+)/);
+  const bin = match
+    ? match[1]
+    : findFileSync(cacheDir, 'chrome-headless-shell');
+  const probe = spawnSync(bin, ['--version'], { encoding: 'utf8', timeout: 15000 });
+  if (!bin || probe.status !== 0) {
+    throw new Error('chrome-headless-shell downloaded, but the binary did not respond to --version.');
+  }
+  return { bin, version: probe.stdout.trim() };
+}
+
+/** Recursive filename search (no glob dependency) — first hit wins. */
+function findFileSync(rootDir, filename) {
+  const stack = [rootDir];
+  while (stack.length > 0) {
+    const dir = stack.pop();
+    let names;
+    try {
+      names = fs.readdirSync(dir, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+    for (const entry of names) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        stack.push(full);
+      } else if (entry.name === filename) {
+        try {
+          fs.accessSync(full, fs.constants.X_OK);
+          return full;
+        } catch {
+          return full;
+        }
+      }
+    }
+  }
+  return null;
 }
 
 // Static server over dist/. During prerender, paths without a file yet fall
