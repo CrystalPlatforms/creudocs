@@ -1,0 +1,138 @@
+/* Creu Grid — siatka CSS. Szablon kolumn ustawia komponent (liczba albo auto-fill
+   z minimalną szerokością). Elementy mają min-width: 0, więc długi tekst nie rozpycha siatki.
+   Span jest przycinany do faktycznej liczby kolumn (--creu-grid-cols): bez tego siatka
+   doprowadziłaby niejawną kolumnę i wychodziła poza kontener na wąskich ekranach. */
+
+.creu-grid {
+  --creu-grid-gap: var(--creu-space-md);
+
+  display: grid;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  column-gap: var(--creu-grid-col, var(--creu-grid-gap));
+  row-gap: var(--creu-grid-row, var(--creu-grid-gap));
+  align-items: stretch;
+  justify-content: start;
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+}
+
+.creu-grid--gap-none {
+  --creu-grid-gap: 0px;
+}
+
+.creu-grid--gap-xs {
+  --creu-grid-gap: var(--creu-space-xs);
+}
+
+.creu-grid--gap-sm {
+  --creu-grid-gap: var(--creu-space-sm);
+}
+
+.creu-grid--gap-lg {
+  --creu-grid-gap: var(--creu-space-lg);
+}
+
+.creu-grid--gap-xl {
+  --creu-grid-gap: var(--creu-space-xl);
+}
+
+.creu-grid--gap-2xl {
+  --creu-grid-gap: var(--creu-space-2xl);
+}
+
+.creu-grid--col-none {
+  --creu-grid-col: 0px;
+}
+
+.creu-grid--col-xs {
+  --creu-grid-col: var(--creu-space-xs);
+}
+
+.creu-grid--col-sm {
+  --creu-grid-col: var(--creu-space-sm);
+}
+
+.creu-grid--col-lg {
+  --creu-grid-col: var(--creu-space-lg);
+}
+
+.creu-grid--col-xl {
+  --creu-grid-col: var(--creu-space-xl);
+}
+
+.creu-grid--col-2xl {
+  --creu-grid-col: var(--creu-space-2xl);
+}
+
+.creu-grid--row-none {
+  --creu-grid-row: 0px;
+}
+
+.creu-grid--row-xs {
+  --creu-grid-row: var(--creu-space-xs);
+}
+
+.creu-grid--row-sm {
+  --creu-grid-row: var(--creu-space-sm);
+}
+
+.creu-grid--row-lg {
+  --creu-grid-row: var(--creu-space-lg);
+}
+
+.creu-grid--row-xl {
+  --creu-grid-row: var(--creu-space-xl);
+}
+
+.creu-grid--row-2xl {
+  --creu-grid-row: var(--creu-space-2xl);
+}
+
+.creu-grid--align-start {
+  align-items: start;
+}
+
+.creu-grid--align-center {
+  align-items: center;
+}
+
+.creu-grid--align-end {
+  align-items: end;
+}
+
+.creu-grid--align-stretch {
+  align-items: stretch;
+}
+
+.creu-grid--justify-start {
+  justify-content: start;
+}
+
+.creu-grid--justify-center {
+  justify-content: center;
+}
+
+.creu-grid--justify-end {
+  justify-content: end;
+}
+
+.creu-grid--justify-between {
+  justify-content: space-between;
+}
+
+.creu-grid__item {
+  min-width: 0;
+}
+
+/* min() daje liczbę całkowitą, więc wartość jest poprawna dla span; zapas 12 pokrywa pierwszą klatkę. */
+.creu-grid__item[data-span] {
+  grid-column: span min(var(--creu-grid-span), var(--creu-grid-cols, 12));
+}
+
+.creu-grid__item--full {
+  grid-column: 1 / -1;
+}

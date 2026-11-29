@@ -124,7 +124,7 @@ export default function ToastPage() {
             Push 5 with limit 5
           </Button>
         </div>
-        <p className="docs-note">At most three toasts are visible (limit prop, default 3); the rest wait behind and slide forward as the front ones dismiss. The pile takes the limit of its newest toast. Drag a toast right or down to dismiss it, or press Escape.</p>
+        <p className="docs-note">At most three toasts are visible (limit prop, default 3); the rest wait behind and slide forward as the front ones dismiss. The pile takes the limit of its newest toast. Hover the pile or Tab into it: the three newest open up and a fourth shows above them, half-faded into the background, hinting that more are waiting. Drag a toast right or down to dismiss it, or press Escape.</p>
       </section>
 
       {toasts.map((toast) => (

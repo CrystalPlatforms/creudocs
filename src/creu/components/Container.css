@@ -1,0 +1,55 @@
+/* Creu Container — wyśrodkowana kolumna o ograniczonej szerokości.
+   Odstęp poziomy jest częścią szerokości (border-box), więc wąskie ekrany nie
+   potrzebują osobnego kroku. */
+
+.creu-container {
+  --creu-container-max: 760px;
+  --creu-container-pad: var(--creu-space-md);
+
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--creu-container-max);
+  margin: 0 auto;
+  padding-inline: var(--creu-container-pad);
+}
+
+.creu-container--sm {
+  --creu-container-max: 480px;
+}
+
+.creu-container--lg {
+  --creu-container-max: 1040px;
+}
+
+.creu-container--xl {
+  --creu-container-max: 1280px;
+}
+
+.creu-container--full {
+  --creu-container-max: none;
+}
+
+.creu-container--pad-none {
+  --creu-container-pad: 0px;
+}
+
+.creu-container--pad-xs {
+  --creu-container-pad: var(--creu-space-xs);
+}
+
+.creu-container--pad-sm {
+  --creu-container-pad: var(--creu-space-sm);
+}
+
+.creu-container--pad-lg {
+  --creu-container-pad: var(--creu-space-lg);
+}
+
+.creu-container--pad-xl {
+  --creu-container-pad: var(--creu-space-xl);
+}
+
+.creu-container--pad-2xl {
+  --creu-container-pad: var(--creu-space-2xl);
+}

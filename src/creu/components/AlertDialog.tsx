@@ -23,6 +23,8 @@ export interface AlertDialogProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   onConfirm?: () => void;
   /** Akcja krytyczna — czerwony przycisk potwierdzenia. Domyślnie true. */
   destructive?: boolean;
+  /** Blokuje przycisk potwierdzenia, np. do czasu wpisania frazy. */
+  confirmDisabled?: boolean;
   /** Rozmiar okna. Domyślnie "sm". */
   size?: DialogSize;
   /** Etykieta okna dla czytników ekranu. Domyślnie "Alert". */
@@ -39,6 +41,7 @@ export const AlertDialog = function AlertDialog({
   cancelLabel = 'Cancel',
   onConfirm,
   destructive = true,
+  confirmDisabled = false,
   size = 'sm',
   'aria-label': ariaLabel = 'Alert',
   className,
@@ -55,7 +58,6 @@ export const AlertDialog = function AlertDialog({
     if (!open) return;
     restoreFocusRef.current = document.activeElement as HTMLElement | null;
     lockScroll();
-    requestAnimationFrame(() => cancelRef.current?.focus());
     return () => {
       unlockScroll();
       restoreFocusRef.current?.focus();
@@ -64,6 +66,13 @@ export const AlertDialog = function AlertDialog({
 
   const mounted = useDelayedUnmount(open);
   const closing = mounted && !open;
+
+  // Panel pojawia się w DOM dopiero w kolejnym renderze (useDelayedUnmount), więc fokus
+  // na Anuluj idzie stąd, a nie z efektu [open] — tam rAF trafiał jeszcze na pusty ref.
+  useEffect(() => {
+    if (!open || !mounted) return;
+    cancelRef.current?.focus();
+  }, [open, mounted]);
 
   if (!mounted) return null;
 
@@ -112,6 +121,7 @@ export const AlertDialog = function AlertDialog({
             variant={destructive ? 'destructive' : 'accent'}
             size="sm"
             onClick={confirm}
+            disabled={confirmDisabled}
           >
             {confirmLabel}
           </Button>

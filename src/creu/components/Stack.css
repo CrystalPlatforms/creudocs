@@ -1,0 +1,114 @@
+/* Creu Stack — układ w jednym kierunku. Dzieci dostają min-width: 0, żeby tekst
+   w flexie mógł się kurczyć (inaczej minimalna szerokość treści rozpycha kontener). */
+
+.creu-stack {
+  --creu-stack-gap: var(--creu-space-md);
+
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  gap: var(--creu-stack-gap);
+  align-items: stretch;
+  justify-content: flex-start;
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+}
+
+.creu-stack--row {
+  flex-direction: row;
+}
+
+.creu-stack--row-reverse {
+  flex-direction: row-reverse;
+}
+
+.creu-stack--column {
+  flex-direction: column;
+}
+
+.creu-stack--column-reverse {
+  flex-direction: column-reverse;
+}
+
+.creu-stack--wrap {
+  flex-wrap: wrap;
+}
+
+.creu-stack--list {
+  list-style: none;
+}
+
+.creu-stack--gap-none {
+  --creu-stack-gap: 0px;
+}
+
+.creu-stack--gap-xs {
+  --creu-stack-gap: var(--creu-space-xs);
+}
+
+.creu-stack--gap-sm {
+  --creu-stack-gap: var(--creu-space-sm);
+}
+
+.creu-stack--gap-lg {
+  --creu-stack-gap: var(--creu-space-lg);
+}
+
+.creu-stack--gap-xl {
+  --creu-stack-gap: var(--creu-space-xl);
+}
+
+.creu-stack--gap-2xl {
+  --creu-stack-gap: var(--creu-space-2xl);
+}
+
+.creu-stack--align-start {
+  align-items: flex-start;
+}
+
+.creu-stack--align-center {
+  align-items: center;
+}
+
+.creu-stack--align-end {
+  align-items: flex-end;
+}
+
+.creu-stack--align-stretch {
+  align-items: stretch;
+}
+
+.creu-stack--align-baseline {
+  align-items: baseline;
+}
+
+.creu-stack--justify-start {
+  justify-content: flex-start;
+}
+
+.creu-stack--justify-center {
+  justify-content: center;
+}
+
+.creu-stack--justify-end {
+  justify-content: flex-end;
+}
+
+.creu-stack--justify-between {
+  justify-content: space-between;
+}
+
+/* Dzieci mogą się kurczyć do zera — ucina je dopiero overflow ustawiony na dziecku. */
+.creu-stack > * {
+  min-width: 0;
+}
+
+/* Separator rozciąga się na całą wysokość wiersza, także gdy wyrównanie nie jest stretch. */
+.creu-stack__divider {
+  display: flex;
+  flex: none;
+  align-self: stretch;
+}

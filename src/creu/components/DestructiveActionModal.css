@@ -1,0 +1,21 @@
+/* Creu Destructive Action Modal — AlertDialog z trybem „wpisz, aby potwierdzić”.
+   Pole leży w treści okna (span blokowy, bo treść AlertDialogu to akapit);
+   etykieta niesie frazę, więc nie potrzebuje osobnego opisu. */
+
+.creu-destructive-action__confirm {
+  display: block;
+  margin-top: 12px;
+}
+
+.creu-destructive-action__label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--creu-fg);
+  font-size: var(--creu-text-sm);
+  line-height: 1.45;
+}
+
+.creu-destructive-action__label > strong {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}

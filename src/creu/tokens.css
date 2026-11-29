@@ -70,6 +70,15 @@
   --creu-text-3xl: 24px;
   --creu-text-4xl: 30px;
 
+  /* Odstępy — skala dla komponentów układu (Box, Container, Grid, Stack, Masonry).
+     sm / md / lg pokrywają się z paddingiem Card, żeby te same nazwy dawały ten sam px. */
+  --creu-space-xs: 8px;
+  --creu-space-sm: 12px;
+  --creu-space-md: 16px;
+  --creu-space-lg: 24px;
+  --creu-space-xl: 32px;
+  --creu-space-2xl: 48px;
+
   /* Ruch */
   --creu-ease: cubic-bezier(0.4, 0, 0.2, 1);
   --creu-ease-out: cubic-bezier(0.23, 1, 0.32, 1);

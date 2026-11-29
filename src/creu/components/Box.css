@@ -1,0 +1,73 @@
+/* Creu Box — generyczny blok: odstęp, powierzchnia, promień. Powierzchnie jak w Card;
+   Obramowanie ma zerową grubość w spoczynku, więc włączenie go nie zmienia rozmiaru. */
+
+.creu-box {
+  --creu-box-pad: var(--creu-space-md);
+  --creu-box-radius: var(--creu-radius-md);
+
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--creu-box-pad);
+  border: 0 solid var(--creu-border);
+  border-radius: var(--creu-box-radius);
+  background: transparent;
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+}
+
+.creu-box--pad-none {
+  --creu-box-pad: 0px;
+}
+
+.creu-box--pad-xs {
+  --creu-box-pad: var(--creu-space-xs);
+}
+
+.creu-box--pad-sm {
+  --creu-box-pad: var(--creu-space-sm);
+}
+
+.creu-box--pad-lg {
+  --creu-box-pad: var(--creu-space-lg);
+}
+
+.creu-box--pad-xl {
+  --creu-box-pad: var(--creu-space-xl);
+}
+
+.creu-box--pad-2xl {
+  --creu-box-pad: var(--creu-space-2xl);
+}
+
+.creu-box--radius-none {
+  --creu-box-radius: 0px;
+}
+
+.creu-box--radius-sm {
+  --creu-box-radius: var(--creu-radius-sm);
+}
+
+.creu-box--radius-lg {
+  --creu-box-radius: var(--creu-radius-lg);
+}
+
+.creu-box--surface-bordered {
+  border-width: 1px;
+  background: var(--creu-surface);
+}
+
+.creu-box--surface-raised {
+  background: var(--creu-surface-raised);
+  box-shadow: var(--creu-raise);
+}
+
+.creu-box--surface-inset {
+  background: var(--creu-surface-inset);
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-box--bordered {
+  border-width: 1px;
+}

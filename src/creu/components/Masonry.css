@@ -1,0 +1,47 @@
+/* Creu Masonry — układ wielokolumnowy (CSS columns). Każdy kafelek to osobny blok,
+   którego nie wolno rozbić między kolumnami. Pionowy odstęp to margines dolny kafla;
+   kontener ma ten sam margines ujemny na dole, więc jego krawędź pokrywa się
+   z dolną krawędzią ostatniego rzędu (bez pustego pasa pod kafelkami). */
+
+.creu-masonry {
+  --creu-masonry-gap: var(--creu-space-md);
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 calc(-1 * var(--creu-masonry-gap));
+  padding: 0;
+  column-gap: var(--creu-masonry-gap);
+  column-fill: balance;
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+}
+
+.creu-masonry--gap-none {
+  --creu-masonry-gap: 0px;
+}
+
+.creu-masonry--gap-xs {
+  --creu-masonry-gap: var(--creu-space-xs);
+}
+
+.creu-masonry--gap-sm {
+  --creu-masonry-gap: var(--creu-space-sm);
+}
+
+.creu-masonry--gap-lg {
+  --creu-masonry-gap: var(--creu-space-lg);
+}
+
+.creu-masonry--gap-xl {
+  --creu-masonry-gap: var(--creu-space-xl);
+}
+
+.creu-masonry--gap-2xl {
+  --creu-masonry-gap: var(--creu-space-2xl);
+}
+
+.creu-masonry__item {
+  break-inside: avoid;
+  margin-bottom: var(--creu-masonry-gap);
+}

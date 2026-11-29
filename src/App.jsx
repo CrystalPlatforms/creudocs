@@ -4,7 +4,7 @@ import BranchedMenu from './components/BranchedMenu.jsx';
 import BlurLens from './components/BlurLens.jsx';
 import { MoonIcon, SunIcon } from './components/ThemeIcons';
 import { componentPages, getGroupIndex, menuItems } from './data/catalog.js';
-import { IconButton } from './creu';
+import { IconButton, useCreuTheme } from './creu';
 import ButtonPage from './demo-pages/ButtonPage';
 import IconButtonPage from './demo-pages/IconButtonPage';
 import LinkPage from './demo-pages/LinkPage';
@@ -122,14 +122,15 @@ import PhonePreviewPage from './demo-pages/PhonePreviewPage';
 import ProjectBannerPage from './demo-pages/ProjectBannerPage';
 import EntityPage from './demo-pages/EntityPage';
 import MaterialPage from './demo-pages/MaterialPage';
-
-const readTheme = () => {
-  try {
-    return localStorage.getItem('creudocs-theme') || 'dark';
-  } catch {
-    return 'dark';
-  }
-};
+import BoxPage from './demo-pages/BoxPage';
+import ContainerPage from './demo-pages/ContainerPage';
+import GridPage from './demo-pages/GridPage';
+import StackPage from './demo-pages/StackPage';
+import MasonryPage from './demo-pages/MasonryPage';
+import StatCardPage from './demo-pages/StatCardPage';
+import AppShellPage from './demo-pages/AppShellPage';
+import DestructiveActionModalPage from './demo-pages/DestructiveActionModalPage';
+import ThemeSwitcherPage from './demo-pages/ThemeSwitcherPage';
 
 const readRoute = () => {
   const route = window.location.hash.replace(/^#\/?/, '');
@@ -139,7 +140,12 @@ const readRoute = () => {
 
 export default function App() {
   const [activeValue, setActiveValue] = useState(readRoute);
-  const [theme, setTheme] = useState(readTheme);
+  // Tryb motywu prowadzi useCreuTheme (zapis w localStorage: creudocs-theme); tę samą prawdę
+  // dostaje przełącznik w rogu i demo Theme Switcher.
+  const { mode: themeMode, resolvedTheme: theme, setMode: setThemeMode } = useCreuTheme({
+    storageKey: 'creudocs-theme',
+    defaultValue: 'dark',
+  });
   const logoSrc = theme === 'dark' ? '/logo-trans.png' : '/logo-light-trans.png';
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
@@ -155,11 +161,6 @@ export default function App() {
       'content',
       theme === 'dark' ? '#121212' : '#ffffff',
     );
-    try {
-      localStorage.setItem('creudocs-theme', theme);
-    } catch {
-      // The theme still works when browser storage is unavailable.
-    }
   }, [theme]);
 
   const navigate = (value) => {
@@ -210,7 +211,7 @@ export default function App() {
           className="theme-toggle"
           label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-          onClick={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
+          onClick={() => setThemeMode(theme === 'dark' ? 'light' : 'dark')}
         >
           {theme === 'dark' ? <SunIcon key="sun" /> : <MoonIcon key="moon" />}
         </IconButton>
@@ -452,6 +453,24 @@ export default function App() {
           <EntityPage />
         ) : activeValue === 'material' ? (
           <MaterialPage />
+        ) : activeValue === 'box' ? (
+          <BoxPage />
+        ) : activeValue === 'container' ? (
+          <ContainerPage />
+        ) : activeValue === 'grid' ? (
+          <GridPage />
+        ) : activeValue === 'stack' ? (
+          <StackPage />
+        ) : activeValue === 'masonry' ? (
+          <MasonryPage />
+        ) : activeValue === 'stat-card' ? (
+          <StatCardPage />
+        ) : activeValue === 'app-shell' ? (
+          <AppShellPage />
+        ) : activeValue === 'destructive-action-modal' ? (
+          <DestructiveActionModalPage />
+        ) : activeValue === 'theme-switcher' ? (
+          <ThemeSwitcherPage mode={themeMode} resolvedTheme={theme} onModeChange={setThemeMode} />
         ) : (
           <p className="not-built">Not built yet.</p>
         )}

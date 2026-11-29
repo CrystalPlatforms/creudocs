@@ -1,0 +1,162 @@
+/* Creu Stat Card — karta miernika na bazie Card. Wartość i zmiana w cyfrach tabularnych,
+   żeby sąsiednie karty w siatce trzymały pion liczb. Kierunek trendu to strzałka + słowo
+   dla czytników ekranu; kolor tła chipu jest tylko drugim sygnałem, a tekst zostaje w fg
+   (akcent jako tekst nie trzyma 4,5:1 w jasnym motywie). */
+
+.creu-stat-card {
+  --creu-stat-card-label: var(--creu-text-sm);
+  --creu-stat-card-value: var(--creu-text-3xl);
+  --creu-stat-card-icon: 18px;
+}
+
+.creu-stat-card--sm {
+  --creu-stat-card-label: var(--creu-text-xs);
+  --creu-stat-card-value: var(--creu-text-2xl);
+  --creu-stat-card-icon: 16px;
+}
+
+.creu-stat-card--lg {
+  --creu-stat-card-label: var(--creu-text-md);
+  --creu-stat-card-value: var(--creu-text-4xl);
+  --creu-stat-card-icon: 22px;
+}
+
+/* Odstęp bierze z Carda (--creu-card-pad), więc rozmiar karty ustawia też gęstość treści. */
+.creu-stat-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: var(--creu-card-pad, 16px);
+}
+
+.creu-stat-card__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--creu-fg-muted);
+  font-size: var(--creu-stat-card-label);
+  line-height: 1.4;
+}
+
+.creu-stat-card__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--creu-fg-muted);
+}
+
+.creu-stat-card__icon > svg {
+  width: var(--creu-stat-card-icon);
+  height: var(--creu-stat-card-icon);
+}
+
+.creu-stat-card__label {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.creu-stat-card__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.creu-stat-card__value {
+  min-width: 0;
+  color: var(--creu-fg);
+  font-size: var(--creu-stat-card-value);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: var(--creu-tracking);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+.creu-stat-card__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--creu-radius-pill);
+  background: var(--creu-surface-inset);
+  color: var(--creu-fg);
+  font-size: var(--creu-text-xs);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Kierunek niesie strzałka i słowo; tło chipu to drugi sygnał. Tekst zostaje w fg
+   (≥ 4,5:1 na obu tintach w obu motywach), strzałka „w górę” bierze --creu-chart-1 —
+   jedyny zielony token, który jako grafika trzyma 3:1 w obu motywach (--creu-accent
+   na jasnym tle ma 1,8:1). */
+.creu-stat-card__delta--up {
+  background: color-mix(in srgb, var(--creu-accent) 22%, transparent);
+}
+
+.creu-stat-card__delta--down {
+  background: color-mix(in srgb, var(--creu-destructive) 20%, transparent);
+}
+
+.creu-stat-card__delta--up .creu-stat-card__arrow {
+  color: var(--creu-chart-1);
+}
+
+.creu-stat-card__delta--down .creu-stat-card__arrow {
+  color: var(--creu-destructive);
+}
+
+/* Bez kierunku — wciśnięta studzienka jak inicjały avatara; strzałka w kolorze muted. */
+.creu-stat-card__delta--flat {
+  box-shadow: var(--creu-inset-soft);
+}
+
+.creu-stat-card__delta--flat .creu-stat-card__arrow {
+  color: var(--creu-fg-muted);
+}
+
+.creu-stat-card__arrow {
+  display: inline-flex;
+}
+
+.creu-stat-card__arrow > svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Słowo kierunku tylko dla czytników ekranu. */
+.creu-stat-card__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.creu-stat-card__sparkline {
+  display: block;
+  width: 100%;
+}
+
+/* Stopka na całą szerokość karty — linia biegnie od krawędzi do krawędzi. */
+.creu-stat-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px var(--creu-card-pad, 16px) var(--creu-card-pad, 16px);
+  border-top: 1px solid var(--creu-border);
+  color: var(--creu-fg-muted);
+  font-size: var(--creu-text-sm);
+  line-height: 1.45;
+}

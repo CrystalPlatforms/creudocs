@@ -15,6 +15,9 @@ export interface ToastStackView {
   behind: boolean;
   /** Czy toast czeka za limitem (niewidoczny, poza nawigacją klawiaturą). */
   waiting: boolean;
+  /** Pierwszy za limitem — w rozwiniętym stosie pokazuje się jako półprzejrzysta „chmura”,
+      wskazówka, że za stosem stoją kolejne. Dalej liczy się jako czekający. */
+  ghost: boolean;
 }
 
 interface ToastStackEntry {
@@ -42,6 +45,7 @@ const FALLBACK_VIEW: ToastStackView = Object.freeze({
   frontHeight: 0,
   behind: false,
   waiting: false,
+  ghost: false,
 });
 
 type Listener = () => void;
@@ -63,6 +67,7 @@ function sameView(a: ToastStackView | undefined, b: ToastStackView): ToastStackV
     && a.frontHeight === b.frontHeight
     && a.behind === b.behind
     && a.waiting === b.waiting
+    && a.ghost === b.ghost
   ) {
     return a;
   }
@@ -89,6 +94,9 @@ function update(): void {
       frontHeight,
       behind: position > 0,
       waiting: position >= limit,
+      // Chmura to pierwszy toast za limitem — jego przesunięcie liczy się w tym samym rytmie,
+      // więc gdy przednim toast zniknie, wsuwa się na miejsce pełnym toastem.
+      ghost: position === limit,
     }));
     offset += entry.height;
   });

@@ -52,7 +52,6 @@ export const Drawer = function Drawer({
     if (!open) return;
     restoreFocusRef.current = document.activeElement as HTMLElement | null;
     lockScroll();
-    requestAnimationFrame(() => panelRef.current?.focus());
     return () => {
       unlockScroll();
       restoreFocusRef.current?.focus();
@@ -61,6 +60,13 @@ export const Drawer = function Drawer({
 
   const mounted = useDelayedUnmount(open);
   const closing = mounted && !open;
+
+  // Panel pojawia się w DOM dopiero w kolejnym renderze (useDelayedUnmount), więc fokus
+  // idzie stąd, a nie z efektu [open] — tam rAF trafiał jeszcze na pusty ref.
+  useEffect(() => {
+    if (!open || !mounted) return;
+    panelRef.current?.focus();
+  }, [open, mounted]);
 
   if (!mounted) return null;
 

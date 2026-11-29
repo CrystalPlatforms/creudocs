@@ -409,3 +409,96 @@ a:focus-visible {
   width: 32px;
   padding: 0;
 }
+
+/* Demo Layout — widoczny kafelek i ramka do demo układu (Box, Container, Grid, Stack, Masonry) */
+.docs-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 10px 12px;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface-raised);
+  color: var(--creu-fg);
+  font-size: var(--creu-text-sm);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.docs-tile--tall {
+  min-height: 96px;
+}
+
+.docs-frame {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px dashed var(--creu-border-strong);
+  border-radius: var(--creu-radius-md);
+}
+
+.docs-frame--narrow {
+  max-width: 300px;
+}
+
+.docs-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Demo App Shell — Tabs w wąskiej powłoce na całą szerokość pasma: aktywny tab ma ikonę
+   i etykietę, pozostałe tylko ikonę (etykieta zostaje w drzewie dostępności jako nazwa).
+   Zmiana aktywnego taba animuje flex-grow (tab rośnie / kurczy się), etykieta wchodzi opacity. */
+.docs-tabs-icons .creu-tabs__list {
+  display: flex;
+  width: 100%;
+}
+
+.docs-tabs-icons .creu-tabs__tab {
+  flex: 1 1 0;
+  justify-content: center;
+  min-width: 0;
+  padding: 6px 8px;
+  transition:
+    flex-grow var(--creu-duration) var(--creu-ease-out),
+    color var(--creu-duration) var(--creu-ease),
+    border-color var(--creu-duration-fast) var(--creu-ease),
+    background-color var(--creu-duration-fast) var(--creu-ease),
+    box-shadow var(--creu-duration-fast) var(--creu-ease);
+}
+
+.docs-tabs-icons .creu-tabs__tab--active {
+  flex-grow: 4;
+}
+
+.docs-tabs-icons .creu-tabs__tab--active .creu-tabs__label {
+  animation: docs-tabs-label-in var(--creu-duration) var(--creu-ease);
+}
+
+.docs-tabs-icons .creu-tabs__tab:not(.creu-tabs__tab--active) .creu-tabs__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes docs-tabs-label-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-tabs-icons .creu-tabs__tab {
+    transition-duration: 0.01ms;
+  }
+
+  .docs-tabs-icons .creu-tabs__tab--active .creu-tabs__label {
+    animation: none;
+  }
+}

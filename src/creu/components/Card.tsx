@@ -58,6 +58,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
   if (interactive) classes.push('creu-card--hoverable');
   if (clickable) classes.push('creu-card--clickable');
   if (clickable && disabled) classes.push('creu-card--disabled');
+  if (className) classes.push(className);
 
   return (
     <div ref={ref} className={classes.join(' ')} {...rest}>

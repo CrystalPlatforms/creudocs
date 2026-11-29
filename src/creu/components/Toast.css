@@ -11,6 +11,8 @@
   --creu-toast-gap: 10px;
   --creu-toast-duration: 360ms;
   --creu-toast-ease: var(--creu-ease-out);
+  /* Powierzchnia pod stosem — w nią rozpuszcza się góra „chmury”; dopasuj, jeśli toast leży na innym tle. */
+  --creu-toast-fade-color: var(--creu-bg);
 
   position: fixed;
   right: var(--creu-toast-inset);
@@ -48,12 +50,7 @@
   padding: 12px 12px 12px 14px;
   border: 1px solid color-mix(in srgb, var(--creu-toast-fg) 35%, transparent);
   border-radius: var(--creu-radius-md);
-  /* Im dalej za przednim, tym bliżej tła strony — tylny pasek odstaje od przedniego toastu. */
-  background: color-mix(
-    in srgb,
-    var(--creu-surface-raised),
-    var(--creu-bg) calc(var(--creu-toast-index) * 40%)
-  );
+  background: var(--creu-surface-raised);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
   font-family: var(--creu-font-sans);
   color: var(--creu-fg);
@@ -61,10 +58,10 @@
   transform: translate(var(--creu-toast-exit-x), var(--creu-toast-exit-y))
     translate(var(--creu-toast-drag-x), var(--creu-toast-drag-y))
     translateY(var(--creu-toast-shift)) scale(var(--creu-toast-scale));
+  /* Animujemy wyłącznie transformem i przezroczystością. */
   transition:
     transform var(--creu-toast-duration) var(--creu-toast-ease),
-    opacity var(--creu-toast-duration) var(--creu-toast-ease),
-    background-color var(--creu-toast-duration) var(--creu-toast-ease);
+    opacity var(--creu-toast-duration) var(--creu-toast-ease);
   pointer-events: auto;
   user-select: none;
   touch-action: none;
@@ -132,11 +129,15 @@
   --creu-toast-fg: #a5770e;
 }
 
-/* Rozwinięcie: każdy toast wraca do pełnej skali i stoi o wysokości nowszych + gap wyżej. */
+/* Rozwinięcie: każdy toast wraca do pełnej skali, stoi o wysokości nowszych + gap wyżej
+   i przestaje się wtapiać w tło — wszystkie mają ten sam kolor karty. */
 .creu-toast-stack[data-expanded] .creu-toast {
   --creu-toast-scale: 1;
   --creu-toast-shift: calc(var(--creu-toast-lift) * -1 - var(--creu-toast-index) * var(--creu-toast-gap));
-  background: var(--creu-surface-raised);
+}
+
+.creu-toast-stack[data-expanded] .creu-toast::after {
+  opacity: 0;
 }
 
 .creu-toast:focus-visible {
@@ -144,14 +145,65 @@
   outline-offset: 3px;
 }
 
-/* Mostek nad toastem na wysokość odstępu — przejście wskaźnika przez przerwę nie zwija stosu. */
+/* Cień „w tło”: im dalej za przednim, tym toast bliżej koloru strony — tylny pasek odstaje
+   od przedniego toastu. To warstwa z przezroczystością (nie transition background-color),
+   pod treścią (z-index: -1 w kontekście toastu) i w obrębie obramowania. */
 .creu-toast::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: calc(var(--creu-radius-md) - 1px);
+  background: var(--creu-bg);
+  opacity: calc(var(--creu-toast-index) * 0.4);
+  pointer-events: none;
+  transition: opacity var(--creu-toast-duration) var(--creu-toast-ease);
+}
+
+/* Mostek nad toastem na wysokość odstępu — przejście wskaźnika przez przerwę nie zwija stosu.
+   (Pseudo-element treści, bo ::after toastu zajęte jest cieniem.) */
+.creu-toast__inner::after {
   content: "";
   position: absolute;
   right: 0;
   bottom: 100%;
   left: 0;
   height: var(--creu-toast-gap);
+}
+
+/* Chmura — czwarty toast w rozwiniętym stosie. Dolna połowa (od strony innych toastów)
+   to pełna, ostra karta; górna połowa rozpuszcza się w kolorze powierzchni pod stosem.
+   Nakładka sięga poza obramowanie (inset: -1px), żeby górna krawędź nie zostawała jako
+   twarda linia, a rampa ma kilka stopów wygładzających — bez nagłego cięcia.
+   Nakładka istnieje w każdym toaście (przezroczysta), więc wejście i zejście chmury
+   to czysty transition opacity. */
+.creu-toast::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  /* nad przyciskami wewnątrz toastu (są pozycjonowane), żeby chmura nie zostawiała gołego „×” */
+  z-index: 1;
+  border-radius: inherit;
+  background: linear-gradient(
+    to bottom,
+    var(--creu-toast-fade-color) 0%,
+    color-mix(in srgb, var(--creu-toast-fade-color) 94%, transparent) 14%,
+    color-mix(in srgb, var(--creu-toast-fade-color) 72%, transparent) 28%,
+    color-mix(in srgb, var(--creu-toast-fade-color) 36%, transparent) 41%,
+    transparent 50%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--creu-toast-duration) var(--creu-toast-ease);
+}
+
+/* W rozwiniętym stosie chmura jest w pełni wyrysowana — zanik robi wyłącznie nakładka. */
+.creu-toast-stack[data-expanded] .creu-toast--ghost {
+  opacity: 1;
+}
+
+.creu-toast-stack[data-expanded] .creu-toast--ghost::before {
+  opacity: 1;
 }
 
 .creu-toast__inner {
@@ -191,12 +243,15 @@
   line-height: 1.4;
   letter-spacing: var(--creu-tracking);
   color: var(--creu-toast-fg);
+  /* długi niełamliwy ciąg (URL, identyfikator) nie może wystawać poza kartę */
+  overflow-wrap: anywhere;
 }
 
 .creu-toast__body {
   font-size: var(--creu-text-sm);
   line-height: 1.5;
   color: var(--creu-fg-muted);
+  overflow-wrap: anywhere;
 }
 
 .creu-toast__action {
@@ -217,6 +272,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .creu-toast,
+  .creu-toast::before,
+  .creu-toast::after,
   .creu-toast__inner {
     transition: none;
   }

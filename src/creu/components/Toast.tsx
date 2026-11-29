@@ -322,6 +322,8 @@ export const Toast = function Toast({
   const classes = ['creu-toast', `creu-toast--${variant}`];
   if (view.behind) classes.push('creu-toast--behind');
   if (view.waiting) classes.push('creu-toast--waiting');
+  // Chmura: pierwszy toast za limitem — w rozwiniętym stosie widoczny, ale dekoracyjny.
+  if (view.ghost) classes.push('creu-toast--ghost');
   if (closing) classes.push('creu-toast--closing');
   if (!entered) classes.push('creu-toast--enter');
   if (dragging) classes.push('creu-toast--dragging');
@@ -344,7 +346,10 @@ export const Toast = function Toast({
       aria-labelledby={title != null ? titleId : undefined}
       aria-describedby={children != null ? bodyId : undefined}
       tabIndex={tabIndex ?? (view.waiting ? -1 : 0)}
+      // Czekające (z chmurą włącznie) są inert i ukryte dla czytników — stają się interaktywne,
+      // gdy wsuną się przed limit.
       inert={view.waiting}
+      aria-hidden={view.waiting || undefined}
       data-swipe={swipeDir ?? undefined}
       className={classes.join(' ')}
       style={stackStyle}

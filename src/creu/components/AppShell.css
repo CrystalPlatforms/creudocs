@@ -1,0 +1,184 @@
+/* Creu App Shell — szkielet strony: pasek górny, kolumna boczna, przewijany obszar treści.
+   Korzeń jest kontenerem zapytania kontenerowego, a siatka z nazwanymi obszarami siedzi
+   we własnym elemencie (element nie może pytać o własną szerokość). Wiersz treści ma min 0,
+   więc to treść przewija się wewnątrz, nie pasek. Szerokość kolumny bocznej ustawia komponent.
+   Poniżej 680 px szerokości powłoki kolumna boczna przechodzi nad treść jako płaski pas;
+   węzeł slotu wnosi własny wygląd (Tabs — własny segment, Sidebar — poziomy pas elementów).
+   Bez JS, więc nic nie wychodzi w poziomie. */
+
+.creu-app-shell {
+  --creu-app-shell__sidebar-width: 240px;
+
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  color: var(--creu-fg);
+  font-family: var(--creu-font-sans);
+}
+
+.creu-app-shell__frame {
+  display: grid;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  grid-template-columns: var(--creu-app-shell__sidebar-width) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    "header header"
+    "sidebar main";
+}
+
+.creu-app-shell--side-right .creu-app-shell__frame {
+  grid-template-columns: minmax(0, 1fr) var(--creu-app-shell__sidebar-width);
+  grid-template-areas:
+    "header header"
+    "main sidebar";
+}
+
+.creu-app-shell--no-header .creu-app-shell__frame {
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "sidebar main";
+}
+
+.creu-app-shell--side-right.creu-app-shell--no-header .creu-app-shell__frame {
+  grid-template-areas: "main sidebar";
+}
+
+.creu-app-shell--no-sidebar .creu-app-shell__frame {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "header"
+    "main";
+}
+
+.creu-app-shell--no-sidebar.creu-app-shell--no-header .creu-app-shell__frame {
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "main";
+}
+
+.creu-app-shell__header {
+  grid-area: header;
+  min-width: 0;
+  /* Nawet zbyt szeroki pasek nie wychodzi poza powłokę. */
+  overflow-x: clip;
+}
+
+/* Kolumna boczna to wklęśnięta studzienka (jak inicjały avatara) z linią od strony treści;
+   Slot siedzi w niej na równo (flush), bez drugiej ramki w ramce.
+   Przycina wszystko, co wychodzi poza kolumnę (np. za wąsko ustawiona szerokość) —
+   strona nigdy nie przewija się w poziomie. */
+.creu-app-shell__sidebar {
+  grid-area: sidebar;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-right: 1px solid var(--creu-border);
+  background: var(--creu-surface-inset);
+  box-shadow: var(--creu-inset-soft);
+  overflow-x: clip;
+}
+
+.creu-app-shell--side-right .creu-app-shell__sidebar {
+  border-right: 0;
+  border-left: 1px solid var(--creu-border);
+}
+
+/* Sidebar wprost w kolumnie: bez własnej ramki, promienia i tła — wszystko bierze z kolumny. */
+.creu-app-shell__sidebar > .creu-sidebar {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.creu-app-shell__sidebar > .creu-sidebar .creu-sidebar__item:not(.creu-sidebar__item--active) {
+  background: transparent;
+}
+
+.creu-app-shell__sidebar > .creu-sidebar .creu-sidebar__footer {
+  border-radius: 0;
+}
+
+.creu-app-shell__main {
+  grid-area: main;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--creu-space-md) var(--creu-space-lg);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* Obszar treści jest fokusowalny (cel linku „pomiń”), więc sam rysuje pierścień do środka. */
+.creu-app-shell__main:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--creu-ring) 75%, transparent);
+  outline-offset: -2px;
+}
+
+@container (max-width: 679px) {
+  .creu-app-shell:not(.creu-app-shell--no-sidebar) .creu-app-shell__frame {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "header"
+      "sidebar"
+      "main";
+  }
+
+  .creu-app-shell--no-header:not(.creu-app-shell--no-sidebar) .creu-app-shell__frame {
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      "sidebar"
+      "main";
+  }
+
+  /* Pas pod paskiem: płaski, z linią od dołu — węzeł (np. Tabs) wnosi własne tło. */
+  .creu-app-shell__sidebar {
+    padding: var(--creu-space-xs) var(--creu-space-sm);
+    border-right: 0;
+    border-bottom: 1px solid var(--creu-border);
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .creu-app-shell__main {
+    padding: var(--creu-space-md);
+  }
+
+  /* Sidebar w wąskim układzie: poziomy pas — nagłówek, stopka i tytuły sekcji ukryte,
+     elementy w jednym przewijanym wierszu. */
+  .creu-app-shell__sidebar > .creu-sidebar {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+  }
+
+  .creu-app-shell__sidebar > .creu-sidebar .creu-sidebar__header,
+  .creu-app-shell__sidebar > .creu-sidebar .creu-sidebar__footer,
+  .creu-app-shell__sidebar > .creu-sidebar .creu-sidebar__heading {
+    display: none;
+  }
+
+  .creu-app-shell__sidebar > .creu-sidebar .creu-sidebar__navigation {
+    flex-direction: row;
+    gap: var(--creu-space-xs);
+    padding: var(--creu-space-xs);
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .creu-app-shell__sidebar > .creu-sidebar .creu-sidebar__section {
+    flex: none;
+  }
+
+  .creu-app-shell__sidebar > .creu-sidebar .creu-sidebar__list {
+    flex-direction: row;
+    gap: 4px;
+  }
+}

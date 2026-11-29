@@ -332,3 +332,27 @@ export { BrowserPreview } from './components/BrowserPreview';
 export type { BrowserPreviewProps } from './components/BrowserPreview';
 export { PhonePreview } from './components/PhonePreview';
 export type { PhonePreviewProps } from './components/PhonePreview';
+export { Box } from './components/Box';
+export type { BoxProps, BoxSurface, BoxRadius, CreuSpace } from './components/Box';
+export { Container } from './components/Container';
+export type { ContainerProps, ContainerSize } from './components/Container';
+export { Grid, GridItem } from './components/Grid';
+export type { GridProps, GridItemProps, GridAlignItems, GridJustifyContent } from './components/Grid';
+export { Stack } from './components/Stack';
+export type { StackProps, StackDirection, StackAlignItems, StackJustifyContent } from './components/Stack';
+export { Masonry } from './components/Masonry';
+export type { MasonryProps } from './components/Masonry';
+export { StatCard } from './components/StatCard';
+export type { StatCardProps, StatCardSize, StatCardTrend } from './components/StatCard';
+export { AppShell } from './components/AppShell';
+export type { AppShellProps, AppShellSidebarSide } from './components/AppShell';
+export { DestructiveActionModal } from './components/DestructiveActionModal';
+export type { DestructiveActionModalProps, DestructiveActionTrigger } from './components/DestructiveActionModal';
+export { ThemeSwitcher, useCreuTheme } from './components/ThemeSwitcher';
+export type {
+  ThemeSwitcherProps,
+  UseCreuThemeOptions,
+  UseCreuThemeResult,
+  CreuThemeMode,
+  CreuResolvedTheme,
+} from './components/ThemeSwitcher';
