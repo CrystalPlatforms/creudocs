@@ -348,7 +348,7 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
                       <path d="M37 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L37 16.8l-5.8 3 1.1-6.4-4.7-4.6 6.5-.9z" />
                       <path d="M62 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L62 16.8l-5.8 3 1.1-6.4-4.7-4.6 6.5-.9z" />
                       <path d="M87 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L87 16.8l-5.8 3 1.1-6.4-4.7-4.6 6.5-.9z" />
-                      <path className="landing-mock-stars__empty" d="M112 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8 3 1.1-6.4-4.7-4.6 6.5-.9z" />
+                      <path className="landing-mock-stars__empty" d="M112 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L112 16.8l-5.8 3 1.1-6.4-4.7-4.6 6.5-.9z" />
                     </svg>
                   </span>
                   <span className="landing-tile__name">Rating</span>
