@@ -1,7 +1,15 @@
 import { CodeBlock } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { stack } from './demo-helpers';
 
 const width = { width: 460, maxWidth: '100%' } as const;
+
+const codeBlockCode = `import { CodeBlock } from '@crystalplatforms/creu';
+
+<CodeBlock label="install.sh">
+  {\`npm install
+npm run dev\`}
+</CodeBlock>`;
 
 export default function CodeBlockPage() {
   return (
@@ -41,6 +49,7 @@ npm run dev`}
           </CodeBlock>
         </div>
       </section>
+      <DocsCodeBlock code={codeBlockCode} />
     </article>
   );
 }

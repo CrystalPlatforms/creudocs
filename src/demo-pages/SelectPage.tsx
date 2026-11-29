@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Select, Pill, type SelectOption } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const frameworks: SelectOption[] = [
   { value: 'react', label: 'React' },
@@ -9,6 +10,18 @@ const frameworks: SelectOption[] = [
   { value: 'angular', label: 'Angular' },
   { value: 'preact', label: 'Preact' },
 ];
+
+const selectCode = `import { Select } from '@crystalplatforms/creu';
+
+<Select
+  options={[
+    { value: 'react', label: 'React' },
+    { value: 'svelte', label: 'Svelte' },
+  ]}
+  defaultValue="react"
+  clearable
+  aria-label="Framework"
+/>`;
 
 export default function SelectPage() {
   const [framework, setFramework] = useState<string | null>('react');
@@ -85,6 +98,7 @@ export default function SelectPage() {
             </div>
           </div>
         </section>
+      <DocsCodeBlock code={selectCode} />
     </article>
   );
 }

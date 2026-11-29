@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger, Item, List } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconAdjustments, IconBell, IconMail, IconSettings } from '@tabler/icons-react';
 import { iconProps } from './demo-helpers';
 
@@ -12,6 +13,16 @@ const notifications = (
     <Item leading={<IconSettings {...iconProps} />} title="Digest" description="A daily summary at 6pm" />
   </List>
 );
+
+const collapsibleCode = `import { IconAdjustments } from '@tabler/icons-react';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@crystalplatforms/creu';
+
+<Collapsible variant="bordered" indicator="plus" defaultOpen>
+  <CollapsibleTrigger leading={<IconAdjustments size={16} stroke={1.75} aria-hidden />}>
+    Display
+  </CollapsibleTrigger>
+  <CollapsibleContent>Theme, density and motion preferences live here.</CollapsibleContent>
+</Collapsible>`;
 
 export default function CollapsiblePage() {
   const [open, setOpen] = useState(false);
@@ -95,6 +106,7 @@ export default function CollapsiblePage() {
           </Collapsible>
         </div>
       </section>
+      <DocsCodeBlock code={collapsibleCode} />
     </article>
   );
 }

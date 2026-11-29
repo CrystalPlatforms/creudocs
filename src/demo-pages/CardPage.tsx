@@ -12,6 +12,7 @@ import {
   IconButton,
   Image,
 } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconArrowRight, IconBook, IconCopy, IconDots, IconDotsVertical, IconLink, IconMapPin, IconPencil, IconSettings, IconTrash } from '@tabler/icons-react';
 import { gradientPhoto, portrait } from './demo-media';
 import { column, iconProps } from './demo-helpers';
@@ -24,6 +25,24 @@ const cardMenu = [
   { value: 'link', label: 'Copy link', icon: <IconLink size={16} stroke={1.75} aria-hidden /> },
   { value: 'archive', label: 'Archive', icon: <IconTrash size={16} stroke={1.75} aria-hidden />, destructive: true, divider: true },
 ];
+
+const cardCode = `import { Button, Card, CardBody, CardFooter, CardHeader, CardMedia } from '@crystalplatforms/creu';
+
+<Card style={{ width: 340 }}>
+  <CardMedia
+    src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=640"
+    alt="Rolling hills at golden hour"
+  />
+  <CardHeader
+    title="Field notes from the Atlas"
+    description="A week of sketches, maps and slow mornings."
+  />
+  <CardBody>We followed the ridge north from Imlil, sleeping in refuges.</CardBody>
+  <CardFooter justify="between">
+    <Button size="sm">Save</Button>
+    <Button size="sm" variant="accent">Read</Button>
+  </CardFooter>
+</Card>`;
 
 export default function CardPage() {
   const [lastAction, setLastAction] = useState('none');
@@ -180,7 +199,7 @@ export default function CardPage() {
             <CardHeader title="Whole card is a button" description="Press it — it insets." />
             <CardBody aria-live="polite">Last action: {lastAction}</CardBody>
           </Card>
-          <Card href="#/components/card" actionLabel="Open Image documentation" style={{ width: 260 }}>
+          <Card href="/components/card" actionLabel="Open Image documentation" style={{ width: 260 }}>
             <CardHeader title="Whole card is a link" description="It navigates to the Image page." />
             <CardFooter>
               <Button size="sm" onClick={() => setLastAction('inner button')}>
@@ -207,6 +226,7 @@ export default function CardPage() {
           </Card>
         </div>
       </section>
+      <DocsCodeBlock code={cardCode} />
     </article>
   );
 }

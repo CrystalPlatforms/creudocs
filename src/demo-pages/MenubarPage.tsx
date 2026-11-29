@@ -11,6 +11,7 @@ import {
 } from '@tabler/icons-react';
 import { Menubar } from '../creu';
 import type { MenubarMenu } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { iconProps } from './demo-helpers';
 
 const menus: MenubarMenu[] = [
@@ -47,6 +48,30 @@ const menus: MenubarMenu[] = [
 ];
 
 const pick = (option: { value: string }) => console.log('picked:', option.value);
+
+const menubarCode = `import { Menubar } from '@crystalplatforms/creu';
+
+<Menubar
+  onSelect={(option) => console.log(option.value)}
+  aria-label="Application"
+  menus={[
+    {
+      label: 'File',
+      options: [
+        { value: 'new', label: 'New document', shortcut: '⌘N' },
+        { value: 'open', label: 'Open…', shortcut: '⌘O' },
+        { value: 'save', label: 'Save', shortcut: '⌘S' },
+      ],
+    },
+    {
+      label: 'Format',
+      options: [
+        { value: 'bold', label: 'Bold', shortcut: '⌘B' },
+        { value: 'italic', label: 'Italic', shortcut: '⌘I' },
+      ],
+    },
+  ]}
+/>`;
 
 export default function MenubarPage() {
   return (
@@ -88,6 +113,7 @@ export default function MenubarPage() {
           />
         </div>
       </section>
+      <DocsCodeBlock code={menubarCode} />
     </article>
   );
 }

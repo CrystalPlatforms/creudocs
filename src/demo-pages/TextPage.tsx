@@ -1,5 +1,11 @@
 import { Text } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { stack } from './demo-helpers';
+
+const textCode = `import { Text } from '@crystalplatforms/creu';
+
+<Text size="lg">Large paragraph</Text>
+<Text tone="muted">Muted paragraph</Text>`;
 
 export default function TextPage() {
   return (
@@ -37,6 +43,7 @@ export default function TextPage() {
           </Text>
         </div>
       </section>
+      <DocsCodeBlock code={textCode} />
     </article>
   );
 }

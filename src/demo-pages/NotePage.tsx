@@ -1,7 +1,13 @@
 import { Note } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const stack = { flexDirection: 'column', alignItems: 'flex-start', gap: '12px' } as const;
 const width = { width: 440, maxWidth: '100%' } as const;
+
+const noteCode = `import { Note } from '@crystalplatforms/creu';
+
+<Note variant="accent" title="Tip">Sync finished two minutes ago.</Note>
+<Note variant="destructive" title="Careful">The last deploy failed.</Note>`;
 
 export default function NotePage() {
   return (
@@ -33,6 +39,7 @@ export default function NotePage() {
           <Note variant="destructive" style={width}>The last deploy failed.</Note>
         </div>
       </section>
+      <DocsCodeBlock code={noteCode} />
     </article>
   );
 }

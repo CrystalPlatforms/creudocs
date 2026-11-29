@@ -1,5 +1,18 @@
 import { useState } from 'react';
 import { Form, FormField, Input, Switch, Button, Note } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const formCode = `import { Button, Form, FormField, Input } from '@crystalplatforms/creu';
+
+<Form>
+  <FormField label="Username">
+    <Input placeholder="mrystal" />
+  </FormField>
+  <FormField label="Password">
+    <Input type="password" placeholder="••••••••" />
+  </FormField>
+  <Button type="submit" variant="accent">Sign in</Button>
+</Form>`;
 
 export default function FormPage() {
   const [submitted, setSubmitted] = useState<string | null>(null);
@@ -70,6 +83,7 @@ export default function FormPage() {
             </Form>
           </div>
         </section>
+      <DocsCodeBlock code={formCode} />
     </article>
   );
 }

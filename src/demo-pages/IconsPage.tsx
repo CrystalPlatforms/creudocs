@@ -1,6 +1,13 @@
 import { Link } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const row = { display: 'inline-flex', alignItems: 'center', gap: '14px' } as const;
+
+const iconsCode = `import { IconChevronDown, IconPlus } from '@tabler/icons-react';
+import { Button } from '@crystalplatforms/creu';
+
+<Button leading={<IconPlus size={16} stroke={1.75} />}>Add</Button>
+<Button trailing={<IconChevronDown size={16} stroke={1.75} />}>Expand</Button>`;
 
 export default function IconsPage() {
   return (
@@ -19,6 +26,7 @@ export default function IconsPage() {
           </span>
         </div>
       </section>
+      <DocsCodeBlock code={iconsCode} />
     </article>
   );
 }

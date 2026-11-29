@@ -1,7 +1,13 @@
 import { Separator, Text } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const stack = { flexDirection: 'column', alignItems: 'flex-start', gap: '14px' } as const;
 const row = { display: 'inline-flex', alignItems: 'center', gap: '14px', height: '28px' } as const;
+
+const separatorCode = `import { Separator } from '@crystalplatforms/creu';
+
+<Separator />
+<Separator orientation="vertical" />`;
 
 export default function SeparatorPage() {
   return (
@@ -31,6 +37,7 @@ export default function SeparatorPage() {
           </span>
         </div>
       </section>
+      <DocsCodeBlock code={separatorCode} />
     </article>
   );
 }

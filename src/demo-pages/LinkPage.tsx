@@ -1,4 +1,10 @@
 import { Link } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const linkCode = `import { Link } from '@crystalplatforms/creu';
+
+<Link href="/docs">Documentation</Link>
+<Link href="https://github.com/CrystalPlatforms/creudocs" external>GitHub</Link>`;
 
 export default function LinkPage() {
   return (
@@ -10,8 +16,8 @@ export default function LinkPage() {
       <section className="docs-section">
         <h2>Variants</h2>
         <div className="docs-canvas">
-          <Link href="#/components/link">Accent link</Link>
-          <Link href="#/components/link" variant="quiet">
+          <Link href="/components/link">Accent link</Link>
+          <Link href="/components/link" variant="quiet">
             Quiet link
           </Link>
         </div>
@@ -22,11 +28,11 @@ export default function LinkPage() {
         <div className="docs-canvas">
           <p style={{ margin: 0, maxWidth: 420, lineHeight: 1.6 }}>
             Creu is a design system built around{' '}
-            <Link href="#/introduction" variant="quiet">
+            <Link href="/docs" variant="quiet">
               Creumorphism
             </Link>
             , a soft take on{' '}
-            <Link href="#/components/button">neumorphic surfaces</Link> with a
+            <Link href="/components/button">neumorphic surfaces</Link> with a
             green accent.
           </p>
         </div>
@@ -46,6 +52,7 @@ export default function LinkPage() {
           External links open in a new tab with rel="noreferrer noopener".
         </p>
       </section>
+      <DocsCodeBlock code={linkCode} />
     </article>
   );
 }

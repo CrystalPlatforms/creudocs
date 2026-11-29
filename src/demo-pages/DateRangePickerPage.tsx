@@ -1,5 +1,14 @@
 import { useState } from 'react';
 import { DateRangePicker, Pill, formatDate } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const dateRangePickerCode = `import { DateRangePicker } from '@crystalplatforms/creu';
+
+<DateRangePicker
+  defaultValue={[new Date(2026, 5, 8), new Date(2026, 5, 15)]}
+  clearable
+  aria-label="Stay dates"
+/>`;
 
 export default function DateRangePickerPage() {
   const [range, setRange] = useState<[Date | null, Date | null]>([null, null]);
@@ -45,6 +54,7 @@ export default function DateRangePickerPage() {
           </div>
         </div>
       </section>
+      <DocsCodeBlock code={dateRangePickerCode} />
     </article>
   );
 }

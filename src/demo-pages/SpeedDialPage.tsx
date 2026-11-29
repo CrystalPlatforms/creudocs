@@ -7,6 +7,7 @@ import {
 } from '@tabler/icons-react';
 import { SpeedDial } from '../creu';
 import type { SpeedDialAction } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const iconProps = { size: 22, stroke: 1.75, 'aria-hidden': true } as const;
 
@@ -16,6 +17,19 @@ const actions: SpeedDialAction[] = [
   { value: 'folder', label: 'New folder', icon: <IconFolderPlus {...iconProps} /> },
   { value: 'invite', label: 'Invite people', icon: <IconMail {...iconProps} />, disabled: true },
 ];
+
+const speedDialCode = `import { IconPencil, IconPhotoPlus, IconFolderPlus } from '@tabler/icons-react';
+import { SpeedDial } from '@crystalplatforms/creu';
+
+<SpeedDial
+  onSelect={(action) => console.log(action.value)}
+  aria-label="Create new"
+  actions={[
+    { value: 'document', label: 'New document', icon: <IconPencil size={20} stroke={1.75} /> },
+    { value: 'image', label: 'New image', icon: <IconPhotoPlus size={20} stroke={1.75} /> },
+    { value: 'folder', label: 'New folder', icon: <IconFolderPlus size={20} stroke={1.75} /> },
+  ]}
+/>`;
 
 export default function SpeedDialPage() {
   const [picked, setPicked] = useState('nothing yet');
@@ -49,6 +63,7 @@ export default function SpeedDialPage() {
           />
         </div>
       </section>
+      <DocsCodeBlock code={speedDialCode} />
     </article>
   );
 }

@@ -8,6 +8,7 @@ import {
 } from '@tabler/icons-react';
 import { SplitButton } from '../creu';
 import type { SplitButtonOption } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { iconProps } from './demo-helpers';
 
 const saveOptions: SplitButtonOption[] = [
@@ -18,6 +19,18 @@ const saveOptions: SplitButtonOption[] = [
 ];
 
 const pick = (option: SplitButtonOption) => console.log('picked:', option.value);
+
+const splitButtonCode = `import { SplitButton } from '@crystalplatforms/creu';
+
+<SplitButton
+  options={[
+    { value: 'save-copy', label: 'Save as copy' },
+    { value: 'export', label: 'Export as PDF' },
+  ]}
+  onSelect={(option) => console.log(option.value)}
+>
+  Save
+</SplitButton>`;
 
 export default function SplitButtonPage() {
   const [saved, setSaved] = useState(false);
@@ -116,6 +129,7 @@ export default function SplitButtonPage() {
           </SplitButton>
         </div>
       </section>
+      <DocsCodeBlock code={splitButtonCode} />
     </article>
   );
 }

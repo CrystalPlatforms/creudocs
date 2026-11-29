@@ -1,6 +1,11 @@
 import { MiddleTruncate, Text } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const stack = { flexDirection: 'column', alignItems: 'flex-start', gap: '8px' } as const;
+
+const middleTruncateCode = `import { MiddleTruncate } from '@crystalplatforms/creu';
+
+<MiddleTruncate length={28}>src/creu/components/FloatingActionButton.tsx</MiddleTruncate>`;
 
 export default function MiddleTruncatePage() {
   return (
@@ -35,6 +40,7 @@ export default function MiddleTruncatePage() {
           </Text>
         </div>
       </section>
+      <DocsCodeBlock code={middleTruncateCode} />
     </article>
   );
 }

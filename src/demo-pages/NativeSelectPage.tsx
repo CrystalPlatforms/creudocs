@@ -1,4 +1,13 @@
 import { NativeSelect } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const nativeSelectCode = `import { NativeSelect } from '@crystalplatforms/creu';
+
+<NativeSelect defaultValue="pl" aria-label="Language">
+  <option value="">Choose…</option>
+  <option value="pl">Polish</option>
+  <option value="en">English</option>
+</NativeSelect>`;
 
 export default function NativeSelectPage() {
   return (
@@ -98,6 +107,7 @@ export default function NativeSelectPage() {
             </div>
           </div>
         </section>
+      <DocsCodeBlock code={nativeSelectCode} />
     </article>
   );
 }

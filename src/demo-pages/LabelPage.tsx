@@ -1,5 +1,10 @@
 import { Label } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { stack } from './demo-helpers';
+
+const labelCode = `import { Label } from '@crystalplatforms/creu';
+
+<Label htmlFor="email">Email address</Label>`;
 
 export default function LabelPage() {
   return (
@@ -25,6 +30,7 @@ export default function LabelPage() {
           <Label tone="destructive">Destructive label</Label>
         </div>
       </section>
+      <DocsCodeBlock code={labelCode} />
     </article>
   );
 }

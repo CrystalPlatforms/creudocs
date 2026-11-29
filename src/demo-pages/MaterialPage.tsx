@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { formatFileSize, Image, IconButton, Material } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import {
   IconArchive,
   IconBallpen,
@@ -28,6 +29,19 @@ const initialFiles: File[] = [
 ];
 
 const metaFor = (file: File) => <>{file.date} · {formatFileSize(file.size)}</>;
+
+const materialCode = `import { IconFileText } from '@tabler/icons-react';
+import { Material } from '@crystalplatforms/creu';
+
+<Material
+  name="Atlas brief.pdf"
+  typeLabel="PDF"
+  icon={<IconFileText size={16} stroke={1.75} aria-hidden />}
+  meta="12 Nov 2026 · 2.4 MB"
+  onOpen={() => console.log('open')}
+  onDownload={() => console.log('download')}
+  onRemove={() => console.log('remove')}
+/>`;
 
 export default function MaterialPage() {
   const [files, setFiles] = useState(initialFiles);
@@ -151,6 +165,7 @@ export default function MaterialPage() {
           <Material name="Locked brief.pdf" typeLabel="PDF" meta="2.4 MB" selected disabled onSelectedChange={() => {}} />
         </div>
       </section>
+      <DocsCodeBlock code={materialCode} />
     </article>
   );
 }

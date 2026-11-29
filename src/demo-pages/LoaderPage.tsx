@@ -1,4 +1,10 @@
 import { Loader } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const loaderCode = `import { Loader } from '@crystalplatforms/creu';
+
+<Loader size="sm" aria-label="Loading documents" />
+<Loader size="lg" aria-label="Loading documents" />`;
 
 export default function LoaderPage() {
   return (
@@ -25,6 +31,7 @@ export default function LoaderPage() {
           </span>
         </div>
       </section>
+      <DocsCodeBlock code={loaderCode} />
     </article>
   );
 }

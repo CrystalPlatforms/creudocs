@@ -6,6 +6,7 @@ import {
   GridItem,
   StatCard,
 } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import {
   IconActivity,
   IconClock,
@@ -20,6 +21,17 @@ const iconProps = { size: 18, stroke: 1.75, 'aria-hidden': true } as const;
 const revenue = [31, 34, 33, 36, 38, 37, 40, 42, 41, 45, 47, 48];
 const users = [12.1, 12.4, 12.9, 12.6, 12.2, 11.8, 11.9, 11.4, 11.1, 10.9, 10.7, 10.6];
 const uptime = [99.98, 99.97, 99.99, 99.98, 100, 99.98, 99.99, 99.97, 99.98, 99.99, 99.98, 99.98];
+
+const statCardCode = `import { StatCard } from '@crystalplatforms/creu';
+
+<StatCard
+  label="Monthly revenue"
+  value="$48.2k"
+  trend="up"
+  delta="+12.4%"
+  sparkline={[31, 34, 33, 36, 38, 37, 40, 42, 41, 45, 47, 48]}
+  sparklineLabel="Monthly revenue, last 12 months, thousands of dollars"
+/>`;
 
 export default function StatCardPage() {
   const [lastAction, setLastAction] = useState('none');
@@ -175,7 +187,7 @@ export default function StatCardPage() {
               <StatCard
                 label="Open the Card docs"
                 value="Linked"
-                href="#/components/card"
+                href="/components/card"
                 actionLabel="Open the Card documentation"
               />
             </GridItem>
@@ -204,6 +216,7 @@ export default function StatCardPage() {
           </Grid>
         </div>
       </section>
+      <DocsCodeBlock code={statCardCode} />
     </article>
   );
 }

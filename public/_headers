@@ -1,0 +1,19 @@
+# Cloudflare Pages header rules. All matching rules apply in file order — the
+# more specific /assets/* rule comes last so it overrides the default.
+#
+# Everything revalidates on every request by default (HTML must never be
+# cached stale), while hashed asset filenames are immutable and cache forever.
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+
+/fonts/*
+  Cache-Control: public, max-age=604800
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/favicon.ico
+  Cache-Control: public, max-age=86400

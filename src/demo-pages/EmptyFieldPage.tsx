@@ -1,5 +1,12 @@
 import { EmptyField } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconCalendarOff } from '@tabler/icons-react';
+
+const emptyFieldCode = `import { IconCalendarOff } from '@tabler/icons-react';
+import { EmptyField } from '@crystalplatforms/creu';
+
+<EmptyField>Not set</EmptyField>
+<EmptyField icon={<IconCalendarOff size={14} stroke={1.75} aria-hidden />}>No due date</EmptyField>`;
 
 export default function EmptyFieldPage() {
   return (
@@ -45,6 +52,7 @@ export default function EmptyFieldPage() {
           </div>
         </div>
       </section>
+      <DocsCodeBlock code={emptyFieldCode} />
     </article>
   );
 }

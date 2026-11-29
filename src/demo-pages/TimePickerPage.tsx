@@ -1,4 +1,9 @@
 import { TimePicker } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const timePickerCode = `import { TimePicker } from '@crystalplatforms/creu';
+
+<TimePicker defaultValue="09:30" clearable aria-label="Start time" />`;
 
 export default function TimePickerPage() {
   return (
@@ -54,6 +59,7 @@ export default function TimePickerPage() {
           </div>
         </div>
       </section>
+      <DocsCodeBlock code={timePickerCode} />
     </article>
   );
 }

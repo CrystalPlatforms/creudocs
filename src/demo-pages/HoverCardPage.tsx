@@ -1,5 +1,23 @@
 import { HoverCard, Link } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconBrandGithub } from '@tabler/icons-react';
+
+const hoverCardCode = `import { HoverCard, Link } from '@crystalplatforms/creu';
+
+<HoverCard
+  aria-label="Creu repository preview"
+  width={260}
+  content={
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <strong>creu/creudocs</strong>
+      <span style={{ color: 'var(--creu-fg-muted)' }}>
+        Design system docs. 1.2k stars · updated today.
+      </span>
+    </div>
+  }
+>
+  <Link href="/" variant="accent">repository</Link>
+</HoverCard>`;
 
 export default function HoverCardPage() {
   return (
@@ -82,12 +100,13 @@ export default function HoverCardPage() {
               </div>
             }
           >
-            <Link href="#/" variant="accent">
+            <Link href="/" variant="accent">
               repository
             </Link>
           </HoverCard>
         </div>
       </section>
+      <DocsCodeBlock code={hoverCardCode} />
     </article>
   );
 }

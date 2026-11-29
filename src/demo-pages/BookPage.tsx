@@ -1,9 +1,18 @@
 import { IconBook2, IconComponents, IconPalette } from '@tabler/icons-react';
 import { Book } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const iconProps = { size: 18, stroke: 1.75, 'aria-hidden': true } as const;
 const stack = { flexDirection: 'column', alignItems: 'flex-start', gap: '12px' } as const;
 const stay = (event: { preventDefault: () => void }) => event.preventDefault();
+
+const bookCode = `import { Book } from '@crystalplatforms/creu';
+
+<Book
+  href="/docs"
+  title="Quick start"
+  description="Install Creu and render your first component."
+/>`;
 
 export default function BookPage() {
   return (
@@ -32,6 +41,7 @@ export default function BookPage() {
           <Book href="#" onClick={stay} title="Theming" description="Tokens, light mode, and the CRS-Theme." leading={<IconPalette {...iconProps} />} />
         </div>
       </section>
+      <DocsCodeBlock code={bookCode} />
     </article>
   );
 }

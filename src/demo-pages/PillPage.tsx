@@ -1,4 +1,10 @@
 import { Pill } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const pillCode = `import { Pill } from '@crystalplatforms/creu';
+
+<Pill variant="accent" dot>Online</Pill>
+<Pill variant="destructive">99+</Pill>`;
 
 export default function PillPage() {
   return (
@@ -53,6 +59,7 @@ export default function PillPage() {
             <Pill variant="destructive" size="sm">99+ variant 2</Pill>
           </div>
         </section>
+      <DocsCodeBlock code={pillCode} />
     </article>
   );
 }

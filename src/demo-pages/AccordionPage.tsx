@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Accordion, AccordionItem, Button, Card, List, ListItem } from '../creu';
 import type { AccordionValue } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconFileText, IconSettings, IconUsers } from '@tabler/icons-react';
 import { iconProps } from './demo-helpers';
 
@@ -32,6 +33,17 @@ const topics: { value: string; title: string; description?: string; body: ReactN
     body: 'Interactive components ship with roles, names and keyboard support. Arrow keys move between accordion headers; Enter and Space toggle a section.',
   },
 ];
+
+const accordionCode = `import { Accordion, AccordionItem } from '@crystalplatforms/creu';
+
+<Accordion type="multiple" defaultValue={['getting-started']} aria-label="Documentation topics">
+  <AccordionItem value="getting-started" title="Getting started" description="Install, import, render">
+    Install the package, import a component from the package root and render it.
+  </AccordionItem>
+  <AccordionItem value="theming" title="Theming">
+    Every colour, radius and shadow comes from a --creu-* variable.
+  </AccordionItem>
+</Accordion>`;
 
 export default function AccordionPage() {
   const [controlled, setControlled] = useState<AccordionValue>('');
@@ -142,6 +154,7 @@ export default function AccordionPage() {
           </Card>
         </div>
       </section>
+      <DocsCodeBlock code={accordionCode} />
     </article>
   );
 }

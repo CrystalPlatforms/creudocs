@@ -6,6 +6,7 @@ import {
 } from '@tabler/icons-react';
 import { Tabs, TabsContent } from '../creu';
 import type { TabItem } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { iconProps } from './demo-helpers';
 
 const items: TabItem[] = [
@@ -19,6 +20,22 @@ const iconItems: TabItem[] = [
   { value: 'notifications', label: 'Notifications', icon: <IconBell {...iconProps} /> },
   { value: 'preferences', label: 'Preferences', icon: <IconSettings {...iconProps} /> },
 ];
+
+const tabsCode = `import { Tabs, TabsContent } from '@crystalplatforms/creu';
+
+<Tabs
+  defaultValue="overview"
+  aria-label="Project"
+  items={[
+    { value: 'overview', label: 'Overview' },
+    { value: 'activity', label: 'Activity' },
+    { value: 'settings', label: 'Settings', disabled: true },
+  ]}
+>
+  <TabsContent value="overview">Overview content.</TabsContent>
+  <TabsContent value="activity">Activity content.</TabsContent>
+  <TabsContent value="settings">Settings content.</TabsContent>
+</Tabs>`;
 
 export default function TabsPage() {
   const [value, setValue] = useState('overview');
@@ -58,6 +75,7 @@ export default function TabsPage() {
           <Tabs size="sm" items={iconItems} defaultValue="home" aria-label="Small with icons" />
         </div>
       </section>
+      <DocsCodeBlock code={tabsCode} />
     </article>
   );
 }

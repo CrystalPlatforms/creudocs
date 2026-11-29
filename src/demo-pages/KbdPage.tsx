@@ -1,6 +1,11 @@
 import { Kbd } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const combo = { display: 'inline-flex', alignItems: 'center', gap: '6px' } as const;
+
+const kbdCode = `import { Kbd } from '@crystalplatforms/creu';
+
+<Kbd>Cmd</Kbd> <Kbd>K</Kbd>`;
 
 export default function KbdPage() {
   return (
@@ -49,6 +54,7 @@ export default function KbdPage() {
           <Kbd size="md">Esc</Kbd>
         </div>
       </section>
+      <DocsCodeBlock code={kbdCode} />
     </article>
   );
 }

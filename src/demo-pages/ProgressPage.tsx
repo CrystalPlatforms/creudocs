@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Progress } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const progressCode = `import { Progress } from '@crystalplatforms/creu';
+
+<Progress value={64} showValue aria-label="Upload progress" />
+<Progress indeterminate aria-label="Loading data" />`;
 
 export default function ProgressPage() {
   const [value, setValue] = useState(64);
@@ -41,6 +47,7 @@ export default function ProgressPage() {
           <Progress indeterminate size="sm" aria-label="Loading data small" />
         </div>
       </section>
+      <DocsCodeBlock code={progressCode} />
     </article>
   );
 }

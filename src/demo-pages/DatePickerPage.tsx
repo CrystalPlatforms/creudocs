@@ -1,5 +1,14 @@
 import { useState } from 'react';
 import { DatePicker, Pill, formatDate } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const datePickerCode = `import { DatePicker } from '@crystalplatforms/creu';
+
+<DatePicker
+  clearable
+  onValueChange={(date) => console.log(date)}
+  aria-label="Date"
+/>`;
 
 export default function DatePickerPage() {
   const [date, setDate] = useState<Date | null>(null);
@@ -64,6 +73,7 @@ export default function DatePickerPage() {
           </div>
         </div>
       </section>
+      <DocsCodeBlock code={datePickerCode} />
     </article>
   );
 }

@@ -1,5 +1,14 @@
 import { useState } from 'react';
 import { Calendar, Pill, formatDate } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const calendarCode = `import { Calendar } from '@crystalplatforms/creu';
+
+<Calendar
+  defaultValue={new Date()}
+  onValueChange={(date) => console.log(date)}
+  aria-label="Calendar"
+/>`;
 
 export default function CalendarPage() {
   const [selected, setSelected] = useState<Date | null>(new Date());
@@ -31,6 +40,7 @@ export default function CalendarPage() {
           <Calendar disabled aria-label="Disabled calendar" />
         </div>
       </section>
+      <DocsCodeBlock code={calendarCode} />
     </article>
   );
 }

@@ -1,10 +1,18 @@
 import { useState } from 'react';
 import { IconTag, IconUser } from '@tabler/icons-react';
 import { Chip } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const iconProps = { size: 14, stroke: 1.75, 'aria-hidden': true } as const;
 
 const pick = () => console.log('chip clicked');
+
+const chipCode = `import { Chip } from '@crystalplatforms/creu';
+
+<Chip defaultSelected onSelectedChange={(selected) => console.log(selected)}>
+  Filter: open
+</Chip>
+<Chip onRemove={() => console.log('removed')}>Assignee</Chip>`;
 
 export default function ChipPage() {
   const [tags, setTags] = useState(['Design', 'Research', 'Frontend']);
@@ -77,6 +85,7 @@ export default function ChipPage() {
           <Chip disabled onRemove={() => {}}>Disabled removable</Chip>
         </div>
       </section>
+      <DocsCodeBlock code={chipCode} />
     </article>
   );
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Backdrop, Button } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const centeredStyle = {
   position: 'fixed',
@@ -9,6 +10,10 @@ const centeredStyle = {
   alignItems: 'center',
   justifyContent: 'center',
 } as const;
+
+const backdropCode = `import { Backdrop } from '@crystalplatforms/creu';
+
+<Backdrop open onClose={() => {}} blur />`;
 
 export default function BackdropPage() {
   const [open, setOpen] = useState(false);
@@ -36,6 +41,7 @@ export default function BackdropPage() {
           </div>
         ) : null}
       </section>
+      <DocsCodeBlock code={backdropCode} />
     </article>
   );
 }

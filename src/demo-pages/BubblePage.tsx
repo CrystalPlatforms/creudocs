@@ -1,4 +1,14 @@
 import { Bubble } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const bubbleCode = `import { Bubble } from '@crystalplatforms/creu';
+
+<div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'flex-start' }}>
+  <Bubble>Hey, is the editor ready for a smoke test?</Bubble>
+  <Bubble own style={{ alignSelf: 'flex-end' }}>
+    Shipping in an hour — all checks are green.
+  </Bubble>
+</div>`;
 
 export default function BubblePage() {
   return (
@@ -27,6 +37,7 @@ export default function BubblePage() {
           </Bubble>
         </div>
       </section>
+      <DocsCodeBlock code={bubbleCode} />
     </article>
   );
 }

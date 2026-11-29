@@ -1,10 +1,31 @@
 import { ContextCard, Button } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import {
   IconFolder,
   IconExternalLink,
   IconSettings,
 } from '@tabler/icons-react';
 import { iconProps } from './demo-helpers';
+
+const contextCardCode = `import { IconFolder, IconExternalLink } from '@tabler/icons-react';
+import { Button, ContextCard } from '@crystalplatforms/creu';
+
+<ContextCard
+  icon={<IconFolder size={20} stroke={1.75} aria-hidden />}
+  title="Creu Design System"
+  description="Shared library powering all Creu products."
+  meta="Updated weekly"
+  footer={
+    <>
+      <Button variant="bordered" size="sm">Manage</Button>
+      <Button variant="accent" size="sm">
+        <IconExternalLink size={16} stroke={1.75} aria-hidden /> Open
+      </Button>
+    </>
+  }
+>
+  Creu Design System
+</ContextCard>`;
 
 export default function ContextCardPage() {
   return (
@@ -83,6 +104,7 @@ export default function ContextCardPage() {
           </ContextCard>
         </div>
       </section>
+      <DocsCodeBlock code={contextCardCode} />
     </article>
   );
 }

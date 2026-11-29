@@ -1,5 +1,11 @@
 import { Heading } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { stack } from './demo-helpers';
+
+const headingCode = `import { Heading } from '@crystalplatforms/creu';
+
+<Heading level={2}>Level two</Heading>
+<Heading level={3} tone="muted">Muted subtitle</Heading>`;
 
 export default function HeadingPage() {
   return (
@@ -36,6 +42,7 @@ export default function HeadingPage() {
           <Heading level={3} tone="accent">Accent heading</Heading>
         </div>
       </section>
+      <DocsCodeBlock code={headingCode} />
     </article>
   );
 }

@@ -66,7 +66,11 @@ export default function BranchedMenu({
   const activeSection = items.findIndex((item) =>
     item.children?.some((child) => child.value === activeValue),
   );
-  const markerShown = activeSection >= 0 && open.has(activeSection);
+  // Leaf entries (Introduction) sit outside sections; when one is active, the
+  // marker parks on its row — same tick, same trunk line as the sections get.
+  const activeLeaf = items.findIndex((item) => !item.children && item.value === activeValue);
+  const markerRow = activeSection >= 0 ? activeSection : activeLeaf;
+  const markerShown = activeSection >= 0 ? open.has(activeSection) : activeLeaf >= 0;
 
   useLayoutEffect(() => {
     if (activeSection < 0) return;
@@ -82,7 +86,7 @@ export default function BranchedMenu({
   useLayoutEffect(() => {
     const placeMarker = (animate: boolean) => {
       const marker = markerRef.current;
-      const heading = headRefs.current[activeSection];
+      const heading = markerRow >= 0 ? headRefs.current[markerRow] : null;
       if (!marker) return;
 
       const shouldShow = markerShown && heading;
@@ -111,7 +115,7 @@ export default function BranchedMenu({
     });
     observer.observe(navRef.current);
     return () => observer.disconnect();
-  }, [activeSection, markerShown, items]);
+  }, [markerRow, markerShown, items]);
 
   const toggle = (index: number) => {
     setOpen((current) => {

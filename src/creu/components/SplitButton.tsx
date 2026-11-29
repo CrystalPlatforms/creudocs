@@ -1,7 +1,7 @@
 // Creu - part of the open-source project CrystalPlatforms/creudocs.
 // License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs
 
-import { useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { HTMLAttributes, MouseEvent, MouseEventHandler, ReactNode } from 'react';
 import { ButtonGroupContext } from './Button';
 import type { ButtonSize, ButtonVariant } from './Button';
@@ -19,6 +19,8 @@ export interface SplitButtonOption {
   destructive?: boolean;
   /** Disabled menu item. */
   disabled?: boolean;
+  /** Horizontal separator above this item. */
+  divider?: boolean;
 }
 
 export interface SplitButtonProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onClick' | 'onSelect'> {
@@ -235,21 +237,23 @@ export const SplitButton = function SplitButton({
           onMouseDown={stopMenuMouseDown}
         >
           {options.map((option) => (
-            <button
-              key={option.value}
-              type="button"
-              role="menuitem"
-              className={[
-                'creu-split-button__item',
-                option.destructive ? 'creu-split-button__item--destructive' : '',
-              ].join(' ')}
-              disabled={option.disabled}
-              tabIndex={-1}
-              onClick={() => pick(option)}
-            >
-              {option.icon ? <span className="creu-split-button__icon">{option.icon}</span> : null}
-              <span className="creu-split-button__item-label">{option.label}</span>
-            </button>
+            <Fragment key={option.value}>
+              {option.divider ? <div className="creu-split-button__separator" role="separator" /> : null}
+              <button
+                type="button"
+                role="menuitem"
+                className={[
+                  'creu-split-button__item',
+                  option.destructive ? 'creu-split-button__item--destructive' : '',
+                ].join(' ')}
+                disabled={option.disabled}
+                tabIndex={-1}
+                onClick={() => pick(option)}
+              >
+                {option.icon ? <span className="creu-split-button__icon">{option.icon}</span> : null}
+                <span className="creu-split-button__item-label">{option.label}</span>
+              </button>
+            </Fragment>
           ))}
         </div>
       ) : null}

@@ -1,0 +1,8 @@
+# Deliberately empty of rules — decision documented, do not add a SPA fallback.
+#
+# Every route ships a real prerendered file (dist/index.html,
+# dist/docs/index.html, dist/components/<slug>/index.html), so no rewrite is
+# needed for navigation. Cloudflare Pages automatically serves 404.html (with a
+# 404 status) for unmatched paths, which is exactly what the SPA renders for
+# unknown paths anyway (the landing). Rules like "/* /404.html 200" would mask
+# missing files as 200s and hurt SEO — that is why they are absent.

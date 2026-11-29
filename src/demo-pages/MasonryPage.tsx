@@ -1,4 +1,5 @@
 import { Card, CardBody, CardHeader, CardMedia, Masonry } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { gradientPhoto } from './demo-media';
 import { Labelled } from './demo-helpers';
 
@@ -26,6 +27,20 @@ const textTiles = (items: string[]) =>
       <CardBody>{text}</CardBody>
     </Card>
   ));
+
+const masonryCode = `import { Card, CardBody, Masonry } from '@crystalplatforms/creu';
+
+<Masonry columns="auto" minColumnWidth={180} gap="md">
+  <Card padding="sm">
+    <CardBody>Ridge at dawn — left the refuge before five.</CardBody>
+  </Card>
+  <Card padding="sm">
+    <CardBody>Every stream marked on the map was dry except one.</CardBody>
+  </Card>
+  <Card padding="sm">
+    <CardBody>Bread, mint tea and a spare gas canister.</CardBody>
+  </Card>
+</Masonry>`;
 
 export default function MasonryPage() {
   return (
@@ -96,6 +111,7 @@ export default function MasonryPage() {
           </Labelled>
         </div>
       </section>
+      <DocsCodeBlock code={masonryCode} />
     </article>
   );
 }

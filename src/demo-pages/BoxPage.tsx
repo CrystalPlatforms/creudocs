@@ -1,10 +1,20 @@
 import { useState } from 'react';
 import { Box, Button, Stack } from '../creu';
 import type { BoxRadius, BoxSurface, CreuSpace } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const surfaces: BoxSurface[] = ['plain', 'bordered', 'raised', 'inset'];
 const paddings: CreuSpace[] = ['xs', 'sm', 'md', 'lg', 'xl', '2xl'];
 const radii: BoxRadius[] = ['none', 'sm', 'md', 'lg'];
+
+const boxCode = `import { Box, Stack } from '@crystalplatforms/creu';
+
+<Box surface="inset" padding="lg" radius="lg">
+  <Stack direction="column" gap="sm">
+    <strong>Field report</strong>
+    <span>A Box holds the surface; a Stack inside arranges the content.</span>
+  </Stack>
+</Box>`;
 
 export default function BoxPage() {
   const [status, setStatus] = useState('Nothing saved yet');
@@ -105,6 +115,7 @@ export default function BoxPage() {
           </Box>
         </div>
       </section>
+      <DocsCodeBlock code={boxCode} />
     </article>
   );
 }

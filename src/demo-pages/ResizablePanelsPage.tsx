@@ -8,6 +8,7 @@ import {
   ResizablePanelGroup,
 } from '../creu';
 import type { ResizableLayout } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconFileText, IconFolder, IconInbox, IconSettings } from '@tabler/icons-react';
 import { iconProps } from './demo-helpers';
 
@@ -28,6 +29,14 @@ const tree: { icon: typeof IconInbox; title: string }[] = [
 ];
 
 const fill = { height: '100%', boxSizing: 'border-box', padding: 12 } as const;
+
+const resizablePanelsCode = `import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@crystalplatforms/creu';
+
+<ResizablePanelGroup direction="vertical" defaultLayout={[60, 40]} aria-label="Editor layout">
+  <ResizablePanel minSize={25}>Editor pane</ResizablePanel>
+  <ResizableHandle label="Resize editor" />
+  <ResizablePanel minSize={20}>Output pane</ResizablePanel>
+</ResizablePanelGroup>`;
 
 export default function ResizablePanelsPage() {
   const [lastSizes, setLastSizes] = useState<ResizableLayout>([30, 70]);
@@ -148,6 +157,7 @@ export default function ResizablePanelsPage() {
           </ResizablePanelGroup>
         </div>
       </section>
+      <DocsCodeBlock code={resizablePanelsCode} />
     </article>
   );
 }

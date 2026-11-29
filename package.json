@@ -5,9 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
+    "build:js": "vite build",
     "build:package": "rm -rf dist-creu && vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/assemble-creu-package.mjs",
+    "prerender": "node scripts/prerender.mjs",
     "preview": "vite preview",
+    "serve:dist": "node scripts/serve-dist.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

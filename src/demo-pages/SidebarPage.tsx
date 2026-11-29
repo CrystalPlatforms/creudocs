@@ -9,6 +9,7 @@ import {
 } from '@tabler/icons-react';
 import { Sidebar } from '../creu';
 import type { SidebarSection } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { iconProps } from './demo-helpers';
 
 const sections: SidebarSection[] = [
@@ -29,6 +30,32 @@ const sections: SidebarSection[] = [
     ],
   },
 ];
+
+const sidebarCode = `import { IconLayoutDashboard, IconFileText, IconUsers, IconHelpCircle } from '@tabler/icons-react';
+import { Sidebar } from '@crystalplatforms/creu';
+
+<Sidebar
+  header="CreuDocs"
+  defaultActiveValue="dashboard"
+  onSelect={(item) => console.log(item.value)}
+  aria-label="App sidebar"
+  sections={[
+    {
+      label: 'Platform',
+      items: [
+        { value: 'dashboard', label: 'Dashboard', icon: <IconLayoutDashboard size={16} stroke={1.75} /> },
+        { value: 'documents', label: 'Documents', icon: <IconFileText size={16} stroke={1.75} />, badge: 12 },
+        { value: 'team', label: 'Team', icon: <IconUsers size={16} stroke={1.75} /> },
+      ],
+    },
+    {
+      label: 'Support',
+      items: [
+        { value: 'help', label: 'Help center', icon: <IconHelpCircle size={16} stroke={1.75} /> },
+      ],
+    },
+  ]}
+/>`;
 
 export default function SidebarPage() {
   const [active, setActive] = useState('dashboard');
@@ -86,6 +113,7 @@ export default function SidebarPage() {
           </div>
         </div>
       </section>
+      <DocsCodeBlock code={sidebarCode} />
     </article>
   );
 }

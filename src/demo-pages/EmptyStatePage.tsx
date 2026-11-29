@@ -1,5 +1,16 @@
 import { EmptyState, Button } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconFolderOpen } from '@tabler/icons-react';
+
+const emptyStateCode = `import { IconFolderOpen } from '@tabler/icons-react';
+import { Button, EmptyState } from '@crystalplatforms/creu';
+
+<EmptyState
+  icon={<IconFolderOpen size={20} stroke={1.75} aria-hidden />}
+  title="No documents yet"
+  description="Create your first document to get started."
+  action={<Button variant="accent" size="sm">New document</Button>}
+/>`;
 
 export default function EmptyStatePage() {
   return (
@@ -48,6 +59,7 @@ export default function EmptyStatePage() {
           />
         </div>
       </section>
+      <DocsCodeBlock code={emptyStateCode} />
     </article>
   );
 }

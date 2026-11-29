@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { IconChevronDown, IconPlus } from '@tabler/icons-react';
 import { Button } from '../creu';
 import type { ButtonSize, ButtonVariant } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const iconProps = { size: 16, stroke: 1.75 } as const;
 
@@ -44,6 +45,12 @@ function CounterDemo() {
     </Button>
   );
 }
+
+const buttonCode = `import { Button } from '@crystalplatforms/creu';
+
+<Button variant="accent">Save changes</Button>
+<Button>Cancel</Button>
+<Button variant="destructive">Delete</Button>`;
 
 export default function ButtonPage() {
   return (
@@ -92,6 +99,7 @@ export default function ButtonPage() {
           shows onClick firing.
         </p>
       </section>
+      <DocsCodeBlock code={buttonCode} />
     </article>
   );
 }

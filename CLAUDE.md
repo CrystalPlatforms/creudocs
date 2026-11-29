@@ -15,7 +15,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Komendy
 
 - `npm run dev` — serwer Vite (uruchamia użytkownik)
-- `npm run build` — build produkcyjny
+- `npm run build` — build produkcyjny = `vite build` + prerender (`scripts/prerender.mjs` renderuje każdą trasę headless Chrome for Testing do `dist/<route>/index.html` + `dist/404.html`; ścieżka Chrome: `CHROME_PATH` albo przypięta ścieżka Chrome for Testing)
+- `npm run build:js` — szybki build bez prerenderu; `npm run serve:dist` — statyczny podgląd `dist/` bez fallbacku SPA (prawdziwe 404)
 - `npm run typecheck` — `tsc --noEmit`; sprawdza tylko `.ts`/`.tsx` (starsze `.jsx` strony nie są typowane)
 
 Testów automatycznych nie ma — walidacja to build + typecheck + ręczny przegląd użytkownika.
@@ -30,10 +31,10 @@ Projekt = **CreuDocs**: strona dokumentacji + biblioteka komponentów systemu de
 - Publiczne API tylko przez `src/creu/index.ts` (`import { Button } from '../creu'`).
 
 **Strona docs (JS/JSX, nowy kod w TS):**
-- `src/data/catalog.js` — jedyne źródło katalogu komponentów: z niego powstają grupy i slugi w sidebarze oraz trasy `#/components/<slug>` obsługiwane w `src/App.jsx` (hash routing, bez react-router).
-- `src/App.jsx` — stan motywu (`data-theme` na `<html>` + localStorage `creudocs-theme`), mapowanie trasy → strona demo / placeholder „Not built yet.".
-- `src/demo-pages/*.tsx` — żywe dema komponentów podpięte w `App.jsx` (obecnie `button`).
-- `src/components/BranchedMenu.jsx` + `.css` — sidebar; przyjmuje kolory propsami z `App.jsx`.
+- `src/data/catalog.ts` — jedyne źródło katalogu komponentów: z niego powstają grupy i slugi w sidebarze oraz trasy `/components/<slug>` obsługiwane w `src/App.tsx` (History API routing: pathname + pushState/popstate + jeden interceptór kliknięć na `document`; stare urle `#/...` są konwertowane przy starcie; bez react-router).
+- `src/App.tsx` — stan motywu (`data-theme` na `<html>` + localStorage `creudocs-theme`), mapowanie trasy → strona demo (wszystkie 126 stron przez `React.lazy` + `Suspense`) / placeholder „Not built yet.".
+- `src/demo-pages/*.tsx` — żywe dema komponentów podpięte w `App.tsx` (lazy chunki per strona).
+- `src/components/BranchedMenu.tsx` + `.css` — sidebar; przyjmuje kolory propsami z `App.tsx`.
 
 **Assety:**
 - `public/` — logo Creu w wariantach przezroczystych per motyw: `logo-trans.png` (ciemny), `logo-light-trans.png` (jasny); favicon = `logo-trans.png`.

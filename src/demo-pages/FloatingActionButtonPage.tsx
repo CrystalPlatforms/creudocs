@@ -1,7 +1,15 @@
 import { IconPencil, IconPlus, IconTrash } from '@tabler/icons-react';
 import { FloatingActionButton } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const iconProps = { size: 20, stroke: 1.75, 'aria-hidden': true } as const;
+
+const fabCode = `import { IconPlus } from '@tabler/icons-react';
+import { FloatingActionButton } from '@crystalplatforms/creu';
+
+<FloatingActionButton label="New document">
+  <IconPlus size={20} stroke={1.75} />
+</FloatingActionButton>`;
 
 export default function FloatingActionButtonPage() {
   return (
@@ -66,6 +74,7 @@ export default function FloatingActionButtonPage() {
           Scroll the page — the button stays pinned to the bottom-right corner.
         </p>
       </section>
+      <DocsCodeBlock code={fabCode} />
     </article>
   );
 }

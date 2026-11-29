@@ -1,4 +1,9 @@
 import { Gauge } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const gaugeCode = `import { Gauge } from '@crystalplatforms/creu';
+
+<Gauge value={72} label="of 100 GB" aria-label="Storage used" />`;
 
 export default function GaugeMeterPage() {
   return (
@@ -24,6 +29,7 @@ export default function GaugeMeterPage() {
           <Gauge size="lg" value={64} label="uptime" />
         </div>
       </section>
+      <DocsCodeBlock code={gaugeCode} />
     </article>
   );
 }

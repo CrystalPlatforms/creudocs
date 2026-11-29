@@ -1,5 +1,11 @@
 import { useState } from 'react';
 import { Switch, Pill } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const switchCode = `import { Switch } from '@crystalplatforms/creu';
+
+<Switch defaultChecked>Weekly digest</Switch>
+<Switch onCheckedChange={(checked) => console.log(checked)}>Auto-save</Switch>`;
 
 export default function SwitchPage() {
   const [autoSave, setAutoSave] = useState(true);
@@ -47,6 +53,7 @@ export default function SwitchPage() {
             <Switch disabled defaultChecked>Disabled on</Switch>
           </div>
         </section>
+      <DocsCodeBlock code={switchCode} />
     </article>
   );
 }

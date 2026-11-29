@@ -1,7 +1,16 @@
 import { IconAlignCenter, IconAlignLeft, IconAlignRight } from '@tabler/icons-react';
 import { Button, ButtonGroup } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const iconProps = { size: 16, stroke: 1.75 } as const;
+
+const buttonGroupCode = `import { Button, ButtonGroup } from '@crystalplatforms/creu';
+
+<ButtonGroup>
+  <Button variant="accent">Save</Button>
+  <Button>Save as copy</Button>
+  <Button variant="destructive">Delete</Button>
+</ButtonGroup>`;
 
 export default function ButtonGroupPage() {
   return (
@@ -74,6 +83,7 @@ export default function ButtonGroupPage() {
           </ButtonGroup>
         </div>
       </section>
+      <DocsCodeBlock code={buttonGroupCode} />
     </article>
   );
 }

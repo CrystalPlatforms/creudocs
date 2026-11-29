@@ -3,6 +3,7 @@ import { IconPlus, IconTrash, IconSearch, IconSend } from '@tabler/icons-react';
 import { MoonIcon, SunIcon } from '../components/ThemeIcons';
 import { IconButton } from '../creu';
 import type { IconButtonSize, IconButtonVariant } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const iconProps = { stroke: 1.75 } as const;
 
@@ -50,6 +51,13 @@ function ThemeDemo() {
     </IconButton>
   );
 }
+
+const iconButtonCode = `import { IconPlus } from '@tabler/icons-react';
+import { IconButton } from '@crystalplatforms/creu';
+
+<IconButton label="Add item" variant="accent">
+  <IconPlus size={16} stroke={1.75} />
+</IconButton>`;
 
 export default function IconButtonPage() {
   return (
@@ -115,6 +123,7 @@ export default function IconButtonPage() {
           toggles its icon.
         </p>
       </section>
+      <DocsCodeBlock code={iconButtonCode} />
     </article>
   );
 }

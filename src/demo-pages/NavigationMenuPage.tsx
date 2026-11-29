@@ -8,6 +8,7 @@ import {
 } from '@tabler/icons-react';
 import { NavigationMenu } from '../creu';
 import type { NavMenuSection } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { iconProps } from './demo-helpers';
 
 const sections: NavMenuSection[] = [
@@ -27,6 +28,20 @@ const sections: NavMenuSection[] = [
     ],
   },
 ];
+
+const navigationMenuCode = `import { IconLayoutDashboard, IconFileText } from '@tabler/icons-react';
+import { NavigationMenu } from '@crystalplatforms/creu';
+
+<NavigationMenu
+  defaultActiveValue="dashboard"
+  onSelect={(item) => console.log(item.value)}
+  aria-label="Workspace"
+  items={[
+    { value: 'dashboard', label: 'Dashboard', icon: <IconLayoutDashboard size={16} stroke={1.75} /> },
+    { value: 'documents', label: 'Documents', icon: <IconFileText size={16} stroke={1.75} />, badge: 12 },
+    { value: 'projects', label: 'Projects' },
+  ]}
+/>`;
 
 export default function NavigationMenuPage() {
   const [active, setActive] = useState('dashboard');
@@ -75,6 +90,7 @@ export default function NavigationMenuPage() {
           />
         </div>
       </section>
+      <DocsCodeBlock code={navigationMenuCode} />
     </article>
   );
 }

@@ -1,5 +1,14 @@
 import { useState } from 'react';
 import { Attachment } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const attachmentCode = `import { Attachment } from '@crystalplatforms/creu';
+
+<Attachment
+  name="draft-contract.docx"
+  size={48213}
+  onRemove={() => console.log('removed')}
+/>`;
 
 export default function AttachmentPage() {
   const [files, setFiles] = useState([
@@ -52,6 +61,7 @@ export default function AttachmentPage() {
           </div>
         </div>
       </section>
+      <DocsCodeBlock code={attachmentCode} />
     </article>
   );
 }

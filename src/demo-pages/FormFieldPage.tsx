@@ -1,4 +1,15 @@
 import { FormField, Input, Textarea, Checkbox } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const formFieldCode = `import { FormField, Input } from '@crystalplatforms/creu';
+
+<FormField
+  label="Display name"
+  description="Shown on your public profile."
+  required
+>
+  <Input placeholder="Ada Lovelace" />
+</FormField>`;
 
 export default function FormFieldPage() {
   return (
@@ -63,6 +74,7 @@ export default function FormFieldPage() {
             </FormField>
           </div>
         </section>
+      <DocsCodeBlock code={formFieldCode} />
     </article>
   );
 }

@@ -1,5 +1,6 @@
 import { Grid, GridItem } from '../creu';
 import type { GridAlignItems, GridJustifyContent } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import type { CSSProperties, ReactNode } from 'react';
 import { Labelled } from './demo-helpers';
 
@@ -12,6 +13,17 @@ const tiles = (count: number, extra?: (index: number) => ReactNode) =>
       {extra ? extra(index) : null}
     </div>
   ));
+
+const gridCode = `import { Grid, GridItem } from '@crystalplatforms/creu';
+
+<Grid columns={4} gap="sm">
+  <div>One</div>
+  <div>Two</div>
+  <GridItem span={2}>
+    <div>Spans two columns</div>
+  </GridItem>
+  <div>Three</div>
+</Grid>`;
 
 export default function GridPage() {
   return (
@@ -158,6 +170,7 @@ export default function GridPage() {
           <p className="docs-note">justify places the tracks when they do not fill the width — here each track is forced to 80 px.</p>
         </div>
       </section>
+      <DocsCodeBlock code={gridCode} />
     </article>
   );
 }

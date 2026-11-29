@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Avatar, Badge, Checkbox, IconButton, Image, Item, List, Switch } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconBell, IconDots, IconFolder, IconMail, IconStar, IconUsers } from '@tabler/icons-react';
 import { gradientPhoto, portrait } from './demo-media';
 import { column, iconProps } from './demo-helpers';
@@ -10,6 +11,26 @@ const inbox = [
   { id: '3', from: 'Liam Ortega', subject: 'Re: Atlas field trip', preview: 'I can bring the wide lens and the tripod. Should we leave on Thursday?', time: 'Yesterday', unread: false },
   { id: '4', from: 'Maya Lindqvist', subject: 'A very long subject line that should truncate gracefully instead of pushing the meta out of the row', preview: 'And a description that is also long enough to be cut with an ellipsis when the row gets narrow.', time: 'Monday', unread: false },
 ];
+
+const itemCode = `import { Avatar, Item, List } from '@crystalplatforms/creu';
+
+<List dividers="inset">
+  <Item
+    leading={<Avatar name="Ava Stone" />}
+    title="Design review notes"
+    meta="09:41"
+    description="The new spacing tokens look great…"
+    selected
+    onClick={() => console.log('open thread')}
+  />
+  <Item
+    leading={<Avatar name="Liam Ortega" />}
+    title="Re: Atlas field trip"
+    meta="Yesterday"
+    description="I can bring the wide lens and the tripod."
+    chevron
+  />
+</List>`;
 
 export default function ItemPage() {
   const [active, setActive] = useState('1');
@@ -60,8 +81,8 @@ export default function ItemPage() {
         <h2>Navigation rows</h2>
         <div className="docs-canvas" style={column}>
           <List dividers="inset">
-            <Item leading={<IconMail {...iconProps} />} title="Inbox" meta="4" chevron href="#/components/item" />
-            <Item leading={<IconStar {...iconProps} />} title="Starred" chevron href="#/components/item" selected />
+            <Item leading={<IconMail {...iconProps} />} title="Inbox" meta="4" chevron href="/components/item" />
+            <Item leading={<IconStar {...iconProps} />} title="Starred" chevron href="/components/item" selected />
             <Item leading={<IconBell {...iconProps} />} title="Notifications" chevron onClick={() => {}} />
           </List>
         </div>
@@ -114,7 +135,7 @@ export default function ItemPage() {
             leading={<IconFolder {...iconProps} />}
             title="Shared with team"
             description="14 members"
-            href="#/components/item"
+            href="/components/item"
             trailing={
               <IconButton size="sm" label="More options">
                 <IconDots size={16} stroke={1.75} aria-hidden />
@@ -152,6 +173,7 @@ export default function ItemPage() {
           <Item leading={<Avatar name="Ava Stone" />} title="Archived project" description="Read-only" onClick={() => {}} disabled chevron />
         </div>
       </section>
+      <DocsCodeBlock code={itemCode} />
     </article>
   );
 }

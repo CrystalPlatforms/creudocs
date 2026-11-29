@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import type { HTMLAttributes, KeyboardEvent, ReactNode } from 'react';
 import { Kbd } from './Kbd';
 import { IconSearch } from './icons';
+import { useDelayedUnmount } from './overlay';
 import './CommandMenu.css';
 
 /** A single command in the palette. */
@@ -52,17 +53,31 @@ export const CommandMenu = function CommandMenu({
 }: CommandMenuProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const restoreFocusRef = useRef<HTMLElement | null>(null);
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const listId = useId();
 
-  // Reset on every open: empty query, focus in the field.
+  // Same layer pattern as Dialog/Drawer: stay mounted through the exit
+  // animation, then unmount.
+  const mounted = useDelayedUnmount(open);
+  const closing = mounted && !open;
+
+  // Reset on every open: empty query, focus in the field, remember the trigger.
   useEffect(() => {
     if (!open) return;
+    restoreFocusRef.current = document.activeElement as HTMLElement | null;
     setQuery('');
     setActiveIndex(0);
     requestAnimationFrame(() => inputRef.current?.focus());
   }, [open]);
+
+  // When the exit animation is done, focus returns to the opener.
+  useEffect(() => {
+    if (open || mounted) return;
+    restoreFocusRef.current?.focus();
+    restoreFocusRef.current = null;
+  }, [open, mounted]);
 
   const normalized = query.trim().toLowerCase();
   const results = commands.filter((command) => {
@@ -82,7 +97,7 @@ export const CommandMenu = function CommandMenu({
     active?.scrollIntoView({ block: 'nearest' });
   }, [safeIndex, normalized]);
 
-  if (!open) return null;
+  if (!mounted) return null;
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'Escape') {
@@ -105,7 +120,9 @@ export const CommandMenu = function CommandMenu({
 
   return (
     <div
-      className={['creu-command', className].filter(Boolean).join(' ')}
+      className={['creu-command', closing ? 'creu-command--closing' : '', className]
+        .filter(Boolean)
+        .join(' ')}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}

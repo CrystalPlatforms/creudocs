@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { DataGrid, EmptyState } from '../creu';
 import type { DataGridColumn, GridKey } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconSearch } from '@tabler/icons-react';
 import { portrait } from './demo-media';
 
@@ -69,6 +70,24 @@ function Note({ children }: { children: ReactNode }) {
     </p>
   );
 }
+
+const dataGridCode = `import { DataGrid } from '@crystalplatforms/creu';
+
+<DataGrid
+  height={220}
+  rowKey={(row) => row.id}
+  aria-label="Team spend"
+  columns={[
+    { key: 'name', header: 'Name', width: 160, sortable: true },
+    { key: 'team', header: 'Team', width: 120 },
+    { key: 'amount', header: 'Amount', width: 120, align: 'end', render: (row) => \`€\${row.amount}\` },
+  ]}
+  rows={[
+    { id: 1, name: 'Ava Stone', team: 'Atlas', amount: 1240 },
+    { id: 2, name: 'Liam Ortega', team: 'Harbor', amount: 860 },
+    { id: 3, name: 'Maya Lindqvist', team: 'Cobalt', amount: 2100 },
+  ]}
+/>`;
 
 export default function DataGridPage() {
   const [selected, setSelected] = useState<GridKey[]>([1, 2, 3]);
@@ -176,6 +195,7 @@ export default function DataGridPage() {
           </div>
         </div>
       </section>
+      <DocsCodeBlock code={dataGridCode} />
     </article>
   );
 }

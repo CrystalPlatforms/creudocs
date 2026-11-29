@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Avatar, BrowserPreview, Button, Card, CardBody, CardHeader, IconButton, Image, Item, List } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconFolder, IconInbox, IconRefresh, IconSearch, IconUsers } from '@tabler/icons-react';
 import { gradientPhoto, portrait } from './demo-media';
 import { column, iconProps } from './demo-helpers';
@@ -24,6 +25,17 @@ function MiniApp({ toolbar }: { toolbar?: ReactNode }) {
     </div>
   );
 }
+
+const browserPreviewCode = `import { BrowserPreview } from '@crystalplatforms/creu';
+
+<BrowserPreview url="atlas.creu.app" height={220} label="Preview of Atlas workspace">
+  <div style={{ padding: 16 }}>
+    <strong>Atlas workspace</strong>
+    <p style={{ margin: '6px 0 0', color: 'var(--creu-fg-muted)' }}>
+      Your app renders inside the window frame.
+    </p>
+  </div>
+</BrowserPreview>`;
 
 export default function BrowserPreviewPage() {
   const [loads, setLoads] = useState(1);
@@ -151,6 +163,7 @@ export default function BrowserPreviewPage() {
           </div>
         </div>
       </section>
+      <DocsCodeBlock code={browserPreviewCode} />
     </article>
   );
 }

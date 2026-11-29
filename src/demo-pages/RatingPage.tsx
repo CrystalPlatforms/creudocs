@@ -1,5 +1,14 @@
 import { useState } from 'react';
 import { Rating, Pill } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const ratingCode = `import { Rating } from '@crystalplatforms/creu';
+
+<Rating
+  defaultValue={3}
+  onValueChange={(value) => console.log(value)}
+  aria-label="Score"
+/>`;
 
 export default function RatingPage() {
   const [score, setScore] = useState(3);
@@ -42,6 +51,7 @@ export default function RatingPage() {
             <Rating defaultValue={2} disabled aria-label="Disabled rating" />
           </div>
         </section>
+      <DocsCodeBlock code={ratingCode} />
     </article>
   );
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Button, Card, CardBody, CardFooter, CardHeader, Carousel, Image, Item, List } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconMapPin, IconStar } from '@tabler/icons-react';
 import { gradientPhoto } from './demo-media';
 import { column, iconProps } from './demo-helpers';
@@ -65,6 +66,25 @@ const extraSlide: ReactNode = (
   </div>
 );
 
+const carouselCode = `import { Carousel, Image } from '@crystalplatforms/creu';
+
+<Carousel label="Destinations" loop autoplay autoplayInterval={3000}>
+  <Image
+    src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=960"
+    alt="Temples in autumn"
+    width="100%"
+    aspectRatio="16 / 9"
+    radius="none"
+  />
+  <Image
+    src="https://images.unsplash.com/photo-1520769945061-0a448c463865?w=960"
+    alt="Fjords and rain"
+    width="100%"
+    aspectRatio="16 / 9"
+    radius="none"
+  />
+</Carousel>`;
+
 export default function CarouselPage() {
   return (
     <article className="docs-page">
@@ -119,6 +139,7 @@ export default function CarouselPage() {
           </Carousel>
         </div>
       </section>
+      <DocsCodeBlock code={carouselCode} />
     </article>
   );
 }

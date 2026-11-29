@@ -4,15 +4,27 @@ import {
   IconFileText,
 } from '@tabler/icons-react';
 import { Breadcrumbs } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const iconProps = { size: 14, stroke: 1.75, 'aria-hidden': true } as const;
 
 const projectItems = [
-  { label: 'Home', href: '#/', icon: <IconHome {...iconProps} /> },
-  { label: 'Projects', href: '#/components/breadcrumbs', icon: <IconFolder {...iconProps} /> },
-  { label: 'CreuDocs', href: '#/components/breadcrumbs', icon: <IconFolder {...iconProps} /> },
-  { label: 'PRD', href: '#/components/breadcrumbs', icon: <IconFileText {...iconProps} /> },
+  { label: 'Home', href: '/', icon: <IconHome {...iconProps} /> },
+  { label: 'Projects', href: '/components/breadcrumbs', icon: <IconFolder {...iconProps} /> },
+  { label: 'CreuDocs', href: '/components/breadcrumbs', icon: <IconFolder {...iconProps} /> },
+  { label: 'PRD', href: '/components/breadcrumbs', icon: <IconFileText {...iconProps} /> },
 ];
+
+const breadcrumbsCode = `import { Breadcrumbs } from '@crystalplatforms/creu';
+
+<Breadcrumbs
+  items={[
+    { label: 'Home', href: '/' },
+    { label: 'Projects', href: '/projects' },
+    { label: 'CreuDocs', href: '/projects/creudocs' },
+    { label: 'PRD' },
+  ]}
+/>`;
 
 export default function BreadcrumbsPage() {
   return (
@@ -47,13 +59,14 @@ export default function BreadcrumbsPage() {
         <h2>Without icons</h2>
         <div className="docs-canvas">
           <Breadcrumbs items={[
-            { label: 'Home', href: '#/' },
-            { label: 'Library', href: '#/components/breadcrumbs' },
-            { label: 'Navigation', href: '#/components/breadcrumbs' },
+            { label: 'Home', href: '/' },
+            { label: 'Library', href: '/components/breadcrumbs' },
+            { label: 'Navigation', href: '/components/breadcrumbs' },
             { label: 'Breadcrumbs' },
           ]} />
         </div>
       </section>
+      <DocsCodeBlock code={breadcrumbsCode} />
     </article>
   );
 }

@@ -1,5 +1,14 @@
 import { useState } from 'react';
 import { RadioGroup, Radio, Pill } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const radioGroupCode = `import { Radio, RadioGroup } from '@crystalplatforms/creu';
+
+<RadioGroup defaultValue="dark" aria-label="Theme">
+  <Radio value="light">Light</Radio>
+  <Radio value="dark">Dark</Radio>
+  <Radio value="system">System</Radio>
+</RadioGroup>`;
 
 export default function RadioGroupPage() {
   const [plan, setPlan] = useState('pro');
@@ -62,6 +71,7 @@ export default function RadioGroupPage() {
             </RadioGroup>
           </div>
         </section>
+      <DocsCodeBlock code={radioGroupCode} />
     </article>
   );
 }

@@ -1,6 +1,15 @@
 import { IconAlignLeft, IconAlignCenter, IconAlignRight } from '@tabler/icons-react';
 import { Toggle, ToggleGroup } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { iconProps } from './demo-helpers';
+
+const toggleGroupCode = `import { Toggle, ToggleGroup } from '@crystalplatforms/creu';
+
+<ToggleGroup defaultValue="week" onValueChange={(value) => console.log(value)}>
+  <Toggle value="day">Day</Toggle>
+  <Toggle value="week">Week</Toggle>
+  <Toggle value="month">Month</Toggle>
+</ToggleGroup>`;
 
 export default function ToggleGroupPage() {
   return (
@@ -88,6 +97,7 @@ export default function ToggleGroupPage() {
             </ToggleGroup>
           </div>
         </section>
+      <DocsCodeBlock code={toggleGroupCode} />
     </article>
   );
 }

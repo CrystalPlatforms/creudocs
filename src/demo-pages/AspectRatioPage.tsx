@@ -1,10 +1,22 @@
 import { AspectRatio, Card, CardBody, Image } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { gradientPhoto } from './demo-media';
 import { column } from './demo-helpers';
 
 const forest = gradientPhoto('#065f46', '#84cc16', 640, 360);
 const ocean = gradientPhoto('#0c4a6e', '#22d3ee', 640, 480);
 const dune = gradientPhoto('#b45309', '#fbbf24', 480, 640);
+
+const aspectRatioCode = `import { AspectRatio, Image } from '@crystalplatforms/creu';
+
+<AspectRatio ratio={16 / 9} maxWidth={480}>
+  <Image
+    src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=640"
+    alt="Forest canopy at sunrise"
+    height="100%"
+    radius="none"
+  />
+</AspectRatio>`;
 
 export default function AspectRatioPage() {
   return (
@@ -78,6 +90,7 @@ export default function AspectRatioPage() {
           </AspectRatio>
         </div>
       </section>
+      <DocsCodeBlock code={aspectRatioCode} />
     </article>
   );
 }

@@ -1,8 +1,20 @@
 import { IconCheck, IconCopy } from '@tabler/icons-react';
 import { CopyButton, Snippet } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { iconProps } from './demo-helpers';
 
 const row = { display: 'inline-flex', alignItems: 'center', gap: '10px' } as const;
+
+const copyButtonCode = `import { IconCheck, IconCopy } from '@tabler/icons-react';
+import { CopyButton } from '@crystalplatforms/creu';
+
+<CopyButton
+  value="https://creu.dev"
+  label="Copy link"
+  copiedChildren={<IconCheck size={16} stroke={1.75} />}
+>
+  <IconCopy size={16} stroke={1.75} />
+</CopyButton>`;
 
 export default function CopyButtonPage() {
   return (
@@ -51,6 +63,7 @@ export default function CopyButtonPage() {
           </span>
         </div>
       </section>
+      <DocsCodeBlock code={copyButtonCode} />
     </article>
   );
 }

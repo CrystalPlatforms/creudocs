@@ -1,9 +1,16 @@
 import { RelativeTime, Text } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const stack = { flexDirection: 'column', alignItems: 'flex-start', gap: '8px' } as const;
 
 const ago = (seconds: number) => new Date(Date.now() - seconds * 1000);
 const ahead = (seconds: number) => new Date(Date.now() + seconds * 1000);
+
+const relativeTimeCode = `import { RelativeTime, Text } from '@crystalplatforms/creu';
+
+<Text>
+  Deploy finished <RelativeTime date={new Date()} />.
+</Text>`;
 
 export default function RelativeTimePage() {
   return (
@@ -37,6 +44,7 @@ export default function RelativeTimePage() {
         </div>
         <p className="docs-note">With live set to false the value stops refreshing.</p>
       </section>
+      <DocsCodeBlock code={relativeTimeCode} />
     </article>
   );
 }

@@ -1,4 +1,5 @@
 import { Message } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const avatarStyle = {
   width: 32,
@@ -12,6 +13,15 @@ const avatarStyle = {
   fontSize: 'var(--creu-text-xs)',
   fontWeight: 500,
 } as const;
+
+const messageCode = `import { Message } from '@crystalplatforms/creu';
+
+<Message author="Marta Lis" time="10:24">
+  The new token pipeline is ready for review.
+</Message>
+<Message own author="You" time="10:26">
+  Great — I'll take a look after the standup.
+</Message>`;
 
 export default function MessagePage() {
   return (
@@ -53,6 +63,7 @@ export default function MessagePage() {
           </Message>
         </div>
       </section>
+      <DocsCodeBlock code={messageCode} />
     </article>
   );
 }

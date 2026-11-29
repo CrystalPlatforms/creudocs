@@ -55,7 +55,7 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
   const [subscribed, setSubscribed] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
 
-  // Skip link without touching the hash (the hash is routing) — moves focus programmatically.
+  // Skip link that never touches the URL — moves focus programmatically.
   const skipToContent = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
     mainRef.current?.focus();
@@ -69,11 +69,11 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
 
       <header className="landing-header">
         <div className="landing-container landing-header__inner">
-          <a className="landing-brand" href="#/" aria-label="CreuDocs home">
+          <a className="landing-brand" href="/" aria-label="CreuDocs home">
             <img src={logoSrc} alt="Creu" />
           </a>
           <nav className="landing-nav" aria-label="Site">
-            <Link href="#/docs">Documentation</Link>
+            <Link href="/docs">Documentation</Link>
             <Link href={repoUrl} external>GitHub</Link>
             <IconButton
               size="sm"
@@ -101,7 +101,7 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
               </p>
               <div className="landing-hero__actions">
                 {/* Navigation, hence a plain <a> styled with the Creu button classes (creu-button). */}
-                <a className="creu-button creu-button--accent creu-button--lg" href="#/docs">
+                <a className="creu-button creu-button--accent creu-button--lg" href="/docs">
                   Download
                 </a>
                 <a
@@ -260,7 +260,7 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
             <Heading level={2} id="landing-catalog-title">From the catalog</Heading>
             <ul className="landing-tiles">
               <li>
-                <a className="landing-tile" href="#/components/button">
+                <a className="landing-tile" href="/components/button">
                   <span className="landing-tile__preview" aria-hidden="true">
                     <span className="landing-mock landing-mock-button">Button</span>
                   </span>
@@ -268,7 +268,7 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
                 </a>
               </li>
               <li>
-                <a className="landing-tile" href="#/components/switch">
+                <a className="landing-tile" href="/components/switch">
                   <span className="landing-tile__preview" aria-hidden="true">
                     <span className="landing-mock-switch"><span className="landing-mock-switch__knob" /></span>
                   </span>
@@ -276,7 +276,7 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
                 </a>
               </li>
               <li>
-                <a className="landing-tile" href="#/components/chart">
+                <a className="landing-tile" href="/components/chart">
                   <span className="landing-tile__preview" aria-hidden="true">
                     <svg className="landing-mock-spark" viewBox="0 0 96 36" width="96" height="36">
                       <polyline points="2,30 14,26 26,27 38,20 50,22 62,14 74,16 86,8 94,10" />
@@ -286,7 +286,7 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
                 </a>
               </li>
               <li>
-                <a className="landing-tile" href="#/components/avatar">
+                <a className="landing-tile" href="/components/avatar">
                   <span className="landing-tile__preview" aria-hidden="true">
                     <span className="landing-mock-avatars">
                       <span>AS</span><span>BO</span><span>MC</span>
@@ -296,7 +296,7 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
                 </a>
               </li>
               <li>
-                <a className="landing-tile" href="#/components/slider">
+                <a className="landing-tile" href="/components/slider">
                   <span className="landing-tile__preview" aria-hidden="true">
                     <span className="landing-mock-slider">
                       <span className="landing-mock-slider__fill" />
@@ -307,7 +307,7 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
                 </a>
               </li>
               <li>
-                <a className="landing-tile" href="#/components/checkbox">
+                <a className="landing-tile" href="/components/checkbox">
                   <span className="landing-tile__preview" aria-hidden="true">
                     <svg className="landing-mock-check" viewBox="0 0 36 36" width="36" height="36">
                       <path d="M11 18.5l5 5 9-11" />
@@ -317,7 +317,7 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
                 </a>
               </li>
               <li>
-                <a className="landing-tile" href="#/components/progress">
+                <a className="landing-tile" href="/components/progress">
                   <span className="landing-tile__preview" aria-hidden="true">
                     <span className="landing-mock-progress"><span /></span>
                   </span>
@@ -325,7 +325,7 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
                 </a>
               </li>
               <li>
-                <a className="landing-tile" href="#/components/input-text-field">
+                <a className="landing-tile" href="/components/input-text-field">
                   <span className="landing-tile__preview" aria-hidden="true">
                     <span className="landing-mock-input">Email</span>
                   </span>
@@ -333,7 +333,7 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
                 </a>
               </li>
               <li>
-                <a className="landing-tile" href="#/components/badge">
+                <a className="landing-tile" href="/components/badge">
                   <span className="landing-tile__preview" aria-hidden="true">
                     <span className="landing-mock landing-mock-badge"><span />Stable</span>
                   </span>
@@ -341,7 +341,7 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
                 </a>
               </li>
               <li>
-                <a className="landing-tile" href="#/components/rating">
+                <a className="landing-tile" href="/components/rating">
                   <span className="landing-tile__preview" aria-hidden="true">
                     <svg className="landing-mock-stars" viewBox="0 0 124 24" width="124" height="24">
                       <path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 16.8 6.2 19.8l1.1-6.4L2.6 8.8l6.5-.9z" />
@@ -362,7 +362,7 @@ export default function LandingPage({ theme, logoSrc, onToggleTheme }: LandingPa
       <footer className="landing-footer">
         <div className="landing-container">
           <nav className="landing-footer__nav" aria-label="Footer">
-            <Link href="#/docs">Documentation</Link>
+            <Link href="/docs">Documentation</Link>
             <Link href={repoUrl} external>GitHub</Link>
             <Link href={repoUrl} external>License</Link>
             {/* Placeholder until the privacy policy exists. */}

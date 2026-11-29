@@ -1,6 +1,12 @@
 import { IconAlignLeft, IconAlignCenter } from '@tabler/icons-react';
 import { Toggle } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { iconProps } from './demo-helpers';
+
+const toggleCode = `import { Toggle } from '@crystalplatforms/creu';
+
+<Toggle defaultPressed>Bold</Toggle>
+<Toggle onPressedChange={(pressed) => console.log(pressed)}>Italic</Toggle>`;
 
 export default function TogglePage() {
   return (
@@ -74,6 +80,7 @@ export default function TogglePage() {
           </Toggle>
         </div>
       </section>
+      <DocsCodeBlock code={toggleCode} />
     </article>
   );
 }

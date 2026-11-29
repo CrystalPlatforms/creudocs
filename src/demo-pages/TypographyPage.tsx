@@ -1,5 +1,11 @@
 import { Typography } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { stack } from './demo-helpers';
+
+const typographyCode = `import { Typography } from '@crystalplatforms/creu';
+
+<Typography as="div" size="xl">ABeeZee heading</Typography>
+<Typography as="div" tone="muted">Muted body text</Typography>`;
 
 export default function TypographyPage() {
   return (
@@ -74,6 +80,7 @@ export default function TypographyPage() {
         </div>
         <p className="docs-note">Shrink the canvas to see the ellipsis appear.</p>
       </section>
+      <DocsCodeBlock code={typographyCode} />
     </article>
   );
 }

@@ -1,4 +1,12 @@
 import { ChoiceboxGroup, Choicebox } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const choiceboxCode = `import { Choicebox, ChoiceboxGroup } from '@crystalplatforms/creu';
+
+<ChoiceboxGroup type="multiple" aria-label="Extras">
+  <Choicebox value="gift" title="Add gift wrap" />
+  <Choicebox value="receipt" title="Paper receipt" />
+</ChoiceboxGroup>`;
 
 export default function ChoiceboxPage() {
   return (
@@ -57,6 +65,7 @@ export default function ChoiceboxPage() {
           </ChoiceboxGroup>
         </div>
       </section>
+      <DocsCodeBlock code={choiceboxCode} />
     </article>
   );
 }

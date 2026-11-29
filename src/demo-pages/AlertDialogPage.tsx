@@ -1,5 +1,18 @@
 import { useState } from 'react';
 import { AlertDialog, Button } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const alertDialogCode = `import { AlertDialog } from '@crystalplatforms/creu';
+
+<AlertDialog
+  open
+  onClose={() => {}}
+  onConfirm={() => console.log('project deleted')}
+  title="Delete this project?"
+  confirmLabel="Delete"
+>
+  All documents, versions and comments will be permanently removed.
+</AlertDialog>`;
 
 export default function AlertDialogPage() {
   const [deleted, setDeleted] = useState(false);
@@ -70,6 +83,7 @@ export default function AlertDialogPage() {
           The device will be signed out of your account and lose access.
         </AlertDialog>
       </section>
+      <DocsCodeBlock code={alertDialogCode} />
     </article>
   );
 }

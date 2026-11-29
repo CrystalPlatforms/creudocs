@@ -1,5 +1,18 @@
 import { Tooltip, Button, IconButton } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconDownload, IconInfoCircle } from '@tabler/icons-react';
+
+const tooltipCode = `import { IconDownload } from '@tabler/icons-react';
+import { Button, IconButton, Tooltip } from '@crystalplatforms/creu';
+
+<Tooltip label="Download file" placement="top">
+  <IconButton variant="bordered" label="Download">
+    <IconDownload size={16} stroke={1.75} aria-hidden />
+  </IconButton>
+</Tooltip>
+<Tooltip label="Save changes" delay={150}>
+  <Button variant="bordered">Save</Button>
+</Tooltip>`;
 
 export default function TooltipPage() {
   return (
@@ -54,6 +67,7 @@ export default function TooltipPage() {
         </div>
         <p className="docs-hint">Keyboard focus shows the tooltip without delay.</p>
       </section>
+      <DocsCodeBlock code={tooltipCode} />
     </article>
   );
 }

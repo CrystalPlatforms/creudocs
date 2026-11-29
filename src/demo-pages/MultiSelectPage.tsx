@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { MultiSelect, Pill, type MultiSelectOption } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const tools: MultiSelectOption[] = [
   { value: 'figma', label: 'Figma' },
@@ -22,6 +23,18 @@ const projects: MultiSelectOption[] = [
 const column = { flexDirection: 'column', alignItems: 'stretch', gap: 18 } as const;
 
 const fourProjects = ['design-system', 'mobile', 'docs', 'infra'];
+
+const multiSelectCode = `import { MultiSelect } from '@crystalplatforms/creu';
+
+<MultiSelect
+  options={[
+    { value: 'figma', label: 'Figma' },
+    { value: 'notion', label: 'Notion' },
+  ]}
+  defaultValue={['figma']}
+  maxVisibleChips={2}
+  aria-label="Tools"
+/>`;
 
 export default function MultiSelectPage() {
   const [toolsSelected, setToolsSelected] = useState<string[]>(['figma', 'linear']);
@@ -96,6 +109,7 @@ export default function MultiSelectPage() {
           </div>
         </div>
       </section>
+      <DocsCodeBlock code={multiSelectCode} />
     </article>
   );
 }

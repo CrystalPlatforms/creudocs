@@ -8,6 +8,7 @@ import {
 } from '@tabler/icons-react';
 import { ContextMenu } from '../creu';
 import type { MenuOption } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { iconProps } from './demo-helpers';
 
 const options: MenuOption[] = [
@@ -22,6 +23,20 @@ const disabledOptions: MenuOption[] = [
   { value: 'copy', label: 'Copy path', disabled: true },
   { value: 'download', label: 'Download' },
 ];
+
+const contextMenuCode = `import { IconEdit, IconCopy, IconTrash } from '@tabler/icons-react';
+import { ContextMenu } from '@crystalplatforms/creu';
+
+<ContextMenu
+  onSelect={(option) => console.log(option.value)}
+  options={[
+    { value: 'rename', label: 'Rename', icon: <IconEdit size={16} stroke={1.75} />, shortcut: 'F2' },
+    { value: 'duplicate', label: 'Duplicate', icon: <IconCopy size={16} stroke={1.75} />, shortcut: '⌘D' },
+    { value: 'delete', label: 'Delete', icon: <IconTrash size={16} stroke={1.75} />, divider: true, destructive: true },
+  ]}
+>
+  <div>Right-click this area</div>
+</ContextMenu>`;
 
 export default function ContextMenuPage() {
   const [picked, setPicked] = useState('nothing yet');
@@ -55,6 +70,7 @@ export default function ContextMenuPage() {
           </ContextMenu>
         </div>
       </section>
+      <DocsCodeBlock code={contextMenuCode} />
     </article>
   );
 }

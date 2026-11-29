@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Avatar, Badge, Button, Item, List, PhonePreview, Switch } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconAntennaBars5, IconBell, IconBattery, IconChevronLeft, IconInbox, IconSettings, IconWifi } from '@tabler/icons-react';
 import { portrait } from './demo-media';
 import { iconProps } from './demo-helpers';
@@ -76,6 +77,17 @@ function InboxScreen() {
     </div>
   );
 }
+
+const phonePreviewCode = `import { PhonePreview } from '@crystalplatforms/creu';
+
+<PhonePreview label="Home screen preview">
+  <div style={{ padding: 16 }}>
+    <strong>Inbox</strong>
+    <p style={{ margin: '6px 0 0', color: 'var(--creu-fg-muted)' }}>
+      A 320 px screen; taller content scrolls inside.
+    </p>
+  </div>
+</PhonePreview>`;
 
 export default function PhonePreviewPage() {
   return (
@@ -155,6 +167,7 @@ export default function PhonePreviewPage() {
           </PhonePreview>
         </div>
       </section>
+      <DocsCodeBlock code={phonePreviewCode} />
     </article>
   );
 }

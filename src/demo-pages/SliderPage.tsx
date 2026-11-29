@@ -1,5 +1,17 @@
 import { useState } from 'react';
 import { Slider, Pill } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const sliderCode = `import { Slider } from '@crystalplatforms/creu';
+
+<Slider
+  min={0}
+  max={100}
+  step={5}
+  defaultValue={25}
+  onValueChange={(value) => console.log(value)}
+  aria-label="Volume"
+/>`;
 
 export default function SliderPage() {
   const [volume, setVolume] = useState(40);
@@ -40,6 +52,7 @@ export default function SliderPage() {
           </div>
         </div>
       </section>
+      <DocsCodeBlock code={sliderCode} />
     </article>
   );
 }

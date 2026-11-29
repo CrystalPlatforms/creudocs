@@ -1,11 +1,30 @@
 import { useState } from 'react';
 import { Sheet, Button, FormField, Input } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import {
   IconPencil,
   IconCopy,
   IconTrash,
 } from '@tabler/icons-react';
 import { iconProps } from './demo-helpers';
+
+const sheetCode = `import { Button, FormField, Input, Sheet } from '@crystalplatforms/creu';
+
+<Sheet
+  open
+  onClose={() => {}}
+  title="New document"
+  footer={
+    <>
+      <Button variant="bordered" size="sm" onClick={() => {}}>Cancel</Button>
+      <Button variant="accent" size="sm" onClick={() => {}}>Create</Button>
+    </>
+  }
+>
+  <FormField label="Title" required>
+    <Input placeholder="Untitled document" />
+  </FormField>
+</Sheet>`;
 
 export default function SheetPage() {
   const [actions, setActions] = useState(false);
@@ -122,6 +141,7 @@ export default function SheetPage() {
           The handle is optional — turn it off for full-bleed headers.
         </Sheet>
       </section>
+      <DocsCodeBlock code={sheetCode} />
     </article>
   );
 }

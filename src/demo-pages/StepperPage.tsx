@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Stepper } from '../creu';
 import type { StepItem } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const orderSteps: StepItem[] = [
   { label: 'Cart' },
@@ -14,6 +15,20 @@ const describedSteps: StepItem[] = [
   { label: 'Profile', description: 'Tell us about yourself' },
   { label: 'Done', description: 'Start using CreuDocs' },
 ];
+
+const stepperCode = `import { Stepper } from '@crystalplatforms/creu';
+
+<Stepper
+  current={1}
+  onStepChange={(index) => console.log(index)}
+  aria-label="Checkout progress"
+  steps={[
+    { label: 'Cart' },
+    { label: 'Shipping' },
+    { label: 'Payment' },
+    { label: 'Review' },
+  ]}
+/>`;
 
 export default function StepperPage() {
   const [step, setStep] = useState(1);
@@ -53,6 +68,7 @@ export default function StepperPage() {
           />
         </div>
       </section>
+      <DocsCodeBlock code={stepperCode} />
     </article>
   );
 }

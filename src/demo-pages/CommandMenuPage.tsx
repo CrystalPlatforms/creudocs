@@ -10,6 +10,7 @@ import {
 } from '@tabler/icons-react';
 import { CommandMenu } from '../creu';
 import type { CommandItem } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { iconProps } from './demo-helpers';
 
 const commands: CommandItem[] = [
@@ -21,6 +22,20 @@ const commands: CommandItem[] = [
   { value: 'sign-out', label: 'Sign out', icon: <IconLogout {...iconProps} />, destructive: true, keywords: 'logout exit' },
   { value: 'delete-project', label: 'Delete project', icon: <IconTrash {...iconProps} />, destructive: true, keywords: 'remove' },
 ];
+
+const commandMenuCode = `import { IconHome, IconSettings, IconLogout } from '@tabler/icons-react';
+import { CommandMenu } from '@crystalplatforms/creu';
+
+<CommandMenu
+  open
+  onClose={() => {}}
+  onSelect={(command) => console.log(command.value)}
+  commands={[
+    { value: 'home', label: 'Go to home', icon: <IconHome size={16} stroke={1.75} />, shortcut: '⌘1', keywords: 'dashboard start' },
+    { value: 'settings', label: 'Open settings', icon: <IconSettings size={16} stroke={1.75} />, shortcut: '⌘,', keywords: 'preferences' },
+    { value: 'sign-out', label: 'Sign out', icon: <IconLogout size={16} stroke={1.75} />, destructive: true },
+  ]}
+/>`;
 
 export default function CommandMenuPage() {
   const [open, setOpen] = useState(false);
@@ -60,6 +75,7 @@ export default function CommandMenuPage() {
         commands={commands}
         onSelect={(command) => setPicked(command.value)}
       />
+      <DocsCodeBlock code={commandMenuCode} />
     </article>
   );
 }

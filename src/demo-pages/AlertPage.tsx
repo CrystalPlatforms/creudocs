@@ -1,6 +1,16 @@
 import { useState } from 'react';
 import { Alert, Button } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconRocket } from '@tabler/icons-react';
+
+const alertCode = `import { Alert } from '@crystalplatforms/creu';
+
+<Alert title="Published" variant="success">
+  Version 2.4 is now visible to all workspace members.
+</Alert>
+<Alert title="Storage almost full" variant="warning">
+  You have used 90% of your plan.
+</Alert>`;
 
 export default function AlertPage() {
   const [dismissed, setDismissed] = useState(false);
@@ -73,6 +83,7 @@ export default function AlertPage() {
           )}
         </div>
       </section>
+      <DocsCodeBlock code={alertCode} />
     </article>
   );
 }

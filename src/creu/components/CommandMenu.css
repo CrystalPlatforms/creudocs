@@ -16,13 +16,14 @@
   background: rgba(0, 0, 0, 0.6);
   font-family: var(--creu-font-sans);
   color: var(--creu-fg);
+  animation: creu-command-fade var(--creu-duration) var(--creu-ease);
 }
 
 .creu-command__panel {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 480px;
+  max-width: 640px;
   max-height: 100%;
   box-sizing: border-box;
   border: 1px solid var(--creu-border);
@@ -171,8 +172,41 @@
   }
 }
 
+@keyframes creu-command-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Exit — the reverse of the entrance; forwards holds the end state until the
+   delayed unmount (useDelayedUnmount in CommandMenu.tsx). */
+.creu-command--closing {
+  pointer-events: none;
+  animation: creu-command-fade-out var(--creu-duration) var(--creu-ease) forwards;
+}
+
+.creu-command--closing .creu-command__panel {
+  animation: creu-command-panel-out var(--creu-duration) var(--creu-ease) forwards;
+}
+
+@keyframes creu-command-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes creu-command-panel-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .creu-command__panel {
+  .creu-command,
+  .creu-command--closing,
+  .creu-command__panel,
+  .creu-command--closing .creu-command__panel {
     animation: none;
   }
 

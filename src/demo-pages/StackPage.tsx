@@ -1,10 +1,23 @@
 import { Button, Separator, Stack } from '../creu';
 import type { CreuSpace, StackDirection } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { Labelled } from './demo-helpers';
 
 const gaps: CreuSpace[] = ['none', 'xs', 'sm', 'md', 'lg'];
 
 const tile = (text: string) => <div className="docs-tile">{text}</div>;
+
+const stackCode = `import { Stack } from '@crystalplatforms/creu';
+
+<Stack direction="row" justify="between" align="center" gap="sm" wrap>
+  <strong>Team atlas</strong>
+  <span>12 members</span>
+</Stack>
+<Stack direction="column" divider gap="sm">
+  <span>Field notes</span>
+  <span>Sketches</span>
+  <span>Maps</span>
+</Stack>`;
 
 export default function StackPage() {
   return (
@@ -172,6 +185,7 @@ export default function StackPage() {
           </Labelled>
         </div>
       </section>
+      <DocsCodeBlock code={stackCode} />
     </article>
   );
 }

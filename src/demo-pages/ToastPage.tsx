@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button, Toast } from '../creu';
 import type { ToastVariantOrLoading } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 interface DemoToast {
   id: number;
@@ -35,6 +36,21 @@ const PROMISE_MS = 1500;
 const PUSH_STAGGER_MS = 120;
 
 let nextId = 1;
+
+const toastCode = `import { Button, Toast } from '@crystalplatforms/creu';
+
+<Toast open variant="success" title="Changes saved" onClose={() => {}}>
+  Moved to trash for 30 days.
+</Toast>
+<Toast
+  open
+  variant="info"
+  title="Document deleted"
+  onClose={() => {}}
+  action={<Button variant="plain" size="sm">Undo</Button>}
+>
+  Moved to trash for 30 days.
+</Toast>`;
 
 export default function ToastPage() {
   const [toasts, setToasts] = useState<DemoToast[]>([]);
@@ -145,6 +161,7 @@ export default function ToastPage() {
           {toast.body}
         </Toast>
       ))}
+      <DocsCodeBlock code={toastCode} />
     </article>
   );
 }

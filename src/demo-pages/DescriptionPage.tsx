@@ -1,7 +1,13 @@
 import { Description, Label } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const stack = { flexDirection: 'column', alignItems: 'flex-start', gap: '6px' } as const;
 const pair = { flexDirection: 'column', alignItems: 'flex-start', gap: '18px' } as const;
+
+const descriptionCode = `import { Description, Label } from '@crystalplatforms/creu';
+
+<Label htmlFor="email">Email address</Label>
+<Description>We never share it with anyone.</Description>`;
 
 export default function DescriptionPage() {
   return (
@@ -31,6 +37,7 @@ export default function DescriptionPage() {
           <Description>Changes apply after the next reload.</Description>
         </div>
       </section>
+      <DocsCodeBlock code={descriptionCode} />
     </article>
   );
 }

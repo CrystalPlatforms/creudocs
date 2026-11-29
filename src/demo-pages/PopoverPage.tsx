@@ -1,6 +1,22 @@
 import { useState } from 'react';
 import { Popover } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconSettings } from '@tabler/icons-react';
+
+const popoverCode = `import { Popover } from '@crystalplatforms/creu';
+
+<Popover
+  placement="bottom-start"
+  onOpenChange={(open) => console.log(open)}
+  content={
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <strong>Workspace filters</strong>
+      <span>Only show documents shared with your team.</span>
+    </div>
+  }
+>
+  Filters
+</Popover>`;
 
 export default function PopoverPage() {
   const [logged, setLogged] = useState('closed');
@@ -90,6 +106,7 @@ export default function PopoverPage() {
           </Popover>
         </div>
       </section>
+      <DocsCodeBlock code={popoverCode} />
     </article>
   );
 }

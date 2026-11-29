@@ -1,7 +1,14 @@
 import { ShowMore, Text } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { stack } from './demo-helpers';
 
 const width = { width: 460, maxWidth: '100%' } as const;
+
+const showMoreCode = `import { ShowMore, Text } from '@crystalplatforms/creu';
+
+<ShowMore collapsedHeight={120}>
+  <Text>The rest of this story is hidden until the reader asks for it.</Text>
+</ShowMore>`;
 
 export default function ShowMorePage() {
   return (
@@ -48,6 +55,7 @@ export default function ShowMorePage() {
         </div>
         <p className="docs-note">No control appears when the content fits the collapsed height.</p>
       </section>
+      <DocsCodeBlock code={showMoreCode} />
     </article>
   );
 }

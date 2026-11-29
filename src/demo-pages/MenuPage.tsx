@@ -7,6 +7,7 @@ import {
 } from '@tabler/icons-react';
 import { Menu } from '../creu';
 import type { MenuOption } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { iconProps } from './demo-helpers';
 
 const docOptions: MenuOption[] = [
@@ -23,6 +24,19 @@ const plainOptions: MenuOption[] = [
 ];
 
 const pick = (option: MenuOption) => console.log('picked:', option.value);
+
+const menuCode = `import { IconEdit, IconCopy, IconTrash } from '@tabler/icons-react';
+import { Menu } from '@crystalplatforms/creu';
+
+<Menu
+  onSelect={(option) => console.log(option.value)}
+  aria-label="Document actions"
+  options={[
+    { value: 'rename', label: 'Rename', icon: <IconEdit size={16} stroke={1.75} />, shortcut: '⌘R' },
+    { value: 'duplicate', label: 'Duplicate', icon: <IconCopy size={16} stroke={1.75} />, shortcut: '⌘D' },
+    { value: 'delete', label: 'Delete document', icon: <IconTrash size={16} stroke={1.75} />, divider: true, destructive: true },
+  ]}
+/>`;
 
 export default function MenuPage() {
   return (
@@ -59,6 +73,7 @@ export default function MenuPage() {
           />
         </div>
       </section>
+      <DocsCodeBlock code={menuCode} />
     </article>
   );
 }

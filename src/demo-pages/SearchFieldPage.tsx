@@ -1,5 +1,13 @@
 import { useState } from 'react';
 import { SearchField, Pill } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const searchFieldCode = `import { SearchField } from '@crystalplatforms/creu';
+
+<SearchField
+  placeholder="Search components"
+  onValueChange={(value) => console.log(value)}
+/>`;
 
 export default function SearchFieldPage() {
   const [query, setQuery] = useState('components');
@@ -67,6 +75,7 @@ export default function SearchFieldPage() {
             </div>
           </div>
         </section>
+      <DocsCodeBlock code={searchFieldCode} />
     </article>
   );
 }

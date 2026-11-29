@@ -1,4 +1,9 @@
 import { Textarea } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const textareaCode = `import { Textarea } from '@crystalplatforms/creu';
+
+<Textarea rows={4} placeholder="Tell us about yourself" />`;
 
 export default function TextareaPage() {
   return (
@@ -51,6 +56,7 @@ export default function TextareaPage() {
             </div>
           </div>
         </section>
+      <DocsCodeBlock code={textareaCode} />
     </article>
   );
 }

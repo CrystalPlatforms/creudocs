@@ -1,4 +1,13 @@
 import { ErrorState, Button } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const errorStateCode = `import { Button, ErrorState } from '@crystalplatforms/creu';
+
+<ErrorState
+  title="Couldn't load documents"
+  description="Check your connection and try again."
+  action={<Button variant="accent" size="sm">Try again</Button>}
+/>`;
 
 export default function ErrorStatePage() {
   return (
@@ -42,6 +51,7 @@ export default function ErrorStatePage() {
           />
         </div>
       </section>
+      <DocsCodeBlock code={errorStateCode} />
     </article>
   );
 }

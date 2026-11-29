@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Combobox, Pill } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const countries = [
   'Poland', 'Germany', 'France', 'Spain', 'Italy', 'Portugal',
@@ -7,6 +8,17 @@ const countries = [
 ];
 
 const countryOptions = countries.map((name) => ({ value: name, label: name }));
+
+const comboboxCode = `import { Combobox } from '@crystalplatforms/creu';
+
+<Combobox
+  options={[
+    { value: 'france', label: 'France' },
+    { value: 'spain', label: 'Spain' },
+  ]}
+  placeholder="Type a country…"
+  aria-label="Country"
+/>`;
 
 export default function ComboboxPage() {
   const [country, setCountry] = useState<string | null>('Poland');
@@ -83,6 +95,7 @@ export default function ComboboxPage() {
             </div>
           </div>
         </section>
+      <DocsCodeBlock code={comboboxCode} />
     </article>
   );
 }

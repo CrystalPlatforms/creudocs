@@ -9,6 +9,7 @@ import {
 } from '@tabler/icons-react';
 import { DropdownMenu } from '../creu';
 import type { DropdownMenuOption } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { iconProps } from './demo-helpers';
 
 const docOptions: DropdownMenuOption[] = [
@@ -25,6 +26,20 @@ const accountOptions: DropdownMenuOption[] = [
 ];
 
 const pick = (option: DropdownMenuOption) => console.log('picked:', option.value);
+
+const dropdownMenuCode = `import { IconEdit, IconCopy, IconTrash } from '@tabler/icons-react';
+import { DropdownMenu } from '@crystalplatforms/creu';
+
+<DropdownMenu
+  onSelect={(option) => console.log(option.value)}
+  options={[
+    { value: 'rename', label: 'Rename', icon: <IconEdit size={16} stroke={1.75} /> },
+    { value: 'duplicate', label: 'Duplicate', icon: <IconCopy size={16} stroke={1.75} /> },
+    { value: 'delete', label: 'Delete document', icon: <IconTrash size={16} stroke={1.75} />, divider: true, destructive: true },
+  ]}
+>
+  Options
+</DropdownMenu>`;
 
 export default function DropdownMenuPage() {
   return (
@@ -98,6 +113,7 @@ export default function DropdownMenuPage() {
           </DropdownMenu>
         </div>
       </section>
+      <DocsCodeBlock code={dropdownMenuCode} />
     </article>
   );
 }

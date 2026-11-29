@@ -1,5 +1,44 @@
 @import './components/BranchedMenu.css';
 
+/* Self-hosted fonts (latin subset), downloaded from Google Fonts. The family
+   names match the --creu-font-* tokens in src/creu/tokens.css; license texts
+   for all three families live next to the files in public/fonts/. */
+@font-face {
+  font-family: "ABeeZee";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/abeezee-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-latin-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/source-serif-4-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   color-scheme: dark;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -133,6 +172,12 @@ a:focus-visible {
   place-self: center;
 }
 
+/* Compact logo moment atop the Introduction page (docs column layout). */
+.introduction-logo--compact {
+  width: min(100%, 260px);
+  margin: 0 auto 40px;
+}
+
 /* Safety net: the intro logo never exceeds its container, even if the
    BlurLens component CSS hasn't loaded in the tab. */
 .introduction-logo img {
@@ -149,11 +194,14 @@ a:focus-visible {
   text-align: center;
 }
 
-/* Positions the theme toggle; its look comes from the IconButton component (src/creu). */
-.theme-toggle {
+/* Top-right actions of the docs shell: search trigger + theme toggle in one
+   strip. Their look comes from the IconButton component (src/creu). */
+.docs-actions {
   position: absolute;
   top: 22px;
   right: 24px;
+  display: flex;
+  gap: 8px;
 }
 
 @media (max-width: 680px) {
@@ -174,7 +222,7 @@ a:focus-visible {
     padding: 18px;
   }
 
-  .theme-toggle {
+  .docs-actions {
     top: 12px;
     right: 12px;
   }
@@ -294,6 +342,23 @@ a:focus-visible {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.55;
+}
+
+/* Docs code block (5b) */
+.docs-code__canvas {
+  position: relative;
+  max-width: 100%;
+}
+
+/* The snippet header doubles as the strip the copy button sits in. */
+.docs-code__canvas .creu-code-block__label {
+  padding-right: 48px;
+}
+
+.docs-code__copy {
+  position: absolute;
+  top: 2px;
+  right: 2px;
 }
 
 @media (max-width: 680px) {
@@ -495,4 +560,169 @@ a:focus-visible {
   .docs-tabs-icons .creu-tabs__tab--active .creu-tabs__label {
     animation: none;
   }
+}
+
+/* Placeholder for a lazy-loaded demo page while its chunk streams in.
+   Deliberately empty and zero-height: no layout shift, nothing to announce. */
+.route-fallback {
+  height: 0;
+  overflow: hidden;
+}
+
+/* Guide pages — Introduction, Theming, Changelog, License. They share the
+   docs-page frame; the prose styles below are theirs alone (component pages
+   stay demo-only). */
+.docs-prose {
+  max-width: 68ch;
+}
+
+.docs-prose p {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.docs-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.docs-prose--spaced {
+  margin-top: 18px;
+}
+
+.docs-prose code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--creu-surface-raised);
+  font-family: var(--creu-font-mono);
+  font-size: 13px;
+}
+
+.docs-prose a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--creu-accent) 55%, transparent);
+  text-underline-offset: 3px;
+}
+
+.docs-prose a:hover {
+  text-decoration-color: var(--creu-accent);
+}
+
+.docs-prose ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Snippet runs on guide pages: keep consecutive code blocks tight. */
+.docs-section .creu-code-block + .creu-code-block {
+  margin-top: 14px;
+}
+
+/* Introduction — links into the catalog groups. */
+.docs-group-links {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-group-links li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.docs-group-links a {
+  color: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--creu-accent) 55%, transparent);
+  text-underline-offset: 3px;
+}
+
+.docs-group-links a:hover {
+  text-decoration-color: var(--creu-accent);
+}
+
+.docs-group-links span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Theming — token tables. */
+.docs-token-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.docs-token-table th {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.docs-token-table td {
+  padding: 9px 12px 9px 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.docs-token-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.docs-token-table code {
+  font-family: var(--creu-font-mono);
+  font-size: 13px;
+}
+
+.docs-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  vertical-align: -2px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+/* Theming — live demo strip. */
+.docs-theme-demo {
+  align-items: center;
+}
+
+.docs-theme-demo__divider {
+  width: 1px;
+  align-self: stretch;
+  background: var(--border);
+}
+
+/* Changelog — version marker. */
+.docs-version-tag {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--creu-accent) 45%, transparent);
+  border-radius: 999px;
+  color: var(--creu-accent);
+  font-size: 12px;
+  font-weight: 400;
+  vertical-align: 3px;
+}
+
+/* License — the first section sits closer to the header than docs-section. */
+.docs-section--first {
+  margin-top: 28px;
 }

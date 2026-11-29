@@ -1,5 +1,16 @@
 import { useState } from 'react';
 import { Button, DestructiveActionModal } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const destructiveActionModalCode = `import { Button, DestructiveActionModal } from '@crystalplatforms/creu';
+
+<DestructiveActionModal
+  trigger={<Button variant="destructive">Delete project</Button>}
+  title="Delete this project?"
+  body="All documents, versions and comments will be permanently removed. This cannot be undone."
+  confirmLabel="Delete project"
+  onConfirm={() => console.log('project deleted')}
+/>`;
 
 export default function DestructiveActionModalPage() {
   const [status, setStatus] = useState('nothing yet');
@@ -77,6 +88,7 @@ export default function DestructiveActionModalPage() {
           />
         </div>
       </section>
+      <DocsCodeBlock code={destructiveActionModalCode} />
     </article>
   );
 }

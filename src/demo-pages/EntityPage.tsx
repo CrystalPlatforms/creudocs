@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Avatar, Entity, IconButton } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import {
   IconChartBar,
   IconCode,
@@ -20,6 +21,17 @@ const objects = [
   { id: 'chart', icon: <IconChartBar {...iconProps} />, kicker: 'Dashboard', name: 'Revenue weekly' },
   { id: 'code', icon: <IconCode {...iconProps} />, kicker: 'Repository', name: 'creu/design-system' },
 ];
+
+const entityCode = `import { IconFileText } from '@tabler/icons-react';
+import { Entity } from '@crystalplatforms/creu';
+
+<Entity
+  icon={<IconFileText size={16} stroke={1.75} aria-hidden />}
+  kicker="Document"
+  name="Field notes — Atlas"
+  meta="Updated today"
+  href="/documents/field-notes"
+/>`;
 
 export default function EntityPage() {
   const [selected, setSelected] = useState('doc');
@@ -65,12 +77,12 @@ export default function EntityPage() {
       <section className="docs-section">
         <h2>Link</h2>
         <div className="docs-canvas">
-          <Entity icon={<IconFileText {...iconProps} />} kicker="Document" name="Open the Image page" href="#/components/image" />
+          <Entity icon={<IconFileText {...iconProps} />} kicker="Document" name="Open the Image page" href="/components/image" />
           <Entity
             avatar={<Avatar name="Ava Stone" />}
             name="Ava Stone"
             kicker="Profile"
-            href="#/components/entity"
+            href="/components/entity"
             selected
             meta="Current"
           />
@@ -115,7 +127,7 @@ export default function EntityPage() {
             icon={<IconDatabase {...iconProps} />}
             kicker="Database"
             name="northwind-prod"
-            href="#/components/entity"
+            href="/components/entity"
             actions={
               <IconButton size="sm" label="Pin database">
                 <IconChartBar size={16} stroke={1.75} aria-hidden />
@@ -138,6 +150,7 @@ export default function EntityPage() {
           <Entity size="sm" icon={<IconCode {...iconProps} />} kicker="Repository" name="A very long repository name that will not fit either" style={{ maxWidth: 220 }} />
         </div>
       </section>
+      <DocsCodeBlock code={entityCode} />
     </article>
   );
 }

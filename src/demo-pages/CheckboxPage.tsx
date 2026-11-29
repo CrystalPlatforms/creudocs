@@ -1,5 +1,11 @@
 import { useState } from 'react';
 import { Checkbox } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const checkboxCode = `import { Checkbox } from '@crystalplatforms/creu';
+
+<Checkbox defaultChecked>Email notifications</Checkbox>
+<Checkbox indeterminate>Some notifications</Checkbox>`;
 
 export default function CheckboxPage() {
   const [all, setAll] = useState(false);
@@ -74,6 +80,7 @@ export default function CheckboxPage() {
             <Checkbox disabled indeterminate>Disabled indeterminate</Checkbox>
           </div>
         </section>
+      <DocsCodeBlock code={checkboxCode} />
     </article>
   );
 }

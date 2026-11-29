@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Questionnaire } from '../creu';
 import type { QuestionnaireItem } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const items: QuestionnaireItem[] = [
   {
@@ -23,6 +24,24 @@ const items: QuestionnaireItem[] = [
     placeholder: 'Chart',
   },
 ];
+
+const questionnaireCode = `import { Questionnaire } from '@crystalplatforms/creu';
+
+<Questionnaire
+  title="Tell us about your setup"
+  submitLabel="Send answers"
+  onSubmit={(values) => console.log(values)}
+  items={[
+    {
+      id: 'role',
+      question: 'How do you use CreuDocs?',
+      type: 'single',
+      options: ['Design system work', 'App development', 'Evaluating'],
+      required: true,
+    },
+    { id: 'score', question: 'How likely are you to recommend Creu?', type: 'scale' },
+  ]}
+/>`;
 
 export default function QuestionnairePage() {
   const [values, setValues] = useState<Record<string, string> | null>(null);
@@ -49,6 +68,7 @@ export default function QuestionnairePage() {
             : 'Last submission: nothing yet'}
         </p>
       </section>
+      <DocsCodeBlock code={questionnaireCode} />
     </article>
   );
 }

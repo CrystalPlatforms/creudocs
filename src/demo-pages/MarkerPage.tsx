@@ -1,4 +1,11 @@
 import { Marker } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const markerCode = `import { Marker } from '@crystalplatforms/creu';
+
+<p>
+  The release is <Marker variant="accent">on track</Marker> for Friday.
+</p>`;
 
 export default function MarkerPage() {
   return (
@@ -53,6 +60,7 @@ export default function MarkerPage() {
             </p>
           </div>
         </section>
+      <DocsCodeBlock code={markerCode} />
     </article>
   );
 }

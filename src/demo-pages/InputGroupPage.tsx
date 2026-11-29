@@ -1,7 +1,15 @@
 import { useState } from 'react';
 import { IconEye, IconEyeOff, IconKey, IconLink, IconUser } from '@tabler/icons-react';
 import { Input, InputGroup, Button } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { iconProps } from './demo-helpers';
+
+const inputGroupCode = `import { IconUser } from '@tabler/icons-react';
+import { Input, InputGroup } from '@crystalplatforms/creu';
+
+<InputGroup leading={<IconUser size={16} stroke={1.75} />}>
+  <Input placeholder="Username" />
+</InputGroup>`;
 
 export default function InputGroupPage() {
   const [visible, setVisible] = useState(false);
@@ -106,6 +114,7 @@ export default function InputGroupPage() {
             </div>
           </div>
         </section>
+      <DocsCodeBlock code={inputGroupCode} />
     </article>
   );
 }

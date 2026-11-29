@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Drawer, Button } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import {
   IconBell,
   IconHome,
@@ -9,6 +10,24 @@ import {
 import { iconProps } from './demo-helpers';
 
 const rowStyle = { justifyContent: 'flex-start', width: '100%' } as const;
+
+const drawerCode = `import { Button, Drawer } from '@crystalplatforms/creu';
+
+<Drawer
+  open
+  onClose={() => {}}
+  side="right"
+  title="Notification settings"
+  footer={
+    <>
+      <Button variant="bordered" size="sm" onClick={() => {}}>Cancel</Button>
+      <Button variant="accent" size="sm" onClick={() => {}}>Save</Button>
+    </>
+  }
+>
+  <Button variant="plain">Mentions and replies</Button>
+  <Button variant="plain">Daily digest</Button>
+</Drawer>`;
 
 export default function DrawerPage() {
   const [side, setSide] = useState<'left' | 'right' | 'top' | 'bottom'>('right');
@@ -96,6 +115,7 @@ export default function DrawerPage() {
           </div>
         </Drawer>
       </section>
+      <DocsCodeBlock code={drawerCode} />
     </article>
   );
 }

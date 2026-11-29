@@ -7,6 +7,7 @@ import {
 } from '@tabler/icons-react';
 import { TreeView } from '../creu';
 import type { TreeNode } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { iconProps } from './demo-helpers';
 
 const nodes: TreeNode[] = [
@@ -41,6 +42,28 @@ const nodes: TreeNode[] = [
   { value: 'readme', label: 'README.md', icon: <IconFileText {...iconProps} /> },
 ];
 
+const treeViewCode = `import { IconFolder, IconFileCode, IconFileText } from '@tabler/icons-react';
+import { TreeView } from '@crystalplatforms/creu';
+
+<TreeView
+  defaultExpandedValues={['src']}
+  defaultActiveValue="tokens"
+  onSelect={(node) => console.log(node.label)}
+  aria-label="Project files"
+  nodes={[
+    {
+      value: 'src',
+      label: 'src',
+      icon: <IconFolder size={16} stroke={1.75} />,
+      children: [
+        { value: 'tokens', label: 'tokens.css', icon: <IconFileCode size={16} stroke={1.75} /> },
+        { value: 'index', label: 'index.ts', icon: <IconFileCode size={16} stroke={1.75} /> },
+      ],
+    },
+    { value: 'readme', label: 'README.md', icon: <IconFileText size={16} stroke={1.75} /> },
+  ]}
+/>`;
+
 export default function TreeViewPage() {
   const [picked, setPicked] = useState('nothing yet');
 
@@ -63,6 +86,7 @@ export default function TreeViewPage() {
         </div>
         <p className="docs-hint">Last picked: {picked}</p>
       </section>
+      <DocsCodeBlock code={treeViewCode} />
     </article>
   );
 }

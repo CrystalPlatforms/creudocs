@@ -1,5 +1,6 @@
 import { ImageList } from '../creu';
 import type { ImageListItem } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { gradientPhoto } from './demo-media';
 import { column } from './demo-helpers';
 
@@ -21,6 +22,26 @@ const scenes: ImageListItem[] = [
 const swatches: ImageListItem[] = ['#f43f5e', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899', '#14b8a6', '#64748b'].map(
   (color, index) => ({ src: gradientPhoto(color, '#0f172a', 240, 240), alt: `Swatch ${index + 1}` }),
 );
+
+const imageListCode = `import { ImageList } from '@crystalplatforms/creu';
+
+<ImageList
+  minColumnWidth={150}
+  items={[
+    {
+      src: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400',
+      alt: 'Kyoto temple in autumn',
+      title: 'Kyoto',
+      subtitle: '12 photos',
+    },
+    {
+      src: 'https://images.unsplash.com/photo-1520769945061-0a448c463865?w=400',
+      alt: 'Fjord in Norway',
+      title: 'Bergen',
+      subtitle: '8 photos',
+    },
+  ]}
+/>`;
 
 export default function ImageListPage() {
   return (
@@ -59,7 +80,7 @@ export default function ImageListPage() {
         <h2>Links</h2>
         <div className="docs-canvas" style={column}>
           <ImageList
-            items={trips.slice(0, 3).map((trip) => ({ ...trip, ratio: 16 / 10, href: '#/components/image-list' }))}
+            items={trips.slice(0, 3).map((trip) => ({ ...trip, ratio: 16 / 10, href: '/components/image-list' }))}
             columns={3}
             zoomOnHover
           />
@@ -73,6 +94,7 @@ export default function ImageListPage() {
         </div>
         <p className="docs-note">Hover or focus a tile to reveal its caption.</p>
       </section>
+      <DocsCodeBlock code={imageListCode} />
     </article>
   );
 }

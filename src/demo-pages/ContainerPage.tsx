@@ -1,8 +1,15 @@
 import { Box, Container, Stack } from '../creu';
 import type { ContainerSize, CreuSpace } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const paddings: CreuSpace[] = ['none', 'xs', 'sm', 'md', 'lg', 'xl'];
 const sizes: ContainerSize[] = ['sm', 'full'];
+
+const containerCode = `import { Container } from '@crystalplatforms/creu';
+
+<Container maxWidth="md" padding="lg">
+  <p>Page content stays centred and readable at any viewport width.</p>
+</Container>`;
 
 export default function ContainerPage() {
   return (
@@ -114,6 +121,7 @@ export default function ContainerPage() {
           Header, body and footer are three Containers in one Box, each on a different surface of the system. The article itself is a fourth Container, maxWidth sm, centred inside the body.
         </p>
       </section>
+      <DocsCodeBlock code={containerCode} />
     </article>
   );
 }

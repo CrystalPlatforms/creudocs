@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Button, Image } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconPhoto, IconRefresh } from '@tabler/icons-react';
 import { brokenImage, gradientPhoto, wideStrip } from './demo-media';
 import { column, iconProps } from './demo-helpers';
@@ -10,6 +11,17 @@ const dusk = gradientPhoto('#4c1d95', '#f472b6', 640, 480);
 const pattern = wideStrip();
 
 const fits = ['cover', 'contain', 'fill', 'none', 'scale-down'] as const;
+
+const imageCode = `import { Image } from '@crystalplatforms/creu';
+
+<Image
+  src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=640"
+  alt="Forest canopy at sunrise"
+  width={320}
+  aspectRatio="21 / 9"
+  radius="lg"
+  onLoad={() => console.log('loaded')}
+/>`;
 
 export default function ImagePage() {
   const [reloadKey, setReloadKey] = useState(0);
@@ -114,6 +126,7 @@ export default function ImagePage() {
           </p>
         </div>
       </section>
+      <DocsCodeBlock code={imageCode} />
     </article>
   );
 }

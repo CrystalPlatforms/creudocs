@@ -1,4 +1,5 @@
 import { Avatar, AvatarGroup } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconUserCircle } from '@tabler/icons-react';
 import { brokenImage, portrait } from './demo-media';
 
@@ -10,6 +11,15 @@ const people = [
   { name: 'Iris Novak', photo: portrait('#6366f1', '#14b8a6') },
   { name: 'Theo Marchetti', photo: portrait('#a855f7', '#64748b') },
 ];
+
+const avatarCode = `import { Avatar, AvatarGroup } from '@crystalplatforms/creu';
+
+<Avatar name="Ava Stone" status="accent" statusLabel="Online" />
+<AvatarGroup label="Team members" total={9}>
+  <Avatar name="Ava Stone" />
+  <Avatar name="Liam Ortega" />
+  <Avatar name="Maya Lindqvist" />
+</AvatarGroup>`;
 
 export default function AvatarPage() {
   return (
@@ -84,6 +94,7 @@ export default function AvatarPage() {
           </AvatarGroup>
         </div>
       </section>
+      <DocsCodeBlock code={avatarCode} />
     </article>
   );
 }

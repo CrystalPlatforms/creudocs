@@ -1,6 +1,15 @@
 import { useState } from 'react';
 import { Feedback } from '../creu';
 import type { FeedbackPayload } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const feedbackCode = `import { Feedback } from '@crystalplatforms/creu';
+
+<Feedback
+  title="How was your first week?"
+  submitLabel="Send"
+  onSubmit={(payload) => console.log(payload.rating, payload.comment)}
+/>`;
 
 export default function FeedbackPage() {
   const [payload, setPayload] = useState<FeedbackPayload | null>(null);
@@ -37,6 +46,7 @@ export default function FeedbackPage() {
           </Feedback>
         </div>
       </section>
+      <DocsCodeBlock code={feedbackCode} />
     </article>
   );
 }

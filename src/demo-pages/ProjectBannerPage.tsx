@@ -1,10 +1,25 @@
 import { Avatar, Badge, Button, Image, ProjectBanner } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconExternalLink, IconSettings, IconStar, IconUsers } from '@tabler/icons-react';
 import { gradientPhoto, portrait } from './demo-media';
 import { iconProps } from './demo-helpers';
 
 const column = { flexDirection: 'column', alignItems: 'stretch', gap: 20 } as const;
 const cover = gradientPhoto('#1e3a8a', '#f472b6', 1200, 400);
+
+const projectBannerCode = `import { Button, ProjectBanner } from '@crystalplatforms/creu';
+
+<ProjectBanner
+  title="Atlas Field Notes"
+  description="A shared research space for the spring expeditions."
+  meta={<span>14 members · Updated 2 hours ago</span>}
+  actions={
+    <>
+      <Button size="sm">Star</Button>
+      <Button size="sm" variant="accent">Open project</Button>
+    </>
+  }
+/>`;
 
 export default function ProjectBannerPage() {
   return (
@@ -118,6 +133,7 @@ export default function ProjectBannerPage() {
         </div>
         <p className="docs-note">Actions wrap under the text when there is no room beside it.</p>
       </section>
+      <DocsCodeBlock code={projectBannerCode} />
     </article>
   );
 }

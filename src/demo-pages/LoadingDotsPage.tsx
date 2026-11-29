@@ -1,4 +1,12 @@
 import { LoadingDots } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const loadingDotsCode = `import { LoadingDots } from '@crystalplatforms/creu';
+
+<span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+  Assistant is typing
+  <LoadingDots size="sm" aria-label="Assistant is typing" />
+</span>`;
 
 export default function LoadingDotsPage() {
   return (
@@ -25,6 +33,7 @@ export default function LoadingDotsPage() {
           </span>
         </div>
       </section>
+      <DocsCodeBlock code={loadingDotsCode} />
     </article>
   );
 }

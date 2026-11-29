@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ThemeSwitcher } from '../creu';
 import type { CreuResolvedTheme, CreuThemeMode } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconDeviceDesktop, IconMoon, IconSun } from '@tabler/icons-react';
 import { iconProps } from './demo-helpers';
 
@@ -13,6 +14,15 @@ interface ThemeSwitcherPageProps {
   resolvedTheme: CreuResolvedTheme;
   onModeChange: (mode: CreuThemeMode) => void;
 }
+
+const themeSwitcherCode = `import { ThemeSwitcher } from '@crystalplatforms/creu';
+
+<ThemeSwitcher
+  defaultValue="system"
+  storageKey="app-theme"
+  onChange={(mode, resolvedTheme) => console.log(mode, resolvedTheme)}
+  aria-label="Color theme"
+/>`;
 
 export default function ThemeSwitcherPage({ mode, resolvedTheme, onModeChange }: ThemeSwitcherPageProps) {
   const [standaloneResolved, setStandaloneResolved] = useState<CreuResolvedTheme | null>(null);
@@ -74,6 +84,7 @@ export default function ThemeSwitcherPage({ mode, resolvedTheme, onModeChange }:
           <ThemeSwitcher size="lg" defaultValue="system" aria-label="Large theme switcher" />
         </div>
       </section>
+      <DocsCodeBlock code={themeSwitcherCode} />
     </article>
   );
 }

@@ -1,4 +1,5 @@
 import { Card, CardBody, Image, Item, List, Scroller } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconFileText, IconFolder, IconInbox, IconStar, IconUsers } from '@tabler/icons-react';
 import { gradientPhoto } from './demo-media';
 import { iconProps } from './demo-helpers';
@@ -18,6 +19,16 @@ const cards = ['#0f766e', '#9a3412', '#4c1d95', '#14532d', '#581c87', '#1e3a8a']
 }));
 
 const icons = [IconInbox, IconStar, IconUsers, IconFolder, IconFileText];
+
+const scrollerCode = `import { Scroller } from '@crystalplatforms/creu';
+
+<Scroller height={220} label="Release notes">
+  <div style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
+    <strong>2.4</strong> Card, Item and List joined the Data group.
+    <strong>2.3</strong> Hotfix for the date picker on Safari.
+    <strong>2.2</strong> New tokens for motion.
+  </div>
+</Scroller>`;
 
 export default function ScrollerPage() {
   return (
@@ -91,6 +102,7 @@ export default function ScrollerPage() {
         </div>
         <p className="docs-note">The thumb appears on hover or keyboard focus. Touch devices keep their native scrollbars.</p>
       </section>
+      <DocsCodeBlock code={scrollerCode} />
     </article>
   );
 }

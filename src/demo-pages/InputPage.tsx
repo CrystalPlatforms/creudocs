@@ -1,4 +1,10 @@
 import { Input } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const inputCode = `import { Input } from '@crystalplatforms/creu';
+
+<Input type="email" placeholder="you@example.com" />
+<Input invalid placeholder="Required field" />`;
 
 export default function InputPage() {
   return (
@@ -69,6 +75,7 @@ export default function InputPage() {
             </div>
           </div>
         </section>
+      <DocsCodeBlock code={inputCode} />
     </article>
   );
 }

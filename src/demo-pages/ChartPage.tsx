@@ -1,5 +1,6 @@
 import { AreaChart, BarChart, DonutChart, LineChart, Sparkline } from '../creu';
 import type { ChartRow, ChartSeries } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const column = { flexDirection: 'column', alignItems: 'stretch', gap: 18 } as const;
 
@@ -54,6 +55,20 @@ const shares: ChartRow[] = [
 
 const formatEuro = (value: number) => (value >= 1000 ? `€${(value / 1000).toFixed(value % 1000 === 0 ? 0 : 1)}K` : `€${value}`);
 const formatK = (value: number) => `${value.toFixed(1)}K`;
+
+const chartCode = `import { BarChart } from '@crystalplatforms/creu';
+
+<BarChart
+  height={220}
+  aria-label="Monthly revenue in euros"
+  series={[{ key: 'revenue', label: 'Revenue' }]}
+  data={[
+    { label: 'Jan', revenue: 18000 },
+    { label: 'Feb', revenue: 22000 },
+    { label: 'Mar', revenue: 19000 },
+    { label: 'Apr', revenue: 27000 },
+  ]}
+/>`;
 
 export default function ChartPage() {
   return (
@@ -134,6 +149,7 @@ export default function ChartPage() {
           <Sparkline values={[3, 5, 4, 7, 6, 9, 8]} height={48} style={{ width: 120 }} aria-label="Seven point trend" />
         </div>
       </section>
+      <DocsCodeBlock code={chartCode} />
     </article>
   );
 }

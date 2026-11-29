@@ -1,5 +1,14 @@
 import { useState } from 'react';
 import { DateTimePicker, Pill, formatDate } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const dateTimePickerCode = `import { DateTimePicker } from '@crystalplatforms/creu';
+
+<DateTimePicker
+  defaultValue={new Date(2026, 5, 12, 14, 30)}
+  clearable
+  aria-label="Deadline"
+/>`;
 
 export default function DateTimePickerPage() {
   const [dateTime, setDateTime] = useState<Date | null>(null);
@@ -42,6 +51,7 @@ export default function DateTimePickerPage() {
           </div>
         </div>
       </section>
+      <DocsCodeBlock code={dateTimePickerCode} />
     </article>
   );
 }

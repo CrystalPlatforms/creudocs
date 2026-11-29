@@ -1,4 +1,10 @@
 import { Badge } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const badgeCode = `import { Badge } from '@crystalplatforms/creu';
+
+<Badge variant="accent" dot>Online</Badge>
+<Badge variant="destructive">Failed</Badge>`;
 
 export default function BadgePage() {
   return (
@@ -43,6 +49,7 @@ export default function BadgePage() {
           <Badge variant="destructive">99+</Badge>
         </div>
       </section>
+      <DocsCodeBlock code={badgeCode} />
     </article>
   );
 }

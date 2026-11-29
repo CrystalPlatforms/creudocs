@@ -1,5 +1,23 @@
 import { useState } from 'react';
 import { Dialog, Button, FormField, Input } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const dialogCode = `import { Button, Dialog } from '@crystalplatforms/creu';
+
+<Dialog
+  open
+  onClose={() => {}}
+  title="Share document"
+  description="Choose who can access this document."
+  footer={
+    <>
+      <Button variant="bordered" size="sm" onClick={() => {}}>Cancel</Button>
+      <Button variant="accent" size="sm" onClick={() => {}}>Share</Button>
+    </>
+  }
+>
+  Anyone with the link can view and comment.
+</Dialog>`;
 
 export default function DialogPage() {
   const [basic, setBasic] = useState(false);
@@ -117,6 +135,7 @@ export default function DialogPage() {
           }
         />
       </section>
+      <DocsCodeBlock code={dialogCode} />
     </article>
   );
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Avatar, Button, EmptyState, Item, List, ListItem, Toggle, ToggleGroup } from '../creu';
 import type { ListDivider, ListVariant } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconFileText, IconFolderOpen, IconInbox, IconUsers } from '@tabler/icons-react';
 import { portrait } from './demo-media';
 import { column, iconProps } from './demo-helpers';
@@ -13,6 +14,17 @@ const members = [
   { id: 'maya', name: 'Maya Lindqvist', role: 'Research lead' },
   { id: 'noah', name: 'Noah Fischer', role: 'Data analyst' },
 ];
+
+const listCode = `import { IconInbox, IconUsers, IconFileText } from '@tabler/icons-react';
+import { Item, List, ListItem } from '@crystalplatforms/creu';
+
+<List variant="bordered" dividers="inset">
+  <Item leading={<IconInbox size={16} stroke={1.75} aria-hidden />} title="Inbox" meta="4" />
+  <Item leading={<IconUsers size={16} stroke={1.75} aria-hidden />} title="Team" meta="12" />
+  <ListItem>
+    <strong>Release 2.4</strong> — shipped on Tuesday.
+  </ListItem>
+</List>`;
 
 export default function ListPage() {
   const [selected, setSelected] = useState('ava');
@@ -155,6 +167,7 @@ export default function ListPage() {
         </div>
         <p className="docs-note">The empty slot renders only when the list has no children.</p>
       </section>
+      <DocsCodeBlock code={listCode} />
     </article>
   );
 }

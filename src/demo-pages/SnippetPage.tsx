@@ -1,5 +1,12 @@
 import { Snippet, Text } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { stack } from './demo-helpers';
+
+const snippetCode = `import { Snippet, Text } from '@crystalplatforms/creu';
+
+<Text>
+  Run <Snippet>npm run dev</Snippet> to start the local server.
+</Text>`;
 
 export default function SnippetPage() {
   return (
@@ -29,6 +36,7 @@ export default function SnippetPage() {
           </Text>
         </div>
       </section>
+      <DocsCodeBlock code={snippetCode} />
     </article>
   );
 }

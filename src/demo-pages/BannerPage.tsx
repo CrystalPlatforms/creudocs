@@ -1,6 +1,17 @@
 import { useState } from 'react';
 import { Banner, Button } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconSparkles } from '@tabler/icons-react';
+
+const bannerCode = `import { Button, Banner } from '@crystalplatforms/creu';
+
+<Banner
+  variant="info"
+  title="New version available"
+  action={<Button variant="accent" size="sm">Reload</Button>}
+>
+  Reload the page to pick up version 2.4 of the editor.
+</Banner>`;
 
 export default function BannerPage() {
   const [dismissed, setDismissed] = useState(false);
@@ -70,6 +81,7 @@ export default function BannerPage() {
           )}
         </div>
       </section>
+      <DocsCodeBlock code={bannerCode} />
     </article>
   );
 }

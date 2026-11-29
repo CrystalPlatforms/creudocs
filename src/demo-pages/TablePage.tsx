@@ -15,6 +15,7 @@ import {
   TableRow,
 } from '../creu';
 import type { DataTableColumn, DataTableKey, DataTableSort } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconFileText, IconRefresh } from '@tabler/icons-react';
 import { iconProps } from './demo-helpers';
 
@@ -82,6 +83,31 @@ const stateColumns: DataTableColumn<Order>[] = [
   { key: 'customer', header: 'Customer' },
   { key: 'amount', header: 'Amount', align: 'end' },
 ];
+
+const tableCode = `import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@crystalplatforms/creu';
+
+<Table>
+  <TableCaption>Orders from the last 30 days.</TableCaption>
+  <TableHeader>
+    <TableRow>
+      <TableHead>Order</TableHead>
+      <TableHead>Customer</TableHead>
+      <TableHead align="end">Amount</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell nowrap>#2041</TableCell>
+      <TableCell>Contoso Ltd</TableCell>
+      <TableCell align="end">€1,240</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell nowrap>#2042</TableCell>
+      <TableCell>Northwind Traders</TableCell>
+      <TableCell align="end">€860</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>`;
 
 export default function TablePage() {
   const [lastRow, setLastRow] = useState('none');
@@ -358,6 +384,7 @@ export default function TablePage() {
           </Table>
         </div>
       </section>
+      <DocsCodeBlock code={tableCode} />
     </article>
   );
 }

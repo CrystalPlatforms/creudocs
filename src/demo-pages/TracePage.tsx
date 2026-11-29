@@ -1,5 +1,6 @@
 import { Trace } from '../creu';
 import type { TraceStep } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const inProgress: TraceStep[] = [
   { id: 'think', label: 'Thinking about how to approach the task…', status: 'ok', duration: '1.2 s' },
@@ -15,6 +16,17 @@ const done: TraceStep[] = [
   { id: 'edit', label: 'Updating tokens.css', status: 'ok', duration: '0.3 s' },
   { id: 'verify', label: 'Verifying build', detail: 'vite build — ok', status: 'ok', duration: '4.2 s' },
 ];
+
+const traceCode = `import { Trace } from '@crystalplatforms/creu';
+
+<Trace
+  aria-label="Deployment trace"
+  steps={[
+    { id: 'build', label: 'Building the app', detail: 'vite build', status: 'ok', duration: '4.2 s' },
+    { id: 'test', label: 'Running tests', detail: '86 passed', status: 'ok', duration: '12.4 s' },
+    { id: 'deploy', label: 'Deploying to production', status: 'running' },
+  ]}
+/>`;
 
 export default function TracePage() {
   return (
@@ -36,6 +48,7 @@ export default function TracePage() {
           <Trace steps={done} />
         </div>
       </section>
+      <DocsCodeBlock code={traceCode} />
     </article>
   );
 }

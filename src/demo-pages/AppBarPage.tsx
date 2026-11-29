@@ -6,7 +6,22 @@ import {
   IconDotsVertical,
 } from '@tabler/icons-react';
 import { AppBar, IconButton } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { iconProps } from './demo-helpers';
+
+const appBarCode = `import { IconMenu2, IconSearch, IconBell } from '@tabler/icons-react';
+import { AppBar, IconButton } from '@crystalplatforms/creu';
+
+<AppBar
+  leading={<IconButton size="sm" label="Open menu"><IconMenu2 size={16} stroke={1.75} /></IconButton>}
+  title="CreuDocs"
+  actions={
+    <>
+      <IconButton size="sm" label="Search"><IconSearch size={16} stroke={1.75} /></IconButton>
+      <IconButton size="sm" label="Notifications"><IconBell size={16} stroke={1.75} /></IconButton>
+    </>
+  }
+/>`;
 
 export default function AppBarPage() {
   return (
@@ -62,6 +77,7 @@ export default function AppBarPage() {
           </div>
         </div>
       </section>
+      <DocsCodeBlock code={appBarCode} />
     </article>
   );
 }

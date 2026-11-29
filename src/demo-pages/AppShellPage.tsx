@@ -19,6 +19,7 @@ import {
   Tabs,
 } from '../creu';
 import type { SidebarSection, TabItem } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import {
   IconBell,
   IconCreditCard,
@@ -176,6 +177,28 @@ function WorkspaceTabs({ value, onChange, iconsOnly = false }: { value: string; 
   );
 }
 
+const appShellCode = `import { AppBar, AppShell, Sidebar } from '@crystalplatforms/creu';
+
+<AppShell
+  header={<AppBar title="Atlas Workspace" />}
+  headerLabel="Application header"
+  sidebarLabel="Application sidebar"
+  mainLabel="Workspace content"
+  sidebar={
+    <Sidebar
+      aria-label="Workspace"
+      defaultActiveValue="overview"
+      items={[
+        { value: 'overview', label: 'Overview' },
+        { value: 'documents', label: 'Documents', badge: 12 },
+        { value: 'settings', label: 'Settings' },
+      ]}
+    />
+  }
+>
+  <div style={{ padding: 24 }}>Your workspace content lives here.</div>
+</AppShell>`;
+
 export default function AppShellPage() {
   const [active, setActive] = useState('overview');
   const [rightActive, setRightActive] = useState('billing');
@@ -271,6 +294,7 @@ export default function AppShellPage() {
           Below 680 px the sidebar slot moves under the bar. Here it holds the library Tabs: with labels at 600 px, stretched at 320 px with only the active tab labelled (the other labels stay as the accessible names). A Sidebar in that slot would turn into a horizontal strip instead.
         </p>
       </section>
+      <DocsCodeBlock code={appShellCode} />
     </article>
   );
 }

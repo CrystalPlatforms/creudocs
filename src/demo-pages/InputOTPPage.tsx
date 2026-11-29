@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { IconCheck, IconX } from '@tabler/icons-react';
 import { InputOTP, Button } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 interface AutoCheckOtpProps {
   success?: boolean;
@@ -24,6 +25,15 @@ function AutoCheckOtp({ success = false, label }: AutoCheckOtpProps) {
     </div>
   );
 }
+
+const inputOtpCode = `import { InputOTP } from '@crystalplatforms/creu';
+
+<InputOTP
+  length={6}
+  masked
+  onValueChange={(value) => console.log(value)}
+  aria-label="Verification code"
+/>`;
 
 export default function InputOTPPage() {
   return (
@@ -80,6 +90,7 @@ export default function InputOTPPage() {
           <InputOTP length={6} disabled defaultValue="777" aria-label="Disabled code" />
         </div>
       </section>
+      <DocsCodeBlock code={inputOtpCode} />
     </article>
   );
 }

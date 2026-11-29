@@ -1,4 +1,5 @@
 import { Avatar, Badge, Timeline, TimelineItem } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 import { IconCircleCheck, IconHome, IconRocket, IconTruck } from '@tabler/icons-react';
 import { portrait } from './demo-media';
 import { column } from './demo-helpers';
@@ -18,6 +19,14 @@ const release = [
   { status: 'current' as const, title: 'Fix and rebuild', description: 'Credentials rotated, build #312 queued.' },
   { status: 'pending' as const, title: 'Publish to store', description: 'Waiting for the signed artefact.' },
 ];
+
+const timelineCode = `import { Timeline, TimelineItem } from '@crystalplatforms/creu';
+
+<Timeline aria-label="Order history">
+  <TimelineItem status="done" title="Order placed" description="Northwind confirmed order #2041." meta="Mon 09:12" />
+  <TimelineItem status="current" title="In transit" description="With the carrier." meta="Today 07:05" />
+  <TimelineItem status="pending" title="Delivered" description="A signature is required on arrival." />
+</Timeline>`;
 
 export default function TimelinePage() {
   return (
@@ -112,6 +121,7 @@ export default function TimelinePage() {
           </Timeline>
         </div>
       </section>
+      <DocsCodeBlock code={timelineCode} />
     </article>
   );
 }

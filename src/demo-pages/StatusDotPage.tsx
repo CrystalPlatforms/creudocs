@@ -1,6 +1,11 @@
 import { StatusDot } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const row = { display: 'inline-flex', alignItems: 'center', gap: '8px' } as const;
+
+const statusDotCode = `import { StatusDot } from '@crystalplatforms/creu';
+
+<StatusDot variant="accent" pulse label="Online" />`;
 
 export default function StatusDotPage() {
   return (
@@ -80,6 +85,7 @@ export default function StatusDotPage() {
             </span>
           </div>
         </section>
+      <DocsCodeBlock code={statusDotCode} />
     </article>
   );
 }

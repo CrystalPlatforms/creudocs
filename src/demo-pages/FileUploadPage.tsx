@@ -1,5 +1,16 @@
 import { useState } from 'react';
 import { FileUpload, Pill } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const fileUploadCode = `import { FileUpload } from '@crystalplatforms/creu';
+
+<FileUpload
+  multiple
+  accept="image/*"
+  label="Drop images here or click to browse"
+  onValueChange={(files) => console.log(files)}
+  aria-label="Images"
+/>`;
 
 export default function FileUploadPage() {
   const [files, setFiles] = useState<File[]>([]);
@@ -55,6 +66,7 @@ export default function FileUploadPage() {
           </div>
         </div>
       </section>
+      <DocsCodeBlock code={fileUploadCode} />
     </article>
   );
 }

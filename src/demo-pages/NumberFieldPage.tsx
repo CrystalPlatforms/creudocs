@@ -1,5 +1,16 @@
 import { useState } from 'react';
 import { NumberField, Pill } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const numberFieldCode = `import { NumberField } from '@crystalplatforms/creu';
+
+<NumberField
+  min={0}
+  max={10}
+  defaultValue={1}
+  onValueChange={(value) => console.log(value)}
+  aria-label="Quantity"
+/>`;
 
 export default function NumberFieldPage() {
   const [quantity, setQuantity] = useState<number | null>(2);
@@ -79,6 +90,7 @@ export default function NumberFieldPage() {
             </div>
           </div>
         </section>
+      <DocsCodeBlock code={numberFieldCode} />
     </article>
   );
 }

@@ -1,285 +1,190 @@
-import { useEffect, useState } from 'react';
-import type { ComponentType } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import type { ComponentType, LazyExoticComponent } from 'react';
 import { IconLayoutSidebarLeftCollapse, IconLayoutSidebarLeftExpand } from '@tabler/icons-react';
 import BranchedMenu from './components/BranchedMenu';
-import BlurLens from './components/BlurLens';
+import DocsSearch from './components/DocsSearch';
 import { MoonIcon, SunIcon } from './components/ThemeIcons';
-import { componentPages, getGroupIndex, menuItems } from './data/catalog';
+
+import { componentPages } from './data/catalog';
+import { docsNavItems, resolveRouteValue, routeValueByPath } from './data/docsNav';
 import { IconButton, useCreuTheme } from './creu';
+import ChangelogPage from './docs-pages/ChangelogPage';
+import IntroductionPage from './docs-pages/IntroductionPage';
+import LicensePage from './docs-pages/LicensePage';
+import ThemingPage from './docs-pages/ThemingPage';
 import LandingPage from './landing/LandingPage';
-import ButtonPage from './demo-pages/ButtonPage';
-import IconButtonPage from './demo-pages/IconButtonPage';
-import LinkPage from './demo-pages/LinkPage';
-import ButtonGroupPage from './demo-pages/ButtonGroupPage';
-import SplitButtonPage from './demo-pages/SplitButtonPage';
-import DropdownMenuPage from './demo-pages/DropdownMenuPage';
-import FloatingActionButtonPage from './demo-pages/FloatingActionButtonPage';
-import TogglePage from './demo-pages/TogglePage';
-import ToggleGroupPage from './demo-pages/ToggleGroupPage';
-import BadgePage from './demo-pages/BadgePage';
-import ChipPage from './demo-pages/ChipPage';
-import PillPage from './demo-pages/PillPage';
-import StatusDotPage from './demo-pages/StatusDotPage';
-import MarkerPage from './demo-pages/MarkerPage';
-import IconsPage from './demo-pages/IconsPage';
-import TypographyPage from './demo-pages/TypographyPage';
-import HeadingPage from './demo-pages/HeadingPage';
-import TextPage from './demo-pages/TextPage';
-import LabelPage from './demo-pages/LabelPage';
-import DescriptionPage from './demo-pages/DescriptionPage';
-import SeparatorPage from './demo-pages/SeparatorPage';
-import KbdPage from './demo-pages/KbdPage';
-import CodeBlockPage from './demo-pages/CodeBlockPage';
-import SnippetPage from './demo-pages/SnippetPage';
-import CopyButtonPage from './demo-pages/CopyButtonPage';
-import BookPage from './demo-pages/BookPage';
-import NotePage from './demo-pages/NotePage';
-import ShowMorePage from './demo-pages/ShowMorePage';
-import MiddleTruncatePage from './demo-pages/MiddleTruncatePage';
-import RelativeTimePage from './demo-pages/RelativeTimePage';
-import FormPage from './demo-pages/FormPage';
-import FormFieldPage from './demo-pages/FormFieldPage';
-import InputPage from './demo-pages/InputPage';
-import InputGroupPage from './demo-pages/InputGroupPage';
-import TextareaPage from './demo-pages/TextareaPage';
-import NumberFieldPage from './demo-pages/NumberFieldPage';
-import SearchFieldPage from './demo-pages/SearchFieldPage';
-import CheckboxPage from './demo-pages/CheckboxPage';
-import RadioGroupPage from './demo-pages/RadioGroupPage';
-import SwitchPage from './demo-pages/SwitchPage';
-import SelectPage from './demo-pages/SelectPage';
-import NativeSelectPage from './demo-pages/NativeSelectPage';
-import ComboboxPage from './demo-pages/ComboboxPage';
-import AutocompletePage from './demo-pages/AutocompletePage';
-import MultiSelectPage from './demo-pages/MultiSelectPage';
-import SliderPage from './demo-pages/SliderPage';
-import RatingPage from './demo-pages/RatingPage';
-import ChoiceboxPage from './demo-pages/ChoiceboxPage';
-import InputOTPPage from './demo-pages/InputOTPPage';
-import CalendarPage from './demo-pages/CalendarPage';
-import DatePickerPage from './demo-pages/DatePickerPage';
-import DateRangePickerPage from './demo-pages/DateRangePickerPage';
-import TimePickerPage from './demo-pages/TimePickerPage';
-import DateTimePickerPage from './demo-pages/DateTimePickerPage';
-import FileUploadPage from './demo-pages/FileUploadPage';
-import AttachmentPage from './demo-pages/AttachmentPage';
-import SidebarPage from './demo-pages/SidebarPage';
-import AppBarPage from './demo-pages/AppBarPage';
-import NavigationMenuPage from './demo-pages/NavigationMenuPage';
-import BreadcrumbsPage from './demo-pages/BreadcrumbsPage';
-import TabsPage from './demo-pages/TabsPage';
-import PaginationPage from './demo-pages/PaginationPage';
-import StepperPage from './demo-pages/StepperPage';
-import BottomNavigationPage from './demo-pages/BottomNavigationPage';
-import MenuPage from './demo-pages/MenuPage';
-import MenubarPage from './demo-pages/MenubarPage';
-import ContextMenuPage from './demo-pages/ContextMenuPage';
-import CommandMenuPage from './demo-pages/CommandMenuPage';
-import TreeViewPage from './demo-pages/TreeViewPage';
-import SpeedDialPage from './demo-pages/SpeedDialPage';
-import DialogPage from './demo-pages/DialogPage';
-import AlertDialogPage from './demo-pages/AlertDialogPage';
-import DrawerPage from './demo-pages/DrawerPage';
-import SheetPage from './demo-pages/SheetPage';
-import PopoverPage from './demo-pages/PopoverPage';
-import TooltipPage from './demo-pages/TooltipPage';
-import HoverCardPage from './demo-pages/HoverCardPage';
-import ContextCardPage from './demo-pages/ContextCardPage';
-import BackdropPage from './demo-pages/BackdropPage';
-import AlertPage from './demo-pages/AlertPage';
-import BannerPage from './demo-pages/BannerPage';
-import ToastPage from './demo-pages/ToastPage';
-import ProgressPage from './demo-pages/ProgressPage';
-import CircularProgressPage from './demo-pages/CircularProgressPage';
-import GaugeMeterPage from './demo-pages/GaugeMeterPage';
-import LoaderPage from './demo-pages/LoaderPage';
-import LoadingDotsPage from './demo-pages/LoadingDotsPage';
-import SkeletonPage from './demo-pages/SkeletonPage';
-import EmptyStatePage from './demo-pages/EmptyStatePage';
-import EmptyFieldPage from './demo-pages/EmptyFieldPage';
-import ErrorStatePage from './demo-pages/ErrorStatePage';
-import FeedbackPage from './demo-pages/FeedbackPage';
-import MessagePage from './demo-pages/MessagePage';
-import BubblePage from './demo-pages/BubblePage';
-import TracePage from './demo-pages/TracePage';
-import QuestionnairePage from './demo-pages/QuestionnairePage';
-import AvatarPage from './demo-pages/AvatarPage';
-import CardPage from './demo-pages/CardPage';
-import ItemPage from './demo-pages/ItemPage';
-import ListPage from './demo-pages/ListPage';
-import TablePage from './demo-pages/TablePage';
-import DataGridPage from './demo-pages/DataGridPage';
-import ChartPage from './demo-pages/ChartPage';
-import TimelinePage from './demo-pages/TimelinePage';
-import AccordionPage from './demo-pages/AccordionPage';
-import CollapsiblePage from './demo-pages/CollapsiblePage';
-import CarouselPage from './demo-pages/CarouselPage';
-import ScrollerPage from './demo-pages/ScrollerPage';
-import ResizablePanelsPage from './demo-pages/ResizablePanelsPage';
-import AspectRatioPage from './demo-pages/AspectRatioPage';
-import ImageListPage from './demo-pages/ImageListPage';
-import ImagePage from './demo-pages/ImagePage';
-import BrowserPreviewPage from './demo-pages/BrowserPreviewPage';
-import PhonePreviewPage from './demo-pages/PhonePreviewPage';
-import ProjectBannerPage from './demo-pages/ProjectBannerPage';
-import EntityPage from './demo-pages/EntityPage';
-import MaterialPage from './demo-pages/MaterialPage';
-import BoxPage from './demo-pages/BoxPage';
-import ContainerPage from './demo-pages/ContainerPage';
-import GridPage from './demo-pages/GridPage';
-import StackPage from './demo-pages/StackPage';
-import MasonryPage from './demo-pages/MasonryPage';
-import StatCardPage from './demo-pages/StatCardPage';
-import AppShellPage from './demo-pages/AppShellPage';
-import DestructiveActionModalPage from './demo-pages/DestructiveActionModalPage';
-import ThemeSwitcherPage from './demo-pages/ThemeSwitcherPage';
 
 type Route = { view: 'docs' | 'landing'; value: string };
 
-// Routing: landing is the home route (#/ and any unknown hash), the docs shell
-// lives on #/docs, and one component per #/components/<slug>. "#/introduction"
-// maps to the docs start page so old links keep working.
-const readRoute = (): Route => {
-  const route = window.location.hash.replace(/^#\/?/, '');
-  if (route === 'docs' || route === 'introduction') {
-    return { view: 'docs', value: 'introduction' };
+// Bookmarks from the hash-routing era: #/docs, #/introduction, #/components/x
+// and the bare #/ home link. Converted to real paths before the first route
+// read, so the SPA itself never has to look at the hash again.
+const LEGACY_HASH = /^#\/(docs|introduction|components\/.+)$/;
+
+const legacyHashTarget = (hash: string): string | null => {
+  const match = hash.match(LEGACY_HASH);
+  if (!match) return null;
+  return match[1] === 'introduction' || match[1] === 'docs' ? '/docs' : `/${match[1]}`;
+};
+
+if (typeof window !== 'undefined') {
+  const bootPath = legacyHashTarget(window.location.hash);
+  if (bootPath) {
+    window.history.replaceState({}, '', bootPath);
+  } else if (window.location.hash === '#' || window.location.hash === '#/') {
+    window.history.replaceState({}, '', '/');
   }
-  const componentRoute = route.startsWith('components/') ? route.slice('components/'.length) : '';
-  if (componentPages[componentRoute]) {
-    return { view: 'docs', value: componentRoute };
+}
+
+// Routing: landing owns "/" and every unknown path, the docs shell covers the
+// guide pages (/docs, /theming, /changelog, /license) and one component per
+// /components/<slug>.
+const readRoute = (): Route => {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  const guideValue = routeValueByPath[path];
+  if (guideValue) {
+    return { view: 'docs', value: guideValue };
+  }
+  const componentRoute = path.match(/^\/components\/(.+)$/);
+  if (componentRoute && componentPages[componentRoute[1]]) {
+    return { view: 'docs', value: componentRoute[1] };
   }
   return { view: 'landing', value: '' };
 };
 
-// Slug -> demo page, the rendering side of data/catalog.ts. Theme Switcher is
-// the one exception: its demo needs the docs shell's live theme state.
-const demoPages: Record<string, ComponentType> = {
-  'button': ButtonPage,
-  'icon-button': IconButtonPage,
-  'link': LinkPage,
-  'button-group': ButtonGroupPage,
-  'split-button': SplitButtonPage,
-  'dropdown-menu': DropdownMenuPage,
-  'floating-action-button': FloatingActionButtonPage,
-  'toggle': TogglePage,
-  'toggle-group': ToggleGroupPage,
-  'badge': BadgePage,
-  'chip': ChipPage,
-  'pill': PillPage,
-  'status-dot': StatusDotPage,
-  'marker': MarkerPage,
-  'icons': IconsPage,
-  'typography': TypographyPage,
-  'heading': HeadingPage,
-  'text': TextPage,
-  'label': LabelPage,
-  'description': DescriptionPage,
-  'separator-divider': SeparatorPage,
-  'kbd-keyboard-input': KbdPage,
-  'code-block': CodeBlockPage,
-  'snippet': SnippetPage,
-  'copy-button': CopyButtonPage,
-  'book': BookPage,
-  'note': NotePage,
-  'show-more': ShowMorePage,
-  'middle-truncate': MiddleTruncatePage,
-  'relative-time': RelativeTimePage,
-  'form': FormPage,
-  'form-field': FormFieldPage,
-  'input-text-field': InputPage,
-  'input-group': InputGroupPage,
-  'textarea': TextareaPage,
-  'number-field': NumberFieldPage,
-  'search-field': SearchFieldPage,
-  'checkbox': CheckboxPage,
-  'radio-group': RadioGroupPage,
-  'switch': SwitchPage,
-  'select': SelectPage,
-  'native-select': NativeSelectPage,
-  'combobox': ComboboxPage,
-  'autocomplete': AutocompletePage,
-  'multi-select': MultiSelectPage,
-  'slider': SliderPage,
-  'rating': RatingPage,
-  'choicebox': ChoiceboxPage,
-  'input-otp': InputOTPPage,
-  'calendar': CalendarPage,
-  'date-picker': DatePickerPage,
-  'date-range-picker': DateRangePickerPage,
-  'time-picker': TimePickerPage,
-  'date-time-picker': DateTimePickerPage,
-  'file-upload': FileUploadPage,
-  'attachment': AttachmentPage,
-  'sidebar': SidebarPage,
-  'app-bar-header': AppBarPage,
-  'navigation-menu': NavigationMenuPage,
-  'breadcrumbs': BreadcrumbsPage,
-  'tabs': TabsPage,
-  'pagination': PaginationPage,
-  'stepper': StepperPage,
-  'bottom-navigation': BottomNavigationPage,
-  'menu': MenuPage,
-  'menubar': MenubarPage,
-  'context-menu': ContextMenuPage,
-  'command-menu-palette': CommandMenuPage,
-  'tree-view': TreeViewPage,
-  'speed-dial': SpeedDialPage,
-  'dialog-modal': DialogPage,
-  'alert-dialog': AlertDialogPage,
-  'drawer': DrawerPage,
-  'sheet': SheetPage,
-  'popover': PopoverPage,
-  'tooltip': TooltipPage,
-  'hover-card': HoverCardPage,
-  'context-card': ContextCardPage,
-  'backdrop': BackdropPage,
-  'alert': AlertPage,
-  'banner': BannerPage,
-  'toast-snackbar': ToastPage,
-  'progress': ProgressPage,
-  'circular-progress': CircularProgressPage,
-  'gauge-meter': GaugeMeterPage,
-  'loader': LoaderPage,
-  'loading-dots': LoadingDotsPage,
-  'skeleton': SkeletonPage,
-  'empty-state': EmptyStatePage,
-  'empty-field': EmptyFieldPage,
-  'error-state': ErrorStatePage,
-  'feedback': FeedbackPage,
-  'message': MessagePage,
-  'bubble': BubblePage,
-  'trace': TracePage,
-  'questionnaire': QuestionnairePage,
-  'avatar': AvatarPage,
-  'card': CardPage,
-  'item': ItemPage,
-  'list': ListPage,
-  'table-data-table': TablePage,
-  'data-grid': DataGridPage,
-  'chart': ChartPage,
-  'timeline': TimelinePage,
-  'accordion': AccordionPage,
-  'collapsible': CollapsiblePage,
-  'carousel': CarouselPage,
-  'scroller-scroll-area': ScrollerPage,
-  'resizable-panels': ResizablePanelsPage,
-  'aspect-ratio': AspectRatioPage,
-  'image-list': ImageListPage,
-  'image': ImagePage,
-  'browser-preview': BrowserPreviewPage,
-  'phone-preview': PhonePreviewPage,
-  'project-banner': ProjectBannerPage,
-  'entity': EntityPage,
-  'material': MaterialPage,
-  'box': BoxPage,
-  'container': ContainerPage,
-  'grid': GridPage,
-  'stack': StackPage,
-  'masonry': MasonryPage,
-  'stat-card': StatCardPage,
-  'app-shell': AppShellPage,
-  'destructive-action-modal': DestructiveActionModalPage,
+// Slug -> demo page, the rendering side of data/catalog.ts. Each entry lazy-loads,
+// so the docs shell doesn't ship all 126 pages up front (each becomes its own chunk).
+const demoPages: Record<string, LazyExoticComponent<ComponentType>> = {
+  'button': lazy(() => import('./demo-pages/ButtonPage')),
+  'icon-button': lazy(() => import('./demo-pages/IconButtonPage')),
+  'link': lazy(() => import('./demo-pages/LinkPage')),
+  'button-group': lazy(() => import('./demo-pages/ButtonGroupPage')),
+  'split-button': lazy(() => import('./demo-pages/SplitButtonPage')),
+  'dropdown-menu': lazy(() => import('./demo-pages/DropdownMenuPage')),
+  'floating-action-button': lazy(() => import('./demo-pages/FloatingActionButtonPage')),
+  'toggle': lazy(() => import('./demo-pages/TogglePage')),
+  'toggle-group': lazy(() => import('./demo-pages/ToggleGroupPage')),
+  'badge': lazy(() => import('./demo-pages/BadgePage')),
+  'chip': lazy(() => import('./demo-pages/ChipPage')),
+  'pill': lazy(() => import('./demo-pages/PillPage')),
+  'status-dot': lazy(() => import('./demo-pages/StatusDotPage')),
+  'marker': lazy(() => import('./demo-pages/MarkerPage')),
+  'icons': lazy(() => import('./demo-pages/IconsPage')),
+  'typography': lazy(() => import('./demo-pages/TypographyPage')),
+  'heading': lazy(() => import('./demo-pages/HeadingPage')),
+  'text': lazy(() => import('./demo-pages/TextPage')),
+  'label': lazy(() => import('./demo-pages/LabelPage')),
+  'description': lazy(() => import('./demo-pages/DescriptionPage')),
+  'separator-divider': lazy(() => import('./demo-pages/SeparatorPage')),
+  'kbd-keyboard-input': lazy(() => import('./demo-pages/KbdPage')),
+  'code-block': lazy(() => import('./demo-pages/CodeBlockPage')),
+  'snippet': lazy(() => import('./demo-pages/SnippetPage')),
+  'copy-button': lazy(() => import('./demo-pages/CopyButtonPage')),
+  'book': lazy(() => import('./demo-pages/BookPage')),
+  'note': lazy(() => import('./demo-pages/NotePage')),
+  'show-more': lazy(() => import('./demo-pages/ShowMorePage')),
+  'middle-truncate': lazy(() => import('./demo-pages/MiddleTruncatePage')),
+  'relative-time': lazy(() => import('./demo-pages/RelativeTimePage')),
+  'form': lazy(() => import('./demo-pages/FormPage')),
+  'form-field': lazy(() => import('./demo-pages/FormFieldPage')),
+  'input-text-field': lazy(() => import('./demo-pages/InputPage')),
+  'input-group': lazy(() => import('./demo-pages/InputGroupPage')),
+  'textarea': lazy(() => import('./demo-pages/TextareaPage')),
+  'number-field': lazy(() => import('./demo-pages/NumberFieldPage')),
+  'search-field': lazy(() => import('./demo-pages/SearchFieldPage')),
+  'checkbox': lazy(() => import('./demo-pages/CheckboxPage')),
+  'radio-group': lazy(() => import('./demo-pages/RadioGroupPage')),
+  'switch': lazy(() => import('./demo-pages/SwitchPage')),
+  'select': lazy(() => import('./demo-pages/SelectPage')),
+  'native-select': lazy(() => import('./demo-pages/NativeSelectPage')),
+  'combobox': lazy(() => import('./demo-pages/ComboboxPage')),
+  'autocomplete': lazy(() => import('./demo-pages/AutocompletePage')),
+  'multi-select': lazy(() => import('./demo-pages/MultiSelectPage')),
+  'slider': lazy(() => import('./demo-pages/SliderPage')),
+  'rating': lazy(() => import('./demo-pages/RatingPage')),
+  'choicebox': lazy(() => import('./demo-pages/ChoiceboxPage')),
+  'input-otp': lazy(() => import('./demo-pages/InputOTPPage')),
+  'calendar': lazy(() => import('./demo-pages/CalendarPage')),
+  'date-picker': lazy(() => import('./demo-pages/DatePickerPage')),
+  'date-range-picker': lazy(() => import('./demo-pages/DateRangePickerPage')),
+  'time-picker': lazy(() => import('./demo-pages/TimePickerPage')),
+  'date-time-picker': lazy(() => import('./demo-pages/DateTimePickerPage')),
+  'file-upload': lazy(() => import('./demo-pages/FileUploadPage')),
+  'attachment': lazy(() => import('./demo-pages/AttachmentPage')),
+  'sidebar': lazy(() => import('./demo-pages/SidebarPage')),
+  'app-bar-header': lazy(() => import('./demo-pages/AppBarPage')),
+  'navigation-menu': lazy(() => import('./demo-pages/NavigationMenuPage')),
+  'breadcrumbs': lazy(() => import('./demo-pages/BreadcrumbsPage')),
+  'tabs': lazy(() => import('./demo-pages/TabsPage')),
+  'pagination': lazy(() => import('./demo-pages/PaginationPage')),
+  'stepper': lazy(() => import('./demo-pages/StepperPage')),
+  'bottom-navigation': lazy(() => import('./demo-pages/BottomNavigationPage')),
+  'menu': lazy(() => import('./demo-pages/MenuPage')),
+  'menubar': lazy(() => import('./demo-pages/MenubarPage')),
+  'context-menu': lazy(() => import('./demo-pages/ContextMenuPage')),
+  'command-menu-palette': lazy(() => import('./demo-pages/CommandMenuPage')),
+  'tree-view': lazy(() => import('./demo-pages/TreeViewPage')),
+  'speed-dial': lazy(() => import('./demo-pages/SpeedDialPage')),
+  'dialog-modal': lazy(() => import('./demo-pages/DialogPage')),
+  'alert-dialog': lazy(() => import('./demo-pages/AlertDialogPage')),
+  'drawer': lazy(() => import('./demo-pages/DrawerPage')),
+  'sheet': lazy(() => import('./demo-pages/SheetPage')),
+  'popover': lazy(() => import('./demo-pages/PopoverPage')),
+  'tooltip': lazy(() => import('./demo-pages/TooltipPage')),
+  'hover-card': lazy(() => import('./demo-pages/HoverCardPage')),
+  'context-card': lazy(() => import('./demo-pages/ContextCardPage')),
+  'backdrop': lazy(() => import('./demo-pages/BackdropPage')),
+  'alert': lazy(() => import('./demo-pages/AlertPage')),
+  'banner': lazy(() => import('./demo-pages/BannerPage')),
+  'toast-snackbar': lazy(() => import('./demo-pages/ToastPage')),
+  'progress': lazy(() => import('./demo-pages/ProgressPage')),
+  'circular-progress': lazy(() => import('./demo-pages/CircularProgressPage')),
+  'gauge-meter': lazy(() => import('./demo-pages/GaugeMeterPage')),
+  'loader': lazy(() => import('./demo-pages/LoaderPage')),
+  'loading-dots': lazy(() => import('./demo-pages/LoadingDotsPage')),
+  'skeleton': lazy(() => import('./demo-pages/SkeletonPage')),
+  'empty-state': lazy(() => import('./demo-pages/EmptyStatePage')),
+  'empty-field': lazy(() => import('./demo-pages/EmptyFieldPage')),
+  'error-state': lazy(() => import('./demo-pages/ErrorStatePage')),
+  'feedback': lazy(() => import('./demo-pages/FeedbackPage')),
+  'message': lazy(() => import('./demo-pages/MessagePage')),
+  'bubble': lazy(() => import('./demo-pages/BubblePage')),
+  'trace': lazy(() => import('./demo-pages/TracePage')),
+  'questionnaire': lazy(() => import('./demo-pages/QuestionnairePage')),
+  'avatar': lazy(() => import('./demo-pages/AvatarPage')),
+  'card': lazy(() => import('./demo-pages/CardPage')),
+  'item': lazy(() => import('./demo-pages/ItemPage')),
+  'list': lazy(() => import('./demo-pages/ListPage')),
+  'table-data-table': lazy(() => import('./demo-pages/TablePage')),
+  'data-grid': lazy(() => import('./demo-pages/DataGridPage')),
+  'chart': lazy(() => import('./demo-pages/ChartPage')),
+  'timeline': lazy(() => import('./demo-pages/TimelinePage')),
+  'accordion': lazy(() => import('./demo-pages/AccordionPage')),
+  'collapsible': lazy(() => import('./demo-pages/CollapsiblePage')),
+  'carousel': lazy(() => import('./demo-pages/CarouselPage')),
+  'scroller-scroll-area': lazy(() => import('./demo-pages/ScrollerPage')),
+  'resizable-panels': lazy(() => import('./demo-pages/ResizablePanelsPage')),
+  'aspect-ratio': lazy(() => import('./demo-pages/AspectRatioPage')),
+  'image-list': lazy(() => import('./demo-pages/ImageListPage')),
+  'image': lazy(() => import('./demo-pages/ImagePage')),
+  'browser-preview': lazy(() => import('./demo-pages/BrowserPreviewPage')),
+  'phone-preview': lazy(() => import('./demo-pages/PhonePreviewPage')),
+  'project-banner': lazy(() => import('./demo-pages/ProjectBannerPage')),
+  'entity': lazy(() => import('./demo-pages/EntityPage')),
+  'material': lazy(() => import('./demo-pages/MaterialPage')),
+  'box': lazy(() => import('./demo-pages/BoxPage')),
+  'container': lazy(() => import('./demo-pages/ContainerPage')),
+  'grid': lazy(() => import('./demo-pages/GridPage')),
+  'stack': lazy(() => import('./demo-pages/StackPage')),
+  'masonry': lazy(() => import('./demo-pages/MasonryPage')),
+  'stat-card': lazy(() => import('./demo-pages/StatCardPage')),
+  'app-shell': lazy(() => import('./demo-pages/AppShellPage')),
+  'destructive-action-modal': lazy(() => import('./demo-pages/DestructiveActionModalPage')),
 };
+
+// Theme Switcher's demo needs the docs shell's live theme state, so it sits
+// outside the slug map but is lazy like the rest.
+const ThemeSwitcherPage = lazy(() => import('./demo-pages/ThemeSwitcherPage'));
 
 export default function App() {
   const [route, setRoute] = useState(readRoute);
@@ -294,8 +199,8 @@ export default function App() {
 
   useEffect(() => {
     const syncRoute = () => setRoute(readRoute());
-    window.addEventListener('hashchange', syncRoute);
-    return () => window.removeEventListener('hashchange', syncRoute);
+    window.addEventListener('popstate', syncRoute);
+    return () => window.removeEventListener('popstate', syncRoute);
   }, []);
 
   useEffect(() => {
@@ -306,9 +211,37 @@ export default function App() {
     );
   }, [theme]);
 
-  const navigate = (value: string) => {
-    window.location.hash = value === 'introduction' ? '/docs' : `/components/${value}`;
+  // One pushState path for everything: the sidebar callback and the link
+  // interceptor below. Back/forward arrives as popstate and just re-reads the URL.
+  const navigateToPath = (path: string) => {
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, '', path);
+      window.scrollTo(0, 0);
+    }
+    setRoute(readRoute());
   };
+
+  const navigate = (value: string) => {
+    navigateToPath(resolveRouteValue(value));
+  };
+
+  useEffect(() => {
+    // Same-origin links ("/...") navigate client-side: capture phase, one
+    // document-level listener. Modified clicks, other targets and downloads
+    // keep the browser default, so new tabs and middle-click stay real.
+    const intercept = (event: MouseEvent) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const anchor = event.target instanceof Element ? event.target.closest('a') : null;
+      if (!anchor || event.defaultPrevented) return;
+      const href = anchor.getAttribute('href');
+      if (!href || !href.startsWith('/') || anchor.hasAttribute('download')) return;
+      if (anchor.target && anchor.target !== '_self') return;
+      event.preventDefault();
+      navigateToPath(href);
+    };
+    document.addEventListener('click', intercept, true);
+    return () => document.removeEventListener('click', intercept, true);
+  }, []);
 
   // Landing renders without the docs shell (its own full-width layout); the
   // theme is shared, because useCreuTheme lives here in App.
@@ -317,8 +250,14 @@ export default function App() {
   }
 
   const activeValue = route.value;
-  const activeGroup = getGroupIndex(activeValue);
-  const defaultOpen = activeGroup >= 0 ? activeGroup : 1;
+  // Section index inside docsNavItems: Introduction is a leaf on top (it lights
+  // up as the active page), Resources holds the other guide pages, the catalog
+  // groups follow; when nothing matches, Basics is the section to open.
+  const activeGroup = docsNavItems.findIndex((item) =>
+    item.children?.some((child) => child.value === activeValue),
+  );
+  const basicsGroup = docsNavItems.findIndex((item) => item.label === 'Basics');
+  const defaultOpen = activeGroup >= 0 ? activeGroup : basicsGroup;
   const menuColors = theme === 'dark'
     ? { color: '#f5f5f5', accentColor: '#f5f5f5', lineColor: '#3f3f46' }
     : { color: '#27272a', accentColor: '#4f5fbf', lineColor: '#d4d4d8' };
@@ -328,7 +267,7 @@ export default function App() {
     <div className={sidebarCollapsed ? 'app-shell app-shell--collapsed' : 'app-shell'}>
       <aside className={sidebarCollapsed ? 'sidebar sidebar--collapsed' : 'sidebar'}>
         <div className="sidebar__header">
-          <a className="sidebar__brand" href="#/docs" aria-label="CreuDocs documentation">
+          <a className="sidebar__brand" href="/docs" aria-label="CreuDocs documentation">
             <img src={logoSrc} alt="Creu" />
           </a>
           <IconButton
@@ -348,7 +287,7 @@ export default function App() {
         </div>
         <div className="sidebar__navigation" id="sidebar-navigation">
           <BranchedMenu
-            items={menuItems}
+            items={docsNavItems}
             activeValue={activeValue}
             defaultOpen={defaultOpen}
             onSelect={navigate}
@@ -357,26 +296,37 @@ export default function App() {
         </div>
       </aside>
 
-      <main className={activeValue === 'introduction' ? 'main-content' : 'main-content main-content--docs'}>
-        <IconButton
-          className="theme-toggle"
-          label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-          title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-          onClick={() => setThemeMode(theme === 'dark' ? 'light' : 'dark')}
-        >
-          {theme === 'dark' ? <SunIcon key="sun" /> : <MoonIcon key="moon" />}
-        </IconButton>
-        {activeValue === 'introduction' ? (
-          <div className="introduction-logo">
-            <BlurLens src={logoSrc} alt="Creu" blur={50} lensSize={0.3} />
-          </div>
-        ) : activeValue === 'theme-switcher' ? (
-          <ThemeSwitcherPage mode={themeMode} resolvedTheme={theme} onModeChange={setThemeMode} />
-        ) : Page ? (
-          <Page />
-        ) : (
-          <p className="not-built">Not built yet.</p>
-        )}
+      <main className="main-content main-content--docs">
+        <div className="docs-actions">
+          <DocsSearch onNavigate={navigateToPath} />
+          <IconButton
+            className="theme-toggle"
+            label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            onClick={() => setThemeMode(theme === 'dark' ? 'light' : 'dark')}
+          >
+            {theme === 'dark' ? <SunIcon key="sun" /> : <MoonIcon key="moon" />}
+          </IconButton>
+        </div>
+        {/* Demo pages lazy-load per slug; the shell stays mounted, so the empty
+            fallback causes no layout shift while a chunk streams in. */}
+        <Suspense fallback={<div className="route-fallback" aria-hidden="true" />}>
+          {activeValue === 'introduction' ? (
+            <IntroductionPage logoSrc={logoSrc} />
+          ) : activeValue === 'theming' ? (
+            <ThemingPage mode={themeMode} resolvedTheme={theme} onModeChange={setThemeMode} />
+          ) : activeValue === 'changelog' ? (
+            <ChangelogPage />
+          ) : activeValue === 'license' ? (
+            <LicensePage />
+          ) : activeValue === 'theme-switcher' ? (
+            <ThemeSwitcherPage mode={themeMode} resolvedTheme={theme} onModeChange={setThemeMode} />
+          ) : Page ? (
+            <Page />
+          ) : (
+            <p className="not-built">Not built yet.</p>
+          )}
+        </Suspense>
       </main>
     </div>
   );

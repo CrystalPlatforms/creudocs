@@ -1,4 +1,10 @@
 import { CircularProgress } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
+
+const circularProgressCode = `import { CircularProgress } from '@crystalplatforms/creu';
+
+<CircularProgress value={62} size={44}>62%</CircularProgress>
+<CircularProgress indeterminate />`;
 
 export default function CircularProgressPage() {
   return (
@@ -44,6 +50,7 @@ export default function CircularProgressPage() {
           <CircularProgress indeterminate size={56} />
         </div>
       </section>
+      <DocsCodeBlock code={circularProgressCode} />
     </article>
   );
 }

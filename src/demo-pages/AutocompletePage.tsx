@@ -1,11 +1,20 @@
 import { useState } from 'react';
 import { Autocomplete, Pill } from '../creu';
+import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const commands = [
   'npm install', 'npm run dev', 'npm run build', 'npm run typecheck',
   'git status', 'git commit', 'git push', 'git pull',
   'npx create-vite', 'node --version',
 ];
+
+const autocompleteCode = `import { Autocomplete } from '@crystalplatforms/creu';
+
+<Autocomplete
+  options={['git commit', 'git push', 'git rebase']}
+  placeholder="Type a command…"
+  aria-label="Command"
+/>`;
 
 export default function AutocompletePage() {
   const [command, setCommand] = useState('npm run dev');
@@ -82,6 +91,7 @@ export default function AutocompletePage() {
             </div>
           </div>
         </section>
+      <DocsCodeBlock code={autocompleteCode} />
     </article>
   );
 }
