@@ -5,6 +5,7 @@ import BlurLens from './components/BlurLens.jsx';
 import { MoonIcon, SunIcon } from './components/ThemeIcons';
 import { componentPages, getGroupIndex, menuItems } from './data/catalog.js';
 import { IconButton, useCreuTheme } from './creu';
+import LandingPage from './landing/LandingPage';
 import ButtonPage from './demo-pages/ButtonPage';
 import IconButtonPage from './demo-pages/IconButtonPage';
 import LinkPage from './demo-pages/LinkPage';
@@ -132,14 +133,23 @@ import AppShellPage from './demo-pages/AppShellPage';
 import DestructiveActionModalPage from './demo-pages/DestructiveActionModalPage';
 import ThemeSwitcherPage from './demo-pages/ThemeSwitcherPage';
 
+// Routing: landing (#/, bez hasha), docs start (#/docs), komponent (#/components/<slug>).
+// "#/introduction" traktujemy jak dokumentację, żeby stare linki dalej działały.
 const readRoute = () => {
   const route = window.location.hash.replace(/^#\/?/, '');
+  if (route === 'docs' || route === 'introduction') {
+    return { view: 'docs', value: 'introduction' };
+  }
   const componentRoute = route.startsWith('components/') ? route.slice('components/'.length) : '';
-  return componentPages[componentRoute] ? componentRoute : 'introduction';
+  if (componentPages[componentRoute]) {
+    return { view: 'docs', value: componentRoute };
+  }
+  // Pusty hash i nieznane hashe to landing — strona główna jest punktem wejścia.
+  return { view: 'landing', value: '' };
 };
 
 export default function App() {
-  const [activeValue, setActiveValue] = useState(readRoute);
+  const [route, setRoute] = useState(readRoute);
   // Tryb motywu prowadzi useCreuTheme (zapis w localStorage: creudocs-theme); tę samą prawdę
   // dostaje przełącznik w rogu i demo Theme Switcher.
   const { mode: themeMode, resolvedTheme: theme, setMode: setThemeMode } = useCreuTheme({
@@ -150,7 +160,7 @@ export default function App() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   useEffect(() => {
-    const syncRoute = () => setActiveValue(readRoute());
+    const syncRoute = () => setRoute(readRoute());
     window.addEventListener('hashchange', syncRoute);
     return () => window.removeEventListener('hashchange', syncRoute);
   }, []);
@@ -164,9 +174,16 @@ export default function App() {
   }, [theme]);
 
   const navigate = (value) => {
-    window.location.hash = value === 'introduction' ? '/' : `/components/${value}`;
+    window.location.hash = value === 'introduction' ? '/docs' : `/components/${value}`;
   };
 
+  // Landing renderuje się bez powłoki dokumentacji (własny pełnoszerokościowy układ);
+  // motyw jest wspólny, bo useCreuTheme żyje tutaj, w App.
+  if (route.view === 'landing') {
+    return <LandingPage theme={theme} logoSrc={logoSrc} onToggleTheme={() => setThemeMode(theme === 'dark' ? 'light' : 'dark')} />;
+  }
+
+  const activeValue = route.value;
   const activeGroup = getGroupIndex(activeValue);
   const defaultOpen = activeGroup >= 0 ? activeGroup : 1;
   const menuColors = theme === 'dark'
@@ -177,7 +194,7 @@ export default function App() {
     <div className={sidebarCollapsed ? 'app-shell app-shell--collapsed' : 'app-shell'}>
       <aside className={sidebarCollapsed ? 'sidebar sidebar--collapsed' : 'sidebar'}>
         <div className="sidebar__header">
-          <a className="sidebar__brand" href="#/" aria-label="CreuDocs">
+          <a className="sidebar__brand" href="#/docs" aria-label="CreuDocs documentation">
             <img src={logoSrc} alt="Creu" />
           </a>
           <IconButton

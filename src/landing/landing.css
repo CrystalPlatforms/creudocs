@@ -1,0 +1,602 @@
+/*
+ * Landing CreuDocs — klasyczny CSS na tokenach --creu-* (bez Tailwind).
+ * Prefiks klas: landing-. Motyw sterują tokeny z src/creu/tokens.css.
+ */
+
+.landing {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--creu-bg);
+  color: var(--creu-fg);
+}
+
+.landing-main {
+  flex: 1;
+  /* Fokus z skip linka jest programowy — ring wokół całego main nie jest potrzebny */
+  outline: none;
+}
+
+.landing-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+}
+
+/* ------------------------------- Skip link ------------------------------- */
+
+.landing-skip {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 60;
+  padding: 10px 14px;
+  border: 1px solid var(--creu-border-strong);
+  border-radius: 10px;
+  background: var(--creu-surface-raised);
+  color: var(--creu-fg);
+  font-size: 13px;
+  text-decoration: none;
+  transform: translateY(-220%);
+  transition: transform 120ms var(--creu-ease);
+}
+
+.landing-skip:focus-visible {
+  transform: translateY(0);
+}
+
+/* --------------------------------- Header --------------------------------- */
+
+.landing-header {
+  /* Geometria jak przy logo 44 px: hero ma stać dokładnie tam, gdzie stał */
+  padding-block: 18px;
+}
+
+.landing-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/*
+ * Duże logo wyrastające z kompaktowego headera: w flow zostaje box 44x44
+ * (stara wysokość headera = niezmieniona pozycja hero), a sam obraz jest
+ * absolute od lewej-górnej krawędzi i rośnie ponad pustą strefę hero.
+ * Cały widoczny obraz siedzi w linku; z-index 2 bije hero grid (z-index 1).
+ */
+.landing-brand {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+
+.landing-brand img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: clamp(140px, 15vw, 220px);
+  width: auto;
+  z-index: 2;
+}
+
+/* Mobile: tytuł hero stoi przy ~108 px, nav sięga do ~x=123 — mieści się
+   tam logo max ~84 px (pomiar, zapas 6 px do tytułu); min() chroni <324 px */
+@media (max-width: 1023.98px) {
+  .landing-brand img {
+    height: min(84px, 26vw);
+  }
+}
+
+.landing-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ---------------------------------- Hero ---------------------------------- */
+
+.landing-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-hero__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 40px;
+  align-items: center;
+  padding-top: clamp(28px, 5vw, 56px);
+  padding-bottom: clamp(28px, 5vw, 56px);
+}
+
+.landing-hero__title {
+  margin: 0 0 20px;
+  max-width: 12ch;
+  font-family: var(--creu-font-sans);
+  font-weight: 400;
+  font-size: clamp(44px, 7vw, 84px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.landing-hero__desc {
+  margin: 0 0 28px;
+  max-width: 34rem;
+  color: var(--creu-fg-muted);
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.6;
+}
+
+.landing-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* CTA to nawigacja (<a>), nie <button>: Button.css nie przewiduje podkreślenia linków */
+.landing-hero__actions a.creu-button {
+  text-decoration: none;
+}
+
+/* Tarcza shadera — maska rounded-full z referencji; canvas 1440x810 wystaje
+   poza koło i jest przycinany, żeby kolory sięgały krawędzi maski */
+.landing-hero__visual {
+  display: flex;
+  justify-content: center;
+}
+
+.landing-shader-disc {
+  position: relative;
+  width: min(44vw, 520px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  /* Bez tła i bordera: widać wyłącznie shader; przezroczyste partie
+     (colorBack) pokazują tło strony */
+  border-radius: var(--creu-radius-pill);
+}
+
+.landing-shader-canvas {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.landing-shader-canvas,
+.landing-shader-strip {
+  cursor: default;
+}
+
+/* Placeholder na czas ładowania chunka shadera — bez koła, tylko delikatny zmysł gradientu */
+.landing-shader-fallback {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 32% 30%,
+    rgba(237, 64, 179, 0.14),
+    rgba(110, 247, 204, 0.09) 46%,
+    transparent 74%
+  );
+}
+
+/* Pas shadera na mobile — "świetlisty horyzont": pełna szerokość, kotwica
+   w dolnej krawędzi hero, canvas przycinany pasem; dekoracyjny, bez dotyku */
+.landing-shader-strip {
+  display: none;
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: clamp(240px, 34vh, 340px);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.landing-shader-strip__fade {
+  position: absolute;
+  inset: 0;
+  /* Mocny fade u góry: pas zanurza się w tle strony, treść nad nim jest czytelna;
+     dół zmiękcza cięcie na granicy sekcji */
+  background: linear-gradient(
+    180deg,
+    var(--creu-bg) 0%,
+    var(--creu-bg) 22%,
+    transparent 60%,
+    transparent 82%,
+    color-mix(in srgb, var(--creu-bg) 92%, transparent) 100%
+  );
+}
+
+@media (min-width: 1024px) {
+  .landing-hero__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 520px);
+    gap: clamp(32px, 4vw, 56px);
+    min-height: calc(100vh - 96px);
+    min-height: calc(100svh - 96px);
+  }
+
+  /* Kolizja kursora ze scroll hijackiem ma sens tylko nad tarczą; pas mobile jest ukryty */
+  .landing-shader-strip {
+    display: none;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .landing-shader-disc {
+    display: none;
+  }
+
+  .landing-shader-strip {
+    display: block;
+  }
+
+  /* Treść z przyciskami kończy się nad widoczną częścią pasa (fade trzyma
+     pełne tło do ~22% wysokości pasa), więc nic nie wchodzi na jasne pasma */
+  .landing-hero__grid {
+    padding-bottom: clamp(200px, 28vh, 280px);
+  }
+}
+
+/* -------------------------------- Sekcje -------------------------------- */
+
+.landing-section {
+  border-top: 1px solid var(--creu-border);
+  padding-block: clamp(56px, 8vw, 88px);
+}
+
+.landing-section__lead {
+  margin: 10px 0 0;
+  max-width: 44rem;
+}
+
+/* ------------------------------ Live showcase ------------------------------ */
+
+.landing-showcase {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+  margin-top: 32px;
+}
+
+.landing-showcase__side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.landing-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.landing-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+/* Krótka lista aktywności w karcie digest — wypełnia body i pokazuje StatusDot */
+.landing-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--creu-border);
+  list-style: none;
+}
+
+.landing-feed li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--creu-text-sm);
+}
+
+.landing-feed li > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (min-width: 960px) {
+  .landing-showcase {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: stretch;
+  }
+}
+
+/* ------------------------------- Advantages ------------------------------- */
+
+.landing-advantages {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing-advantage {
+  margin: 0;
+  padding: 22px 20px;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-lg);
+  background: var(--creu-surface-raised);
+}
+
+.landing-advantage__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-accent-soft);
+  /* ring, nie accent: w ciemnym motywie accent (#167c51) znika na ciemnym tle */
+  color: var(--creu-ring);
+}
+
+.landing-advantage h3 {
+  margin: 14px 0 6px;
+  font-family: var(--creu-font-sans);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.landing-advantage p {
+  margin: 0;
+  color: var(--creu-fg-muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+@media (min-width: 560px) {
+  .landing-advantages {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .landing-advantages {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* --------------------------------- Tiles --------------------------------- */
+
+.landing-tiles {
+  display: flex;
+  gap: 12px;
+  /* overflow-x auto przycina też w osi Y — padding-top jest zapasem na
+     uniesienie kafelka przy hoverze (-3 px), margin mniejszy żeby rytm został */
+  margin: 16px 0 0;
+  padding: 12px 0 10px;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--creu-fg) 18%, transparent) transparent;
+}
+
+.landing-tiles li {
+  flex: none;
+}
+
+.landing-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 128px;
+  padding: 20px 10px 16px;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-md);
+  background: var(--creu-surface);
+  color: var(--creu-fg);
+  text-decoration: none;
+  /* Tylko transform/opacity/kolor — subtelny dryf na hover */
+  transition:
+    transform var(--creu-duration) var(--creu-ease),
+    border-color var(--creu-duration-fast) var(--creu-ease),
+    background-color var(--creu-duration-fast) var(--creu-ease);
+}
+
+.landing-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--creu-border-strong);
+  background: var(--creu-surface-raised);
+}
+
+.landing-tile__preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.landing-tile__name {
+  color: var(--creu-fg-muted);
+  font-size: 12px;
+}
+
+/* Mini-podglądy kafelków — sam CSS/SVG na tokenach, aria-hidden w markupie */
+
+.landing-mock-button {
+  padding: 7px 14px;
+  border-radius: var(--creu-radius-sm);
+  background: var(--creu-accent);
+  color: var(--creu-accent-fg);
+  font-size: 12px;
+}
+
+.landing-mock-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 44px;
+  height: 24px;
+  padding: 3px;
+  border-radius: var(--creu-radius-pill);
+  background: var(--creu-accent);
+}
+
+.landing-mock-switch__knob {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--creu-accent-fg);
+}
+
+.landing-mock-spark polyline {
+  fill: none;
+  stroke: var(--creu-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.landing-mock-avatars {
+  display: inline-flex;
+}
+
+.landing-mock-avatars span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--creu-bg);
+  border-radius: 50%;
+  background: var(--creu-accent);
+  color: var(--creu-accent-fg);
+  box-shadow: var(--creu-inset-soft);
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.landing-mock-avatars span + span {
+  margin-left: -8px;
+}
+
+.landing-mock-slider {
+  position: relative;
+  width: 90px;
+  height: 4px;
+  border-radius: var(--creu-radius-pill);
+  background: var(--creu-border-strong);
+}
+
+.landing-mock-slider__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 60%;
+  border-radius: inherit;
+  background: var(--creu-accent);
+}
+
+.landing-mock-slider__knob {
+  position: absolute;
+  top: 50%;
+  left: 60%;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--creu-bg);
+  border-radius: 50%;
+  background: var(--creu-accent);
+  transform: translate(-50%, -50%);
+}
+
+.landing-mock-check {
+  padding: 5px;
+  border-radius: 10px;
+  background: var(--creu-accent);
+}
+
+.landing-mock-check path {
+  fill: none;
+  stroke: var(--creu-accent-fg);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.landing-mock-progress {
+  width: 90px;
+  height: 8px;
+  border-radius: var(--creu-radius-pill);
+  background: var(--creu-surface-inset);
+  overflow: hidden;
+}
+
+.landing-mock-progress span {
+  display: block;
+  width: 62%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--creu-accent);
+}
+
+.landing-mock-input {
+  width: 96px;
+  padding: 7px 10px;
+  border: 1px solid var(--creu-border-strong);
+  border-radius: 8px;
+  background: var(--creu-surface-raised);
+  color: var(--creu-fg-muted);
+  font-size: 12px;
+  text-align: left;
+}
+
+.landing-mock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--creu-border);
+  border-radius: var(--creu-radius-pill);
+  font-size: 12px;
+}
+
+.landing-mock-badge span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--creu-accent);
+}
+
+.landing-mock-stars path {
+  fill: var(--creu-accent);
+}
+
+.landing-mock-stars__empty {
+  fill: transparent;
+  stroke: var(--creu-border-strong);
+  stroke-width: 2;
+}
+
+/* --------------------------------- Footer --------------------------------- */
+
+.landing-footer {
+  border-top: 1px solid var(--creu-border);
+  padding: 32px 0 44px;
+}
+
+.landing-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.landing-footer__note {
+  margin: 14px 0 0;
+}
