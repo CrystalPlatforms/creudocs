@@ -95,7 +95,7 @@ cpSync(join(repoRoot, 'src', 'creu', 'NOTICE'), join(pkgDir, 'NOTICE'));
 
 const manifest = {
   name: '@crystalplatforms/creu',
-  version: '1.0.1',
+  version: '1.0.2',
   description:
     'Creumorphism React component library — 126 light-neumorphic components with dark and light themes, plain CSS design tokens and zero runtime dependencies.',
   license: 'GPL-3.0-or-later',
