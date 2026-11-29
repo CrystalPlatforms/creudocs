@@ -1,3 +1,6 @@
+// Creu - part of the open-source project CrystalPlatforms/creudocs.
+// License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs
+
 import { forwardRef, useRef, useState } from 'react';
 import type { DragEvent, HTMLAttributes, KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react';
 import { IconFile, IconUpload, IconX } from './icons';

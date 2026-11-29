@@ -1,3 +1,6 @@
+// Creu - part of the open-source project CrystalPlatforms/creudocs.
+// License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs
+
 /** Icons in the Tabler Icons style (24×24, stroke 2, round caps) —
  *  the library still depends on no icon set; it draws
  *  them itself in an identical visual language. */

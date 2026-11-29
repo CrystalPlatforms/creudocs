@@ -1,3 +1,6 @@
+// Creu - part of the open-source project CrystalPlatforms/creudocs.
+// License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs
+
 import { useEffect, useId, useRef } from 'react';
 import type { HTMLAttributes, KeyboardEvent, ReactNode } from 'react';
 import { createPortal } from 'react-dom';

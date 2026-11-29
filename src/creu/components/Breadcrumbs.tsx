@@ -1,3 +1,6 @@
+// Creu - part of the open-source project CrystalPlatforms/creudocs.
+// License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs
+
 import { Fragment, useState } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
 import { IconChevronRight, IconDots } from './icons';

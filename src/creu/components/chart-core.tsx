@@ -1,3 +1,6 @@
+// Creu - part of the open-source project CrystalPlatforms/creudocs.
+// License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs
+
 /**
  * Internal chart kernel (not public API): width measurement, scales,
  * axis labels, tooltip, legend, and the visually hidden data table. Every Creu

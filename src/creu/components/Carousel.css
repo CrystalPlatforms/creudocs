@@ -1,3 +1,6 @@
+/* Creu - part of the open-source project CrystalPlatforms/creudocs.
+   License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs */
+
 /* Creu Carousel — a viewport with a slide track moved by transform (the only animated
    property), buttons on the sides and indicators underneath. Dragging: the track
    follows the finger with no transition; on release the animation comes back. */

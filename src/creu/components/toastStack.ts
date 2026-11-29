@@ -1,3 +1,6 @@
+// Creu - part of the open-source project CrystalPlatforms/creudocs.
+// License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs
+
 /* Shared toast stack state — a plain module with no React in it.
    Keeps the list of mounted toasts with their heights, computes each one's position
    (index from the front, offset in the expanded state) and manages the DOM container.

@@ -1,3 +1,6 @@
+// Creu - part of the open-source project CrystalPlatforms/creudocs.
+// License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs
+
 import { forwardRef, useContext, useState } from 'react';
 import type { ElementType, HTMLAttributes, MouseEventHandler, ReactNode } from 'react';
 import { ListContext } from './List';

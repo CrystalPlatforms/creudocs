@@ -1,3 +1,6 @@
+/* Creu - part of the open-source project CrystalPlatforms/creudocs.
+   License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs */
+
 /* Creu Stat Card — a metric card built on Card. Value and delta in tabular figures,
    so neighboring cards in a grid keep their numbers vertically aligned. The trend direction
    is an arrow + a word for screen readers; the chip's background color is only the second

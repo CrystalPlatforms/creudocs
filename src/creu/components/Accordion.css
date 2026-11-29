@@ -1,3 +1,6 @@
+/* Creu - part of the open-source project CrystalPlatforms/creudocs.
+   License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs */
+
 /* Creu Accordion — sections inside a bordered shell with separators. The heading is a button
    (aria-expanded); the panel expands like in Collapsible: grid row 0fr → 1fr,
    visibility flips discreetly at the end of the collapse. */

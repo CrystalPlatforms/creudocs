@@ -1,3 +1,6 @@
+/* Creu - part of the open-source project CrystalPlatforms/creudocs.
+   License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs */
+
 /* Creu Destructive Action Modal — an AlertDialog with a "type to confirm" mode.
    The field lives in the dialog body (a block span, because the AlertDialog body is a paragraph);
    the label carries the phrase, so it needs no separate description. */

@@ -1,3 +1,6 @@
+// Creu - part of the open-source project CrystalPlatforms/creudocs.
+// License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs
+
 import { useMemo, useState } from 'react';
 import type { HTMLAttributes, ReactNode } from 'react';
 import { ChartLegend, ChartTable, ChartTooltip, formatValue, seriesColor, toLabel, toNumber, useMeasuredWidth } from './chart-core';

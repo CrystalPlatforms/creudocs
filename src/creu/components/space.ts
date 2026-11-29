@@ -1,3 +1,6 @@
+// Creu - part of the open-source project CrystalPlatforms/creudocs.
+// License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs
+
 /**
  * Internal, shared by the layout components (Box, Container, Grid, Stack, Masonry):
  * the `--creu-space-*` spacing scale from tokens.css. The type is public because

@@ -1,3 +1,6 @@
+// Creu - part of the open-source project CrystalPlatforms/creudocs.
+// License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs
+
 /**
  * Callback ref that sets the `inert` attribute directly in the DOM — internal, not public API.
  * The only spelling that is clean in React 18 and 19 at once: React 18 doesn't know `inert`

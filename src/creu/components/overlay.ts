@@ -1,3 +1,6 @@
+// Creu - part of the open-source project CrystalPlatforms/creudocs.
+// License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs
+
 /* Internal utilities for the layer components (Dialog, Alert Dialog, Drawer, Sheet, Backdrop).
    Not part of the library's public API. */
 

@@ -1,3 +1,6 @@
+// Creu - part of the open-source project CrystalPlatforms/creudocs.
+// License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs
+
 import { forwardRef, useRef, useState } from 'react';
 import type { InputHTMLAttributes, ReactNode } from 'react';
 import { Input } from './Input';

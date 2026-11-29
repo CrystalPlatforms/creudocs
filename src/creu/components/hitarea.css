@@ -1,3 +1,6 @@
+/* Creu - part of the open-source project CrystalPlatforms/creudocs.
+   License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs */
+
 /* Creu Hit Area — an internal, invisible click target (not public API).
    Stretched across the whole clickable container and placed ABOVE its content, like a classic
    "stretched link": a click anywhere in the container lands here. Interactive

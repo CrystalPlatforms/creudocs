@@ -1,3 +1,6 @@
+/* Creu - part of the open-source project CrystalPlatforms/creudocs.
+   License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs */
+
 /* Creu Copy Button — a wrapper around an Icon Button with clipboard logic.
    aria-live="polite" lives on the button (the label change announces the copy),
    so the CSS only needs the inline layout. */

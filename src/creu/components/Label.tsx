@@ -1,3 +1,6 @@
+// Creu - part of the open-source project CrystalPlatforms/creudocs.
+// License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs
+
 import type { LabelHTMLAttributes, ReactNode } from 'react';
 import { Typography } from './Typography';
 import type { TypographyFamily, TypographyTone } from './Typography';

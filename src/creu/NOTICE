@@ -1,0 +1,57 @@
+Creu — third-party notices
+================================================================================
+
+Creu is part of the open-source project CrystalPlatforms/creudocs
+(https://github.com/CrystalPlatforms/creudocs) and is licensed
+GPL-3.0-or-later. See the LICENSE file for the full text. This file lists
+third-party material used inside the library itself.
+
+1. Tabler Icons (icon path data)
+--------------------------------------------------------------------------------
+Parts of the SVG path data in src/creu/components/icons.tsx are taken from
+Tabler Icons (https://github.com/tabler/tabler-icons), used under the MIT
+license. MIT license text applies to that path data:
+
+    Copyright (c) 2020-2026 Paweł Kuna
+
+    Permission is hereby granted, free of charge, to any person obtaining
+    a copy of this software and associated documentation files (the
+    "Software"), to deal in the Software without restriction, including
+    without limitation the rights to use, copy, modify, merge, publish,
+    distribute, sublicense, and/or sell copies of the Software, and to
+    permit persons to whom the Software is furnished to do so, subject to
+    the following conditions:
+
+    The above copyright notice and this permission notice shall be
+    included in all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+    OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+    IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+    CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+    TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+    SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Scope, as of version 1.0.0: icons.tsx contains 62 SVG paths. 47 of them
+match Tabler Icons path data (modulo whitespace formatting); the remaining
+15 are drawn in-house in the same visual language (24x24 grid, stroke 2,
+round caps and joins). The library itself has no dependency on any icon
+package; consumers pass their own icons to components as ReactNode.
+
+2. Fonts ABeeZee and IBM Plex Mono (NOT bundled)
+--------------------------------------------------------------------------------
+Creu does not ship any font files. The visual design is drawn around two
+typefaces:
+
+  - ABeeZee            https://fonts.google.com/specimen/ABeeZee
+  - IBM Plex Mono      https://fonts.google.com/specimen/IBM+Plex+Mono
+
+Both are licensed under the SIL Open Font License, Version 1.1
+(https://openfontlicense.org). If your application loads or bundles these
+fonts, the terms of that license apply to them; nothing is distributed
+with this package, so no obligations are triggered by installing Creu.
+Applications that skip these fonts will still work — text renders in the
+next available font — but the intended look comes from loading them in
+the consuming app (the CreuDocs documentation site loads them from
+Google Fonts).

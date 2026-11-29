@@ -1,3 +1,6 @@
+/* Creu - part of the open-source project CrystalPlatforms/creudocs.
+   License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs */
+
 /* Creu Entity — compact reference card: tile with an icon (or an avatar),
    type above the name, meta, actions. Interactive: hover reveals the border, click presses in;
    selected — permanently pressed in soft green (like Chip). */

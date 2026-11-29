@@ -1,3 +1,6 @@
+/* Creu - part of the open-source project CrystalPlatforms/creudocs.
+   License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs */
+
 /* Creu Grid — CSS grid. The column template is set by the component (a count, or auto-fill
    with a minimum width). Items get min-width: 0, so long text cannot stretch the grid.
    Span is clamped to the actual column count (--creu-grid-cols): without this the grid

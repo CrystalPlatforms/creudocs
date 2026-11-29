@@ -1,3 +1,6 @@
+/* Creu - part of the open-source project CrystalPlatforms/creudocs.
+   License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs */
+
 /* Creu List — container of rows. Surfaces as in Card, dividers full or
    inset (from the row's leading field). Item inherits density and radius from the list;
    the row hover picks a color that stays visible on the given surface. */

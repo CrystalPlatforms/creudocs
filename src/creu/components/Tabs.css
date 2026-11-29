@@ -1,3 +1,6 @@
+/* Creu - part of the open-source project CrystalPlatforms/creudocs.
+   License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs */
+
 /* Creu Tabs — segments pressed into the background (inset), the active segment raised.
    State pattern as in Button bordered: hover with a border, click pressed
    neumorphically inward. */

@@ -1,3 +1,6 @@
+/* Creu - part of the open-source project CrystalPlatforms/creudocs.
+   License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs */
+
 /* Creu Data Grid — a virtualized grid. The header and pinned columns hold
    position: sticky inside the scroll container (header: top, columns: left/right);
    rows are absolutely positioned at rowHeight intervals, so the document height
