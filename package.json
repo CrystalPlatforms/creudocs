@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "build:package": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/assemble-creu-package.mjs",
+    "build:package": "rm -rf dist-creu && vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/assemble-creu-package.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },
