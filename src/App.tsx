@@ -195,6 +195,9 @@ export default function App() {
     defaultValue: 'dark',
   });
   const logoSrc = theme === 'dark' ? '/logo-trans.png' : '/logo-light-trans.png';
+  // The sidebar brand shows the square mark only — the stacked wordmark logo
+  // cannot survive a 160x64 box without an ugly crop.
+  const iconSrc = theme === 'dark' ? '/icon-trans.png' : '/icon-light-trans.png';
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   useEffect(() => {
@@ -268,7 +271,7 @@ export default function App() {
       <aside className={sidebarCollapsed ? 'sidebar sidebar--collapsed' : 'sidebar'}>
         <div className="sidebar__header">
           <a className="sidebar__brand" href="/docs" aria-label="CreuDocs documentation">
-            <img src={logoSrc} alt="Creu" />
+            <img src={iconSrc} alt="Creu" />
           </a>
           <IconButton
             size="sm"
