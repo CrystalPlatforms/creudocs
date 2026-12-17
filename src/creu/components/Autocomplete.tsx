@@ -1,10 +1,12 @@
 // Creu - part of the open-source project CrystalPlatforms/creudocs.
 // License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs
 
-import { forwardRef, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { forwardRef, useEffect, useId, useRef, useState } from 'react';
 import type { InputHTMLAttributes, KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { Input } from './Input';
 import type { InputSize } from './Input';
+import { isOutsideMenu, stopModalClose, useFloatingMenu } from './floating';
 import './Combobox.css';
 
 export interface AutocompleteProps
@@ -50,11 +52,13 @@ export const Autocomplete = forwardRef<HTMLInputElement, AutocompleteProps>(func
 ) {
   const [internalValue, setInternalValue] = useState(defaultValue);
   const [open, setOpen] = useState(false);
-  const [dropUp, setDropUp] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const listId = useId();
+  // The list renders at <body> as position: fixed — it escapes clipping inside
+  // modals and floats over the dialog (position comes from the field's rect).
+  const { style: listStyle, dropUp } = useFloatingMenu(open, wrapperRef, listRef);
 
   const current = value !== undefined ? value : internalValue;
 
@@ -71,21 +75,10 @@ export const Autocomplete = forwardRef<HTMLInputElement, AutocompleteProps>(func
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (!wrapperRef.current?.contains(event.target as Node)) close();
+      if (isOutsideMenu(event, wrapperRef, listRef)) close();
     };
     document.addEventListener('pointerdown', onPointerDown);
     return () => document.removeEventListener('pointerdown', onPointerDown);
-  }, [open]);
-
-  useLayoutEffect(() => {
-    if (!open) return;
-    const list = listRef.current;
-    const wrapper = wrapperRef.current;
-    if (!list || !wrapper) return;
-    const rect = wrapper.getBoundingClientRect();
-    const spaceBelow = window.innerHeight - rect.bottom;
-    const spaceAbove = rect.top;
-    setDropUp(spaceBelow < list.offsetHeight + 8 && spaceAbove > spaceBelow);
   }, [open]);
 
   useEffect(() => {
@@ -120,6 +113,8 @@ export const Autocomplete = forwardRef<HTMLInputElement, AutocompleteProps>(func
       if (activeIndex >= 0 && suggestions[activeIndex]) pick(suggestions[activeIndex]);
     } else if (event.key === 'Escape') {
       event.preventDefault();
+      // The list closes; the dialog behind it stays open.
+      stopModalClose(event);
       close();
     } else if (event.key === 'Tab') {
       close();
@@ -168,13 +163,18 @@ export const Autocomplete = forwardRef<HTMLInputElement, AutocompleteProps>(func
         onKeyDown={onKeyDown}
         {...rest}
       />
-      {open && suggestions.length > 0 ? (
+      {open && suggestions.length > 0 ? createPortal(
         <div
           ref={listRef}
           id={listId}
           role="listbox"
           aria-label={rest['aria-label']}
-          className={['creu-combobox__list', dropUp ? 'creu-combobox__list--top' : ''].join(' ')}
+          className={[
+            'creu-combobox__list',
+            'creu-combobox__list--floating',
+            dropUp ? 'creu-combobox__list--top' : '',
+          ].join(' ')}
+          style={listStyle ? { left: listStyle.left, top: listStyle.top, minWidth: listStyle.minWidth } : undefined}
         >
           {suggestions.map((suggestion, index) => (
             <div
@@ -193,7 +193,8 @@ export const Autocomplete = forwardRef<HTMLInputElement, AutocompleteProps>(func
               <span className="creu-combobox__option-label">{renderSuggestion(suggestion)}</span>
             </div>
           ))}
-        </div>
+        </div>,
+        document.body,
       ) : null}
     </div>
   );

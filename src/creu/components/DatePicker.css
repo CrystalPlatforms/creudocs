@@ -50,7 +50,7 @@
   transform: rotate(180deg);
 }
 
-.creu-picker .creu-picker__popup {
+.creu-picker__popup {
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
@@ -122,4 +122,18 @@
   .creu-picker__popup {
     animation: none;
   }
+}
+
+/* Floating (portal) mode — see DropdownMenu.css for the shared explanation. */
+.creu-picker__popup--floating {
+  position: fixed;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  z-index: 220;
+}
+
+.creu-picker__popup--floating.creu-picker__popup--top {
+  transform-origin: bottom;
 }

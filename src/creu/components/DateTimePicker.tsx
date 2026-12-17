@@ -1,13 +1,15 @@
 // Creu - part of the open-source project CrystalPlatforms/creudocs.
 // License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs
 
-import { forwardRef, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { HTMLAttributes, KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { InputGroup } from './InputGroup';
 import type { InputSize } from './Input';
 import { Input } from './Input';
 import { Calendar } from './Calendar';
 import { formatDate } from './DatePicker';
+import { isOutsideMenu, useFloatingMenu } from './floating';
 import { IconCalendar, IconChevronDown, IconClock, IconX } from './icons';
 import './DatePicker.css';
 import './TimePicker.css';
@@ -62,10 +64,12 @@ export const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(fu
     time: defaultValue ? `${pad(defaultValue.getHours())}:${pad(defaultValue.getMinutes())}` : '',
   }));
   const [open, setOpen] = useState(false);
-  const [dropUp, setDropUp] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const popupRef = useRef<HTMLDivElement>(null);
   const popupId = useId();
+  // The popup renders at <body> as position: fixed — it escapes clipping inside
+  // modals and floats over the dialog (position comes from the field's rect).
+  const { style: popupStyle, dropUp } = useFloatingMenu(open, wrapperRef, popupRef, { minWidthExtra: 0 });
 
   const controlled = value !== undefined;
   const date = controlled ? value : internal.date;
@@ -84,22 +88,11 @@ export const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(fu
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (!wrapperRef.current?.contains(event.target as Node)) close();
+      if (isOutsideMenu(event, wrapperRef, popupRef)) close();
     };
     document.addEventListener('pointerdown', onPointerDown);
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [open, close]);
-
-  useLayoutEffect(() => {
-    if (!open) return;
-    const wrapper = wrapperRef.current;
-    const popup = popupRef.current;
-    if (!wrapper || !popup) return;
-    const rect = wrapper.getBoundingClientRect();
-    const spaceBelow = window.innerHeight - rect.bottom;
-    const spaceAbove = rect.top;
-    setDropUp(spaceBelow < popup.offsetHeight + 8 && spaceAbove > spaceBelow);
-  }, [open]);
 
   const classes = ['creu-picker'];
   if (open) classes.push('creu-picker--open');
@@ -122,6 +115,11 @@ export const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(fu
               event.preventDefault();
               setOpen(true);
             } else if (event.key === 'Escape') {
+              // The popup closes; the dialog behind it stays open.
+              if (open) {
+                event.preventDefault();
+                event.stopPropagation();
+              }
               setOpen(false);
             } else if (event.key === 'Tab') {
               setOpen(false);
@@ -165,13 +163,18 @@ export const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(fu
           {chevronIcon}
         </InputGroup>
 
-        {open ? (
+        {open ? createPortal(
           <div
             ref={popupRef}
             id={popupId}
             role="dialog"
             aria-label={rest['aria-label'] ?? 'Choose date and time'}
-            className={['creu-picker__popup', dropUp ? 'creu-picker__popup--top' : ''].filter(Boolean).join(' ')}
+            className={[
+              'creu-picker__popup',
+              'creu-picker__popup--floating',
+              dropUp ? 'creu-picker__popup--top' : '',
+            ].filter(Boolean).join(' ')}
+            style={popupStyle ? { left: popupStyle.left, top: popupStyle.top } : undefined}
           >
             <Calendar
               value={date}
@@ -190,7 +193,8 @@ export const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(fu
                 onChange={(event) => commit(date, event.target.value)}
               />
             </div>
-          </div>
+          </div>,
+          document.body,
         ) : null}
       </div>
     </div>

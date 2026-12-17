@@ -132,3 +132,17 @@
     animation: none;
   }
 }
+
+/* Floating (portal) mode — see DropdownMenu.css for the shared explanation. */
+.creu-combobox__list--floating {
+  position: fixed;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  z-index: 220;
+}
+
+.creu-combobox__list--floating.creu-combobox__list--top {
+  transform-origin: bottom;
+}

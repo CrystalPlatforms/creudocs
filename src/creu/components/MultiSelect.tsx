@@ -3,7 +3,9 @@
 
 import { forwardRef, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { HTMLAttributes, KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { Chip } from './Chip';
+import { isOutsideMenu, stopModalClose, useFloatingMenu } from './floating';
 import { IconCheck, IconChevronDown, IconX } from './icons';
 import './MultiSelect.css';
 
@@ -95,13 +97,15 @@ export const MultiSelect = forwardRef<HTMLDivElement, MultiSelectProps>(function
 ) {
   const [internalValue, setInternalValue] = useState<string[]>(defaultValue);
   const [open, setOpen] = useState(false);
-  const [dropUp, setDropUp] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const chipsRef = useRef<HTMLSpanElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
   const listId = useId();
+  // The list renders at <body> as position: fixed — it escapes clipping inside
+  // modals and floats over the dialog (position comes from the field's rect).
+  const { style: listStyle, dropUp } = useFloatingMenu(open, wrapperRef, listRef);
 
   // Measured chip and badge widths plus the space in the chip row — see measure() below.
   const [measured, setMeasured] = useState<{
@@ -179,22 +183,11 @@ export const MultiSelect = forwardRef<HTMLDivElement, MultiSelectProps>(function
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (!wrapperRef.current?.contains(event.target as Node)) close();
+      if (isOutsideMenu(event, wrapperRef, listRef)) close();
     };
     document.addEventListener('pointerdown', onPointerDown);
     return () => document.removeEventListener('pointerdown', onPointerDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
-
-  useLayoutEffect(() => {
-    if (!open) return;
-    const list = listRef.current;
-    const wrapper = wrapperRef.current;
-    if (!list || !wrapper) return;
-    const rect = wrapper.getBoundingClientRect();
-    const spaceBelow = window.innerHeight - rect.bottom;
-    const spaceAbove = rect.top;
-    setDropUp(spaceBelow < list.offsetHeight + 8 && spaceAbove > spaceBelow);
   }, [open]);
 
   useEffect(() => {
@@ -253,6 +246,8 @@ export const MultiSelect = forwardRef<HTMLDivElement, MultiSelectProps>(function
       if (activeIndex >= 0) toggle(options[activeIndex]);
     } else if (event.key === 'Escape') {
       event.preventDefault();
+      // The list closes; the dialog behind it stays open.
+      stopModalClose(event);
       close();
     } else if (event.key === 'Tab') {
       close();
@@ -347,14 +342,19 @@ export const MultiSelect = forwardRef<HTMLDivElement, MultiSelectProps>(function
           {chevronIcon}
         </div>
 
-        {open ? (
+        {open ? createPortal(
           <div
             ref={listRef}
             id={listId}
             role="listbox"
             aria-label={rest['aria-label']}
             aria-multiselectable="true"
-            className={['creu-multi-select__list', dropUp ? 'creu-multi-select__list--top' : ''].join(' ')}
+            className={[
+              'creu-multi-select__list',
+              'creu-multi-select__list--floating',
+              dropUp ? 'creu-multi-select__list--top' : '',
+            ].join(' ')}
+            style={listStyle ? { left: listStyle.left, top: listStyle.top, minWidth: listStyle.minWidth } : undefined}
           >
             {options.map((option, index) => {
               const isSelected = current.includes(option.value);
@@ -380,7 +380,8 @@ export const MultiSelect = forwardRef<HTMLDivElement, MultiSelectProps>(function
                 </div>
               );
             })}
-          </div>
+          </div>,
+          document.body,
         ) : null}
 
         {/* Hidden measuring layer — all selected chips at natural width

@@ -267,3 +267,19 @@
     animation: none;
   }
 }
+
+/* Floating (portal) mode — the menu renders at <body> as position: fixed over modal
+   layers (Dialog/Drawer/Sheet sit at z-index 210, floating menus at 220). Coordinates
+   come inline from useFloatingMenu; these rules only neutralize the absolute layout. */
+.creu-dropdown__menu--floating {
+  position: fixed;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  z-index: 220;
+}
+
+.creu-dropdown__menu--floating.creu-dropdown__menu--top {
+  transform-origin: bottom;
+}

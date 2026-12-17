@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Dialog, Button, FormField, Input } from '../creu';
+import { Dialog, Button, DropdownMenu, FormField, Input, Select, Stack } from '../creu';
 import DocsCodeBlock from '../components/DocsCodeBlock';
 
 const dialogCode = `import { Button, Dialog } from '@crystalplatforms/creu';
@@ -24,6 +24,7 @@ export default function DialogPage() {
   const [small, setSmall] = useState(false);
   const [large, setLarge] = useState(false);
   const [form, setForm] = useState(false);
+  const [menus, setMenus] = useState(false);
   const [forced, setForced] = useState(false);
 
   return (
@@ -106,6 +107,58 @@ export default function DialogPage() {
           <FormField label="Email" required>
             <Input type="email" placeholder="teammate@company.com" />
           </FormField>
+        </Dialog>
+      </section>
+
+      <section className="docs-section">
+        <h2>With dropdowns</h2>
+        <div className="docs-canvas">
+          <Button variant="accent" onClick={() => setMenus(true)}>
+            Assign member
+          </Button>
+        </div>
+        <Dialog
+          open={menus}
+          onClose={() => setMenus(false)}
+          title="Assign task"
+          description="Menus open above the dialog."
+          footer={
+            <>
+              <Button variant="bordered" size="sm" onClick={() => setMenus(false)}>
+                Cancel
+              </Button>
+              <Button variant="accent" size="sm" onClick={() => setMenus(false)}>
+                Assign
+              </Button>
+            </>
+          }
+        >
+          <Stack gap="md">
+            <FormField label="Role">
+              <Select
+                aria-label="Role"
+                placeholder="Select a role…"
+                options={[
+                  { value: 'member', label: 'Member' },
+                  { value: 'editor', label: 'Editor' },
+                  { value: 'admin', label: 'Admin' },
+                  { value: 'viewer', label: 'Viewer' },
+                ]}
+              />
+            </FormField>
+            <FormField label="More actions">
+              <DropdownMenu
+                menuLabel="Task actions"
+                options={[
+                  { value: 'duplicate', label: 'Duplicate task' },
+                  { value: 'archive', label: 'Move to archive' },
+                  { value: 'delete', label: 'Delete', destructive: true },
+                ]}
+              >
+                Actions
+              </DropdownMenu>
+            </FormField>
+          </Stack>
         </Dialog>
       </section>
 

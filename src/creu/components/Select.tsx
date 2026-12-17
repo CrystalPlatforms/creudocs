@@ -1,8 +1,10 @@
 // Creu - part of the open-source project CrystalPlatforms/creudocs.
 // License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs
 
-import { forwardRef, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { HTMLAttributes, KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { isOutsideMenu, stopModalClose, useFloatingMenu } from './floating';
 import { IconCheck, IconChevronDown, IconX } from './icons';
 import './Select.css';
 
@@ -74,11 +76,13 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
 ) {
   const [internalValue, setInternalValue] = useState<string | null>(defaultValue);
   const [open, setOpen] = useState(false);
-  const [dropUp, setDropUp] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const rootRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const listId = useId();
+  // The list renders at <body> as position: fixed — it escapes clipping inside
+  // modals and floats over the dialog (position comes from the anchor's rect).
+  const { style: listStyle, dropUp } = useFloatingMenu(open, rootRef, listRef);
 
   const current = value !== undefined ? value : internalValue;
   const selectedOption = options.find((option) => option.value === current) ?? null;
@@ -92,27 +96,15 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
     setOpen(false);
     setActiveIndex(-1);
   }, []);
-  // A click outside the component closes the list.
+  // A click outside the field and the portaled list closes it.
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) close();
+      if (isOutsideMenu(event, rootRef, listRef)) close();
     };
     document.addEventListener('pointerdown', onPointerDown);
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [open, close]);
-
-  // The list opens downward; when there is no room below but room above, it opens upward.
-  useLayoutEffect(() => {
-    if (!open) return;
-    const root = rootRef.current;
-    const list = listRef.current;
-    if (!root || !list) return;
-    const rootRect = root.getBoundingClientRect();
-    const spaceBelow = window.innerHeight - rootRect.bottom;
-    const spaceAbove = rootRect.top;
-    setDropUp(spaceBelow < list.offsetHeight + 8 && spaceAbove > spaceBelow);
-  }, [open]);
 
   // Keeps the active item inside the list viewport at all times.
   useEffect(() => {
@@ -176,6 +168,8 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
       if (activeIndex >= 0) pick(options[activeIndex]);
     } else if (event.key === 'Escape') {
       event.preventDefault();
+      // The list closes; the dialog behind it stays open.
+      stopModalClose(event);
       close();
     } else if (event.key === 'Tab') {
       close();
@@ -187,7 +181,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
   if (className) classes.push(className);
 
   return (
-    <div ref={ref ?? rootRef} className={classes.join(' ')} data-invalid={invalid || undefined} {...rest}>
+    <div ref={ref} className={classes.join(' ')} data-invalid={invalid || undefined} {...rest}>
       <div ref={rootRef} className="creu-select__anchor">
         <button
           type="button"
@@ -230,7 +224,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
           {chevronIcon}
         </button>
 
-        {open ? (
+        {open ? createPortal(
           <div
             ref={listRef}
             id={listId}
@@ -238,8 +232,10 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
             aria-label={rest['aria-label']}
             className={[
               'creu-select__list',
+              'creu-select__list--floating',
               dropUp ? 'creu-select__list--top' : '',
             ].join(' ')}
+            style={listStyle ? { left: listStyle.left, top: listStyle.top, minWidth: listStyle.minWidth } : undefined}
           >
             {options.map((option, index) => (
               <div
@@ -262,7 +258,8 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
                 {option.value === current ? <span className="creu-select__check">{checkIcon}</span> : null}
               </div>
             ))}
-          </div>
+          </div>,
+          document.body,
         ) : null}
       </div>
     </div>

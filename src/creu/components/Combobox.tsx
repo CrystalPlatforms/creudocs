@@ -1,10 +1,12 @@
 // Creu - part of the open-source project CrystalPlatforms/creudocs.
 // License: GPL-3.0-or-later. https://github.com/CrystalPlatforms/creudocs
 
-import { forwardRef, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { forwardRef, useEffect, useId, useRef, useState } from 'react';
 import type { InputHTMLAttributes, KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { Input } from './Input';
 import type { InputSize } from './Input';
+import { isOutsideMenu, stopModalClose, useFloatingMenu } from './floating';
 import { IconCheck } from './icons';
 import './Combobox.css';
 
@@ -66,11 +68,13 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   const [internalValue, setInternalValue] = useState<string | null>(defaultValue);
   const [query, setQuery] = useState(() => options.find((option) => option.value === defaultValue)?.label ?? '');
   const [open, setOpen] = useState(false);
-  const [dropUp, setDropUp] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const listId = useId();
+  // The list renders at <body> as position: fixed — it escapes clipping inside
+  // modals and floats over the dialog (position comes from the field's rect).
+  const { style: listStyle, dropUp } = useFloatingMenu(open, wrapperRef, listRef);
 
   const controlled = value !== undefined;
   const current = controlled ? value : internalValue;
@@ -94,22 +98,11 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (!wrapperRef.current?.contains(event.target as Node)) close();
+      if (isOutsideMenu(event, wrapperRef, listRef)) close();
     };
     document.addEventListener('pointerdown', onPointerDown);
     return () => document.removeEventListener('pointerdown', onPointerDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
-
-  useLayoutEffect(() => {
-    if (!open) return;
-    const list = listRef.current;
-    const wrapper = wrapperRef.current;
-    if (!list || !wrapper) return;
-    const rect = wrapper.getBoundingClientRect();
-    const spaceBelow = window.innerHeight - rect.bottom;
-    const spaceAbove = rect.top;
-    setDropUp(spaceBelow < list.offsetHeight + 8 && spaceAbove > spaceBelow);
   }, [open]);
 
   useEffect(() => {
@@ -166,6 +159,8 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
       if (activeIndex >= 0) pick(matches[activeIndex]);
     } else if (event.key === 'Escape') {
       event.preventDefault();
+      // The list closes; the dialog behind it stays open.
+      stopModalClose(event);
       close();
     } else if (event.key === 'Tab') {
       close();
@@ -206,13 +201,18 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
         }}
         {...rest}
       />
-      {open ? (
+      {open ? createPortal(
         <div
           ref={listRef}
           id={listId}
           role="listbox"
           aria-label={rest['aria-label']}
-          className={['creu-combobox__list', dropUp ? 'creu-combobox__list--top' : ''].join(' ')}
+          className={[
+            'creu-combobox__list',
+            'creu-combobox__list--floating',
+            dropUp ? 'creu-combobox__list--top' : '',
+          ].join(' ')}
+          style={listStyle ? { left: listStyle.left, top: listStyle.top, minWidth: listStyle.minWidth } : undefined}
         >
           {matches.length === 0 ? (
             <div className="creu-combobox__empty">{emptyMessage}</div>
@@ -239,7 +239,8 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
               </div>
             ))
           )}
-        </div>
+        </div>,
+        document.body,
       ) : null}
     </div>
   );
