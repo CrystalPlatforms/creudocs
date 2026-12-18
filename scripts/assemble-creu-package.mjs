@@ -93,9 +93,13 @@ cpSync(join(repoRoot, 'src', 'creu', 'README.md'), join(pkgDir, 'README.md'));
 cpSync(join(repoRoot, 'LICENSE'), join(pkgDir, 'LICENSE'));
 cpSync(join(repoRoot, 'src', 'creu', 'NOTICE'), join(pkgDir, 'NOTICE'));
 
+// Package version mirrors the repo's package.json — one release number for
+// the site and the library alike, so they can never drift apart again.
+const version = JSON.parse(readFileSync(join(repoRoot, 'package.json'), 'utf8')).version;
+
 const manifest = {
   name: '@crystalplatforms/creu',
-  version: '1.0.2',
+  version,
   description:
     'Creumorphism React component library — 126 light-neumorphic components with dark and light themes, plain CSS design tokens and zero runtime dependencies.',
   license: 'GPL-3.0-or-later',
